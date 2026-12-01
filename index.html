@@ -7,8 +7,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="description" content="期末大绩霸 V1.1 · 多学科单文件离线刷题工具">
-<title>期末大绩霸 V1.1</title>
+<meta name="description" content="期末大绩霸 V1.1.1 · 多学科单文件离线刷题工具">
+<title>期末大绩霸 V1.1.1</title>
 <style>
 /* ============================================================
    1. 设计令牌（CSS 变量）与基础样式
@@ -537,6 +537,7 @@ const QUIZ_MODES = [
 const MODE_INFO = {}; QUIZ_MODES.forEach(m => MODE_INFO[m.k] = m);
 
 const LS_KEY   = 'qmb_bank_v2';   // 存档主键（v2 支持多课程）
+const LS_BACKUP = 'qmb_backup_v1'; // 存档备份：旧版 App 会删掉不认识的题号，用这份兜底恢复
 const LS_BANKS = 'qmb_banks_v1';  // 用户导入的题库包（与进度分开存）
 const LS_KEYS_OLD = ['qmb_bank_v1', 'qmb_bank', 'qmb_store', 'qmb_data_v0'];
 const LS_SEED  = 'qmb_seed_v1';
@@ -650,7 +651,7 @@ function prepareOptions(q, doShuffle){
       旧存档（v1，只有启明杯）在读取时自动加上 qmb/ 前缀，进度不丢。
    2. 合并两台设备的进度时，每道题整条记录二选一（谁答得多用谁）。
    3. 孤儿题号（题库里已删除的题）导入时清洗掉。 */
-const APP_VERSION = 'V1.1';
+const APP_VERSION = 'V1.1.1';
 const BANK_VERSION = '多学科';
 
 function blankStore(){
@@ -713,16 +714,42 @@ function migrateV1(o){
 
 function loadStore(){
   const keys = [LS_KEY].concat(LS_KEYS_OLD);
+  let migrated = false;
   for (const k of keys){
     try{
       const raw = localStorage.getItem(k);
       if (!raw) continue;
       const o = JSON.parse(raw);
       S = migrateStore(o);
-      if (k !== LS_KEY) save(true);
-      return;
+      migrated = (k !== LS_KEY);
+      break;
     }catch(e){ console.warn('存档读取失败(' + k + ')', e); }
   }
+  // 旧版（V1.0 及更早）打开新版存档时，会把不认识的题号当孤儿删掉并写回。
+  // 备份里始终保留完整记录，这里把缺失的题号补回来。
+  const restored = restoreFromBackup();
+  // 只在“确实改动了存档”时回写：恢复过、迁移过，或还没有备份。
+  // 不用无条件回写：避免加载即写、覆盖掉恢复失败时仍然完好的备份。
+  if (restored || migrated || !localStorage.getItem(LS_BACKUP)) save(true);
+}
+
+/** 从备份里补回主存档缺失的题目记录（只增不减） */
+function restoreFromBackup(){
+  try{
+    const raw = localStorage.getItem(LS_BACKUP);
+    if (!raw) return 0;
+    const b = JSON.parse(raw);
+    let n = 0;
+    ['q', 'wrong', 'fav'].forEach(k => {
+      const src = b && b[k];
+      if (!src || typeof src !== 'object') return;
+      if (!S[k] || typeof S[k] !== 'object') S[k] = {};
+      Object.keys(src).forEach(key => {
+        if (!S[k][key]){ S[k][key] = src[key]; n++; }
+      });
+    });
+    return n;
+  }catch(e){ console.warn('备份恢复失败', e); return 0; }
 }
 
 /** 任意版本 → 当前格式：缺字段补默认值，坏字段剔除 */
@@ -764,16 +791,11 @@ function arrToMap(arr, mk){
   return m;
 }
 function pruneOrphans(map){
-  const kept = {}, dropped = [];
-  Object.keys(map || {}).forEach(k => {
-    if (BY_KEY[k]) { kept[k] = map[k]; return; }
-    const cid = String(k).split('/')[0];
-    // 整门课被移除（例如卸载了导入的题库）时保留记录，重新导入同 id 题库后进度还在；
-    // 只有“课程在、题号不在”的才是真正的孤儿，需要清洗。
-    if (!COURSE_MAP[cid]) kept[k] = map[k];
-    else dropped.push(k);
-  });
-  return { kept, dropped };
+  // 不再自动删除“当前题库里没有”的题号：
+  //   - 可能是新版 App 写入、旧版 App 不认识的新题；
+  //   - 可能是导入题库暂时被移除。
+  // 自动删除会造成不可逆的进度丢失，宁可保留（统计与错题本都按 BY_KEY 过滤，不会显示脏数据）。
+  return { kept: Object.assign({}, map || {}), dropped: [] };
 }
 function cleanOrphans(s){
   const r = { q: 0, wrong: 0, fav: 0 };
@@ -793,12 +815,16 @@ function save(now){
   saveTimer = setTimeout(() => { savePending = false; writeStore(); }, 350);
 }
 function writeStore(){
-  try{ localStorage.setItem(LS_KEY, JSON.stringify(S)); }
+  const raw = JSON.stringify(S);
+  try{ localStorage.setItem(LS_KEY, raw); }
   catch(e){ toast('⚠️ 本地存档写入失败（存储空间不足或隐私模式）'); }
+  // 备份只增不减地保留完整记录；旧版 App 不会读写这个键，所以降级打开也删不掉它。
+  try{ localStorage.setItem(LS_BACKUP, raw); }catch(e){}
 }
 function resetAll(){
   S = blankStore(); save(true);
   try{ localStorage.removeItem(LS_SEED); }catch(e){}
+  try{ localStorage.removeItem(LS_BACKUP); }catch(e){}
 }
 
 /* ---- 记录一次作答 ---- */
@@ -1598,13 +1624,13 @@ function tplMe(){
       <button class="btn sm danger" data-act="reset">清空全部进度</button>
     </div>
     ${(() => {
-      const all = [].concat(Object.keys(S.q), Object.keys(S.wrong), Object.keys(S.fav));
+      const all = Array.from(new Set([].concat(Object.keys(S.q), Object.keys(S.wrong), Object.keys(S.fav))));
       const orphanTotal = all.filter(k => !BY_KEY[k] && COURSE_MAP[String(k).split('/')[0]]).length;
       const uninstalled = all.filter(k => !BY_KEY[k] && !COURSE_MAP[String(k).split('/')[0]]).length;
       return `<div class="tiny" style="margin-top:12px;line-height:1.9">
         当前存档：<b>格式 v${S.v}</b> · App ${esc(S.app || APP_VERSION)} · 题库 ${esc(S.bank || BANK_VERSION)}<br>
         最近保存：${new Date(S.updated).toLocaleString('zh-CN')} · 大小约 ${(JSON.stringify(S).length / 1024).toFixed(1)} KB<br>
-        ${orphanTotal ? '<span style="color:var(--warn)">检测到 ' + orphanTotal + ' 条当前题库中不存在的记录，下次导入时会自动清理</span>'
+        ${orphanTotal ? '<span style="color:var(--warn)">有 ' + orphanTotal + ' 条记录暂未匹配当前题库，已保留（不会自动删除）</span>'
                       : '<span style="color:var(--ok)">✓ 存档与当前题库完全匹配，可放心导入旧版本存档</span>'}
         ${uninstalled ? '<br><span style="color:var(--sub)">另有 ' + uninstalled + ' 条记录属于已移除的题库，重新导入同 id 题库后自动恢复</span>' : ''}
       </div>`;
