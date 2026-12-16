@@ -10,7 +10,7 @@
 - Windows：`npm install` 后使用系统 Edge；若路径不同，设置 `EDGE_PATH`。
 - macOS：可 `npm install` 后设置 `EDGE_PATH` 指向本机 Chrome/Chromium；或自行安装 Playwright Chromium。
 
-> 测试运行时需要先构建：`python3 tools/build.py` 生成 `dist/期末大绩霸V1.3.0.html`（仓库根目录执行）。
+> 测试运行时需要先构建：`python3 tools/build.py` 生成 `dist/期末大绩霸V1.3.1.html`（仓库根目录执行）。
 
 ## 准备依赖
 

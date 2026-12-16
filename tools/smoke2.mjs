@@ -4,7 +4,7 @@
 import fs from 'node:fs';
 import vm from 'node:vm';
 
-const file = process.argv[2] || 'dist/期末大绩霸V1.3.0.html';
+const file = process.argv[2] || 'dist/期末大绩霸V1.3.1.html';
 const html = fs.readFileSync(file, 'utf8');
 
 const dataRaw = html.match(/<script id="DATA"[^>]*>([\s\S]*?)<\/script>/)[1];

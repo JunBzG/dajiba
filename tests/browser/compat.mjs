@@ -3,7 +3,7 @@ import { pathToFileURL, fileURLToPath } from 'node:url';
 import { readFileSync, mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-const HTML = fileURLToPath(new URL('../../dist/期末大绩霸V1.3.0.html', import.meta.url));
+const HTML = fileURLToPath(new URL('../../dist/期末大绩霸V1.3.1.html', import.meta.url));
 const V112 = fileURLToPath(new URL('../fixtures/legacy/v1.1.2.html', import.meta.url));
 const V110 = fileURLToPath(new URL('../fixtures/legacy/v1.0.html', import.meta.url));
 const RUN = new Date().toISOString().replace(/[:.]/g, '-');
@@ -77,22 +77,22 @@ const baseQ = { [QMB[0]]: rec(10), [AI[0]]: rec(20) };
 const baseWrong = { [QMB[1]]: { n: 2, s: 1 } };
 const baseFav = { [AI[1]]: Date.now() };
 
-/* 1. V1.3.0 读取 V1.1.2 存档 */
+/* 1. V1.3.1 读取 V1.1.2 存档 */
 {
   const { context, page, errors } = await newPage(store({ q: baseQ, wrong: baseWrong, fav: baseFav }));
   await goto(page, HTML);
   const s = await readStore(page);
   const sum = summarize(s);
-  console.log('\n## V1.3.0 ← V1.1.2');
+  console.log('\n## V1.3.1 ← V1.1.2');
   check(sum.v === 2, '格式升级为 v2', sum);
-  check(sum.app === 'V1.3.0', 'App 标记更新', sum);
+  check(sum.app === 'V1.3.1', 'App 标记更新', sum);
   check(sum.q === 2 && sum.wrong === 1 && sum.fav === 1, '进度/错题/收藏保留', sum);
   check(sum.history === 0 && sum.notes === 0 && sum.recite === 0, '新增字段补空默认', sum);
   check(errors.length === 0, '无页面错误', errors);
   await context.close();
 }
 
-/* 2. V1.3.0 读取 V1.0 存档 */
+/* 2. V1.3.1 读取 V1.0 存档 */
 {
   const old = store({ app: 'V1.0', bank: '单课程', q: baseQ, wrong: baseWrong, fav: baseFav });
   old.set = { theme: 'dark', shuffleOpts: false, autoNext: false };
@@ -100,15 +100,15 @@ const baseFav = { [AI[1]]: Date.now() };
   await goto(page, HTML);
   const s = await readStore(page);
   const sum = summarize(s);
-  console.log('\n## V1.3.0 ← V1.0');
+  console.log('\n## V1.3.1 ← V1.0');
   check(sum.v === 2, '格式升级为 v2', sum);
-  check(sum.app === 'V1.3.0', 'App 标记更新', sum);
+  check(sum.app === 'V1.3.1', 'App 标记更新', sum);
   check(sum.q === 2 && sum.wrong === 1 && sum.fav === 1, '进度/错题/收藏保留', sum);
   check(errors.length === 0, '无页面错误', errors);
   await context.close();
 }
 
-/* 3. V1.3.0 读取 v1 模考会话 */
+/* 3. V1.3.1 读取 v1 模考会话 */
 {
   const key = QMB[0];
   const d = {
@@ -130,7 +130,7 @@ const baseFav = { [AI[1]]: Date.now() };
   await context.close();
 }
 
-/* 4. V1.1.2 打开 V1.3.0 存档，再回 V1.3.0 备份恢复 */
+/* 4. V1.1.2 打开 V1.3.1 存档，再回 V1.3.1 备份恢复 */
 {
   const seed = store({ q: { ...baseQ, [XG[0]]: rec(30) }, wrong: baseWrong, fav: baseFav, notes: { [QMB[0]]: '重点' }, recite: { [QMB[0]]: { due: Date.now() + 86400000, mastery: 2, n: 1 } }, history: [{ at: Date.now(), id: QMB[0], ok: true, mode: 'seq', answer: { text: 'A' } }] });
   const { context, page, errors } = await newPage(seed);
@@ -140,16 +140,16 @@ const baseFav = { [AI[1]]: Date.now() };
   const oldSum = summarize(await readStore(page));
   await goto(page, HTML);
   const after = summarize(await readStore(page));
-  console.log('\n## V1.3.0 → V1.1.2 → V1.3.0');
+  console.log('\n## V1.3.1 → V1.1.2 → V1.3.1');
   check(before.hasXg, '新存档含习概记录', before);
   check(oldSum.hasXg, 'V1.1.2 保留不认识的习概题号', oldSum);
-  check(after.hasXg, '回 V1.3.0 后习概记录仍在', after);
+  check(after.hasXg, '回 V1.3.1 后习概记录仍在', after);
   check(oldSum.notes >= 1 && oldSum.recite >= 1 && oldSum.history >= 1 && after.notes >= 1 && after.recite >= 1 && after.history >= 1, '笔记/闪记/日志跨旧版保留', { oldSum, after });
   check(errors.length === 0, '无页面错误', errors);
   await context.close();
 }
 
-/* 5. V1.0 打开 V1.3.0 存档，再回 V1.3.0 备份恢复 */
+/* 5. V1.0 打开 V1.3.1 存档，再回 V1.3.1 备份恢复 */
 {
   const seed = store({ q: { ...baseQ, [XG[0]]: rec(30) }, wrong: baseWrong, fav: baseFav, notes: { [QMB[0]]: '重点' }, recite: { [QMB[0]]: { due: Date.now() + 86400000, mastery: 2, n: 1 } }, history: [{ at: Date.now(), id: QMB[0], ok: true, mode: 'seq', answer: { text: 'A' } }] });
   const { context, page, errors } = await newPage(seed);
@@ -158,9 +158,9 @@ const baseFav = { [AI[1]]: Date.now() };
   const oldSum = summarize(await readStore(page));
   await goto(page, HTML);
   const after = summarize(await readStore(page));
-  console.log('\n## V1.3.0 → V1.0 → V1.3.0');
+  console.log('\n## V1.3.1 → V1.0 → V1.3.1');
   check(oldSum.hasXg, 'V1.0 保留不认识的习概题号', oldSum);
-  check(after.hasXg, '回 V1.3.0 后习概记录仍在', after);
+  check(after.hasXg, '回 V1.3.1 后习概记录仍在', after);
   check(oldSum.notes >= 1 && oldSum.recite >= 1 && oldSum.history >= 1 && after.notes >= 1 && after.recite >= 1 && after.history >= 1, '笔记/闪记/日志跨旧版保留', { oldSum, after });
   check(errors.length === 0, '无页面错误', errors);
   await context.close();

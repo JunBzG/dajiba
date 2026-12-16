@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """最终交付前的结构体检：确认单文件自洽、无外部依赖、题库完整嵌入。
 
-用法：python3 tools/verify_html.py dist/期末大绩霸V1.3.0.html
+用法：python3 tools/verify_html.py dist/期末大绩霸V1.3.1.html
 """
 import json
 import os
@@ -14,7 +14,7 @@ TYPES = {'single', 'multi', 'judge', 'fill', 'calc', 'short'}
 
 
 def main():
-    path = sys.argv[1] if len(sys.argv) > 1 else 'dist/期末大绩霸V1.3.0.html'
+    path = sys.argv[1] if len(sys.argv) > 1 else 'dist/期末大绩霸V1.3.1.html'
     html = open(path, encoding='utf-8').read()
     size = os.path.getsize(path)
     bad = []

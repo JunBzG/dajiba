@@ -27,8 +27,8 @@
 
 版本号仍以 `APP_VERSION` 为准；同时要同步的位置：
 
-- `tools/app.js`：`APP_VERSION`（当前 `V1.3.0`）
-- `tools/build.py`：默认输出 `dist/期末大绩霸V1.3.0.html`
+- `tools/app.js`：`APP_VERSION`（当前 `V1.3.1`）
+- `tools/build.py`：默认输出 `dist/期末大绩霸V1.3.1.html`
 - `tools/smoke2.mjs` / `tools/verify_html.py` / `tools/check_view.mjs` / `tools/preflight.mjs` / `tests/browser/run.mjs` / `tests/browser/compat.mjs`：默认构建文件名（若升级版本）
 - `README.md`、`docs/使用与原理说明.md`、`CHANGELOG.md`（以及发布说明/Release Notes，如另行准备）
 - `tools/template.html` 的 `<title>`/meta/欢迎页版本引用（必要时）
@@ -49,7 +49,7 @@ git push origin vX.Y.Z
 
 Release 工作流会重新构建并测试，生成 `qimo-dajibaVX.Y.Z.html` 附件，并自动生成 Release Notes。若 tag 与构建文件名版本不匹配，工作流会失败——这是有意防止错发版本。
 
-> V1.3.0 正式版已在本地提交并创建 `v1.3.0` 标签；推送到 GitHub 后 `release.yml` 会自动构建、测试并发布 Release 附件。首次推送前请按第 2 节确认远端方案与 Pages 设置。
+> V1.3.1 补丁版发布说明：从 `fix/v1.3.1-unseen-toggle` 分支走 PR → CI → 合并 → tag `v1.3.1` → Release/Pages。`main` 已启用严格保护（PR + CI test + 禁止强推/删除，enforce_admins）；后续改动请遵循该流程。
 
 ## 4. Pages
 

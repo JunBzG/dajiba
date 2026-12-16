@@ -3,7 +3,7 @@ import { pathToFileURL, fileURLToPath } from 'node:url';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-const HTML = fileURLToPath(new URL('../../dist/期末大绩霸V1.3.0.html', import.meta.url));
+const HTML = fileURLToPath(new URL('../../dist/期末大绩霸V1.3.1.html', import.meta.url));
 const HTML_V10 = fileURLToPath(new URL('../fixtures/legacy/v1.0.html', import.meta.url));
 const SAMPLE_BANK = fileURLToPath(new URL('../../examples/示例题库.json', import.meta.url));
 const RUN = new Date().toISOString().replace(/[:.]/g, '-');
@@ -133,7 +133,7 @@ await test('欢迎页与首页', async () => {
   const { context, page, errors } = await open();
   current.context = context; current.page = page;
   await goto(page, pathToFileURL(HTML).href);
-  check((await page.title()).includes('V1.3.0'), '标题是 V1.3.0');
+  check((await page.title()).includes('V1.3.1'), '标题是 V1.3.1');
   const body = await page.locator('body').innerText();
   check(body.includes('三分钟上手'), '欢迎页出现');
   check(body.includes(String(TOTAL_Q) + ' 题'), '欢迎页总题量');
@@ -281,6 +281,9 @@ await test('顺序刷题只刷未刷开关', async () => {
     await page.waitForTimeout(250);
     check(await page.evaluate(() => !S.set.seqUnseen), '只刷未刷默认关闭');
     check(await page.locator('[data-start="seq"]').count() === 1, '默认显示正常顺序入口');
+    check(await page.locator('.field [data-sequnseen]').count() === 1, '只刷未刷题开关放在刷题范围标题行');
+    check((await page.locator('[data-sequnseen]').getAttribute('class')).includes('switch'), '使用开关样式而非范围 chip');
+    check((await page.locator('[data-sequnseen]').getAttribute('role')) === 'switch', '开关有无障碍角色');
     await page.locator('[data-sequnseen]').click();
     await page.waitForTimeout(250);
     check(await page.evaluate(() => S.set.seqUnseen === true), '只刷未刷可开启并记忆');

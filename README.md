@@ -29,7 +29,7 @@
 - **顺序刷题不劝退**：88 道睿科非真题例题已移出日常抽题池（仍可在知识卡/「先刷例题」集中练），3 道回忆版例题保留；其余题目按客观题（选择/判断/填空）为主、计算/综合均匀穿插；旧顺序进度自动迁移。
 - **题库瘦身**：AI 题量 1896 → **1230**，日常可练 1672 → **1006**（约减 40%）；多 agent 人工去重 + 独立审计，合并同考点、差异化相似题、删除低价值旧题；91 道例题与 Office 136 题保留。
 - **旧记录迁移**：被删/被并的 666 个旧题号全部有 `idAliases` 映射；旧统计、错题、收藏、笔记、复习调度、答题历史与历史模考行自动迁到保留题，不丢旧进度。
-- **只刷未刷题**：顺序刷题新增默认关闭的「只刷未刷题」开关；只从未作答题里按章节与题型混排出题，答完自动从下一轮移除，未刷为空时提示。
+- **只刷未刷题**：顺序刷题新增默认关闭的「只刷未刷题」开关（V1.3.1 起位于「刷题范围」标题行右侧，与范围 chips 区分）；只从未作答题里按章节与题型混排出题，答完自动从下一轮移除，未刷为空时提示。
 - **导航规则统一**：练习模式以“第一道还没做过的题”为前沿，下一题按钮、`→`/`Enter` 与答题卡都只能走到前沿；即使退回前面已答题，前沿之后仍锁住。模考（含交卷后统一评分）按钮、键盘、答题卡都允许自由跳题；答题卡会提示“先完成第 N 题”。
 - **知识卡与例题入口**：刷题选择页主卡片下方并排两个紧凑入口，选方向后自动收窄为本章；「先刷各章例题」可集中练全部 91 道例题，不占日常顺序进度。
 - **交卷后模考可改答案**：交卷后统一评分的模考，交卷前单选/多选/判断/填空都能反复修改；不提前写历史/统计，交卷时按最终答案一次记入；立即显示模式仍答后锁定。
@@ -41,7 +41,7 @@
 
 ### 用现成文件（推荐给使用者）
 
-1. 从 [Releases](https://github.com/JunBzG/dajiba/releases) 下载 `qimo-dajibaV1.3.0.html`（或最新附件）。
+1. 从 [Releases](https://github.com/JunBzG/dajiba/releases) 下载 `qimo-dajibaV1.3.1.html`（或最新附件）。
 2. 用系统浏览器打开；手机可“添加到主屏幕”。
 3. 微信“文件预览”不执行本地 HTML 脚本；请用系统浏览器打开。见 [微信打开提示](docs/images/wechat-preview.png) 与 [使用说明](docs/使用与原理说明.md)。
 
@@ -51,10 +51,10 @@
 
 ```bash
 python3 tools/build.py
-# -> dist/期末大绩霸V1.3.0.html
+# -> dist/期末大绩霸V1.3.1.html
 ```
 
-打开 `dist/期末大绩霸V1.3.0.html` 即可。`dist/` 是构建产物，**不入库**；Release 附件由 CI 生成。
+打开 `dist/期末大绩霸V1.3.1.html` 即可。`dist/` 是构建产物，**不入库**；Release 附件由 CI 生成。
 
 ## 仓库结构
 
@@ -91,9 +91,9 @@ python3 tools/build.py
 python3 tools/validate_course.py --all
 python3 tools/validate_blank_kinds.py
 python3 tools/build.py
-python3 tools/verify_html.py dist/期末大绩霸V1.3.0.html
-node tools/check_view.mjs dist/期末大绩霸V1.3.0.html
-node tools/smoke2.mjs dist/期末大绩霸V1.3.0.html
+python3 tools/verify_html.py dist/期末大绩霸V1.3.1.html
+node tools/check_view.mjs dist/期末大绩霸V1.3.1.html
+node tools/smoke2.mjs dist/期末大绩霸V1.3.1.html
 ```
 
 ### 浏览器测试
@@ -119,7 +119,7 @@ node tests/browser/compat.mjs   # 21 项：旧版存档兼容
 node tools/preflight.mjs --python python3 --browser
 ```
 
-会依次执行题库校验、构建、结构体检、视图检查、smoke、浏览器测试与兼容性测试；默认读取 `dist/期末大绩霸V1.3.0.html`。CI 也运行同一套检查。
+会依次执行题库校验、构建、结构体检、视图检查、smoke、浏览器测试与兼容性测试；默认读取 `dist/期末大绩霸V1.3.1.html`。CI 也运行同一套检查。
 
 更多：本仓库自带 [CONTRIBUTING.md](CONTRIBUTING.md)（开发/题库贡献流程）、[SECURITY.md](SECURITY.md)（安全问题报告）、[CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)（社区行为准则）、[docs/MAINTAINING.md](docs/MAINTAINING.md)（发布与维护）。
 
