@@ -2127,7 +2127,7 @@ function tplMe(){
   </div></details>
   <details class="acc"><summary>键盘快捷键</summary><div class="in">
     <kbd>1</kbd>~<kbd>5</kbd> 或 <kbd>A</kbd>~<kbd>E</kbd> 选择选项 · <kbd>Enter</kbd>/<kbd>空格</kbd> 提交或下一题<br>
-    <kbd>←</kbd> 上一题 · <kbd>→</kbd> 下一题 · <kbd>F</kbd> 收藏 · <kbd>S</kbd> 答题卡 · <kbd>Esc</kbd> 返回/关闭
+    <kbd>←</kbd> 上一题 · <kbd>→</kbd> 下一题（练习需先完成当前题；模考可自由跳题） · <kbd>F</kbd> 收藏 · <kbd>S</kbd> 答题卡 · <kbd>Esc</kbd> 返回/关闭
   </div></details>
   <div class="footer-note">
     期末大绩霸 ${APP_VERSION}<br>
@@ -2238,6 +2238,18 @@ function tplHistory(){
 function examFeedbackOn(){
   return !sess || sess.mode !== 'exam' || sess.revealMode !== 'after';
 }
+/** 练习模式的“向后”导航锁：未完成当前题时，下一题按钮/键盘/答题卡向后跳题保持一致。
+ *  例外：
+ *   - 模考（含交卷后统一评分）允许自由跳题再回来——考试策略需要先跳过不会的题；
+ *   - 闪记/速览的“下一题”本来就始终可用，不锁；
+ *   - 极速抢答没有答题卡，上一题禁用，下一题同样按按钮逻辑锁；
+ *   - 单题复习同样需先作答/自评当前题。 */
+function navForwardLocked(){
+  if (!sess || !sess.list || !sess.list.length) return true;
+  if (sess.mode === 'exam' || sess.mode === 'remember' || sess.mode === 'overview') return false;
+  const q = sess.list[sess.i];
+  return !!(q && sess.answers[q.key] == null);
+}
 function runActionBar(q, answered, resp, revealed){
   const last = sess.i >= sess.list.length - 1;
   const picked = (sess.picked && sess.picked[q.key]) || [];
@@ -2253,10 +2265,12 @@ function runActionBar(q, answered, resp, revealed){
     primary = '<button class="btn primary grow" data-act="reveal">看参考答案</button>';
   }
   const quick = sess.mode === 'quick';
+  const isExam = sess.mode === 'exam';
+  const canNext = isExam || answered;
   return `<div class="ansbar runactions">
     <button class="btn" data-nav-run="-1" ${(!quick && sess.i) ? '' : 'disabled'}>‹ 上一题</button>
     ${primary}
-    <button class="btn ${answered ? 'primary' : ''}" data-nav-run="1" ${(answered || deferredSelf) ? '' : 'disabled'}>${last ? '完成本轮' : '下一题 ›'}</button>
+    <button class="btn ${answered ? 'primary' : ''}" data-nav-run="1" ${canNext ? '' : 'disabled'}>${last ? (isExam ? '交卷' : '完成本轮') : '下一题 ›'}</button>
     <button class="btn" data-act="togglefav">${S.fav[q.key] ? '★ 取消收藏' : '☆ 收藏'}</button>
   </div>`;
 }
@@ -2957,6 +2971,10 @@ function doAnswer(resp, timeout){
 function gotoQuestion(ni){
   if (!sess || !sess.list.length) return;
   if (ni < 0 || ni >= sess.list.length) return;
+  if (ni > sess.i && navForwardLocked()){
+    toast('先完成当前题，再进入下一题');
+    return;
+  }
   captureDraft();
   const q = sess.list[sess.i];
   if (q && sess.mode === 'exam' && sess.revealMode === 'after' && (q.type === 'calc' || q.type === 'short')){
@@ -2980,6 +2998,10 @@ function gotoQuestion(ni){
 }
 function nextQ(d){
   if (!sess || !sess.list.length) return;
+  if (d > 0 && navForwardLocked()){
+    toast('先完成当前题，再进入下一题');
+    return;
+  }
   const ni = sess.i + d;
   if (ni < 0) return;
   if (ni >= sess.list.length){
@@ -3221,15 +3243,18 @@ function renderExamReport(rep){
 function openSheet(){
   if (!sess) return;
   if (sess.mode === 'quick'){ toast('极速抢答模式不能使用答题卡'); return; }
+  const locked = navForwardLocked();
   const body = sess.list.map((q, i) => {
     const a = sess.answers[q.key];
     let cls = 'done';
     if (a != null) cls = sess.correct[q.key] ? 'ok' : 'bad';
     if (i === sess.i) cls += ' cur';
-    return `<button class="${cls}" data-jump="${i}">${i + 1}</button>`;
+    const blocked = locked && i > sess.i;
+    return `<button class="${cls}" data-jump="${i}" ${blocked ? 'disabled title="先完成当前题"' : ''}>${i + 1}</button>`;
   }).join('');
   modal('答题卡', `
     <div class="tiny" style="margin-bottom:10px">共 ${sess.list.length} 题 · 已答 ${sess.list.filter(q => sess.answers[q.key] != null).length} 题</div>
+    ${locked ? '<div class="tiny" style="margin-bottom:8px">先完成当前题，再跳到后面的题；前面的题可回看。模考可自由跳题。</div>' : ''}
     <div class="sheet">${body}</div>
     <div class="btnrow" style="margin-top:14px">
       <button class="btn grow" data-close="1">继续答题</button>
@@ -3754,7 +3779,7 @@ function tplWelcome(){
       <div class="wstep"><b>1</b><div><strong>选课程</strong><p>顶部胶囊或右上角 🎓 切换。每门课的错题、统计、模考记录各自独立。</p></div></div>
       <div class="wstep"><b>2</b><div><strong>选模式</strong><p>顺序、随机、多学科混刷（可自选课程与权重）、分方向、分题型、错题本、收藏、薄弱点、模考、闪记、速览、极速、每日——按当天状态挑一个。</p></div></div>
       <div class="wstep"><b>3</b><div><strong>答题</strong><p>单选点选项即判；多选可少选、点「提交答案」；判断点「正确/错误」；填空输入后提交；计算/综合先自己写，再看参考答案自评。</p></div></div>
-      <div class="wstep"><b>4</b><div><strong>复习</strong><p>答错自动进错题本，<b>连对 3 次</b>才移出；★ 收藏重点；答题卡（☰）可跳题；答对默认自动下一题。</p></div></div>
+      <div class="wstep"><b>4</b><div><strong>复习</strong><p>答错自动进错题本，<b>连对 3 次</b>才移出；★ 收藏重点；答题卡（☰）可跳题（练习需先完成当前题，模考可自由跳）；答对默认自动下一题。</p></div></div>
     </div>
 
     <div class="card">

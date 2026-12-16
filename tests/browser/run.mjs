@@ -576,6 +576,95 @@ await test('上一题按钮', async () => {
   check(errors.length === 0, '无 console/pageerror: ' + errors.join(' | '));
 });
 
+/* 12b. 导航一致性：练习按按钮逻辑锁题；模考按键盘/答题卡逻辑自由跳题 */
+await test('导航一致性：练习锁题、模考自由跳题', async () => {
+  // 练习：作答前下一题按钮 / 键盘 / 答题卡向后跳题全部禁用；可回看；作答后恢复
+  {
+    const { context, page, errors } = await open({ seed: baseStore() });
+    current.context = context; current.page = page;
+    await goto(page, pathToFileURL(HTML).href);
+    await page.locator('[data-course="qmb"]').first().click();
+    await page.waitForTimeout(250);
+    await page.locator('button.mode[data-mode="seq"]').click();
+    await page.waitForTimeout(200);
+    await page.locator('[data-start="seq"]').click();
+    await page.waitForTimeout(300);
+    check(await page.locator('button[data-nav-run="1"]').first().isDisabled(), '练习：作答前下一题按钮禁用');
+    await page.keyboard.press('ArrowRight');
+    await page.waitForTimeout(200);
+    check(await page.evaluate(() => sess.i) === 0, '练习：作答前 → 键不能跳题');
+    await page.keyboard.press('Enter');
+    await page.waitForTimeout(200);
+    check(await page.evaluate(() => sess.i) === 0, '练习：作答前 Enter 不能跳题');
+    await page.keyboard.press('s');
+    await page.waitForTimeout(250);
+    check(await page.locator('.modal [data-jump="1"]').isDisabled(), '练习：答题卡后面的题置灰');
+    check(await page.locator('.modal [data-jump="0"]').isEnabled(), '练习：答题卡当前题可点');
+    check((await page.locator('.modal').innerText()).includes('先完成当前题'), '答题卡提示先完成当前题');
+    await page.keyboard.press('Escape');
+    await page.waitForTimeout(200);
+
+    await page.locator('[data-opt]').first().click();
+    await page.waitForTimeout(300);
+    check(await page.locator('button[data-nav-run="1"]').first().isEnabled(), '练习：作答后下一题按钮恢复');
+    await page.keyboard.press('ArrowRight');
+    await page.waitForTimeout(300);
+    check(await page.evaluate(() => sess.i) === 1, '练习：作答后 → 键可进入下一题');
+    check((await page.locator('body').innerText()).includes('2 / 20'), '练习：键盘切到第 2 题');
+
+    // 已答当前题时，答题卡可跳到后面的题；跳到未作答题后，向后再次锁定，向前可回看
+    await page.locator('[data-opt]').first().click();
+    await page.waitForTimeout(300);
+    await page.keyboard.press('s');
+    await page.waitForTimeout(250);
+    check(await page.locator('.modal [data-jump="5"]').isEnabled(), '练习：当前题已答时答题卡可向后跳');
+    await page.locator('.modal [data-jump="5"]').click();
+    await page.waitForTimeout(300);
+    check(await page.evaluate(() => sess.i) === 5, '练习：答题卡跳到第 6 题');
+    check(await page.locator('button[data-nav-run="1"]').first().isDisabled(), '跳到未作答题后下一题再次禁用');
+    await page.keyboard.press('ArrowRight');
+    await page.waitForTimeout(200);
+    check(await page.evaluate(() => sess.i) === 5, '跳到未作答题后 → 键不能继续');
+    await page.keyboard.press('s');
+    await page.waitForTimeout(250);
+    check(await page.locator('.modal [data-jump="6"]').isDisabled(), '答题卡：未作答当前题时后面的题置灰');
+    check(await page.locator('.modal [data-jump="3"]').isEnabled(), '答题卡：前面的题仍可回看');
+    await page.keyboard.press('Escape');
+    current.shots.push(await shot(page, '22b-nav-practice-lock'));
+    check(errors.length === 0, '无 console/pageerror: ' + errors.join(' | '));
+    await context.close();
+    check(errors.length === 0, '练习导航无页面错误');
+  }
+
+  // 模考（含即时反馈与交卷后统一评分）：未作答时下一题按钮、→ 键、答题卡都允许自由跳题
+  {
+    const { context, page, errors } = await open({ seed: baseStore() });
+    current.context = context; current.page = page;
+    await goto(page, pathToFileURL(HTML).href);
+    await page.locator('button.mode[data-mode="exam"]').click();
+    await page.waitForTimeout(250);
+    await page.locator('[data-start="exam"]').click();
+    await page.waitForTimeout(350);
+    check(await page.locator('button[data-nav-run="1"]').first().isEnabled(), '模考：未作答时下一题按钮可用');
+    await page.keyboard.press('ArrowRight');
+    await page.waitForTimeout(300);
+    check(await page.evaluate(() => sess.i) === 1, '模考：未作答时 → 键可跳题');
+    await page.keyboard.press('s');
+    await page.waitForTimeout(250);
+    const jumpDisabled = await page.locator('.modal [data-jump]').evaluateAll(els => els.filter(el => el.disabled).length);
+    check(jumpDisabled === 0, '模考：答题卡所有题都可跳');
+    await page.locator('.modal [data-jump="4"]').click();
+    await page.waitForTimeout(300);
+    check(await page.evaluate(() => sess.i) === 4, '模考：答题卡可跳到任意题');
+    await page.keyboard.press('ArrowRight');
+    await page.waitForTimeout(300);
+    check(await page.evaluate(() => sess.i) === 5, '模考：跳题后 → 键继续可用');
+    current.shots.push(await shot(page, '22c-nav-exam-free'));
+    check(errors.length === 0, '无 console/pageerror: ' + errors.join(' | '));
+    await context.close();
+  }
+});
+
 /* 13. 自定义卷型（#2） */
 await test('自定义模考卷型', async () => {
   const { context, page, errors } = await open({ seed: baseStore() });
@@ -883,6 +972,7 @@ await test('习概交卷后自评', async () => {
   check(await page.evaluate(() => JSON.parse(localStorage.getItem('qmb_exam_session_v1')).v === 2), '模考会话 schema 为 v2');
   const refBtn = page.getByRole('button', { name: '看参考答案', exact: true });
   check(await refBtn.count() === 1 && await refBtn.isDisabled(), '交卷后模式下看参考答案置灰');
+  check(await page.locator('button[data-nav-run="1"]').first().isEnabled(), '交卷后统一评分：未作答也允许下一题');
   for (let i = 0; i < 4; i++) {
     if (i > 0) check(await page.locator('.essayin').inputValue() === '', '下一题不继承上一题作答');
     await page.locator('.essayin').fill('测试作答 ' + (i + 1));
