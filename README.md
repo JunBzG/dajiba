@@ -26,6 +26,7 @@
 - **13 种模式**：顺序、随机、多学科混刷、分方向、分题型、错题本、收藏夹、薄弱点专练、模拟考、闪记、速览、极速抢答、每日一练。
 - **六种题型**：单选、多选、判断、填空、计算、综合（含材料/论述）。
 - **为备考做的细节**：章节知识卡与易错提醒、错题连对 3 次移出、填空类型识别与算术符号条、人工认可误判、答题日志/本题记录、全屏专注、KaTeX 公式渲染、方向屏蔽、存档导出/合并/兼容旧版。
+- **顺序刷题不劝退**：88 道睿科非真题例题已移出日常抽题池（仍可在知识卡/「先刷例题」集中练），3 道回忆版例题保留；其余题目按客观题（选择/判断/填空）为主、计算/综合均匀穿插；旧顺序进度自动迁移。
 - **可扩展**：支持导入自制 JSON 题库包；格式见 [docs/题库包格式.md](docs/题库包格式.md)。
 
 题库与功能清单详见 [docs/使用与原理说明.md](docs/使用与原理说明.md) 与 [CHANGELOG.md](CHANGELOG.md)。
@@ -66,7 +67,7 @@ python3 tools/build.py
 │   └── xigai/             # 习近平新时代中国特色社会主义思想概论（185 题）
 ├── examples/              # 示例题库包
 ├── tests/
-│   ├── browser/           # Playwright 端到端测试（48 项）与兼容性测试（21 项）
+│   ├── browser/           # Playwright 端到端测试（49 项）与兼容性测试（21 项）
 │   └── fixtures/legacy/   # 旧版构建快照，仅用于兼容性回归
 ├── docs/                  # 用户手册、题库格式、设计记录、来源调研
 ├── .github/               # CI、Pages、Release 工作流与 Issue/PR 模板
@@ -102,7 +103,7 @@ cd ../..
 运行：
 
 ```bash
-node tests/browser/run.mjs      # 48 项：真实渲染、点击、存档、模式与方向屏蔽
+node tests/browser/run.mjs      # 49 项：真实渲染、点击、存档、模式与方向屏蔽
 node tests/browser/compat.mjs   # 21 项：旧版存档兼容
 ```
 
@@ -118,7 +119,7 @@ node tools/preflight.mjs --python python3 --browser
 
 ## 数据与来源
 
-- 题库共 **2450 题**；默认屏蔽 AI 的 Office 后，可练 **2252 题**。启明杯 `dq 真题综合`（62 题）是伪方向，不进入练习与模考。
+- 题库共 **2450 题**；默认屏蔽 AI 的 Office、并排除 88 道非真题例题后，日常可练 **2164 题**（AI 1672 + 习概 185 + 启明杯 307；恢复 Office 后 AI 为 1808）。启明杯 `dq 真题综合`（62 题）是伪方向，不进入练习与模考。
 - **所有题库源 JSON 均在仓库中公开**：`courses/<课程>/*.json`（含 `course.json` 与全部章节题）；格式、命题规范与来源字段见 [courses/README.md](courses/README.md)、[courses/ai-cs-a/SPEC.md](courses/ai-cs-a/SPEC.md)、[courses/qmb/SPEC.md](courses/qmb/SPEC.md)、[courses/xigai/SPEC.md](courses/xigai/SPEC.md)、[docs/题库包格式.md](docs/题库包格式.md)。
 - **目录级许可说明**：[tools/LICENSE.md](tools/LICENSE.md)（代码 MIT，知识卡/KaTeX 例外）、[courses/LICENSE.md](courses/LICENSE.md)（题库内容 CC BY-NC-SA + 第三方原条款）、[tests/LICENSE.md](tests/LICENSE.md)、[docs/LICENSE.md](docs/LICENSE.md)、[examples/LICENSE.md](examples/LICENSE.md)。
 - **原始 PDF/课件/用户笔记/账号资料不入库**；仓库只保留题目 JSON、公开可披露的来源说明与必要的旧版测试快照。

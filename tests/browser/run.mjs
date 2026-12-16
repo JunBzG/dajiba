@@ -183,6 +183,71 @@ await test('顺序刷题-单选作答', async () => {
   check(errors.length === 0, '无 console/pageerror: ' + errors.join(' | '));
 });
 
+/* 3a. 顺序刷题：客观题为主 + 主观题均匀穿插 + 旧进度迁移 */
+await test('顺序刷题以客观题为主并穿插主观题', async () => {
+  const { context, page, errors } = await open({ seed: baseStore() });
+  current.context = context; current.page = page;
+  await goto(page, pathToFileURL(HTML).href);
+  await page.locator('[data-course="ai-cs-a"]').first().click();
+  await page.waitForTimeout(250);
+  await page.locator('button.mode[data-mode="seq"]').click();
+  await page.waitForTimeout(250);
+  const picker = await page.locator('body').innerText();
+  check(picker.includes('客观题（选择/判断/填空）为主'), '顺序选择页说明客观题为主');
+  await page.locator('[data-start="seq"]').click();
+  await page.waitForTimeout(350);
+  const first = await page.evaluate(() => ({
+    ids: sess.list.map(q => q.id),
+    types: sess.list.map(q => q.type),
+    key: sess.seqKey,
+    posKeys: Object.keys(S.pos || {})
+  }));
+  const subj = t => !['single', 'multi', 'judge', 'fill'].includes(t);
+  check(first.ids.length === 20, '首轮 20 题');
+  check(!subj(first.types[0]), '首题是客观题');
+  check(first.types.slice(0, 5).every(t => !subj(t)), '前 5 题全为客观题');
+  check(first.types.every(t => !subj(t)), '首轮 20 题全部为客观题');
+  check(!first.ids.includes('c1-039'), '非真题例题不再进入首轮');
+  check(first.key.endsWith('/mix1'), '顺序进度使用新版键');
+  current.shots.push(await shot(page, '04b-seq-objective-mix'));
+
+  const whole = await page.evaluate(() => {
+    const list = seqListFor(curCourse(), null);
+    const isSubj = t => !['single', 'multi', 'judge', 'fill'].includes(t);
+    return {
+      n: list.length,
+      ids: list.map(q => q.id),
+      types: list.map(q => q.type),
+      obj: list.filter(q => !isSubj(q.type)).length,
+      subj: list.filter(q => isSubj(q.type)).length,
+      exampleOnly: list.filter(q => q.exampleOnly).length
+    };
+  });
+  check(whole.n === 1672, 'AI 日常可练 1672（已排除 88 道非真题例题）');
+  check(whole.exampleOnly === 0, '日常顺序池不含 exampleOnly 例题');
+  check(whole.obj === 1586 && whole.subj === 86, '客观 1586 / 主观 86（含 3 道回忆版例题）');
+  check(['c3-182', 'c5-174', 'c6-136'].every(id => whole.ids.includes(id)), '3 道回忆版例题仍在日常抽题池');
+  check(!whole.types.some((t, i) => i > 0 && subj(t) && subj(whole.types[i - 1])), '全程无连续主观题');
+
+  // 旧版进度（旧键）迁移：从新顺序中第一道还没做过的题继续，避免跳过新插入的客观题
+  const migrated = await page.evaluate(() => {
+    S.pos = { 'ai-cs-a/ALL': 5 };
+    S.q = {};
+    save(true);
+    const s = makeSession('seq', {});
+    return {
+      first: s.list[0] && s.list[0].id,
+      key: s.seqKey,
+      newPos: S.pos[s.seqKey],
+      oldPos: S.pos['ai-cs-a/ALL']
+    };
+  });
+  check(migrated.key.endsWith('/mix1'), '迁移后使用新版键');
+  check(migrated.first === 'c1-001' && migrated.newPos === 0, '旧进度迁移到第一道未做题');
+  check(migrated.oldPos === 5, '保留旧键，便于回退旧版');
+  check(errors.length === 0, '无 console/pageerror: ' + errors.join(' | '));
+});
+
 /* 3b. 刷题会话意外退出恢复 */
 await test('刷题会话刷新恢复', async () => {
   const { context, page, errors } = await open({ seed: baseStore() });
@@ -288,7 +353,7 @@ await test('V1.0 打开后 V1.1.2 恢复 20 条', async () => {
   current.context = context; current.page = page;
   await goto(page, pathToFileURL(HTML).href);
   check(Object.keys((await store(page)).q || {}).length === 20, 'V1.1.2 启动从备份补回 20');
-  check((await page.locator('body').innerText()).includes('20/1760'), '首页显示 20/1760');
+  check((await page.locator('body').innerText()).includes('20/1672'), '首页显示 20/1672');
   current.shots.push(await shot(page, '10-backup-restored'));
 
   await page.goto(pathToFileURL(HTML_V10).href, { waitUntil: 'load' });
@@ -300,7 +365,7 @@ await test('V1.0 打开后 V1.1.2 恢复 20 条', async () => {
   await page.goto(pathToFileURL(HTML).href, { waitUntil: 'load' });
   await page.waitForTimeout(700);
   check(Object.keys((await store(page)).q || {}).length === 20, '回 V1.1.2 再次恢复到 20');
-  check((await page.locator('body').innerText()).includes('20/1760'), '首页恢复 20/1760');
+  check((await page.locator('body').innerText()).includes('20/1672'), '首页恢复 20/1672');
   current.shots.push(await shot(page, '12-restored-again'));
   check(errors.length === 0, '无 console/pageerror: ' + errors.join(' | '));
 });
@@ -700,10 +765,10 @@ await test('速览续看', async () => {
   await page.locator('button.mode[data-mode="overview"]').click();
   await page.waitForTimeout(200);
   check((await page.locator('body').innerText()).includes('继续上次速览'), '出现继续上次速览入口');
-  check((await page.locator('body').innerText()).includes('第 11 / 291 题'), '显示上次位置');
+  check((await page.locator('body').innerText()).includes('第 11 / 276 题'), '显示上次位置');
   await page.locator('[data-start="overview-resume"]').click();
   await page.waitForTimeout(250);
-  check((await page.locator('body').innerText()).includes('本轮 11/291'), '续看回到第 11 题');
+  check((await page.locator('body').innerText()).includes('本轮 11/276'), '续看回到第 11 题');
   check((await page.locator('.qcard').first().innerText()) === before, '续看保留随机列表');
   check(errors.length === 0, '无 console/pageerror: ' + errors.join(' | '));
 });
@@ -1177,15 +1242,14 @@ await test('公式渲染：检索详情与例题解析', async () => {
   current.shots.push(await shot(page, '34-katex-detail'));
   await page.locator('.sheetmodal [data-close="1"]').last().click();
   await page.waitForTimeout(250);
-  await page.locator('nav button[data-nav="home"]').click();
-  await page.waitForTimeout(250);
-  await page.locator('[data-course="ai-cs-a"]').first().click();
-  await page.waitForTimeout(250);
-  await page.locator('button.mode[data-mode="seq"]').click();
-  await page.waitForTimeout(200);
-  await page.locator('[data-start="seq"]').click();
+  await page.locator('nav button[data-nav="practice"]').click();
+  await page.waitForTimeout(300);
+  await page.locator('[data-act="knowledge"]').click();
+  await page.waitForTimeout(400);
+  await page.locator('[data-act="knowledge-examples"][data-dir="c1"]').click();
   await page.waitForTimeout(500);
-  check(await page.evaluate(() => !!(sess && sess.list[0] && sess.list[0].example)), '顺序首题是置顶例题');
+  check(await page.evaluate(() => !!(sess && sess.list.length && sess.list.every(q => q.example))), '先刷例题进入例题列表');
+  check(await page.evaluate(() => !!(sess && sess.list[0] && sess.list[0].exampleOnly)), '已移出日常池的例题仍可从知识卡集中练');
   await page.locator('[data-act="reveal"]').click();
   await page.waitForTimeout(700);
   const ansText = await page.locator('#app').innerText();
@@ -1455,13 +1519,13 @@ await test('方向屏蔽 Office 与设置恢复', async () => {
   await goto(page, pathToFileURL(HTML).href);
   await page.locator('[data-course="ai-cs-a"]').first().click();
   await page.waitForTimeout(300);
-  check((await page.locator('body').innerText()).includes('可练 1760 / 共 1896'), '首页显示可练/共');
+  check((await page.locator('body').innerText()).includes('可练 1672 / 共 1896'), '首页显示可练/共');
   await page.locator('nav button[data-nav="practice"]').click();
   await page.waitForTimeout(300);
   const officeChip = page.locator('[data-pickdir="c12"]');
   check(await officeChip.count() === 1, 'Office 方向仍显示');
   check((await officeChip.getAttribute('class')).includes('dir-hidden'), 'Office 方向置灰');
-  check((await page.locator('body').innerText()).includes('1760'), '范围总题量排除 Office');
+  check((await page.locator('body').innerText()).includes('1672'), '范围总题量排除 Office');
   await page.locator('[data-start="seq"]').click();
   await page.waitForTimeout(400);
   check(await page.evaluate(() => sess.list.every(q => q.dir !== 'c12')), '顺序刷题不抽 Office');
@@ -1475,7 +1539,7 @@ await test('方向屏蔽 Office 与设置恢复', async () => {
   check((await sw.getAttribute('class')).includes('on'), '恢复 Office 后开关变开');
   await page.evaluate(() => go('home'));
   await page.waitForTimeout(300);
-  check((await page.locator('body').innerText()).includes('可练 1896 / 共 1896'), '恢复后首页可练题量恢复');
+  check((await page.locator('body').innerText()).includes('可练 1808 / 共 1896'), '恢复后首页可练题量恢复（排除 88 道非真题例题）');
   check(errors.length === 0, '无 console/pageerror: ' + errors.join(' | '));
 });
 

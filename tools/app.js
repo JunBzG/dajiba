@@ -136,7 +136,7 @@ function courseOf(q) { return COURSE_MAP[q.course] || COURSES[0]; }
 
 // 刷题模式
 const QUIZ_MODES = [
-  { k: 'seq',   icon: '📖', name: '顺序刷题',   desc: '按题库顺序推进，自动记住进度' },
+  { k: 'seq',   icon: '📖', name: '顺序刷题',   desc: '客观题为主、穿插主观题，自动记住进度' },
   { k: 'rand',  icon: '🎲', name: '随机刷题',   desc: '打乱顺序，随时抽题检验' },
   { k: 'mix',   icon: '🌐', name: '多学科混刷', desc: '跨全部课程混合抽题，检验综合水平' },
   { k: 'dir',   icon: '🎯', name: '分方向刷题', desc: '专攻本课程某一个章节/方向' },
@@ -602,7 +602,8 @@ function practiceDirs(c){
 }
 function practicePool(c){
   const ds = new Set(practiceDirs(c).map(d => d.k));
-  return (c && c.qs || []).filter(q => ds.has(q.dir));
+  // exampleOnly：仅用于知识卡/「先刷例题」，不进入日常抽题池（顺序/随机/模考等）。
+  return (c && c.qs || []).filter(q => ds.has(q.dir) && !q.exampleOnly);
 }
 function practiceQuestionCount(c){ return practicePool(c).length; }
 function dirPickChip(c, d, selected){
@@ -847,6 +848,63 @@ const SEQ_LEN = 20;
 function pickSeq(offset, list){
   return list.slice(offset, offset + SEQ_LEN);
 }
+
+/* ---- 顺序刷题的题型混排（V1.3.0） ----
+   例题按章节置顶后，AI 的 c1 一上来就是 5 道计算/综合，c2 开头又有 15 道计算例题；
+   整段顺序刷题会连续撞上主观题。这里在“每个方向内部”按客观题为主、主观题均匀穿插，
+   方向之间仍保持课程章节顺序；例题留在主观题队列里，不再堆在最前。
+   客观题 = 单选/多选/判断/填空；主观题 = 计算/综合（含材料、论述）。 */
+const SEQ_ORDER_TAG = 'mix1';
+const SEQ_OBJ_TYPES = new Set(['single', 'multi', 'judge', 'fill']);
+function seqKeyFor(cid, dir){ return cid + '/' + (dir || 'ALL') + '/' + SEQ_ORDER_TAG; }
+function seqIsSubjective(q){ return !!q && !SEQ_OBJ_TYPES.has(q.type); }
+/** 把一个方向内的题目按“客观题为主、主观题均匀穿插”重排；保持各类型内部原有顺序 */
+function seqInterleave(list){
+  const src = (list || []).slice();
+  const obj = [], subj = [];
+  src.forEach(q => (SEQ_OBJ_TYPES.has(q.type) ? obj : subj).push(q));
+  if (!obj.length || !subj.length) return src;
+  // 把客观题分到 subj.length + 1 个间隙里；先保证第一题是客观题（题量允许时）。
+  const gaps = subj.length + 1;
+  const base = Math.floor(obj.length / gaps), extra = obj.length % gaps;
+  const out = [];
+  let oi = 0, si = 0;
+  for (let g = 0; g < gaps; g++){
+    const take = base + (g < extra ? 1 : 0);
+    for (let k = 0; k < take; k++) out.push(obj[oi++]);
+    if (g < subj.length) out.push(subj[si++]);
+  }
+  return out;
+}
+/** 顺序刷题的完整题目顺序：全部方向 = 各方向分别混排后按章节拼接 */
+function seqListFor(c, dir){
+  const base = practicePool(c);
+  if (dir) return seqInterleave(base.filter(q => q.dir === dir));
+  const out = [];
+  practiceDirs(c).forEach(d => {
+    const part = base.filter(q => q.dir === d.k);
+    if (part.length) out.push.apply(out, seqInterleave(part));
+  });
+  return out;
+}
+/** 读取新版顺序进度；老存档的旧键进度迁移为“新顺序里第一道还没做过的题” */
+function seqPosFor(c, dir, list){
+  if (!S.pos || typeof S.pos !== 'object') S.pos = {};
+  const key = seqKeyFor(c.id, dir);
+  if (Object.prototype.hasOwnProperty.call(S.pos, key)){
+    const n = Number(S.pos[key]);
+    return Math.max(0, Math.min(Number.isFinite(n) ? n : 0, list.length));
+  }
+  const oldKey = c.id + '/' + (dir || 'ALL');
+  if (Object.prototype.hasOwnProperty.call(S.pos, oldKey)){
+    let mapped = list.findIndex(q => !(S.q && S.q[q.key] && S.q[q.key].a > 0));
+    if (mapped < 0) mapped = list.length;
+    S.pos[key] = mapped;
+    save();
+    return mapped;
+  }
+  return 0;
+}
 /** 随机：优先未做过的题，做过的题按答错次数加权 */
 function pickRandom(n, list){
   const base = (list || curCourse().qs).slice();
@@ -1053,12 +1111,14 @@ function makeSession(mode, opt){
     started: Date.now(), limit: 0, t0: Date.now(), opt, pts: {}, course: c.id
   };
   if (mode === 'seq'){
-    const key = c.id + '/' + (opt.dir || 'ALL');
-    const pool = practicePool(c);
-    const list = opt.dir ? pool.filter(q => q.dir === opt.dir) : pool;
-    const off = opt.offset != null ? opt.offset : (S.pos[key] || 0);
-    s.list = opt.offset === 0 ? list.slice(0, SEQ_LEN) : list.slice(off, off + SEQ_LEN);
-    s.seqKey = key; s.seqOff = off;
+    const dir = opt.dir || null;
+    const key = seqKeyFor(c.id, dir);
+    const list = seqListFor(c, dir);
+    const off = opt.offset != null
+      ? Math.max(0, Math.min(Number(opt.offset) || 0, list.length))
+      : seqPosFor(c, dir, list);
+    s.list = list.slice(off, off + SEQ_LEN);
+    s.seqKey = key; s.seqOff = off; s.seqTotal = list.length;
   }
   else if (mode === 'rand')  s.list = pickRandom(opt.count || 20, opt.dir ? practicePool(c).filter(q => q.dir === opt.dir) : practicePool(c));
   else if (mode === 'mix')   s.list = pickMix(opt.count || 20);
@@ -1384,7 +1444,7 @@ function startSearchPractice(keys){
   }
   stopTimers();
   state.pickMode = 'seq';
-  sess = { mode: 'seq', course: S.course, list, i: 0, answers: {}, picked: {}, correct: {}, score: {}, started: Date.now(), t0: Date.now(), drafts: {}, fillDrafts: {}, pointSel: {}, seqKey: S.course + '/' + (state.pickDir || 'ALL'), seqOff: 0 };
+  sess = { mode: 'seq', course: S.course, list, i: 0, answers: {}, picked: {}, correct: {}, score: {}, started: Date.now(), t0: Date.now(), drafts: {}, fillDrafts: {}, pointSel: {}, seqKey: '', seqOff: 0, seqTotal: 0 };
   opt = null; view = 'run'; state.flashFlip = false; state.reveal = false;
   render(); window.scrollTo(0, 0);
   toast('已开始练习：' + list.length + ' 题');
@@ -1480,22 +1540,35 @@ function tplPracticePicker(){
   let body = '';
 
   if (mode === 'seq'){
-    const key = c.id + '/' + (state.pickDir || 'ALL');
-    const off = S.pos[key] || 0;
-    const total = state.pickDir ? practicePool(c).filter(q => q.dir === state.pickDir).length : practicePool(c).length;
+    const dir = state.pickDir || null;
+    const list = seqListFor(c, dir);
+    const total = list.length;
+    const off = Math.min(seqPosFor(c, dir, list), total);
+    const done = total > 0 && off >= total;
+    const subjN = list.filter(seqIsSubjective).length;
+    const objN = total - subjN;
+    const hint = !total ? '' : !subjN
+      ? '本范围全为客观题，按章节顺序推进。'
+      : !objN
+        ? '本范围全为主观题，按章节顺序推进；想先回忆可改用「闪记模式」。'
+        : objN >= subjN
+          ? '客观题（选择/判断/填空）为主，计算/综合题均匀穿插；例题保留在对应章节中，不再集中堆在最前。'
+          : '本范围主观题较多：填空会均匀穿插，简答/材料/论述按章节顺序推进；可改用「闪记模式」先回忆。';
     body = `
       <div class="field"><div class="lb">刷题范围<small>只刷某一个方向，或全部混刷</small></div></div>
       <div class="btnrow" style="margin:0 0 10px">
         <button class="chip ${!state.pickDir ? 'on' : ''}" data-pickdir="">全部方向</button>
         ${c.dirs.filter(d => !d.pseudo).map(d => dirPickChip(c, d, state.pickDir === d.k)).join('')}
       </div>
+      ${hint ? `<div class="hint-line">${hint}</div>` : ''}
       <div class="card2 card tight" style="background:var(--card2);box-shadow:none">
-        <div class="row between"><span class="muted">上次停在第 ${Math.min(off + 1, total)} 题</span><span class="chip">共 ${total} 题</span></div>
-        <div class="bar" style="margin-top:8px"><i style="width:${total ? (off / total * 100).toFixed(1) : 0}%"></i></div>
+        <div class="row between"><span class="muted">${done ? '当前范围已刷完' : off ? '上次停在第 ' + Math.min(off + 1, total) + ' 题' : '从第 1 题开始'}</span><span class="chip">共 ${total} 题</span></div>
+        <div class="bar" style="margin-top:8px"><i style="width:${total ? (Math.min(off, total) / total * 100).toFixed(1) : 0}%"></i></div>
       </div>
       <div class="btnrow" style="margin-top:10px">
-        <button class="btn sm primary" data-start="seq">从第 ${Math.min(off + 1, total)} 题继续</button>
-        <button class="btn sm" data-start="seq-new">从第 1 题重新开始</button>
+        ${done
+          ? '<button class="btn sm primary" data-start="seq-new">从第 1 题重新开始</button>'
+          : `<button class="btn sm primary" data-start="seq">${off ? '从第 ' + (off + 1) + ' 题继续' : '开始刷题'}</button><button class="btn sm" data-start="seq-new">从第 1 题重新开始</button>`}
       </div>`;
   }
   else if (mode === 'remember'){
@@ -2715,7 +2788,7 @@ function openKnowledge(dir){
     </div>`).join('');
     const exs = c.qs.filter(q => q.dir === k && q.example);
     const exHtml = exs.length ? `<div class="kn-ex"><div class="row between"><b>本章例题（${exs.length}）</b><button class="btn sm" data-act="knowledge-examples" data-dir="${k}">先刷例题</button></div>
-      <div class="tiny" style="margin-top:6px">例题已置顶在刷题列表；先看知识卡，再遇到它们。</div>
+      <div class="tiny" style="margin-top:6px">例题已收录在对应章节：顺序刷题会穿插安排，也可点「先刷例题」集中看。</div>
       ${exs.slice(0, 6).map(q => `<div class="kn-exrow"><span class="grow">${esc(String(q.stem || '').replace(/\n/g, ' ').slice(0, 80))}${String(q.stem || '').length > 80 ? '…' : ''}</span><button class="btn sm" data-act="searchdetail" data-key="${esc(q.key)}">看解析</button></div>`).join('')}
       ${exs.length > 6 ? `<div class="tiny">还有 ${exs.length - 6} 道例题，进入刷题可见。</div>` : ''}
     </div>` : '';
@@ -2871,8 +2944,8 @@ function doAnswer(resp, timeout){
   if (timeout) toast('⏰ 超时，本题判错');
   else if (ok && sess.mode !== 'exam') beep(ok);
 
-  if (sess.mode === 'seq'){
-    const total = sess.seqKey.endsWith('/ALL') ? curCourse().qs.length : sess.list.length;
+  if (sess.mode === 'seq' && sess.seqKey){
+    const total = sess.seqTotal || sess.list.length;
     S.pos[sess.seqKey] = Math.min(sess.seqOff + sess.i + 1, total); save();
   }
 
@@ -4371,7 +4444,7 @@ document.addEventListener('click', e => {
   if (g('data-start')){
     const mode = g('data-start');
     if (mode === 'seq'){
-      const seqKey = curCourse().id + '/' + (state.pickDir || 'ALL');
+      const seqKey = seqKeyFor(curCourse().id, state.pickDir || null);
       if (resumePracticeSession('seq', seqKey)){ render(); toast('已恢复上次练习'); return; }
     }
     clearPracticeSession();
@@ -4385,6 +4458,8 @@ document.addEventListener('click', e => {
       sess = makeSession('seq', { dir: state.pickDir || null, offset: null });
     }
     else if (mode === 'seq-new'){
+      S.pos[seqKeyFor(curCourse().id, state.pickDir || null)] = 0;
+      save();
       sess = makeSession('seq', { dir: state.pickDir || null, offset: 0 });
     }
     else if (mode === 'dir'){
