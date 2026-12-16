@@ -578,7 +578,7 @@ await test('上一题按钮', async () => {
 
 /* 12b. 导航一致性：练习按按钮逻辑锁题；模考按键盘/答题卡逻辑自由跳题 */
 await test('导航一致性：练习锁题、模考自由跳题', async () => {
-  // 练习：作答前下一题按钮 / 键盘 / 答题卡向后跳题全部禁用；可回看；作答后恢复
+  // 练习：以“第一道未作答题”为前沿；退回已答题不会解锁前沿之后的跳题
   {
     const { context, page, errors } = await open({ seed: baseStore() });
     current.context = context; current.page = page;
@@ -600,7 +600,7 @@ await test('导航一致性：练习锁题、模考自由跳题', async () => {
     await page.waitForTimeout(250);
     check(await page.locator('.modal [data-jump="1"]').isDisabled(), '练习：答题卡后面的题置灰');
     check(await page.locator('.modal [data-jump="0"]').isEnabled(), '练习：答题卡当前题可点');
-    check((await page.locator('.modal').innerText()).includes('先完成当前题'), '答题卡提示先完成当前题');
+    check((await page.locator('.modal').innerText()).includes('先完成第 1 题'), '答题卡提示先完成第 1 题');
     await page.keyboard.press('Escape');
     await page.waitForTimeout(200);
 
@@ -612,23 +612,51 @@ await test('导航一致性：练习锁题、模考自由跳题', async () => {
     check(await page.evaluate(() => sess.i) === 1, '练习：作答后 → 键可进入下一题');
     check((await page.locator('body').innerText()).includes('2 / 20'), '练习：键盘切到第 2 题');
 
-    // 已答当前题时，答题卡可跳到后面的题；跳到未作答题后，向后再次锁定，向前可回看
+    // 当前在第 2 题（未答）：下一题禁用；答题卡只开放到第 2 题，第 3 题起置灰
+    check(await page.locator('button[data-nav-run="1"]').first().isDisabled(), '第 2 题未答时下一题禁用');
+    await page.keyboard.press('s');
+    await page.waitForTimeout(250);
+    check(await page.locator('.modal [data-jump="1"]').isEnabled(), '第 2 题（前沿）可点');
+    check(await page.locator('.modal [data-jump="2"]').isDisabled(), '第 3 题置灰');
+    check((await page.locator('.modal').innerText()).includes('先完成第 2 题'), '答题卡提示先完成第 2 题');
+    await page.keyboard.press('Escape');
+    await page.waitForTimeout(200);
+
+    // 退回第 1 题：下一题按钮可用（会走到第 2 题），但答题卡仍不能跨过第 2 题
+    await page.keyboard.press('ArrowLeft');
+    await page.waitForTimeout(300);
+    check(await page.evaluate(() => sess.i) === 0, '退回第 1 题');
+    check(await page.locator('button[data-nav-run="1"]').first().isEnabled(), '第 1 题已答时下一题可用');
+    await page.keyboard.press('s');
+    await page.waitForTimeout(250);
+    check(await page.locator('.modal [data-jump="1"]').isEnabled(), '退回已答题后：第 2 题（前沿）仍可点');
+    check(await page.locator('.modal [data-jump="2"]').isDisabled(), '退回已答题后：第 3 题仍置灰');
+    check(await page.locator('.modal [data-jump="9"]').isDisabled(), '退回已答题后：第 10 题仍置灰');
+    check((await page.locator('.modal').innerText()).includes('先完成第 2 题'), '退回后提示仍是先完成第 2 题');
+    await page.keyboard.press('Escape');
+    await page.waitForTimeout(200);
+    await page.keyboard.press('ArrowRight');
+    await page.waitForTimeout(300);
+    check(await page.evaluate(() => sess.i) === 1, '退回后 → 键只能回到第 2 题，不能跳第 10 题');
+
+    // 答完第 2 题后前沿前移到第 3 题，答题卡才开放第 3 题；仍不能跳第 4 题
     await page.locator('[data-opt]').first().click();
     await page.waitForTimeout(300);
     await page.keyboard.press('s');
     await page.waitForTimeout(250);
-    check(await page.locator('.modal [data-jump="5"]').isEnabled(), '练习：当前题已答时答题卡可向后跳');
-    await page.locator('.modal [data-jump="5"]').click();
+    check(await page.locator('.modal [data-jump="2"]').isEnabled(), '答完第 2 题后：第 3 题（新前沿）开放');
+    check(await page.locator('.modal [data-jump="3"]').isDisabled(), '答完第 2 题后：第 4 题仍置灰');
+    await page.locator('.modal [data-jump="2"]').click();
     await page.waitForTimeout(300);
-    check(await page.evaluate(() => sess.i) === 5, '练习：答题卡跳到第 6 题');
-    check(await page.locator('button[data-nav-run="1"]').first().isDisabled(), '跳到未作答题后下一题再次禁用');
+    check(await page.evaluate(() => sess.i) === 2, '答题卡跳到第 3 题');
+    check(await page.locator('button[data-nav-run="1"]').first().isDisabled(), '第 3 题未答时下一题禁用');
     await page.keyboard.press('ArrowRight');
     await page.waitForTimeout(200);
-    check(await page.evaluate(() => sess.i) === 5, '跳到未作答题后 → 键不能继续');
+    check(await page.evaluate(() => sess.i) === 2, '第 3 题未答时 → 键不能继续');
     await page.keyboard.press('s');
     await page.waitForTimeout(250);
-    check(await page.locator('.modal [data-jump="6"]').isDisabled(), '答题卡：未作答当前题时后面的题置灰');
-    check(await page.locator('.modal [data-jump="3"]').isEnabled(), '答题卡：前面的题仍可回看');
+    check(await page.locator('.modal [data-jump="3"]').isDisabled(), '答题卡：第 4 题仍置灰');
+    check(await page.locator('.modal [data-jump="0"]').isEnabled(), '答题卡：前面的题仍可回看');
     await page.keyboard.press('Escape');
     current.shots.push(await shot(page, '22b-nav-practice-lock'));
     check(errors.length === 0, '无 console/pageerror: ' + errors.join(' | '));
