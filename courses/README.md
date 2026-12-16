@@ -1,7 +1,7 @@
 # 课程与题库目录说明
 
 这个目录是刷题 App 的**题库源码**。App 本体是由 `tools/build.py` 把这些 JSON 打包进
-`tools/template.html` 后生成的单文件 `dist/期末大绩霸V1.3.0.html`。
+`tools/template.html` 后生成的单文件 `dist/期末大绩霸V1.3.1.html`。
 
 ## 目录结构
 
@@ -64,7 +64,7 @@ courses/
 ```bash
 python3 tools/validate_course.py --all
 python3 tools/build.py
-node tools/smoke2.mjs dist/期末大绩霸V1.3.0.html
+node tools/smoke2.mjs dist/期末大绩霸V1.3.1.html
 ```
 
 - 启明杯 `dq 真题综合` 62 题为 `pseudo` 方向：不进入练习池与模考，因此启明杯默认可练 307 题。

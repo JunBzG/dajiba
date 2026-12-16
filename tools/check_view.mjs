@@ -5,10 +5,10 @@
      3. 事件处理里处理的 data-xxx，页面上从来不产生 → 冗余代码
      4. CSS 里定义了却没人用的类 → 冗余样式（只提示不报错）
 
-   用法: node tools/check_view.mjs dist/期末大绩霸V1.3.0.html                         */
+   用法: node tools/check_view.mjs dist/期末大绩霸V1.3.1.html                         */
 import fs from 'node:fs';
 
-const file = process.argv[2] || 'dist/期末大绩霸V1.3.0.html';
+const file = process.argv[2] || 'dist/期末大绩霸V1.3.1.html';
 const html = fs.readFileSync(file, 'utf8');
 
 const styleBlock = html.match(/<style>([\s\S]*?)<\/style>/)[1];

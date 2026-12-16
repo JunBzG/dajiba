@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * 发布前检查：validate → build → verify → check_view → smoke
- * 用法：node tools/preflight.mjs --python python3 --html dist/期末大绩霸V1.3.0.html [--browser]
+ * 用法：node tools/preflight.mjs --python python3 --html dist/期末大绩霸V1.3.1.html [--browser]
  */
 import { spawnSync } from 'node:child_process';
 
@@ -11,7 +11,7 @@ const get = (k, d) => {
   return i >= 0 && args[i + 1] ? args[i + 1] : d;
 };
 const py = get('--python', process.env.PYTHON || 'python');
-const html = get('--html', 'dist/期末大绩霸V1.3.0.html');
+const html = get('--html', 'dist/期末大绩霸V1.3.1.html');
 const withBrowser = args.includes('--browser');
 
 const steps = [

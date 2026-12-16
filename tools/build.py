@@ -7,7 +7,7 @@
     courses/<课程id>/*.json        题库（数组，可多个文件；按文件名排序拼接）
 
 用法：
-    python3 tools/build.py                 # 输出 dist/期末大绩霸V1.3.0.html
+    python3 tools/build.py                 # 输出 dist/期末大绩霸V1.3.1.html
     python3 tools/build.py out.html        # 指定输出文件
 
 做的事：
@@ -86,7 +86,7 @@ def load_questions(folder, meta, errs):
 
 
 def main():
-    outfile = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, 'dist', '期末大绩霸V1.3.0.html')
+    outfile = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, 'dist', '期末大绩霸V1.3.1.html')
     os.makedirs(os.path.dirname(os.path.abspath(outfile)), exist_ok=True)
     errs = []
     courses = []

@@ -16,7 +16,7 @@
 
 ```bash
 python3 tools/validate_course.py --all
-node tools/smoke2.mjs dist/期末大绩霸V1.3.0.html
+node tools/smoke2.mjs dist/期末大绩霸V1.3.1.html
 node tests/browser/run.mjs
 node tests/browser/compat.mjs
 ```

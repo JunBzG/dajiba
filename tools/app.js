@@ -410,7 +410,7 @@ function prepareOptions(q, doShuffle){
       旧存档（v1，只有启明杯）在读取时自动加上 qmb/ 前缀，进度不丢。
    2. 合并两台设备的进度时，每道题整条记录二选一（谁答得多用谁）。
    3. 孤儿题号（题库里已删除的题）导入时清洗掉。 */
-const APP_VERSION = 'V1.3.0';
+const APP_VERSION = 'V1.3.1';
 const BANK_VERSION = '多学科';
 const AUTHOR = 'JunBzG';
 const REPO_URL = 'https://github.com/JunBzG/dajiba';
@@ -1680,15 +1680,18 @@ function tplPracticePicker(){
           : '本范围主观题较多：填空会均匀穿插，简答/材料/论述按章节顺序推进；可改用「闪记模式」先回忆。';
     const savedUnseen = (() => { try{ const d = readPracticeSession(); return !!(d && d.mode === 'seq' && d.seqKey === seqKeyFor(c.id, dir) + '/unseen'); }catch(e){ return false; } })();
     body = `
-      <div class="field"><div class="lb">刷题范围<small>只刷某一个方向，或全部混刷</small></div></div>
+      <div class="field" style="align-items:flex-start;gap:10px">
+        <div class="lb">刷题范围<small>只刷某一个方向，或全部混刷</small></div>
+        <div class="row" style="flex:0 0 auto;gap:7px;padding-top:2px">
+          <span class="tiny" style="font-weight:700;color:${unseenMode ? 'var(--brand)' : 'var(--sub)'}">只刷未刷题</span>
+          <button type="button" class="switch ${unseenMode ? 'on' : ''}" data-sequnseen="1" role="switch" aria-checked="${unseenMode}" aria-label="只刷未刷题"></button>
+        </div>
+      </div>
       <div class="btnrow" style="margin:0 0 10px">
         <button class="chip ${!state.pickDir ? 'on' : ''}" data-pickdir="">全部方向</button>
         ${c.dirs.filter(d => !d.pseudo).map(d => dirPickChip(c, d, state.pickDir === d.k)).join('')}
       </div>
-      <div class="row" style="margin:0 0 10px;gap:8px;flex-wrap:wrap">
-        <button class="chip ${unseenMode ? 'on' : ''}" data-sequnseen="1" aria-pressed="${unseenMode}">${unseenMode ? '✓ ' : ''}只刷未刷题</button>
-        <span class="tiny">只从未作答的题里按顺序抽题；已刷过的题不再出现</span>
-      </div>
+      ${unseenMode ? '<div class="tiny" style="margin:0 0 10px;color:var(--sub)">只从未作答的题里按顺序抽题；已刷过的题不再出现</div>' : ''}
       ${unseenMode ? `
         <div class="card2 card tight" style="background:var(--card2);box-shadow:none">
           <div class="row between"><span class="muted">${total ? '待刷未刷题' : '当前范围已没有未刷题'}</span><span class="chip">${total ? total + ' 题待刷' : '已全部刷过'}</span></div>

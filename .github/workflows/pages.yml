@@ -34,9 +34,9 @@ jobs:
         run: |
           python3 tools/validate_course.py --all
           python3 tools/build.py
-          python3 tools/verify_html.py dist/期末大绩霸V1.3.0.html
-          node tools/check_view.mjs dist/期末大绩霸V1.3.0.html
-          node tools/smoke2.mjs dist/期末大绩霸V1.3.0.html
+          python3 tools/verify_html.py dist/期末大绩霸V1.3.1.html
+          node tools/check_view.mjs dist/期末大绩霸V1.3.1.html
+          node tools/smoke2.mjs dist/期末大绩霸V1.3.1.html
 
       - name: Prepare Pages artifact
         run: |

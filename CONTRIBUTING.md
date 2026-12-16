@@ -19,13 +19,13 @@
 ```bash
 # 构建
 python3 tools/build.py
-# -> dist/期末大绩霸V1.3.0.html
+# -> dist/期末大绩霸V1.3.1.html
 
 # 快速校验
 python3 tools/validate_course.py --all
 python3 tools/validate_blank_kinds.py
-node tools/smoke2.mjs dist/期末大绩霸V1.3.0.html
-node tools/check_view.mjs dist/期末大绩霸V1.3.0.html
+node tools/smoke2.mjs dist/期末大绩霸V1.3.1.html
+node tools/check_view.mjs dist/期末大绩霸V1.3.1.html
 node tests/browser/run.mjs
 node tests/browser/compat.mjs
 # 或一键：
@@ -46,7 +46,7 @@ node tools/preflight.mjs --python python3 --browser
 7. 测试：
    - 涉及功能/数据/界面 → 更新 `tests/browser/run.mjs`；
    - 涉及存档格式 → 更新 `tests/browser/compat.mjs`（旧版夹具见 `tests/fixtures/legacy/`）；
-   - 运行 `python3 tools/validate_course.py --all`、`node tools/smoke2.mjs dist/期末大绩霸V1.3.0.html` 与浏览器测试。
+   - 运行 `python3 tools/validate_course.py --all`、`node tools/smoke2.mjs dist/期末大绩霸V1.3.1.html` 与浏览器测试。
 8. 更新文档：功能/数据/接口变化时同步 `docs/`；用户可见变化写入 `CHANGELOG.md`。
 9. 提交信息建议采用 Conventional Commits：`fix: ...`、`feat: ...`、`docs: ...`、`test: ...`、`chore: ...`。PR 中写清 `Fixes #N`、测试结果、影响范围与截图（UI 改动）。
 
@@ -60,7 +60,7 @@ node tools/preflight.mjs --python python3 --browser
 
 ```bash
 python3 tools/validate_course.py --all
-node tools/smoke2.mjs dist/期末大绩霸V1.3.0.html
+node tools/smoke2.mjs dist/期末大绩霸V1.3.1.html
 ```
 
 - 如果题目可能引发版权/事实争议，请在 PR 中单独说明，便于人工复核。
