@@ -1547,12 +1547,13 @@ function tplPracticePicker(){
     const done = total > 0 && off >= total;
     const subjN = list.filter(seqIsSubjective).length;
     const objN = total - subjN;
+    const exN = examplesForPractice(c, dir).length;
     const hint = !total ? '' : !subjN
       ? '本范围全为客观题，按章节顺序推进。'
       : !objN
         ? '本范围全为主观题，按章节顺序推进；想先回忆可改用「闪记模式」。'
         : objN >= subjN
-          ? '客观题（选择/判断/填空）为主，计算/综合题均匀穿插；例题保留在对应章节中，不再集中堆在最前。'
+          ? '客观题（选择/判断/填空）为主，计算/综合题均匀穿插' + (exN ? '；已移出日常池的例题可在下方入口集中练。' : '。')
           : '本范围主观题较多：填空会均匀穿插，简答/材料/论述按章节顺序推进；可改用「闪记模式」先回忆。';
     body = `
       <div class="field"><div class="lb">刷题范围<small>只刷某一个方向，或全部混刷</small></div></div>
@@ -1700,8 +1701,8 @@ function tplPracticePicker(){
     <div class="row" style="margin:14px 0 4px">
       <div class="grow"><h2 class="big">${m ? m.icon + ' ' + m.name : '选择模式'}</h2><div class="muted">${m ? m.desc : ''}</div></div>
     </div>
-    ${knowledgeEntry(c)}
     <div class="card">${body}</div>
+    ${knowledgeEntries(c)}
     <div class="sec-title">切换模式</div>
     <div class="modes">
       ${QUIZ_MODES.filter(x => x.k !== 'exam').map(x =>
@@ -2770,18 +2771,37 @@ function fillStem(q, answered, resp, feedback){
 function knowledgeDirs(c){
   return (c && c.dirs || []).filter(d => !d.pseudo && KNOWLEDGE[d.k]);
 }
-function knowledgeEntry(c){
+function examplesForPractice(c, dir){
+  return ((c && c.qs) || []).filter(q => q.example
+    && (!dir || q.dir === dir)
+    && !((c.dirs || []).find(d => d.k === q.dir) || {}).pseudo);
+}
+/** 刷题页的两个平行辅助入口：知识卡 / 例题。选择方向后自动收窄为“本章”。 */
+function knowledgeEntries(c){
   if (!c) return '';
+  const dir = state.pickDir || '';
   const ds = knowledgeDirs(c);
-  if (!ds.length) return '';
-  const cur = state.pickDir && KNOWLEDGE[state.pickDir] ? state.pickDir : '';
-  const label = cur ? '先看本章知识卡' : '先看各章知识卡';
-  return `<div class="card tight kn-entry">
-    <div class="row between" style="gap:8px">
-      <div class="grow"><b>📖 ${label}</b><div class="tiny">刷题前先过一遍核心结论与易错提醒；答题后还能回看。</div></div>
-      <button class="btn sm primary" data-act="knowledge" data-dir="${esc(cur)}">打开</button>
-    </div>
-  </div>`;
+  const kdir = dir && KNOWLEDGE[dir] ? dir : '';
+  const exs = examplesForPractice(c, dir);
+  const tools = [];
+  if (ds.length){
+    const label = kdir ? '先看本章知识卡' : '先看各章知识卡';
+    tools.push(`<button type="button" class="kn-tool" data-act="knowledge" data-dir="${esc(kdir)}" aria-label="${label}">
+      <span class="kn-tool-ic" aria-hidden="true">📖</span>
+      <span class="kn-tool-tx"><b>${label}</b><small>结论与易错提醒</small></span>
+      <span class="kn-tool-arr" aria-hidden="true">›</span>
+    </button>`);
+  }
+  if (exs.length){
+    const label = dir ? '先刷本章例题' : '先刷各章例题';
+    tools.push(`<button type="button" class="kn-tool" data-act="knowledge-examples" data-dir="${esc(dir)}" aria-label="${label}">
+      <span class="kn-tool-ic" aria-hidden="true">📝</span>
+      <span class="kn-tool-tx"><b>${label}</b><small>${exs.length} 道 · 集中练</small></span>
+      <span class="kn-tool-arr" aria-hidden="true">›</span>
+    </button>`);
+  }
+  if (!tools.length) return '';
+  return `<div class="kn-tools${tools.length === 1 ? ' one' : ''}">${tools.join('')}</div>`;
 }
 function knowledgeLink(q){
   if (!q || !KNOWLEDGE[q.dir]) return '';
@@ -2802,9 +2822,9 @@ function openKnowledge(dir){
     </div>`).join('');
     const exs = c.qs.filter(q => q.dir === k && q.example);
     const exHtml = exs.length ? `<div class="kn-ex"><div class="row between"><b>本章例题（${exs.length}）</b><button class="btn sm" data-act="knowledge-examples" data-dir="${k}">先刷例题</button></div>
-      <div class="tiny" style="margin-top:6px">例题已收录在对应章节：顺序刷题会穿插安排，也可点「先刷例题」集中看。</div>
+      <div class="tiny" style="margin-top:6px">例题已收录在对应章节：可在「先刷例题」集中练，非真题例题不进入日常抽题池。</div>
       ${exs.slice(0, 6).map(q => `<div class="kn-exrow"><span class="grow">${esc(String(q.stem || '').replace(/\n/g, ' ').slice(0, 80))}${String(q.stem || '').length > 80 ? '…' : ''}</span><button class="btn sm" data-act="searchdetail" data-key="${esc(q.key)}">看解析</button></div>`).join('')}
-      ${exs.length > 6 ? `<div class="tiny">还有 ${exs.length - 6} 道例题，进入刷题可见。</div>` : ''}
+      ${exs.length > 6 ? `<div class="tiny">还有 ${exs.length - 6} 道例题，点「先刷例题」可看全部。</div>` : ''}
     </div>` : '';
     return `<div class="kn-chapter"><h3>${d.icon} ${esc(info.title || d.name)}${info.subtitle ? '<span class="tiny"> · ' + esc(info.subtitle) + '</span>' : ''}</h3>${cards}${exHtml}</div>`;
   }).join('');
@@ -4160,8 +4180,8 @@ document.addEventListener('click', e => {
   if (act === 'knowledge'){ openKnowledge(g('data-dir') || ''); return; }
   if (act === 'knowledge-examples'){
     const dir = g('data-dir') || '';
-    const list = curCourse().qs.filter(q => q.dir === dir && q.example);
-    if (!list.length) return toast('本章暂无例题');
+    const list = examplesForPractice(curCourse(), dir);
+    if (!list.length) return toast(dir ? '本章暂无例题' : '当前课程暂无例题');
     const m = $('.modal'); if (m) m.remove();
     startSearchPractice(list.map(q => q.key)); return;
   }

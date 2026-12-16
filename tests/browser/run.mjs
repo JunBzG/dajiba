@@ -1162,7 +1162,24 @@ await test('知识卡与例题入口', async () => {
   await page.locator('nav button[data-nav="practice"]').click();
   await page.waitForTimeout(300);
   check(await page.locator('[data-act="knowledge"]').count() > 0, '刷题前有知识卡入口');
-  await page.locator('[data-act="knowledge"]').first().click();
+  check(await page.locator('.kn-tools .kn-tool').count() === 2, '知识卡与例题两个入口并排');
+  const toolsText = await page.locator('.kn-tools').innerText();
+  check(toolsText.includes('先看各章知识卡') && toolsText.includes('先刷各章例题'), '各章入口文案正确');
+  check(toolsText.includes('91 道'), '各章例题入口显示 91 道');
+  check(await page.evaluate(() => {
+    const tools = document.querySelector('.kn-tools');
+    const card = document.querySelector('#app .card');
+    return !!(tools && card && (card.compareDocumentPosition(tools) & Node.DOCUMENT_POSITION_FOLLOWING));
+  }), '两个入口位于刷题卡下方');
+  await page.locator('[data-pickdir="c1"]').click();
+  await page.waitForTimeout(250);
+  const c1Tools = await page.locator('.kn-tools').innerText();
+  check(c1Tools.includes('先看本章知识卡') && c1Tools.includes('先刷本章例题'), '选方向后入口收窄为本章');
+  check(c1Tools.includes('5 道'), '本章例题入口显示 5 道');
+  await page.locator('[data-pickdir=""]').click();
+  await page.waitForTimeout(250);
+
+  await page.locator('.kn-tools [data-act="knowledge"]').click();
   await page.waitForTimeout(300);
   const modal = page.locator('.sheetmodal');
   const txt = await modal.innerText();
@@ -1171,6 +1188,11 @@ await test('知识卡与例题入口', async () => {
   check(txt.includes('本章例题'), '知识卡收录例题入口');
   await page.locator('.sheetmodal [data-close="1"]').last().click();
   await page.waitForTimeout(200);
+
+  await page.locator('.kn-tools [data-act="knowledge-examples"]').click();
+  await page.waitForTimeout(450);
+  check(await page.evaluate(() => !!(sess && sess.list.length === 91 && sess.list.every(q => q.example))), '各章例题入口集中练 91 道例题');
+  check(await page.evaluate(() => sess.seqKey === ''), '例题集中练不写日常顺序进度');
   check(errors.length === 0, '无 console/pageerror: ' + errors.join(' | '));
 });
 

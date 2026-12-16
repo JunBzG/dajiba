@@ -293,7 +293,17 @@ h2.big{font-size:22px;margin:6px 0 2px;letter-spacing:-.01em}
 .histessay{white-space:normal;word-break:break-word;max-height:160px;overflow:auto}
 .histbox .muted{color:var(--sub)}
 /* 知识卡 */
-.kn-entry{margin-top:8px}
+.kn-tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0 0}
+.kn-tools.one{grid-template-columns:1fr}
+.kn-tool{display:flex;align-items:center;gap:8px;width:100%;min-width:0;min-height:54px;padding:8px 10px;border:1px solid var(--line);border-radius:12px;background:var(--card2);color:var(--text);text-align:left;transition:border-color .15s,transform .08s}
+.kn-tool:active{transform:scale(.98)}
+.kn-tool:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+@media(hover:hover){.kn-tool:hover{border-color:var(--brand)}}
+.kn-tool-ic{font-size:17px;line-height:1;flex:0 0 auto}
+.kn-tool-tx{min-width:0;flex:1;display:flex;flex-direction:column;gap:2px}
+.kn-tool-tx b{font-size:13px;font-weight:700;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kn-tool-tx small{font-size:11px;color:var(--sub);line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kn-tool-arr{color:var(--sub);font-size:16px;line-height:1;flex:0 0 auto}
 .kn-wrap{max-height:62vh;overflow:auto;padding-right:2px}
 .kn-chapter{margin-bottom:16px}
 .kn-chapter>h3{margin:0 0 8px;font-size:16px;line-height:1.5}
