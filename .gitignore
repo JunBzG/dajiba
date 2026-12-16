@@ -17,6 +17,9 @@ tests/repro/
 tests/screenshots/
 *.log
 
+# 内部去重/审计工作区（不提交；报告含第三方题面）
+.dedup/
+
 # 原始资料/私有参考（不要提交；版权与隐私原因）
 AI-A_reference/
 extract_v11/

@@ -55,8 +55,109 @@ function normalizeCourse(c, imported){
     if (!q.source) q.source = { type: 'original', ref: '', url: '' };
     q.isCode = /```|\$[^$\n]+\$/.test(q.stem || '');
   });
+  c.idAliases = (c.idAliases && typeof c.idAliases === 'object') ? c.idAliases : {};
   c.imported = !!imported;
   return c;
+}
+
+/** 旧题号 → 保留题号的完整 key 映射（课程内别名；目标必须真实存在） */
+function aliasKeyMap(){
+  const map = {};
+  COURSES.forEach(c => {
+    const a = c.idAliases || {};
+    Object.keys(a).forEach(oldId => {
+      const newId = a[oldId];
+      if (!oldId || !newId || oldId === newId) return;
+      const ok = c.id + '/' + oldId;
+      const nk = c.id + '/' + newId;
+      if (BY_KEY[nk]) map[ok] = nk;
+    });
+  });
+  return map;
+}
+function mergeQStats(a, b){
+  if (!a) return b;
+  if (!b) return a;
+  const later = (Number(b.t) || 0) > (Number(a.t) || 0) ? b : a;
+  return {
+    a: (Number(a.a) || 0) + (Number(b.a) || 0),
+    r: (Number(a.r) || 0) + (Number(b.r) || 0),
+    w: (Number(a.w) || 0) + (Number(b.w) || 0),
+    s: Number(later.s) || 0,
+    t: Math.max(Number(a.t) || 0, Number(b.t) || 0),
+    last: later.last || ''
+  };
+}
+/** 把旧存档里的弃用题号迁移到保留题：统计合并、错题/收藏/历史/笔记/复习调度/模考报告行一并改写 */
+function applyIdAliases(st){
+  if (!st || typeof st !== 'object') return 0;
+  const map = aliasKeyMap();
+  if (!Object.keys(map).length) return 0;
+  let changed = 0;
+  const mapKey = k => map[k] || null;
+  // S.q 统计
+  if (st.q && typeof st.q === 'object'){
+    Object.keys(st.q).forEach(k => {
+      const nk = mapKey(k); if (!nk) return;
+      st.q[nk] = mergeQStats(st.q[nk], st.q[k]);
+      delete st.q[k]; changed++;
+    });
+  }
+  // 错题
+  if (st.wrong && typeof st.wrong === 'object'){
+    Object.keys(st.wrong).forEach(k => {
+      const nk = mapKey(k); if (!nk) return;
+      const old = st.wrong[k], cur = st.wrong[nk];
+      if (cur && old){ cur.n = Math.max(cur.n || 0, old.n || 0); cur.s = Math.min(cur.s || 0, old.s || 0); }
+      else if (!cur) st.wrong[nk] = old;
+      delete st.wrong[k]; changed++;
+    });
+  }
+  // 收藏
+  if (st.fav && typeof st.fav === 'object'){
+    Object.keys(st.fav).forEach(k => {
+      const nk = mapKey(k); if (!nk) return;
+      if (!st.fav[nk] || (st.fav[k] || 0) < st.fav[nk]) st.fav[nk] = st.fav[k] || Date.now();
+      delete st.fav[k]; changed++;
+    });
+  }
+  // 背诵调度
+  if (st.recite && typeof st.recite === 'object'){
+    Object.keys(st.recite).forEach(k => {
+      const nk = mapKey(k); if (!nk) return;
+      const old = st.recite[k], cur = st.recite[nk];
+      if (!cur || (old.n || 0) > (cur.n || 0) || ((old.n || 0) === (cur.n || 0) && (old.due || 0) > (cur.due || 0))) st.recite[nk] = old;
+      delete st.recite[k]; changed++;
+    });
+  }
+  // 间隔复习
+  if (st.spacing && typeof st.spacing === 'object'){
+    Object.keys(st.spacing).forEach(k => {
+      const nk = mapKey(k); if (!nk) return;
+      const old = st.spacing[k], cur = st.spacing[nk];
+      if (!cur || (old.n || 0) > (cur.n || 0) || ((old.n || 0) === (cur.n || 0) && (old.last || 0) > (cur.last || 0))) st.spacing[nk] = old;
+      delete st.spacing[k]; changed++;
+    });
+  }
+  // 笔记：保留题已有笔记优先，否则继承旧题笔记
+  if (st.notes && typeof st.notes === 'object'){
+    Object.keys(st.notes).forEach(k => {
+      const nk = mapKey(k); if (!nk) return;
+      if (!st.notes[nk] || !String(st.notes[nk]).trim()) st.notes[nk] = st.notes[k];
+      delete st.notes[k]; changed++;
+    });
+  }
+  // 答题历史：保留所有条目，只把题号指向保留题
+  if (Array.isArray(st.history)){
+    st.history.forEach(e => { if (e && e.id && mapKey(e.id)){ e.id = mapKey(e.id); changed++; } });
+  }
+  // 历史模考报告：报告行的 id 映射到保留题，便于错题回顾仍能打开
+  if (Array.isArray(st.exam)){
+    st.exam.forEach(r => { (r && r.rows || []).forEach(row => { if (row && row.id && mapKey(row.id)){ row.id = mapKey(row.id); changed++; } }); });
+  }
+  // 首页“上次练习”
+  if (st.lastPracticeFirst && mapKey(st.lastPracticeFirst)){ st.lastPracticeFirst = mapKey(st.lastPracticeFirst); changed++; }
+  return changed;
 }
 
 function buildCatalog(){
@@ -397,10 +498,11 @@ function loadStore(){
   // 旧版（V1.0 及更早）打开新版存档时，会把不认识的题号当孤儿删掉并写回。
   // 备份里始终保留完整记录，这里把缺失的题号补回来。
   const restored = restoreFromBackup();
+  const aliased = applyIdAliases(S);
   applyCourseOrder();
   // 只在“确实改动了存档”时回写：恢复过、迁移过，或还没有备份。
   // 不用无条件回写：避免加载即写、覆盖掉恢复失败时仍然完好的备份。
-  if (restored || migrated || !safeGet(LS_BACKUP)) save(true);
+  if (restored || migrated || aliased || !safeGet(LS_BACKUP)) save(true);
 }
 
 /** 从备份里补回主存档缺失的题目记录（只增不减） */
@@ -409,13 +511,16 @@ function restoreFromBackup(){
     const raw = safeGet(LS_BACKUP);
     if (!raw) return 0;
     const b = JSON.parse(raw);
+    const amap = aliasKeyMap();
     let n = 0;
     ['q', 'wrong', 'fav'].forEach(k => {
       const src = b && b[k];
       if (!src || typeof src !== 'object') return;
       if (!S[k] || typeof S[k] !== 'object') S[k] = {};
       Object.keys(src).forEach(key => {
-        if (!S[k][key]){ S[k][key] = src[key]; n++; }
+        // 旧题号的备份记录：映射到保留题；保留题已有记录时不再重复并入（防止每次加载重复累加）
+        const nk = amap[key] || key;
+        if (!S[k][nk]){ S[k][nk] = src[key]; n++; }
       });
     });
     return n;
@@ -464,6 +569,7 @@ function migrateStore(o){
   s.app = APP_VERSION;
   s.bank = s.bank || BANK_VERSION;
   if (!COURSE_MAP[s.course]) s.course = COURSES[0].id;
+  applyIdAliases(s);
   return s;
 }
 function arrToMap(arr, mk){
@@ -854,7 +960,7 @@ function pickSeq(offset, list){
    整段顺序刷题会连续撞上主观题。这里在“每个方向内部”按客观题为主、主观题均匀穿插，
    方向之间仍保持课程章节顺序；例题留在主观题队列里，不再堆在最前。
    客观题 = 单选/多选/判断/填空；主观题 = 计算/综合（含材料、论述）。 */
-const SEQ_ORDER_TAG = 'mix1';
+const SEQ_ORDER_TAG = 'mix2'; // 去重后题序变化：旧 mix1 位置不再使用，按“第一道未作答题”重新定位
 const SEQ_OBJ_TYPES = new Set(['single', 'multi', 'judge', 'fill']);
 function seqKeyFor(cid, dir){ return cid + '/' + (dir || 'ALL') + '/' + SEQ_ORDER_TAG; }
 function seqIsSubjective(q){ return !!q && !SEQ_OBJ_TYPES.has(q.type); }
@@ -887,6 +993,10 @@ function seqListFor(c, dir){
   });
   return out;
 }
+/** “只刷未刷”：从未作答的题里按顺序刷题顺序取题（已答过的不再出现） */
+function seqUnseenListFor(c, dir){
+  return seqListFor(c, dir).filter(q => !(S.q && S.q[q.key]));
+}
 /** 读取新版顺序进度；老存档的旧键进度迁移为“新顺序里第一道还没做过的题” */
 function seqPosFor(c, dir, list){
   if (!S.pos || typeof S.pos !== 'object') S.pos = {};
@@ -895,8 +1005,11 @@ function seqPosFor(c, dir, list){
     const n = Number(S.pos[key]);
     return Math.max(0, Math.min(Number.isFinite(n) ? n : 0, list.length));
   }
-  const oldKey = c.id + '/' + (dir || 'ALL');
-  if (Object.prototype.hasOwnProperty.call(S.pos, oldKey)){
+  // 旧顺序（旧键 c1/ALL，或去重前的 c1/ALL/mix1）下标已不能对应新题序；
+  // 统一改为从“新顺序中第一道还没做过的题”继续，避免映射到错题/跳过新题。
+  const base = c.id + '/' + (dir || 'ALL');
+  const legacyKeys = [base, base + '/mix1'];
+  if (legacyKeys.some(k => Object.prototype.hasOwnProperty.call(S.pos, k))){
     let mapped = list.findIndex(q => !(S.q && S.q[q.key] && S.q[q.key].a > 0));
     if (mapped < 0) mapped = list.length;
     S.pos[key] = mapped;
@@ -1112,13 +1225,20 @@ function makeSession(mode, opt){
   };
   if (mode === 'seq'){
     const dir = opt.dir || null;
-    const key = seqKeyFor(c.id, dir);
-    const list = seqListFor(c, dir);
-    const off = opt.offset != null
-      ? Math.max(0, Math.min(Number(opt.offset) || 0, list.length))
-      : seqPosFor(c, dir, list);
-    s.list = list.slice(off, off + SEQ_LEN);
-    s.seqKey = key; s.seqOff = off; s.seqTotal = list.length;
+    if (opt.unseen){
+      const list = seqUnseenListFor(c, dir);
+      s.list = list.slice(0, SEQ_LEN);
+      s.seqKey = seqKeyFor(c.id, dir) + '/unseen';
+      s.seqOff = 0; s.seqTotal = list.length; s.seqUnseen = true;
+    }else{
+      const key = seqKeyFor(c.id, dir);
+      const list = seqListFor(c, dir);
+      const off = opt.offset != null
+        ? Math.max(0, Math.min(Number(opt.offset) || 0, list.length))
+        : seqPosFor(c, dir, list);
+      s.list = list.slice(off, off + SEQ_LEN);
+      s.seqKey = key; s.seqOff = off; s.seqTotal = list.length;
+    }
   }
   else if (mode === 'rand')  s.list = pickRandom(opt.count || 20, opt.dir ? practicePool(c).filter(q => q.dir === opt.dir) : practicePool(c));
   else if (mode === 'mix')   s.list = pickMix(opt.count || 20);
@@ -1542,12 +1662,14 @@ function tplPracticePicker(){
 
   if (mode === 'seq'){
     const dir = state.pickDir || null;
+    const unseenMode = !!S.set.seqUnseen;
     const list = seqListFor(c, dir);
-    const total = list.length;
-    const off = Math.min(seqPosFor(c, dir, list), total);
-    const done = total > 0 && off >= total;
+    const unseenList = unseenMode ? seqUnseenListFor(c, dir) : list;
+    const total = unseenMode ? unseenList.length : list.length;
+    const off = unseenMode ? 0 : Math.min(seqPosFor(c, dir, list), total);
+    const done = !unseenMode && total > 0 && off >= total;
     const subjN = list.filter(seqIsSubjective).length;
-    const objN = total - subjN;
+    const objN = list.length - subjN;
     const exN = examplesForPractice(c, dir).length;
     const hint = !total ? '' : !subjN
       ? '本范围全为客观题，按章节顺序推进。'
@@ -1556,22 +1678,35 @@ function tplPracticePicker(){
         : objN >= subjN
           ? '客观题（选择/判断/填空）为主，计算/综合题均匀穿插' + (exN ? '；已移出日常池的例题可在下方入口集中练。' : '。')
           : '本范围主观题较多：填空会均匀穿插，简答/材料/论述按章节顺序推进；可改用「闪记模式」先回忆。';
+    const savedUnseen = (() => { try{ const d = readPracticeSession(); return !!(d && d.mode === 'seq' && d.seqKey === seqKeyFor(c.id, dir) + '/unseen'); }catch(e){ return false; } })();
     body = `
       <div class="field"><div class="lb">刷题范围<small>只刷某一个方向，或全部混刷</small></div></div>
       <div class="btnrow" style="margin:0 0 10px">
         <button class="chip ${!state.pickDir ? 'on' : ''}" data-pickdir="">全部方向</button>
         ${c.dirs.filter(d => !d.pseudo).map(d => dirPickChip(c, d, state.pickDir === d.k)).join('')}
       </div>
-      ${hint ? `<div class="hint-line">${hint}</div>` : ''}
-      <div class="card2 card tight" style="background:var(--card2);box-shadow:none">
-        <div class="row between"><span class="muted">${done ? '当前范围已刷完' : off ? '上次停在第 ' + Math.min(off + 1, total) + ' 题' : '从第 1 题开始'}</span><span class="chip">共 ${total} 题</span></div>
-        <div class="bar" style="margin-top:8px"><i style="width:${total ? (Math.min(off, total) / total * 100).toFixed(1) : 0}%"></i></div>
+      <div class="row" style="margin:0 0 10px;gap:8px;flex-wrap:wrap">
+        <button class="chip ${unseenMode ? 'on' : ''}" data-sequnseen="1" aria-pressed="${unseenMode}">${unseenMode ? '✓ ' : ''}只刷未刷题</button>
+        <span class="tiny">只从未作答的题里按顺序抽题；已刷过的题不再出现</span>
       </div>
-      <div class="btnrow" style="margin-top:10px">
-        ${done
-          ? '<button class="btn sm primary" data-start="seq-new">从第 1 题重新开始</button>'
-          : `<button class="btn sm primary" data-start="seq">${off ? '从第 ' + (off + 1) + ' 题继续' : '开始刷题'}</button><button class="btn sm" data-start="seq-new">从第 1 题重新开始</button>`}
-      </div>`;
+      ${unseenMode ? `
+        <div class="card2 card tight" style="background:var(--card2);box-shadow:none">
+          <div class="row between"><span class="muted">${total ? '待刷未刷题' : '当前范围已没有未刷题'}</span><span class="chip">${total ? total + ' 题待刷' : '已全部刷过'}</span></div>
+          ${total ? `<div class="tiny" style="margin-top:6px">本轮先出前 ${Math.min(total, SEQ_LEN)} 道；答完后可再开启下一轮未刷题。</div>` : '<div class="tiny" style="margin-top:6px">关闭「只刷未刷题」可继续按顺序复习，或切换范围。</div>'}
+        </div>
+        ${total ? `<div class="btnrow" style="margin-top:10px"><button class="btn sm primary" data-start="seq-unseen">${savedUnseen ? '继续未刷练习' : '开始刷未刷题'}</button></div>` : ''}
+      ` : `
+        ${hint ? `<div class="hint-line">${hint}</div>` : ''}
+        <div class="card2 card tight" style="background:var(--card2);box-shadow:none">
+          <div class="row between"><span class="muted">${done ? '当前范围已刷完' : off ? '上次停在第 ' + Math.min(off + 1, total) + ' 题' : '从第 1 题开始'}</span><span class="chip">共 ${total} 题</span></div>
+          <div class="bar" style="margin-top:8px"><i style="width:${total ? (Math.min(off, total) / total * 100).toFixed(1) : 0}%"></i></div>
+        </div>
+        <div class="btnrow" style="margin-top:10px">
+          ${done
+            ? '<button class="btn sm primary" data-start="seq-new">从第 1 题重新开始</button>'
+            : `<button class="btn sm primary" data-start="seq">${off ? '从第 ' + (off + 1) + ' 题继续' : '开始刷题'}</button><button class="btn sm" data-start="seq-new">从第 1 题重新开始</button>`}
+        </div>
+      `}`;
   }
   else if (mode === 'remember'){
     body = `
@@ -3093,7 +3228,7 @@ function doAnswer(resp, timeout){
   if (timeout) toast('⏰ 超时，本题判错');
   else if (ok && sess.mode !== 'exam') beep(ok);
 
-  if (sess.mode === 'seq' && sess.seqKey){
+  if (sess.mode === 'seq' && sess.seqKey && !sess.seqUnseen){
     const total = sess.seqTotal || sess.list.length;
     S.pos[sess.seqKey] = Math.min(sess.seqOff + sess.i + 1, total); save();
   }
@@ -3166,6 +3301,7 @@ function beep(ok){
 /* ---- 本轮小结 ---- */
 function showSessionEnd(){
   stopTimers();
+  const m0 = $('.modal'); if (m0) m0.remove();
   clearPracticeSession();
   const list = sess.list;
   const done = list.filter(q => sess.answers[q.key] != null);
@@ -3218,6 +3354,7 @@ function finishExam(auto){
   stopTimers();
   if (!sess || sess.mode !== 'exam') return;
   if (!auto && !confirm('确定交卷？未作答的题目按 0 分计。')){ startExamTimer(); return; }
+  const m0 = $('.modal'); if (m0) m0.remove();
   captureDraft();
   const s = sess;
   if (s.revealMode === 'after'){
@@ -4115,7 +4252,7 @@ function applyTheme(){
    7. 事件（统一委托）
    ================================================================== */
 document.addEventListener('click', e => {
-  const t = e.target.closest('[data-go],[data-mode],[data-start],[data-opt],[data-judge],[data-nav-run],[data-act],[data-toggle],[data-num],[data-set],[data-pickdir],[data-picktype],[data-jump],[data-open],[data-hist],[data-close],[data-examrep],[data-opt-answer],[data-self],[data-course],[data-dir-jump],[data-bank-export],[data-bank-remove],[data-mixtoggle],[data-mixpreset],[data-preset],[data-mastery],[data-gradeok],[data-memory],[data-key],[data-q],[data-course-up],[data-course-down],[data-tag],[data-dir],[data-math],[data-toggle-dir]');
+  const t = e.target.closest('[data-go],[data-mode],[data-start],[data-opt],[data-judge],[data-nav-run],[data-act],[data-toggle],[data-num],[data-set],[data-pickdir],[data-picktype],[data-sequnseen],[data-jump],[data-open],[data-hist],[data-close],[data-examrep],[data-opt-answer],[data-self],[data-course],[data-dir-jump],[data-bank-export],[data-bank-remove],[data-mixtoggle],[data-mixpreset],[data-preset],[data-mastery],[data-gradeok],[data-memory],[data-key],[data-q],[data-course-up],[data-course-down],[data-tag],[data-dir],[data-math],[data-toggle-dir]');
   if (!t) return;
   const g = k => t.getAttribute(k);
 
@@ -4224,6 +4361,10 @@ document.addEventListener('click', e => {
   }
   if (g('data-nav-run')){ nextQ(Number(g('data-nav-run'))); return; }
 
+  if (g('data-sequnseen') != null){
+    S.set.seqUnseen = !S.set.seqUnseen;
+    save(true); render(); return;
+  }
   // 选项：单选/多选
   if (g('data-opt')){
     const q = sess.list[sess.i], L = g('data-opt');
@@ -4619,6 +4760,10 @@ document.addEventListener('click', e => {
       const seqKey = seqKeyFor(curCourse().id, state.pickDir || null);
       if (resumePracticeSession('seq', seqKey)){ render(); toast('已恢复上次练习'); return; }
     }
+    if (mode === 'seq-unseen'){
+      const seqKey = seqKeyFor(curCourse().id, state.pickDir || null) + '/unseen';
+      if (resumePracticeSession('seq', seqKey)){ render(); toast('已恢复未刷练习'); return; }
+    }
     clearPracticeSession();
     if (mode === 'exam'){
       const c = curCourse();
@@ -4628,6 +4773,9 @@ document.addEventListener('click', e => {
     }
     if (mode === 'seq'){
       sess = makeSession('seq', { dir: state.pickDir || null, offset: null });
+    }
+    else if (mode === 'seq-unseen'){
+      sess = makeSession('seq', { dir: state.pickDir || null, unseen: true, offset: 0 });
     }
     else if (mode === 'seq-new'){
       S.pos[seqKeyFor(curCourse().id, state.pickDir || null)] = 0;
@@ -4682,7 +4830,7 @@ document.addEventListener('click', e => {
         save(true);
       }
     }
-    if (!sess.list.length) return toast('这个范围暂时没有题目');
+    if (!sess.list.length) return toast(mode === 'seq-unseen' ? '当前范围已经没有未刷题；关闭「只刷未刷题」可继续复习' : '这个范围暂时没有题目');
     view = 'run'; state.flashFlip = false; state.qLeft = 15; state.combo = 0; state.comboBest = 0; state.reveal = false;
     render(); window.scrollTo(0, 0); return;
   }

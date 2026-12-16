@@ -79,7 +79,7 @@ function savePracticeSession(){
       correct: sess.correct || {}, score: sess.score || {}, picked: sess.picked || {}, disp: sess.disp || {},
       pointSel: sess.pointSel || {}, started: sess.started || Date.now(), t0: sess.t0 || Date.now(),
       qLeft: state.qLeft, combo: state.combo || 0, comboBest: state.comboBest || 0,
-      seqKey: sess.seqKey || null, seqOff: sess.seqOff || 0
+      seqKey: sess.seqKey || null, seqOff: sess.seqOff || 0, seqUnseen: !!sess.seqUnseen
     }));
   }catch(e){ /* 空间不足时不影响刷题 */ }
 }
@@ -105,7 +105,7 @@ function restorePracticeSession(d){
     answers: d.answers || {}, drafts: d.drafts || {}, fillDrafts: d.fillDrafts || {},
     correct: d.correct || {}, score: d.score || {}, picked: d.picked || {}, disp: d.disp || {},
     pointSel: d.pointSel || {}, started: Number(d.started) || Date.now(), t0: Date.now(),
-    seqKey: d.seqKey || null, seqOff: Number(d.seqOff) || 0
+    seqKey: d.seqKey || null, seqOff: Number(d.seqOff) || 0, seqUnseen: !!d.seqUnseen
   };
 }
 function resumePracticeSession(mode, seqKey){

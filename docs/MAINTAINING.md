@@ -49,7 +49,7 @@ git push origin vX.Y.Z
 
 Release 工作流会重新构建并测试，生成 `qimo-dajibaVX.Y.Z.html` 附件，并自动生成 Release Notes。若 tag 与构建文件名版本不匹配，工作流会失败——这是有意防止错发版本。
 
-> 本仓库初始提交尚未创建 `v1.3.0` 标签；是否发布、何时发布由维护者决定。
+> V1.3.0 正式版已在本地提交并创建 `v1.3.0` 标签；推送到 GitHub 后 `release.yml` 会自动构建、测试并发布 Release 附件。首次推送前请按第 2 节确认远端方案与 Pages 设置。
 
 ## 4. Pages
 

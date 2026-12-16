@@ -134,7 +134,7 @@ def validate_file(path, seen_ids, seen_stems, meta):
         # 2026-12 归档：c10/c11 的旧题号保留（用户选择保留题号），
         # 但 dir/文件已并入 c1–c9 / c12；因此含 c10/c11 旧号的文件跳过前缀/连续号检查。
         prefixes = {p for p, _ in nums}
-        if not (prefixes & {'c10', 'c11'}):
+        if not (prefixes & {'c10', 'c11'}) and not meta.get('idAliases'):
             prefix = nums[0][0]
             for p, n in nums:
                 if p != prefix:

@@ -99,6 +99,19 @@ def main():
         qs = load_questions(folder, meta, errs)
         if not qs:
             errs.append(f'{meta["id"]}: 题库为空')
+        # 旧题号别名：旧号必须已不在题库中，目标必须存在，不能自指/链式
+        aliases = meta.get('idAliases') or {}
+        if not isinstance(aliases, dict):
+            errs.append(f'{meta["id"]}: idAliases 必须是对象')
+            aliases = {}
+        idset = {q.get('id') for q in qs}
+        for old, new in aliases.items():
+            if old == new or old in idset:
+                errs.append(f'{meta["id"]}: idAliases 旧号 {old} 仍存在或是自指')
+            if new not in idset:
+                errs.append(f'{meta["id"]}: idAliases {old} → {new} 目标不存在')
+            if new in aliases:
+                errs.append(f'{meta["id"]}: idAliases 链式 {old} → {new} → {aliases[new]}')
         for q in qs:
             q['course'] = meta['id']
             q['key'] = meta['id'] + '/' + q['id']
@@ -112,6 +125,7 @@ def main():
             'order': meta.get('order', 99),
             'exam': meta.get('exam', {}),
             'dirs': meta['dirs'],
+            'idAliases': aliases,
             'questions': qs,
         })
 

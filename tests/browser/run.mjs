@@ -13,7 +13,17 @@ mkdirSync(OUT, { recursive: true });
 const html = readFileSync(HTML, 'utf8');
 const data = JSON.parse(html.match(/<script id="DATA" type="application\/json">([\s\S]*?)<\/script>/)[1]);
 const QMB_IDS = data.courses.find(c => c.id === 'qmb').questions.map(q => q.key);
-const AI_IDS = data.courses.find(c => c.id === 'ai-cs-a').questions.map(q => q.key);
+const QMB_PRACTICE_IDS = data.courses.find(c => c.id === 'qmb').questions.filter(q => q.dir !== 'dq').map(q => q.key);
+const AI_COURSE = data.courses.find(c => c.id === 'ai-cs-a');
+const AI_IDS = AI_COURSE.questions.map(q => q.key);
+const AI_TOTAL = AI_COURSE.questions.length;
+const AI_EXAMPLE_ONLY = AI_COURSE.questions.filter(q => q.exampleOnly).length;
+const AI_DAILY = AI_COURSE.questions.filter(q => !q.exampleOnly && q.dir !== 'c12').length;
+const AI_DAILY_WITH_OFFICE = AI_COURSE.questions.filter(q => !q.exampleOnly).length;
+const AI_SEQ_OBJ = AI_COURSE.questions.filter(q => !q.exampleOnly && q.dir !== 'c12' && !['calc','short'].includes(q.type)).length;
+const AI_SEQ_SUBJ = AI_DAILY - AI_SEQ_OBJ;
+const C2_DAILY = AI_COURSE.questions.filter(q => !q.exampleOnly && q.dir === 'c2').length;
+const TOTAL_Q = data.courses.reduce((n, c) => n + c.questions.length, 0);
 
 const results = [];
 let current = null;
@@ -126,7 +136,7 @@ await test('欢迎页与首页', async () => {
   check((await page.title()).includes('V1.3.0'), '标题是 V1.3.0');
   const body = await page.locator('body').innerText();
   check(body.includes('三分钟上手'), '欢迎页出现');
-  check(body.includes('2450 题'), '首页题量 1592');
+  check(body.includes(String(TOTAL_Q) + ' 题'), '欢迎页总题量');
   check(body.includes('居白多') && body.includes('人工智能 A 参考资料'), '欢迎页有居白多鸣谢');
   check(body.includes('闪记') && body.includes('速览'), '欢迎页模式文案已更新');
   current.shots.push(await shot(page, '01-welcome-desktop'));
@@ -151,7 +161,7 @@ await test('切换课程', async () => {
   await page.waitForTimeout(300);
   const body = await page.locator('body').innerText();
   check(body.includes('人工智能与计算科学A'), '课程名切换');
-  check(body.includes('1896'), 'AI 课题量 1056');
+  check(body.includes(String(AI_TOTAL)), 'AI 课总题量');
   current.shots.push(await shot(page, '03-home-ai'));
   check(errors.length === 0, '无 console/pageerror: ' + errors.join(' | '));
 });
@@ -208,7 +218,7 @@ await test('顺序刷题以客观题为主并穿插主观题', async () => {
   check(first.types.slice(0, 5).every(t => !subj(t)), '前 5 题全为客观题');
   check(first.types.every(t => !subj(t)), '首轮 20 题全部为客观题');
   check(!first.ids.includes('c1-039'), '非真题例题不再进入首轮');
-  check(first.key.endsWith('/mix1'), '顺序进度使用新版键');
+  check(first.key.endsWith('/mix2'), '顺序进度使用新版键');
   current.shots.push(await shot(page, '04b-seq-objective-mix'));
 
   const whole = await page.evaluate(() => {
@@ -223,9 +233,9 @@ await test('顺序刷题以客观题为主并穿插主观题', async () => {
       exampleOnly: list.filter(q => q.exampleOnly).length
     };
   });
-  check(whole.n === 1672, 'AI 日常可练 1672（已排除 88 道非真题例题）');
+  check(whole.n === AI_DAILY, 'AI 日常可练 ' + AI_DAILY + '（已排除例题与 Office）');
   check(whole.exampleOnly === 0, '日常顺序池不含 exampleOnly 例题');
-  check(whole.obj === 1586 && whole.subj === 86, '客观 1586 / 主观 86（含 3 道回忆版例题）');
+  check(whole.obj === AI_SEQ_OBJ && whole.subj === AI_SEQ_SUBJ, '客观 ' + AI_SEQ_OBJ + ' / 主观 ' + AI_SEQ_SUBJ + '（含 3 道回忆版例题）');
   check(['c3-182', 'c5-174', 'c6-136'].every(id => whole.ids.includes(id)), '3 道回忆版例题仍在日常抽题池');
   check(!whole.types.some((t, i) => i > 0 && subj(t) && subj(whole.types[i - 1])), '全程无连续主观题');
 
@@ -242,10 +252,89 @@ await test('顺序刷题以客观题为主并穿插主观题', async () => {
       oldPos: S.pos['ai-cs-a/ALL']
     };
   });
-  check(migrated.key.endsWith('/mix1'), '迁移后使用新版键');
+  check(migrated.key.endsWith('/mix2'), '迁移后使用新版键');
   check(migrated.first === 'c1-001' && migrated.newPos === 0, '旧进度迁移到第一道未做题');
   check(migrated.oldPos === 5, '保留旧键，便于回退旧版');
+  const legacyMix = await page.evaluate(() => {
+    S.pos = { 'ai-cs-a/ALL/mix1': 500 };
+    S.q = {};
+    save(true);
+    const s = makeSession('seq', {});
+    return { first: s.list[0] && s.list[0].id, key: s.seqKey, newPos: S.pos[s.seqKey], oldPos: S.pos['ai-cs-a/ALL/mix1'] };
+  });
+  check(legacyMix.key.endsWith('/mix2'), '去重后使用新顺序键');
+  check(legacyMix.first === 'c1-001' && legacyMix.newPos === 0, '去重前 mix1 位置不再直接复用，改为第一道未做题');
+  check(legacyMix.oldPos === 500, '旧 mix1 键保留');
   check(errors.length === 0, '无 console/pageerror: ' + errors.join(' | '));
+});
+
+/* 3a2. 顺序刷题：只刷未刷开关（默认关；排除已作答题；刷完提示） */
+await test('顺序刷题只刷未刷开关', async () => {
+  {
+    const seeded = [QMB_PRACTICE_IDS[0], QMB_PRACTICE_IDS[2]];
+    const { context, page, errors } = await open({ seed: baseStore({ course: 'qmb', q: qMap(seeded, 2) }) });
+    current.context = context; current.page = page;
+    await goto(page, pathToFileURL(HTML).href);
+    await page.locator('[data-course="qmb"]').first().click();
+    await page.waitForTimeout(250);
+    await page.locator('button.mode[data-mode="seq"]').click();
+    await page.waitForTimeout(250);
+    check(await page.evaluate(() => !S.set.seqUnseen), '只刷未刷默认关闭');
+    check(await page.locator('[data-start="seq"]').count() === 1, '默认显示正常顺序入口');
+    await page.locator('[data-sequnseen]').click();
+    await page.waitForTimeout(250);
+    check(await page.evaluate(() => S.set.seqUnseen === true), '只刷未刷可开启并记忆');
+    check((await page.locator('body').innerText()).includes('题待刷'), '显示待刷未刷题数');
+    check(await page.locator('[data-start="seq-unseen"]').count() === 1, '开启后显示未刷入口');
+    await page.locator('[data-start="seq-unseen"]').click();
+    await page.waitForTimeout(300);
+    const first = await page.evaluate(() => ({
+      key: sess.seqKey, unseen: !!sess.seqUnseen, total: sess.seqTotal,
+      ids: sess.list.map(q => q.key), i: sess.i,
+      expectedTotal: seqUnseenListFor(curCourse(), null).length
+    }));
+    check(first.unseen && first.key.endsWith('/unseen'), '未刷会话使用独立进度键');
+    check(first.i === 0 && first.ids.length === 20, '未刷会话从第 1 题开始');
+    check(first.ids.every(k => !seeded.includes(k)), '已作答题不出现在未刷会话中');
+    check(first.total === first.expectedTotal && first.total === QMB_PRACTICE_IDS.length - 2, '未刷总数排除已作答题');
+    const firstKey = first.ids[0];
+    await page.locator('[data-opt]').first().click();
+    await page.waitForTimeout(300);
+    await page.keyboard.press('s');
+    await page.waitForTimeout(250);
+    await page.locator('.modal [data-act="sessionend"]').click();
+    await page.waitForTimeout(350);
+    await page.locator('nav button[data-nav="practice"]').click();
+    await page.waitForTimeout(300);
+    await page.locator('button.mode[data-mode="seq"]').click();
+    await page.waitForTimeout(250);
+    check(await page.evaluate(() => S.set.seqUnseen === true), '结束本轮后开关保持开启');
+    await page.locator('[data-start="seq-unseen"]').click();
+    await page.waitForTimeout(300);
+    const second = await page.evaluate(() => ({
+      ids: sess.list.map(q => q.key), total: sess.seqTotal, unseen: !!sess.seqUnseen
+    }));
+    check(second.unseen && !second.ids.includes(firstKey), '作答过的题从下一轮未刷中移除');
+    check(second.total === QMB_PRACTICE_IDS.length - 3, '下一轮未刷总数再减 1');
+    check(errors.length === 0, '无 console/pageerror: ' + errors.join(' | '));
+    await context.close();
+  }
+  {
+    const { context, page, errors } = await open({ seed: baseStore({ course: 'qmb', q: qMap(QMB_PRACTICE_IDS, QMB_PRACTICE_IDS.length) }) });
+    current.context = context; current.page = page;
+    await goto(page, pathToFileURL(HTML).href);
+    await page.locator('[data-course="qmb"]').first().click();
+    await page.waitForTimeout(250);
+    await page.locator('button.mode[data-mode="seq"]').click();
+    await page.waitForTimeout(250);
+    await page.locator('[data-sequnseen]').click();
+    await page.waitForTimeout(300);
+    const txt = await page.locator('body').innerText();
+    check(txt.includes('已全部刷过') && txt.includes('当前范围已没有未刷题'), '全部刷完时显示空状态提示');
+    check(await page.locator('[data-start="seq-unseen"]').count() === 0, '全部刷完时不再显示未刷入口');
+    check(errors.length === 0, '无 console/pageerror: ' + errors.join(' | '));
+    await context.close();
+  }
 });
 
 /* 3b. 刷题会话意外退出恢复 */
@@ -275,6 +364,54 @@ await test('刷题会话刷新恢复', async () => {
   check(resumed.includes('2 / 20'), '刷新后继续第 2 题');
   check(await page.evaluate(() => !!localStorage.getItem('qmb_practice_session_v1')), '练习会话已保存');
   check(errors.length === 0, '无 console/pageerror: ' + errors.join(' | '));
+});
+
+/* 3c. 旧题号别名迁移：合并后的旧题进度/错题/收藏/历史/笔记/复习/报告映射到保留题 */
+await test('旧题号别名迁移', async () => {
+  const ai = data.courses.find(c => c.id === 'ai-cs-a');
+  const entries = Object.entries(ai.idAliases || {});
+  check(AI_DAILY >= 950 && AI_DAILY <= 1100, 'AI 日常可练已压缩到目标区间（' + AI_DAILY + '）');
+  check(entries.length > 0, 'AI 课程存在旧题号→保留题映射');
+  const [oldId, newId] = entries[0];
+  const oldKey = 'ai-cs-a/' + oldId, newKey = 'ai-cs-a/' + newId;
+  const oldRec = { a: 2, r: 1, w: 1, s: 0, t: Date.now() - 5000, last: 'bad' };
+  const newRec = { a: 1, r: 1, w: 0, s: 1, t: Date.now() - 1000, last: 'ok' };
+  const seed = baseStore({
+    course: 'ai-cs-a',
+    q: { [oldKey]: oldRec, [newKey]: newRec },
+    wrong: { [oldKey]: { n: 2, s: 0 } },
+    fav: { [oldKey]: 111 },
+    notes: { [oldKey]: '旧题笔记' },
+    spacing: { [oldKey]: { last: 1000, due: 2000, n: 2 } },
+    recite: { [oldKey]: { due: 3000, n: 2, mastery: 1 } },
+    history: [{ at: Date.now() - 4000, id: oldKey, course: 'ai-cs-a', ok: false, sec: 5, mode: 'seq', answer: { picked: ['A'] } }],
+    exam: [{ at: Date.now() - 30000, course: 'ai-cs-a', count: 1, score: 0, full: 1, rows: [{ id: oldKey, ok: false }] }]
+  });
+  const { context, page, errors } = await open({ seed });
+  current.context = context; current.page = page;
+  await goto(page, pathToFileURL(HTML).href);
+  await page.waitForTimeout(350);
+  const m = await page.evaluate(([ok, nk]) => ({
+    qOld: S.q[ok], qNew: S.q[nk], wrongOld: S.wrong[ok], wrongNew: S.wrong[nk],
+    favOld: S.fav[ok], favNew: S.fav[nk], noteOld: S.notes[ok], noteNew: S.notes[nk],
+    spacingOld: S.spacing[ok], spacingNew: S.spacing[nk], reciteOld: S.recite[ok], reciteNew: S.recite[nk],
+    histId: S.history[0] && S.history[0].id, examRowId: S.exam[0] && S.exam[0].rows && S.exam[0].rows[0].id,
+    histLen: S.history.length
+  }), [oldKey, newKey]);
+  check(m.qOld === undefined && m.qNew && m.qNew.a === 3 && m.qNew.r === 2 && m.qNew.w === 1, '统计合并：旧题记录并入保留题且不重复');
+  check(m.wrongOld === undefined && !!(m.wrongNew && m.wrongNew.n >= 2), '错题迁移到保留题');
+  check(m.favOld === undefined && m.favNew === 111, '收藏迁移到保留题');
+  check(m.noteOld === undefined && m.noteNew === '旧题笔记', '笔记迁移到保留题');
+  check(m.spacingOld === undefined && !!(m.spacingNew && m.spacingNew.n === 2), '间隔复习迁移到保留题');
+  check(m.reciteOld === undefined && !!(m.reciteNew && m.reciteNew.n === 2), '闪记调度迁移到保留题');
+  check(m.histId === newKey && m.histLen === 1, '答题历史指向保留题');
+  check(m.examRowId === newKey, '历史模考报告行指向保留题');
+  await page.reload({ waitUntil: 'load' });
+  await page.waitForTimeout(350);
+  const afterReload = await page.evaluate(([ok, nk]) => ({ qOld: S.q[ok], qNew: S.q[nk], histLen: (S.history || []).length }), [oldKey, newKey]);
+  check(afterReload.qOld === undefined && afterReload.qNew && afterReload.qNew.a === 3 && afterReload.histLen === 1, '刷新后不重复累加/恢复旧号');
+  check(errors.length === 0, '无 console/pageerror: ' + errors.join(' | '));
+  await context.close();
 });
 
 /* 4. 混刷：开关、权重、预设、开始 */
@@ -353,7 +490,7 @@ await test('V1.0 打开后 V1.1.2 恢复 20 条', async () => {
   current.context = context; current.page = page;
   await goto(page, pathToFileURL(HTML).href);
   check(Object.keys((await store(page)).q || {}).length === 20, 'V1.1.2 启动从备份补回 20');
-  check((await page.locator('body').innerText()).includes('20/1672'), '首页显示 20/1672');
+  check((await page.locator('body').innerText()).includes('20/' + AI_DAILY), '首页显示 20/可练');
   current.shots.push(await shot(page, '10-backup-restored'));
 
   await page.goto(pathToFileURL(HTML_V10).href, { waitUntil: 'load' });
@@ -365,7 +502,7 @@ await test('V1.0 打开后 V1.1.2 恢复 20 条', async () => {
   await page.goto(pathToFileURL(HTML).href, { waitUntil: 'load' });
   await page.waitForTimeout(700);
   check(Object.keys((await store(page)).q || {}).length === 20, '回 V1.1.2 再次恢复到 20');
-  check((await page.locator('body').innerText()).includes('20/1672'), '首页恢复 20/1672');
+  check((await page.locator('body').innerText()).includes('20/' + AI_DAILY), '首页恢复 20/可练');
   current.shots.push(await shot(page, '12-restored-again'));
   check(errors.length === 0, '无 console/pageerror: ' + errors.join(' | '));
 });
@@ -1020,10 +1157,10 @@ await test('速览续看', async () => {
   await page.locator('button.mode[data-mode="overview"]').click();
   await page.waitForTimeout(200);
   check((await page.locator('body').innerText()).includes('继续上次速览'), '出现继续上次速览入口');
-  check((await page.locator('body').innerText()).includes('第 11 / 276 题'), '显示上次位置');
+  check((await page.locator('body').innerText()).includes('第 11 / ' + C2_DAILY + ' 题'), '显示上次位置');
   await page.locator('[data-start="overview-resume"]').click();
   await page.waitForTimeout(250);
-  check((await page.locator('body').innerText()).includes('本轮 11/276'), '续看回到第 11 题');
+  check((await page.locator('body').innerText()).includes('本轮 11/' + C2_DAILY), '续看回到第 11 题');
   check((await page.locator('.qcard').first().innerText()) === before, '续看保留随机列表');
   check(errors.length === 0, '无 console/pageerror: ' + errors.join(' | '));
 });
@@ -1803,13 +1940,13 @@ await test('方向屏蔽 Office 与设置恢复', async () => {
   await goto(page, pathToFileURL(HTML).href);
   await page.locator('[data-course="ai-cs-a"]').first().click();
   await page.waitForTimeout(300);
-  check((await page.locator('body').innerText()).includes('可练 1672 / 共 1896'), '首页显示可练/共');
+  check((await page.locator('body').innerText()).includes('可练 ' + AI_DAILY + ' / 共 ' + AI_TOTAL), '首页显示可练/共');
   await page.locator('nav button[data-nav="practice"]').click();
   await page.waitForTimeout(300);
   const officeChip = page.locator('[data-pickdir="c12"]');
   check(await officeChip.count() === 1, 'Office 方向仍显示');
   check((await officeChip.getAttribute('class')).includes('dir-hidden'), 'Office 方向置灰');
-  check((await page.locator('body').innerText()).includes('1672'), '范围总题量排除 Office');
+  check((await page.locator('body').innerText()).includes(String(AI_DAILY)), '范围总题量排除 Office');
   await page.locator('[data-start="seq"]').click();
   await page.waitForTimeout(400);
   check(await page.evaluate(() => sess.list.every(q => q.dir !== 'c12')), '顺序刷题不抽 Office');
@@ -1823,7 +1960,7 @@ await test('方向屏蔽 Office 与设置恢复', async () => {
   check((await sw.getAttribute('class')).includes('on'), '恢复 Office 后开关变开');
   await page.evaluate(() => go('home'));
   await page.waitForTimeout(300);
-  check((await page.locator('body').innerText()).includes('可练 1808 / 共 1896'), '恢复后首页可练题量恢复（排除 88 道非真题例题）');
+  check((await page.locator('body').innerText()).includes('可练 ' + AI_DAILY_WITH_OFFICE + ' / 共 ' + AI_TOTAL), '恢复后首页可练题量恢复（仍排除 88 道非真题例题）');
   check(errors.length === 0, '无 console/pageerror: ' + errors.join(' | '));
 });
 
