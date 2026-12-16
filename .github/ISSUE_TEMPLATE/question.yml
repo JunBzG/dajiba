@@ -1,0 +1,59 @@
+name: 题目纠错 / 题库问题
+description: 答案、解析、题干、选项、来源或导入题库问题
+title: "[题库] "
+labels: ["question"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        请尽量给出可核对的依据（课件页码、教材、公开来源链接）；不要只写“我觉得答案不对”。涉及版权/侵权请走 NOTICE.md 的渠道。
+  - type: input
+    id: course
+    attributes:
+      label: 课程 / 题库
+      description: 例如 人工智能A、习概、启明杯，或导入题库名。
+    validations:
+      required: true
+  - type: input
+    id: qid
+    attributes:
+      label: 题号
+      description: 例如 ai-cs-a/c5-012、qmb/js-001；可在题目/解析/日志中看到。
+      placeholder: "ai-cs-a/c5-012"
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: 问题类型
+      options:
+        - 答案错误
+        - 解析错误 / 不清晰
+        - 题干或选项歧义 / 错别字
+        - 来源标注错误
+        - 重复题 / 题目缺失
+        - 导入题库报错
+        - 其他
+    validations:
+      required: true
+  - type: textarea
+    id: detail
+    attributes:
+      label: 问题描述与依据
+      description: 原文、你的判断、依据（课件/教材页码/链接）；不要粘贴无授权的整段资料。
+    validations:
+      required: true
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: 建议修改
+      description: 可选；如给出新题干/答案/解析，请确认你有权提交。
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: 提交前确认
+      options:
+        - label: 我已核对题号与课程，且不是重复 Issue。
+          required: true
+        - label: 我没有粘贴未授权的付费资料、课件原文或他人隐私。
+          required: true

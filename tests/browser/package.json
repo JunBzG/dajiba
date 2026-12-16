@@ -1,0 +1,15 @@
+{
+  "name": "dajiba-browser-tests",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Playwright runtime for the single-file quiz app",
+  "scripts": {
+    "test": "node run.mjs",
+    "test:compat": "node compat.mjs"
+  },
+  "dependencies": {
+    "@sparticuz/chromium": "158.0.1",
+    "modern-tar": "0.8.7",
+    "playwright-core": "1.65.2"
+  }
+}

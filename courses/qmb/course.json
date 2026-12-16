@@ -1,0 +1,128 @@
+{
+  "id": "qmb",
+  "name": "启明杯 · 科技百科",
+  "short": "启明杯",
+  "icon": "🏛️",
+  "color": "#2a5cf0",
+  "desc": "北京理工大学睿信书院 · 科技百科知识竞赛 · 七大方向 + 校史校情",
+  "order": 3,
+  "exam": {
+    "minutes": 120,
+    "note": "第一部分 基础知识综合（单选）80×1 + 第二部分 专业知识综合（不定项）60×3，部分上限 90 分 + 第三部分 综合素养提升（单选）10×1 = 180 分",
+    "blueprint": [
+      {
+        "type": "single",
+        "n": 80,
+        "pts": 1,
+        "section": "一",
+        "sectionName": "基础知识综合",
+        "excludeDirs": [
+          "xq"
+        ]
+      },
+      {
+        "type": "multi",
+        "n": 60,
+        "pts": 3,
+        "section": "二",
+        "sectionName": "专业知识综合",
+        "cap": 90,
+        "dirs": [
+          "js",
+          "zd",
+          "wa",
+          "ai",
+          "dz",
+          "ic",
+          "gd"
+        ]
+      },
+      {
+        "type": "single",
+        "n": 10,
+        "pts": 1,
+        "section": "三",
+        "sectionName": "综合素养提升",
+        "dirs": [
+          "xq"
+        ]
+      }
+    ]
+  },
+  "dirs": [
+    {
+      "k": "js",
+      "name": "计算机",
+      "short": "计算机",
+      "icon": "💻",
+      "color": "#2a5cf0",
+      "desc": "体系结构 · 操作系统 · 网络 · 算法 · 数据结构"
+    },
+    {
+      "k": "zd",
+      "name": "自动化",
+      "short": "自动化",
+      "icon": "⚙️",
+      "color": "#0f9d6b",
+      "desc": "控制理论 · 传感器 · 机器人 · 运动控制"
+    },
+    {
+      "k": "wa",
+      "name": "网络空间安全",
+      "short": "网安",
+      "icon": "🛡️",
+      "color": "#e0453f",
+      "desc": "密码学 · 攻防 · 访问控制 · 数据安全"
+    },
+    {
+      "k": "ai",
+      "name": "人工智能",
+      "short": "AI",
+      "icon": "🧠",
+      "color": "#7a5cf0",
+      "desc": "机器学习 · 深度学习 · CV · NLP · 伦理"
+    },
+    {
+      "k": "dz",
+      "name": "信息与电子",
+      "short": "电子",
+      "icon": "📡",
+      "color": "#0891b2",
+      "desc": "电路 · 模电数电 · 信号 · 通信 · 电磁场"
+    },
+    {
+      "k": "ic",
+      "name": "集成电路与电子",
+      "short": "集成电路",
+      "icon": "🔬",
+      "color": "#c2410c",
+      "desc": "半导体 · 工艺 · 设计 · 测试 · 封装"
+    },
+    {
+      "k": "gd",
+      "name": "光电",
+      "short": "光电",
+      "icon": "💡",
+      "color": "#ca8a04",
+      "desc": "几何光学 · 激光 · 探测 · 光纤 · 成像"
+    },
+    {
+      "k": "xq",
+      "name": "校史校情",
+      "short": "校史",
+      "icon": "🏛️",
+      "color": "#a21caf",
+      "desc": "校史沿革 · 校训校徽校风 · 组织架构 · 杰出人物",
+      "special": true
+    },
+    {
+      "k": "dq",
+      "name": "真题综合",
+      "short": "真题综合",
+      "icon": "📜",
+      "color": "#64748b",
+      "desc": "往年真题，覆盖七大方向",
+      "pseudo": true
+    }
+  ]
+}

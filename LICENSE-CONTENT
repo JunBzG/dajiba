@@ -1,0 +1,56 @@
+Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International
+(CC BY-NC-SA 4.0)
+
+SPDX-License-Identifier: CC-BY-NC-SA-4.0
+
+Copyright (c) 2026 JunBzG and contributors (for original content only)
+
+This repository contains content as well as code. To the extent that the
+project authors hold the rights, the original content authored or compiled by
+the project — including original questions and explanations, the selection and
+arrangement of question banks, knowledge cards (`tools/knowledge-cards.json`),
+documentation under `docs/`, `README.md` (text), and the project-specific
+artwork not otherwise credited — is licensed under the Creative Commons
+Attribution-NonCommercial-ShareAlike 4.0 International License.
+
+You are free to:
+  - Share — copy and redistribute the material in any medium or format.
+  - Adapt — remix, transform, and build upon the material.
+
+Under the following terms:
+  - Attribution — You must give appropriate credit to "期末大绩霸 / JunBzG and
+    contributors", provide a link to this repository and to the license, and
+    indicate if changes were made. You may do so in any reasonable manner, but
+    not in any way that suggests the licensor endorses you or your use.
+  - NonCommercial — You may not use the material for commercial purposes.
+  - ShareAlike — If you remix, transform, or build upon the material, you must
+    distribute your contributions under the same license as the original.
+  - No additional restrictions — You may not apply legal terms or technological
+    measures that legally restrict others from doing anything the license
+    permits.
+
+The full legal code of CC BY-NC-SA 4.0 is available at:
+  https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode
+A human-readable summary is available at:
+  https://creativecommons.org/licenses/by-nc-sa/4.0/
+This notice is a summary and does not replace the full legal code.
+
+IMPORTANT: THIRD-PARTY CONTENT IS NOT RELICENSED HERE.
+This project includes question bank material and references originating from
+third parties, including 睿科资料库 (ruik.xin), 《2024 复习手册》 by lamaper
+(CC BY-NC-SA 4.0), material provided by 居白多, exam recollections, course
+materials, and public web resources. Those parts remain subject to their
+original authors' rights and terms. The project cannot grant rights it does
+not hold. See `NOTICE.md` for attribution and the third-party rights notice.
+If you intend to reuse or redistribute question content, you are responsible
+for verifying the relevant rights; commercial use is not permitted for the
+CC BY-NC-SA portions, and may require separate permission for third-party
+material.
+
+Contributions: by submitting a contribution you confirm that you have the
+right to license it, and you agree to license code contributions under the MIT
+License and original content contributions under CC BY-NC-SA 4.0, unless a
+different arrangement is explicitly agreed in writing.
+
+Note: CC BY-NC-SA 4.0 is not an OSI-approved open source license. The project's
+code is MIT-licensed; the content is shared under a noncommercial license.

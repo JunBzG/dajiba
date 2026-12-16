@@ -1,0 +1,52 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+
+      - name: Install browser test runtime
+        run: bash tests/browser/setup-browser.sh
+
+      - name: Validate, build, and test
+        run: node tools/preflight.mjs --python python3 --browser
+
+      - name: Prepare release asset
+        run: |
+          set -euo pipefail
+          VERSION="${GITHUB_REF_NAME#v}"
+          EXPECTED="dist/期末大绩霸V${VERSION}.html"
+          if [ ! -f "$EXPECTED" ]; then
+            echo "Tag ${GITHUB_REF_NAME} does not match built file ${EXPECTED}" >&2
+            exit 1
+          fi
+          cp "$EXPECTED" "dist/qimo-dajibaV${VERSION}.html"
+          ls -l "dist/qimo-dajibaV${VERSION}.html"
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          prerelease: ${{ contains(github.ref_name, '-') }}
+          files: dist/qimo-dajibaV*.html
+          fail_on_unmatched_files: true

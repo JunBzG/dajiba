@@ -1,0 +1,4261 @@
+[
+  {
+    "num": 1,
+    "type": "single",
+    "stem": "中文Word 2000可以在( )环境下运行的。",
+    "options": [
+      "DOS",
+      "UCDOS",
+      "Windows3.2",
+      "Windows95"
+    ],
+    "answer": [
+      "D"
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "doc2-Word单选 · 居白多整理 · 居白多整理",
+      "url": "https://github.com/laodakebi380"
+    },
+    "id": "c12-001",
+    "explain": "**Word 2000是32位Windows应用程序，需要运行在Windows 95及以上版本或Windows NT环境中，D符合要求。**DOS和UCDOS是字符命令行系统，Windows 3.2是16位系统，都无法支撑Word 2000运行。",
+    "tags": [
+      "参考资料",
+      "居白多整理",
+      "doc2-Word单选",
+      "Office",
+      "文档补充2"
+    ],
+    "topic": "Office 2000",
+    "difficulty": 2,
+    "dir": "c12",
+    "refId": "1"
+  },
+  {
+    "num": 2,
+    "type": "single",
+    "stem": "( )不能关闭Word 2000。",
+    "options": [
+      "双击标题栏左边的“W”",
+      "单击标题栏右边的“×”",
+      "单击文件菜单中的“关闭”",
+      "单击文件菜单中的“退出”"
+    ],
+    "answer": [
+      "C"
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "doc2-Word单选 · 居白多整理 · 居白多整理",
+      "url": "https://github.com/laodakebi380"
+    },
+    "id": "c12-002",
+    "explain": "**文件菜单中的“关闭”只关闭当前文档窗口，Word程序本身仍在运行，因此它不能关闭Word 2000。**双击标题栏左侧的“W”图标、单击标题栏右侧的“×”、选择文件菜单的“退出”，都会结束Word程序。",
+    "tags": [
+      "参考资料",
+      "居白多整理",
+      "doc2-Word单选",
+      "Office",
+      "文档补充2"
+    ],
+    "topic": "Office 2000",
+    "difficulty": 2,
+    "dir": "c12",
+    "refId": "2"
+  },
+  {
+    "num": 3,
+    "type": "single",
+    "stem": "Word 2000 文档默认的文件扩展名为( )。",
+    "options": [
+      "TXT",
+      "WPS",
+      "DOC",
+      "ERI"
+    ],
+    "answer": [
+      "C"
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "doc2-Word单选 · 居白多整理 · 居白多整理",
+      "url": "https://github.com/laodakebi380"
+    },
+    "id": "c12-003",
+    "explain": "**Word 2000 是字处理软件，文档默认以 .DOC 为扩展名，保存时只要不在“保存类型”里另作选择，文件名后就会自动带上这个后缀。**TXT 是纯文本格式，用它保存会丢掉字体、段落等排版信息；WPS 属于金山文字处理软件的文档格式；ERI 并不是文档的常见类型，所以默认扩展名是 DOC。",
+    "tags": [
+      "参考资料",
+      "居白多整理",
+      "doc2-Word单选",
+      "Office",
+      "文档补充2"
+    ],
+    "topic": "Office 2000",
+    "difficulty": 2,
+    "dir": "c12",
+    "refId": "3"
+  },
+  {
+    "num": 4,
+    "type": "single",
+    "stem": "在编辑文档时，如要看到页面的实际效果，应采用( )。",
+    "options": [
+      "普通视图",
+      "大纲视图",
+      "页面视图",
+      "主控文档视图"
+    ],
+    "answer": [
+      "C"
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "doc2-Word单选 · 居白多整理 · 居白多整理",
+      "url": "https://github.com/laodakebi380"
+    },
+    "id": "c12-004",
+    "explain": "**页面视图按纸张的实际版面显示，页边距、页眉页脚、分栏和图片位置都与最终打印结果一致，要观察实际效果就应切换到它。**普通视图为加快录入速度省略了页面元素，大纲视图按标题层级整理结构，主控文档视图用于管理由多个子文档拼成的长文档，它们都不呈现纸张版面。",
+    "tags": [
+      "参考资料",
+      "居白多整理",
+      "doc2-Word单选",
+      "Office",
+      "文档补充2"
+    ],
+    "topic": "Office 2000",
+    "difficulty": 2,
+    "dir": "c12",
+    "refId": "4"
+  },
+  {
+    "num": 5,
+    "type": "single",
+    "stem": "Word 2000 中( )方式可以显示出页眉和页脚。",
+    "options": [
+      "普通视图",
+      "页面视图",
+      "大纲视图",
+      "全屏幕视图"
+    ],
+    "answer": [
+      "B"
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "doc2-Word单选 · 居白多整理 · 居白多整理",
+      "url": "https://github.com/laodakebi380"
+    },
+    "id": "c12-005",
+    "explain": "**页眉页脚位于页边距区域内，只有在页面视图中才会按实际位置显示出来，普通视图和大纲视图为了显示速度会略去这类页面级元素。**全屏幕视图只是把编辑区铺满屏幕，不改变显示内容，所以要看页眉页脚应使用页面视图。",
+    "tags": [
+      "参考资料",
+      "居白多整理",
+      "doc2-Word单选",
+      "Office",
+      "文档补充2"
+    ],
+    "topic": "Office 2000",
+    "difficulty": 2,
+    "dir": "c12",
+    "refId": "5"
+  },
+  {
+    "num": 6,
+    "type": "single",
+    "stem": "Word 2000 的( )菜单中含有设定字体的命令。",
+    "options": [
+      "编辑",
+      "格式",
+      "工具",
+      "视图"
+    ],
+    "answer": [
+      "B"
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "doc2-Word单选 · 居白多整理 · 居白多整理",
+      "url": "https://github.com/laodakebi380"
+    },
+    "id": "c12-006",
+    "explain": "**字体、字号、字形、字符间距都归“格式”菜单管，在其中执行“字体”命令会弹出对话框完成设置。**编辑菜单负责查找、替换和定位，工具菜单负责选项、拼写检查等环境设置，视图菜单负责视图方式与工具栏的显示，三者都不管字体格式。",
+    "tags": [
+      "参考资料",
+      "居白多整理",
+      "doc2-Word单选",
+      "Office",
+      "文档补充2"
+    ],
+    "topic": "Office 2000",
+    "difficulty": 2,
+    "dir": "c12",
+    "refId": "6"
+  },
+  {
+    "num": 7,
+    "type": "single",
+    "stem": "将文档中一部分内容复制到别处，先要进行的操作是( )。",
+    "options": [
+      "粘贴",
+      "复制",
+      "选择",
+      "剪切"
+    ],
+    "answer": [
+      "C"
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "doc2-Word单选 · 居白多整理 · 居白多整理",
+      "url": "https://github.com/laodakebi380"
+    },
+    "id": "c12-007",
+    "explain": "**复制的前提是先明确“复制什么”，而 Word 只会把已经选中的内容送入剪贴板，所以第一步必须用鼠标或键盘选定目标文本。**粘贴与复制都是选定之后的后续动作，剪切属于移动手段，它们都无法在对象尚未确定时执行。",
+    "tags": [
+      "参考资料",
+      "居白多整理",
+      "doc2-Word单选",
+      "Office",
+      "文档补充2"
+    ],
+    "topic": "Office 2000",
+    "difficulty": 2,
+    "dir": "c12",
+    "refId": "7"
+  },
+  {
+    "num": 8,
+    "type": "single",
+    "stem": "建立比较规范的、行列数较多的表格最好使用( )方式。",
+    "options": [
+      "用“表格”菜单中的“绘制表格”",
+      "用“表格”菜单中的“插入表格”",
+      "用工具栏中的“插入表格”按钮",
+      "插入Execl工作表"
+    ],
+    "answer": [
+      "B"
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "doc2-Word单选 · 居白多整理 · 居白多整理",
+      "url": "https://github.com/laodakebi380"
+    },
+    "id": "c12-008",
+    "explain": "**“表格”菜单里的“插入表格”命令可以在对话框中直接键入行数和列数，一次生成行列整齐的规则表格，还能顺带套用格式，最适合行列较多的场合。**手工“绘制表格”适合画不规则表格，边画边对齐效率低；工具栏按钮靠拖拽选取行列，数量受限；插入 Excel 工作表是把电子表格对象嵌进文档，不是纯 Word 表格的做法。",
+    "tags": [
+      "参考资料",
+      "居白多整理",
+      "doc2-Word单选",
+      "Office",
+      "文档补充2"
+    ],
+    "topic": "Office 2000",
+    "difficulty": 2,
+    "dir": "c12",
+    "refId": "8"
+  },
+  {
+    "num": 10,
+    "type": "single",
+    "stem": "同时打开多个Word 2000文档，单击“窗口”菜单中“全部重排”命令，则( )。",
+    "options": [
+      "当前窗口中的文字全部重新排版",
+      "所有窗口重叠排列在屏幕上",
+      "所有窗口平铺排列在屏幕上",
+      "多个窗口轮流在屏幕上显示"
+    ],
+    "answer": [
+      "C"
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "doc2-Word单选 · 居白多整理 · 居白多整理",
+      "url": "https://github.com/laodakebi380"
+    },
+    "id": "c12-009",
+    "explain": "**“全部重排”会把所有已打开文档的窗口缩小后平铺到屏幕上，便于同时查看和比较不同文档的内容。**它改变的是窗口排列方式，既不重新排版文字，也不是让窗口重叠或轮流显示。",
+    "tags": [
+      "参考资料",
+      "居白多整理",
+      "doc2-Word单选",
+      "Office",
+      "文档补充2"
+    ],
+    "topic": "Office 2000",
+    "difficulty": 2,
+    "dir": "c12",
+    "refId": "10"
+  },
+  {
+    "num": 11,
+    "type": "single",
+    "stem": "把光标快速移动到文档顶部，应按下( )键。",
+    "options": [
+      "Ctrl+↑",
+      "Home",
+      "Ctrl+Pgup",
+      "Ctrl+Home"
+    ],
+    "answer": [
+      "D"
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "doc2-Word单选 · 居白多整理 · 居白多整理",
+      "url": "https://github.com/laodakebi380"
+    },
+    "id": "c12-010",
+    "explain": "**Ctrl+Home 直接把插入点送到文档开头，Ctrl+End 则跳到文档末尾。**Home 只回到当前行行首，Ctrl+↑ 回到本段段首，Ctrl+PgUp 回到上一页页首，三者都到不了整篇文档的最顶部。",
+    "tags": [
+      "参考资料",
+      "居白多整理",
+      "doc2-Word单选",
+      "Office",
+      "文档补充2"
+    ],
+    "topic": "Office 2000",
+    "difficulty": 2,
+    "dir": "c12",
+    "refId": "11"
+  },
+  {
+    "num": 12,
+    "type": "single",
+    "stem": "利用键盘，按( )可以实现中西文输入方式的切换。",
+    "options": [
+      "Alt+空格键",
+      "Ctrl＋空格键",
+      "Alt＋Esc",
+      "Shift＋空格键"
+    ],
+    "answer": [
+      "B"
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "doc2-Word单选 · 居白多整理 · 居白多整理",
+      "url": "https://github.com/laodakebi380"
+    },
+    "id": "c12-011",
+    "explain": "**Ctrl+空格键是中文 Windows 中开启或关闭中文输入法的切换键，按它即可实现中西文输入方式的互换。**Alt+空格弹出窗口控制菜单，Shift+空格切换全角与半角，Alt+Esc 在已打开的窗口间轮换，都不承担输入法切换。",
+    "tags": [
+      "参考资料",
+      "居白多整理",
+      "doc2-Word单选",
+      "Office",
+      "文档补充2"
+    ],
+    "topic": "Office 2000",
+    "difficulty": 2,
+    "dir": "c12",
+    "refId": "12"
+  },
+  {
+    "num": 13,
+    "type": "single",
+    "stem": "Word 2000窗口中的工具栏可以通过( )进行增减。",
+    "options": [
+      "“文件”菜单的“属性”命令",
+      "“视图”菜单的“工具栏”命令",
+      "“工具”菜单的“选项”命令",
+      "“插入”菜单的“对象”命令"
+    ],
+    "answer": [
+      "B"
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "doc2-Word单选 · 居白多整理 · 居白多整理",
+      "url": "https://github.com/laodakebi380"
+    },
+    "id": "c12-012",
+    "explain": "**工具栏的增减由“视图”菜单下的“工具栏”子菜单控制，勾选则显示、取消勾选则隐藏。**“文件”菜单的“属性”查看文档信息，“工具”菜单的“选项”设定程序运行环境，“插入”菜单的“对象”用于嵌入其他文件内容，都管不到工具栏。",
+    "tags": [
+      "参考资料",
+      "居白多整理",
+      "doc2-Word单选",
+      "Office",
+      "文档补充2"
+    ],
+    "topic": "Office 2000",
+    "difficulty": 2,
+    "dir": "c12",
+    "refId": "13"
+  },
+  {
+    "num": 14,
+    "type": "single",
+    "stem": "转换为插入状态应( )。",
+    "options": [
+      "双击状态栏“改写”按钮",
+      "单击状态栏“录制”按钮",
+      "单击“标尺”按钮",
+      "双击鼠标右键"
+    ],
+    "answer": [
+      "A"
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "doc2-Word单选 · 居白多整理 · 居白多整理",
+      "url": "https://github.com/laodakebi380"
+    },
+    "id": "c12-013",
+    "explain": "**状态栏上的“改写”是开关型指示器，双击它就在“插入”与“改写”两种输入模式之间切换，当前显示“改写”时双击即回到插入状态。**旁边的“录制”按钮用于录制宏，标尺按钮控制标尺的显示，都与输入模式无关。",
+    "tags": [
+      "参考资料",
+      "居白多整理",
+      "doc2-Word单选",
+      "Office",
+      "文档补充2"
+    ],
+    "topic": "Office 2000",
+    "difficulty": 2,
+    "dir": "c12",
+    "refId": "14"
+  },
+  {
+    "num": 15,
+    "type": "single",
+    "stem": "在文档中选择一个段落，可以将鼠标移到段落的左侧空白处（选定栏），然后( )。",
+    "options": [
+      "单击鼠标右键",
+      "单击鼠标左键",
+      "双击鼠标左键",
+      "双击鼠标右键"
+    ],
+    "answer": [
+      "C"
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "doc2-Word单选 · 居白多整理 · 居白多整理",
+      "url": "https://github.com/laodakebi380"
+    },
+    "id": "c12-014",
+    "explain": "**在文字左侧的选定栏中，单击选一行、双击选一段、三击选整篇，这是 Word 的固定约定，所以选一个段落应双击左键。**右键单击只会弹出快捷菜单，不执行选取动作。",
+    "tags": [
+      "参考资料",
+      "居白多整理",
+      "doc2-Word单选",
+      "Office",
+      "文档补充2"
+    ],
+    "topic": "Office 2000",
+    "difficulty": 2,
+    "dir": "c12",
+    "refId": "15"
+  },
+  {
+    "num": 16,
+    "type": "single",
+    "stem": "用拖动的方法把选定的文本复制到文档的另一处，可以( )。",
+    "options": [
+      "按住鼠标左键将选定文本拖动到目的地后松开",
+      "按住Ctrl键，同时将选定文本拖动到目的地后松开左键",
+      "按住Shift键，同时将选定文本拖动到目的地后松开左键",
+      "按住Alt键，同时将选定文本拖动到目的地后松开左键"
+    ],
+    "answer": [
+      "B"
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "doc2-Word单选 · 居白多整理 · 居白多整理",
+      "url": "https://github.com/laodakebi380"
+    },
+    "id": "c12-015",
+    "explain": "**用鼠标拖动文本时按住 Ctrl 键，指针旁会出现加号，松开左键即把内容复制到目标处而原处保留；不按修饰键直接拖动则是移动。**Shift 配合拖动用于移动或限制方向，Alt 配合拖动会改变拖动约束，二者都不产生复制效果。",
+    "tags": [
+      "参考资料",
+      "居白多整理",
+      "doc2-Word单选",
+      "Office",
+      "文档补充2"
+    ],
+    "topic": "Office 2000",
+    "difficulty": 2,
+    "dir": "c12",
+    "refId": "16"
+  },
+  {
+    "num": 17,
+    "type": "single",
+    "stem": "每单击一次工具栏中的“撤消”按钮，是( )。",
+    "options": [
+      "将上一个输入的字符清除",
+      "将上一次删除的字符恢复",
+      "撤消上一次的操作",
+      "撤消当前打开的对话框"
+    ],
+    "answer": [
+      "C"
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "doc2-Word单选 · 居白多整理 · 居白多整理",
+      "url": "https://github.com/laodakebi380"
+    },
+    "id": "c12-016",
+    "explain": "**“撤消”按钮按操作发生的时间倒序回退，每单击一次取消最近完成的一项操作，连续单击可以连续回退。**它撤消的是整项操作而不是专门恢复某几个字符，也不会关闭当前打开的对话框。",
+    "tags": [
+      "参考资料",
+      "居白多整理",
+      "doc2-Word单选",
+      "Office",
+      "文档补充2"
+    ],
+    "topic": "Office 2000",
+    "difficulty": 2,
+    "dir": "c12",
+    "refId": "17"
+  },
+  {
+    "num": 18,
+    "type": "single",
+    "stem": "打开Word 2000文档一般是指( )。",
+    "options": [
+      "把文档的内容从内存写入磁盘",
+      "把文档的内容从磁盘调入内存并显示出来",
+      "显示指定文档的内容",
+      "为指定的文档开设一个新的、空的编辑窗口"
+    ],
+    "answer": [
+      "B"
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "doc2-Word单选 · 居白多整理 · 居白多整理",
+      "url": "https://github.com/laodakebi380"
+    },
+    "id": "c12-017",
+    "explain": "**打开文档是把磁盘上存好的文件读入内存并在编辑窗口中显示出来，之后才能修改。**把内容从内存写入磁盘是“保存”，为指定文件开设新的空编辑窗口是“新建”，“只显示不读入内存”在实际中无法成立，打印则属于输出。",
+    "tags": [
+      "参考资料",
+      "居白多整理",
+      "doc2-Word单选",
+      "Office",
+      "文档补充2"
+    ],
+    "topic": "Office 2000",
+    "difficulty": 2,
+    "dir": "c12",
+    "refId": "18"
+  },
+  {
+    "num": 19,
+    "type": "single",
+    "stem": "要在文档当前段落中换行但不形成一个段落，新行的格式与当前段落格式相同，应按 ( )键。",
+    "options": [
+      "Shift+Enter",
+      "Ctrl+Enter",
+      "Enter",
+      "Alt+Enter"
+    ],
+    "answer": [
+      "A"
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "doc2-Word单选 · 居白多整理 · 居白多整理",
+      "url": "https://github.com/laodakebi380"
+    },
+    "id": "c12-018",
+    "explain": "**Shift+Enter 插入的是手动换行符，只换行不结束段落，新行继续沿用当前段落的格式，正合“换行而不成段”的要求。**Enter 会生成新的段落标记，Ctrl+Enter 插入分页符，Alt+Enter 不用于换行，都不符合题意。",
+    "tags": [
+      "参考资料",
+      "居白多整理",
+      "doc2-Word单选",
+      "Office",
+      "文档补充2"
+    ],
+    "topic": "Office 2000",
+    "difficulty": 2,
+    "dir": "c12",
+    "refId": "19"
+  },
+  {
+    "num": 20,
+    "type": "single",
+    "stem": "在文档中插入分节符后，要查看分节符的位置，只能在( )中才能看到。",
+    "options": [
+      "普通示图",
+      "页面示图",
+      "全屏示图",
+      "普通示图与大纲示图"
+    ],
+    "answer": [
+      "A"
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "doc2-Word单选 · 居白多整理 · 居白多整理",
+      "url": "https://github.com/laodakebi380"
+    },
+    "id": "c12-019",
+    "explain": "**普通视图会把分节符画成一条双点线并标注“分节符”字样，便于定位和删除；页面视图按打印效果显示，看不到这类编辑标记。**全屏视图只改变显示范围，大纲视图按标题层级显示正文，所以只能选普通视图。",
+    "tags": [
+      "参考资料",
+      "居白多整理",
+      "doc2-Word单选",
+      "Office",
+      "文档补充2"
+    ],
+    "topic": "Office 2000",
+    "difficulty": 2,
+    "dir": "c12",
+    "refId": "20"
+  },
+  {
+    "num": 21,
+    "type": "single",
+    "stem": "当前插入点在表格中最后一个单元格内，按Tab键后，( )。",
+    "options": [
+      "插入点所在的列加宽",
+      "插入点所在的行加宽",
+      "在插入点下一行增加一行",
+      "在插入点右侧增加一列"
+    ],
+    "answer": [
+      "C"
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "doc2-Word单选 · 居白多整理 · 居白多整理",
+      "url": "https://github.com/laodakebi380"
+    },
+    "id": "c12-020",
+    "explain": "**插入点停在表格最后一个单元格时按 Tab，Word 会在表格末尾自动追加一行，并把插入点移到新行第一个单元格，方便继续录入。**Tab 不影响列宽和行高，也不会在右侧添加列，加列要用“表格”菜单里的插入列命令。",
+    "tags": [
+      "参考资料",
+      "居白多整理",
+      "doc2-Word单选",
+      "Office",
+      "文档补充2"
+    ],
+    "topic": "Office 2000",
+    "difficulty": 2,
+    "dir": "c12",
+    "refId": "21"
+  },
+  {
+    "num": 22,
+    "type": "single",
+    "stem": "删除一个分节符后，前后两节文字合并为一节，原节内容所采用的编格式是( )。",
+    "options": [
+      "格式没有变化",
+      "原节应用其上面一节的格式",
+      "原节应用其后面一节的格式",
+      "应用删除前标记确定的格式"
+    ],
+    "answer": [
+      "A"
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "doc2-Word单选 · 居白多整理 · 居白多整理",
+      "url": "https://github.com/laodakebi380"
+    },
+    "id": "c12-021",
+    "explain": "**分节符保存的是节一级的页面设置，如纸张、页边距、分栏、页码编排；删掉它只是让前后两节合并、由同一套节属性控制，正文文字自身已设定的字符和段落格式不会被重置，看上**去格式没有变化。“应用上面或下面一节的格式”讨论的是合并后节属性取自哪一节，与文字自身的编排格式不是同一层次。",
+    "tags": [
+      "参考资料",
+      "居白多整理",
+      "doc2-Word单选",
+      "Office",
+      "文档补充2"
+    ],
+    "topic": "Office 2000",
+    "difficulty": 2,
+    "dir": "c12",
+    "refId": "22"
+  },
+  {
+    "num": 23,
+    "type": "single",
+    "stem": "在Word 2000中，( )一般在文档的编辑、排版和打印等操作之前进行，因为它对 许多操作都将产生影响。",
+    "options": [
+      "页面设置",
+      "打印预览",
+      "字体设置",
+      "页码设定"
+    ],
+    "answer": [
+      "A"
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "doc2-Word单选 · 居白多整理 · 居白多整理",
+      "url": "https://github.com/laodakebi380"
+    },
+    "id": "c12-022",
+    "explain": "**页面设置决定纸张大小、方向、页边距、页眉页脚距边界等全局参数，正文的排版宽度和每页容量都由它决定，因此通常在录入排版和打印之前先做。**打印预览只是检查效果，字体设置和页码设定属于局部或后期操作，不会像页面设置那样牵动整个版面。",
+    "tags": [
+      "参考资料",
+      "居白多整理",
+      "doc2-Word单选",
+      "Office",
+      "文档补充2"
+    ],
+    "topic": "Office 2000",
+    "difficulty": 2,
+    "dir": "c12",
+    "refId": "23"
+  },
+  {
+    "num": 24,
+    "type": "single",
+    "stem": "Word 2000操作具有( )的特点。",
+    "options": [
+      "先选择操作对象或设定插入点，然后选择操作项",
+      "先选择操作项，然后选择操作对象或设定插入点",
+      "需同时选择操作对象和操作项",
+      "需将操作对象拖到操作项上"
+    ],
+    "answer": [
+      "A"
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "doc2-Word单选 · 居白多整理 · 居白多整理",
+      "url": "https://github.com/laodakebi380"
+    },
+    "id": "c12-023",
+    "explain": "**Word 遵循“先定对象、后下命令”的操作顺序：先选中文本或把插入点放到目标位置，菜单命令和工具按钮才会作用于该处。**若先点命令再选对象，命令要么只施加于当时的插入点，要么直接弹出对话框，不符合它的交互方式。",
+    "tags": [
+      "参考资料",
+      "居白多整理",
+      "doc2-Word单选",
+      "Office",
+      "文档补充2"
+    ],
+    "topic": "Office 2000",
+    "difficulty": 2,
+    "dir": "c12",
+    "refId": "24"
+  },
+  {
+    "num": 25,
+    "type": "single",
+    "stem": "在Word2000中，要改变表格的大小，可以( )。",
+    "options": [
+      "使用图片编辑工具",
+      "使用字符缩放",
+      "拖动表格右下端的缩放手柄",
+      "拖动表格左上方的移动手柄"
+    ],
+    "answer": [
+      "C"
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "doc2-Word单选 · 居白多整理 · 居白多整理",
+      "url": "https://github.com/laodakebi380"
+    },
+    "id": "c12-024",
+    "explain": "**表格被选中时四周会出现尺寸手柄，拖动右下角的手柄能同时改变表格的宽度和高度。**左上角的移动手柄只把表格整体挪位，字符缩放作用于文字，图片编辑工具处理的是图形，三者都不改变表格大小。",
+    "tags": [
+      "参考资料",
+      "居白多整理",
+      "doc2-Word单选",
+      "Office",
+      "文档补充2"
+    ],
+    "topic": "Office 2000",
+    "difficulty": 2,
+    "dir": "c12",
+    "refId": "25"
+  },
+  {
+    "num": 26,
+    "type": "single",
+    "stem": "Word2000中的个性化的工具栏是指一旦用户击过一个命令，它就会出现在( )。",
+    "options": [
+      "任务栏中",
+      "“开始”菜单中",
+      "用户个性化的菜单或者工具栏中",
+      "当前文档中"
+    ],
+    "answer": [
+      "C"
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "doc2-Word单选 · 居白多整理 · 居白多整理",
+      "url": "https://github.com/laodakebi380"
+    },
+    "id": "c12-025",
+    "explain": "**Office 2000 的个性化菜单与工具栏会记住用户最近用过的命令，把用过的命令提升到菜单或工具栏中显眼的位置，减少层层查找。**某个命令只要被用过一次，就会被收录进用户个性化的菜单或工具栏里，会随用户的使用习惯而变，与当前编辑的是哪一个文档并没有关系。",
+    "tags": [
+      "参考资料",
+      "居白多整理",
+      "doc2-Word单选",
+      "Office",
+      "文档补充2"
+    ],
+    "topic": "Office 2000",
+    "difficulty": 2,
+    "dir": "c12",
+    "refId": "26"
+  },
+  {
+    "num": 27,
+    "type": "single",
+    "stem": "在表格中，两个单元格之间的表格变成虚框线后，这两个单元格( )。",
+    "options": [
+      "合并成一个单元格",
+      "仍然是两个单元格",
+      "不再属于表格的一部分",
+      "不再存在"
+    ],
+    "answer": [
+      "B"
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "doc2-Word单选 · 居白多整理 · 居白多整理",
+      "url": "https://github.com/laodakebi380"
+    },
+    "id": "c12-026",
+    "explain": "**虚框线只是标示单元格边界的辅助显示线，打印时并不输出，隐藏虚框不会改变表格结构，两个单元格仍然各自独立。**要让它们真正变成一格必须执行“合并单元格”，去掉边框线也仍是同一张表格中的两个单元格。",
+    "tags": [
+      "参考资料",
+      "居白多整理",
+      "doc2-Word单选",
+      "Office",
+      "文档补充2"
+    ],
+    "topic": "Office 2000",
+    "difficulty": 2,
+    "dir": "c12",
+    "refId": "27"
+  },
+  {
+    "num": 28,
+    "type": "single",
+    "stem": "要把文本框的边框去掉，可以选定文本框再按右键，在快捷菜单中选择( )。",
+    "options": [
+      "创建文本框链接",
+      "设置自选图形的默认格式",
+      "设置文本框格式",
+      "叠放次序"
+    ],
+    "answer": [
+      "C"
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "doc2-Word单选 · 居白多整理 · 居白多整理",
+      "url": "https://github.com/laodakebi380"
+    },
+    "id": "c12-027",
+    "explain": "**去掉文本框边框要改它的线条属性：右键选“设置文本框格式”，在“线条”选项里把颜色设为“无线条”，边框就不再显示。**创建文本框链接用于把多个文本框串接起来承接文字，设置自选图形默认格式管的是新建图形的默认样式，叠放次序调整前后层次，都不处理边框。",
+    "tags": [
+      "参考资料",
+      "居白多整理",
+      "doc2-Word单选",
+      "Office",
+      "文档补充2"
+    ],
+    "topic": "Office 2000",
+    "difficulty": 2,
+    "dir": "c12",
+    "refId": "28"
+  },
+  {
+    "num": 29,
+    "type": "single",
+    "stem": "在Word 2000文档编辑中，将一部分内容改为四号楷体，然后，紧接着这部分内容后 输入新的文字，则新输入的文字的字号和字体为( )。",
+    "options": [
+      "四号楷体",
+      "五号楷体",
+      "五号宋休",
+      "四号宋休"
+    ],
+    "answer": [
+      "A"
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "doc2-Word单选 · 居白多整理 · 居白多整理",
+      "url": "https://github.com/laodakebi380"
+    },
+    "id": "c12-028",
+    "explain": "**选中的文字被设为四号楷体后，插入点停在该处，字符格式随之延续，紧接着输入的新文字继承四号楷体。**要改变这一点，只能重新设置格式或把插入点移到其他格式的位置。",
+    "tags": [
+      "参考资料",
+      "居白多整理",
+      "doc2-Word单选",
+      "Office",
+      "文档补充2"
+    ],
+    "topic": "Office 2000",
+    "difficulty": 2,
+    "dir": "c12",
+    "refId": "29"
+  },
+  {
+    "num": 30,
+    "type": "single",
+    "stem": "在Word 2000文档中，用鼠标三击文档中的某个汉字，则选定的内容为( )。",
+    "options": [
+      "该汉字",
+      "包含该汉字在内的一组连续的汉字",
+      "该汉字所在的一个句子",
+      "该汉字所在的段落"
+    ],
+    "answer": [
+      "D"
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "doc2-Word单选 · 居白多整理 · 居白多整理",
+      "url": "https://github.com/laodakebi380"
+    },
+    "id": "c12-029",
+    "explain": "**在正文中单击定位插入点，双击选中一个词，三击则选中光标所在的整个段落（包括段落标记），这是鼠标点击次数与选取范围的对应关系。**选中单个汉字或一组连续汉字都不对应三击，要选取整句需用 Ctrl+单击。",
+    "tags": [
+      "参考资料",
+      "居白多整理",
+      "doc2-Word单选",
+      "Office",
+      "文档补充2"
+    ],
+    "topic": "Office 2000",
+    "difficulty": 2,
+    "dir": "c12",
+    "refId": "30"
+  },
+  {
+    "num": 31,
+    "type": "single",
+    "stem": "在下列有关Word 2000的叙述中，不正确的是( )。",
+    "options": [
+      "工具栏所能完成的功能均可通过菜单命令实现",
+      "“段落”对话框中可设置行间距，但不可设置字间距",
+      "绘制的表格“外框”可以不是四边形",
+      "所有的菜单命令都有相应的热键"
+    ],
+    "answer": [
+      "C"
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "doc2-Word单选 · 居白多整理 · 居白多整理",
+      "url": "https://github.com/laodakebi380"
+    },
+    "id": "c12-030",
+    "explain": "**Word 的表格整体是矩形网格，外框始终为四边形，用“绘制表格”随手画出的线条最终也被纳入这个矩形网格，只能在内部拆分合并单元格，“外框可以不是四边形”与此矛盾。**工具栏按钮都能在菜单里找到对应命令，段落对话框只管行距段距而字间距在字体对话框，菜单命令也都配有键盘访问方式，所以 A、B、D 的表述成立。",
+    "tags": [
+      "参考资料",
+      "居白多整理",
+      "doc2-Word单选",
+      "Office",
+      "文档补充2"
+    ],
+    "topic": "Office 2000",
+    "difficulty": 2,
+    "dir": "c12",
+    "refId": "31"
+  },
+  {
+    "num": 32,
+    "type": "single",
+    "stem": "为了突出显示文档的某些内容，可以为该部分内容加底纹，但不能为( )加底纹。",
+    "options": [
+      "段落",
+      "表格中的单元格",
+      "选定的文字",
+      "图形"
+    ],
+    "answer": [
+      "D"
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "doc2-Word单选 · 居白多整理 · 居白多整理",
+      "url": "https://github.com/laodakebi380"
+    },
+    "id": "c12-031",
+    "explain": "**底纹即背景填充，是文字、段落和表格单元格这类文本层对象的格式，用来突出显示内容。**图形属于独立的绘制对象，它的背景用“填充色”设置，格式对话框中没有“底纹”选项卡，因此不能给图形加底纹。",
+    "tags": [
+      "参考资料",
+      "居白多整理",
+      "doc2-Word单选",
+      "Office",
+      "文档补充2"
+    ],
+    "topic": "Office 2000",
+    "difficulty": 2,
+    "dir": "c12",
+    "refId": "32"
+  },
+  {
+    "num": 33,
+    "type": "single",
+    "stem": "“自动保存”功能可以每隔一定时间保存一次文档，自动保存以后( )。",
+    "options": [
+      "可用于断电恢复，但不能代替正常的存盘",
+      "不需要再进行存盘操作",
+      "不用于断电恢复，可代替正常的存盘",
+      "可在原位置产生一个备份文件"
+    ],
+    "answer": [
+      "A"
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "doc2-Word单选 · 居白多整理 · 居白多整理",
+      "url": "https://github.com/laodakebi380"
+    },
+    "id": "c12-032",
+    "explain": "**“自动保存”按设定间隔把文档的临时副本写到磁盘，遇到断电或程序异常退出，重启 Word 时会提示恢复该副本，所以具备断电恢复的用途。**它写出的是临时文件而非正式文档，仍须执行“保存”才算真正存盘，也不会自动在原位置生成备份。",
+    "tags": [
+      "参考资料",
+      "居白多整理",
+      "doc2-Word单选",
+      "Office",
+      "文档补充2"
+    ],
+    "topic": "Office 2000",
+    "difficulty": 2,
+    "dir": "c12",
+    "refId": "33"
+  },
+  {
+    "num": 34,
+    "type": "single",
+    "stem": "在Word2000中，要将文档保存为与Word 2000兼容的格式，应( )，再在出现的对 话框中作一步设定。",
+    "options": [
+      "先选择菜单“文件”中的“属性”命令",
+      "选择菜单“视图”中的“工具栏”命令",
+      "选择菜单“工具”中的“选项”命令",
+      "选择菜单“格式”中的“段落”命令"
+    ],
+    "answer": [
+      "C"
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "doc2-Word单选 · 居白多整理 · 居白多整理",
+      "url": "https://github.com/laodakebi380"
+    },
+    "id": "c12-033",
+    "explain": "**保存相关的全局设置（默认保存格式、是否快速保存、是否保留备份等）集中在“工具”菜单的“选项”对话框里，进入后还要在“保存”选项卡中指定具体格式。**“属性”只显示文档摘要信息，“工具栏”管界面显示，“段落”管排版，都不涉及保存格式。",
+    "tags": [
+      "参考资料",
+      "居白多整理",
+      "doc2-Word单选",
+      "Office",
+      "文档补充2"
+    ],
+    "topic": "Office 2000",
+    "difficulty": 2,
+    "dir": "c12",
+    "refId": "34"
+  },
+  {
+    "num": 35,
+    "type": "single",
+    "stem": "下面的说法( )是正确的。",
+    "options": [
+      "剪贴板工具栏只能保存最近一次复制的内容",
+      "关闭系统后，下次开机，“剪贴板”中的内容仍然保留",
+      "关闭系统后，下次开机，“磁盘碎片文件”中的内容仍然保留",
+      "Word 2000中“剪贴板”工具栏与Windows98记事本中的剪贴板的功能是一样的"
+    ],
+    "answer": [
+      "A"
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "doc2-Word单选 · 居白多整理 · 居白多整理",
+      "url": "https://github.com/laodakebi380"
+    },
+    "id": "c12-034",
+    "explain": "**按原题答案取 A。** 剪贴板是内存中的临时中转站，关机后内容清空，所以 B、C 不成立；D 又把 Word 2000 的“剪贴板工具栏”与记事本使用的系统剪贴板混为一谈。需要注意：Office 2000 的“剪贴板工具栏”实际最多可暂存 12 项复制内容，严格说 A 的“只能保存最近一次”并不准确；本题原题选项本身不严谨，只能按排除法选 A。",
+    "tags": [
+      "参考资料",
+      "居白多整理",
+      "doc2-Word单选",
+      "Office",
+      "文档补充2"
+    ],
+    "topic": "Office 2000",
+    "difficulty": 2,
+    "dir": "c12",
+    "refId": "35"
+  },
+  {
+    "num": 36,
+    "type": "single",
+    "stem": "在Word2000中，当鼠标变成( )形状时，可以直接单击左键选中某个单元格。",
+    "options": [
+      "指向左上角的空心箭头",
+      "指向左上角的实心箭头",
+      "指向右上角的空心箭头",
+      "指向右上角的实心箭头"
+    ],
+    "answer": [
+      "D"
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "doc2-Word单选 · 居白多整理 · 居白多整理",
+      "url": "https://github.com/laodakebi380"
+    },
+    "id": "c12-035",
+    "explain": "**在表格中把鼠标移到单元格左边界，指针会变成指向右上角的实心箭头，此时单击左键即选中该单元格。**空心箭头多出现在选定栏等位置，用于选取整行整列或执行其他选取，并不是选中单个单元格时指针的形状。",
+    "tags": [
+      "参考资料",
+      "居白多整理",
+      "doc2-Word单选",
+      "Office",
+      "文档补充2"
+    ],
+    "topic": "Office 2000",
+    "difficulty": 2,
+    "dir": "c12",
+    "refId": "36"
+  },
+  {
+    "num": 37,
+    "type": "single",
+    "stem": "在Word2000中，当前视图方式为普通视图，可以使用( )组合键切换到页面视图。",
+    "options": [
+      "Ctrl+Alt+N",
+      "Ctrl+Alt+P",
+      "Ctrl+Alt+M",
+      "Ctrl+Alt+Q"
+    ],
+    "answer": [
+      "B"
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "doc2-Word单选 · 居白多整理 · 居白多整理",
+      "url": "https://github.com/laodakebi380"
+    },
+    "id": "c12-036",
+    "explain": "**Word 的视图切换快捷键有规律：Ctrl+Alt+N 到普通视图，Ctrl+Alt+P 到页面视图，Ctrl+Alt+O 到大纲视图，因此从普通视图切到页面视**图按 Ctrl+Alt+P。Ctrl+Alt+M 用于插入批注，与视图切换无关。",
+    "tags": [
+      "参考资料",
+      "居白多整理",
+      "doc2-Word单选",
+      "Office",
+      "文档补充2"
+    ],
+    "topic": "Office 2000",
+    "difficulty": 2,
+    "dir": "c12",
+    "refId": "37"
+  },
+  {
+    "num": 38,
+    "type": "single",
+    "stem": "在Word2000中打开多个文档后，要在文档之间进行切换，可使用组合键( )。",
+    "options": [
+      "Ctrl+F5",
+      "Alt+F4",
+      "Ctrl+F6",
+      "Alt+F5"
+    ],
+    "answer": [
+      "C"
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "doc2-Word单选 · 居白多整理 · 居白多整理",
+      "url": "https://github.com/laodakebi380"
+    },
+    "id": "c12-037",
+    "explain": "**Ctrl+F6 在所有已打开的文档窗口之间依次轮换，按一次切到下一个文档，是切换文档的专用组合键。**Alt+F4 关闭窗口并退出程序，Ctrl+F5 还原窗口大小，Alt+F5 与窗口切换无关。",
+    "tags": [
+      "参考资料",
+      "居白多整理",
+      "doc2-Word单选",
+      "Office",
+      "文档补充2"
+    ],
+    "topic": "Office 2000",
+    "difficulty": 2,
+    "dir": "c12",
+    "refId": "38"
+  },
+  {
+    "num": 39,
+    "type": "single",
+    "stem": "按下( )组合键，可以实现字符格式的重复操作。",
+    "options": [
+      "Ctrl+C",
+      "Ctrl+Y",
+      "Ctrl+G",
+      "Ctrl+B"
+    ],
+    "answer": [
+      "B"
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "doc2-Word单选 · 居白多整理 · 居白多整理",
+      "url": "https://github.com/laodakebi380"
+    },
+    "id": "c12-038",
+    "explain": "**Ctrl+Y 执行“重复”命令，重复上一次做过的操作；刚设置完字符格式后按它，就能把同样的格式套用到新选中的文字，F4 起相同作用。**Ctrl+C 复制、Ctrl+G 定位、Ctrl+B 加粗，功能都不相同。",
+    "tags": [
+      "参考资料",
+      "居白多整理",
+      "doc2-Word单选",
+      "Office",
+      "文档补充2"
+    ],
+    "topic": "Office 2000",
+    "difficulty": 2,
+    "dir": "c12",
+    "refId": "39"
+  },
+  {
+    "num": 40,
+    "type": "single",
+    "stem": "打开隐藏的“常用”工具栏，下列不正确的方法是( )。",
+    "options": [
+      "单击“视图”菜单下的“工具栏”菜单项，再选择“常用”命令",
+      "在工具栏的空白处单击右键，在弹出的快捷菜单中选择“常用”命令",
+      "单击“工具”菜单下的“自定义”菜单项，在打开的“自定义”对话框的“工具栏”标签中， 单击“常用”命令前的复选框即可",
+      "直接单击工具栏上的名称为“其他按钮”的按钮，然后选择“常用”命令"
+    ],
+    "answer": [
+      "D"
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "doc2-Word单选 · 居白多整理 · 居白多整理",
+      "url": "https://github.com/laodakebi380"
+    },
+    "id": "c12-039",
+    "explain": "**恢复被隐藏的“常用”工具栏有三条正路：在“视图”菜单的“工具栏”子菜单中勾选、在工具栏空白处右键勾选，或在“工具→自定义”的“工具栏”选项卡中勾选对应复选框。**“其他按钮”是把当前工具栏容纳不下的按钮折叠展开，列出的都是已启用的按钮，无法用它开启被隐藏的工具栏。",
+    "tags": [
+      "参考资料",
+      "居白多整理",
+      "doc2-Word单选",
+      "Office",
+      "文档补充2"
+    ],
+    "topic": "Office 2000",
+    "difficulty": 2,
+    "dir": "c12",
+    "refId": "40"
+  },
+  {
+    "num": 1,
+    "type": "judge",
+    "stem": "Word 2000 提供了“所见即所得”的功能。",
+    "answer": [
+      "T"
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "doc2-Word判断 · 居白多整理 · 居白多整理",
+      "url": "https://github.com/laodakebi380"
+    },
+    "id": "c12-040",
+    "explain": "**“所见即所得”指屏幕排版效果与打印结果一致：页面视图下字体字号、图文位置、页边距怎样显示，打印出来基本就是什么样。**这正是字处理软件区别于纯文本编辑器的关键特征，所以该说法正确。",
+    "tags": [
+      "参考资料",
+      "居白多整理",
+      "doc2-Word判断",
+      "Office",
+      "文档补充2"
+    ],
+    "topic": "Office 2000",
+    "difficulty": 2,
+    "dir": "c12",
+    "refId": "1"
+  },
+  {
+    "num": 2,
+    "type": "judge",
+    "stem": "Word 2000保存文档格式时，只能是Word 2000文件类型，不能是其它类型。",
+    "answer": [
+      "F"
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "doc2-Word判断 · 居白多整理 · 居白多整理",
+      "url": "https://github.com/laodakebi380"
+    },
+    "id": "c12-041",
+    "explain": "**“只能是 Word 2000 文件类型，不能是其它类型”把保存格式绝对化了。**执行“另存为”时对话框里有“保存类型”下拉列表，可以存成纯文本、RTF、网页、模板或低版本 Word 格式等，因此该判断错误。",
+    "tags": [
+      "参考资料",
+      "居白多整理",
+      "doc2-Word判断",
+      "Office",
+      "文档补充2"
+    ],
+    "topic": "Office 2000",
+    "difficulty": 2,
+    "dir": "c12",
+    "refId": "2"
+  },
+  {
+    "num": 3,
+    "type": "judge",
+    "stem": "Word 2000 文档中要插入一些特殊符号，必须用区位码方式输入。",
+    "answer": [
+      "F"
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "doc2-Word判断 · 居白多整理 · 居白多整理",
+      "url": "https://github.com/laodakebi380"
+    },
+    "id": "c12-042",
+    "explain": "**“必须用区位码方式输入”是绝对化表述。**插入特殊符号既可以用“插入”菜单的“符号”命令挑选，也可以用输入法软键盘输入，区位码只是若干编码输入手段之一，并非唯一途径，所以说法错误。",
+    "tags": [
+      "参考资料",
+      "居白多整理",
+      "doc2-Word判断",
+      "Office",
+      "文档补充2"
+    ],
+    "topic": "Office 2000",
+    "difficulty": 2,
+    "dir": "c12",
+    "refId": "3"
+  },
+  {
+    "num": 4,
+    "type": "judge",
+    "stem": "Word 2000 既能编辑文稿，又能编辑图片。",
+    "answer": [
+      "T"
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "doc2-Word判断 · 居白多整理 · 居白多整理",
+      "url": "https://github.com/laodakebi380"
+    },
+    "id": "c12-043",
+    "explain": "**Word 是图文混排的字处理软件：文字可以录入、编辑和排版，图片也能插入并处理，通过“图片”工具栏可调整亮度对比度、裁剪、设置环绕方式，还能绘制自选图形。**题干只说“既能编辑文稿，又能编辑图片”，没有绝对化限定，判断正确。",
+    "tags": [
+      "参考资料",
+      "居白多整理",
+      "doc2-Word判断",
+      "Office",
+      "文档补充2"
+    ],
+    "topic": "Office 2000",
+    "difficulty": 2,
+    "dir": "c12",
+    "refId": "4"
+  },
+  {
+    "num": 5,
+    "type": "judge",
+    "stem": "Word 2000中没有统计功能。",
+    "answer": [
+      "F"
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "doc2-Word判断 · 居白多整理 · 居白多整理",
+      "url": "https://github.com/laodakebi380"
+    },
+    "id": "c12-044",
+    "explain": "**“没有统计功能”是全盘否定。**Word 的“工具”菜单里就有“字数统计”，能报告页数、字数、字符数、段落数和行数，说法与事实相反，故错误。",
+    "tags": [
+      "参考资料",
+      "居白多整理",
+      "doc2-Word判断",
+      "Office",
+      "文档补充2"
+    ],
+    "topic": "Office 2000",
+    "difficulty": 2,
+    "dir": "c12",
+    "refId": "5"
+  },
+  {
+    "num": 6,
+    "type": "judge",
+    "stem": "在Word 2000 中如果想把表格转化成文本，只有一步一步地删除表格线。",
+    "answer": [
+      "F"
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "doc2-Word判断 · 居白多整理 · 居白多整理",
+      "url": "https://github.com/laodakebi380"
+    },
+    "id": "c12-045",
+    "explain": "**“只有一步一步地删除表格线”是绝对化表述。**Word 提供了“表格→转换→表格转换成文字”命令，选定分隔符后一次性把表格还原为文本段落，无需手工删线，所以说法错误。",
+    "tags": [
+      "参考资料",
+      "居白多整理",
+      "doc2-Word判断",
+      "Office",
+      "文档补充2"
+    ],
+    "topic": "Office 2000",
+    "difficulty": 2,
+    "dir": "c12",
+    "refId": "6"
+  },
+  {
+    "num": 7,
+    "type": "judge",
+    "stem": "在Word 2000 中查找字符时，搜索方向只能向下搜索，不能向上搜索。",
+    "answer": [
+      "F"
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "doc2-Word判断 · 居白多整理 · 居白多整理",
+      "url": "https://github.com/laodakebi380"
+    },
+    "id": "c12-046",
+    "explain": "**题干把搜索方向限定为只能向下。**查找对话框的“查找”选项卡中有“搜索范围”下拉框，可选“全部”“向上”“向下”，自然能向上查找，故该判断错误。",
+    "tags": [
+      "参考资料",
+      "居白多整理",
+      "doc2-Word判断",
+      "Office",
+      "文档补充2"
+    ],
+    "topic": "Office 2000",
+    "difficulty": 2,
+    "dir": "c12",
+    "refId": "7"
+  },
+  {
+    "num": 8,
+    "type": "judge",
+    "stem": "Word 2000 文档从打印机输出时，一次可打印多份文档。",
+    "answer": [
+      "T"
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "doc2-Word判断 · 居白多整理 · 居白多整理",
+      "url": "https://github.com/laodakebi380"
+    },
+    "id": "c12-047",
+    "explain": "**Word 的打印对话框可把“份数”设为大于 1，一次打印任务就输出多份相同文档；在“打开”对话框里选中多个文件再执行打印，也能连续输出多份文档。**题干说“一次可打印多份文档”与这些功能相符，判断正确。",
+    "tags": [
+      "参考资料",
+      "居白多整理",
+      "doc2-Word判断",
+      "Office",
+      "文档补充2"
+    ],
+    "topic": "Office 2000",
+    "difficulty": 2,
+    "dir": "c12",
+    "refId": "8"
+  },
+  {
+    "num": 9,
+    "type": "judge",
+    "stem": "Word 2000 制表中可按“升序”或“降序”对表中数据进行排序。",
+    "answer": [
+      "T"
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "doc2-Word判断 · 居白多整理 · 居白多整理",
+      "url": "https://github.com/laodakebi380"
+    },
+    "id": "c12-048",
+    "explain": "**Word 表格支持按列排序：选中表格后执行“表格→排序”，在对话框中指定排序依据（列）、类型（数字、拼音、笔画、日期）和次序，即可按“升序”或“降序”重排数据行。**题干描述与这一功能一致，判断正确。",
+    "tags": [
+      "参考资料",
+      "居白多整理",
+      "doc2-Word判断",
+      "Office",
+      "文档补充2"
+    ],
+    "topic": "Office 2000",
+    "difficulty": 2,
+    "dir": "c12",
+    "refId": "9"
+  },
+  {
+    "num": 10,
+    "type": "judge",
+    "stem": "要在Word 2000中插入图片，必须来自磁盘上的 .BMP文件。",
+    "answer": [
+      "F"
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "doc2-Word判断 · 居白多整理 · 居白多整理",
+      "url": "https://github.com/laodakebi380"
+    },
+    "id": "c12-049",
+    "explain": "**“必须来自磁盘上的 .BMP 文件”把图片来源和格式都绝对化了。**Word 可插入来自文件的 JPG、GIF、WMF 等多种格式，也可选用剪贴画、粘贴剪贴板图像、从扫描仪或数码相机获取图片，并不限于 BMP，故错误。",
+    "tags": [
+      "参考资料",
+      "居白多整理",
+      "doc2-Word判断",
+      "Office",
+      "文档补充2"
+    ],
+    "topic": "Office 2000",
+    "difficulty": 2,
+    "dir": "c12",
+    "refId": "10"
+  },
+  {
+    "num": 11,
+    "type": "judge",
+    "stem": "在Word 2000中，可以打开在“记事本”中建立的文件。",
+    "answer": [
+      "T"
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "doc2-Word判断 · 居白多整理 · 居白多整理",
+      "url": "https://github.com/laodakebi380"
+    },
+    "id": "c12-050",
+    "explain": "**记事本生成的是纯文本 .TXT 文件，Word 在“打开”对话框中把文件类型选为“文本文件”或“所有文件”即可读入，内容按纯文本显示，需要时再另存为 Word **格式。因此可以打开记事本文件，说法正确。",
+    "tags": [
+      "参考资料",
+      "居白多整理",
+      "doc2-Word判断",
+      "Office",
+      "文档补充2"
+    ],
+    "topic": "Office 2000",
+    "difficulty": 2,
+    "dir": "c12",
+    "refId": "11"
+  },
+  {
+    "num": 12,
+    "type": "judge",
+    "stem": "在Word 2000中，“文件”菜单的底部一般可以列出最近使用过的所有文件。",
+    "answer": [
+      "F"
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "doc2-Word判断 · 居白多整理 · 居白多整理",
+      "url": "https://github.com/laodakebi380"
+    },
+    "id": "c12-051",
+    "explain": "**关键词是“所有”。**“文件”菜单底部只列出最近使用过的若干个文件名（默认 4 个，可在“工具→选项→常规”中调整），并不是把用过的文件全部列出，故判断错误。",
+    "tags": [
+      "参考资料",
+      "居白多整理",
+      "doc2-Word判断",
+      "Office",
+      "文档补充2"
+    ],
+    "topic": "Office 2000",
+    "difficulty": 2,
+    "dir": "c12",
+    "refId": "12"
+  },
+  {
+    "num": 13,
+    "type": "judge",
+    "stem": "Word2000文档格式与Word 2000以前版本的文档格式不一样。",
+    "answer": [
+      "T"
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "doc2-Word判断 · 居白多整理 · 居白多整理",
+      "url": "https://github.com/laodakebi380"
+    },
+    "id": "c12-052",
+    "explain": "**Word 2000 使用新版二进制文档格式，与 Word 6.0/95 及更早版本不同，旧版本打开 2000 文档需要格式转换，2000 打开旧文档也会提示转换**，因此“格式不一样”成立。它与 Word 97 的格式基本互通，属于同一代格式内部的小差别，不影响题干判断。",
+    "tags": [
+      "参考资料",
+      "居白多整理",
+      "doc2-Word判断",
+      "Office",
+      "文档补充2"
+    ],
+    "topic": "Office 2000",
+    "difficulty": 2,
+    "dir": "c12",
+    "refId": "13"
+  },
+  {
+    "num": 14,
+    "type": "judge",
+    "stem": "在普通视图下，Word2000具有一定的“所见即所得”的功能。",
+    "answer": [
+      "T"
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "doc2-Word判断 · 居白多整理 · 居白多整理",
+      "url": "https://github.com/laodakebi380"
+    },
+    "id": "c12-053",
+    "explain": "**普通视图为了显示速度简化了页面元素，不显示页眉页脚、页边距等，但字体、字号、字形在屏幕上的效果与打印结果仍基本一致，所以说它“具有一定的所见即所得功能”。**题干用“一定的”作了限定，没有绝对化，判断正确。",
+    "tags": [
+      "参考资料",
+      "居白多整理",
+      "doc2-Word判断",
+      "Office",
+      "文档补充2"
+    ],
+    "topic": "Office 2000",
+    "difficulty": 2,
+    "dir": "c12",
+    "refId": "14"
+  },
+  {
+    "num": 15,
+    "type": "judge",
+    "stem": "Word2000具有在任何视图中都可以显示文档结构图的功能。",
+    "answer": [
+      "T"
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "doc2-Word判断 · 居白多整理 · 居白多整理",
+      "url": "https://github.com/laodakebi380"
+    },
+    "id": "c12-054",
+    "explain": "**文档结构图在左侧窗格显示标题大纲、右侧显示对应正文，可用来快速定位和调整结构，普通视图、页面视图、大纲视图下都能通过“视图→文档结构图”打开，切换视图后仍然保留。**题干称“在任何视图中都可以显示”，按其设计判断为正确。",
+    "tags": [
+      "参考资料",
+      "居白多整理",
+      "doc2-Word判断",
+      "Office",
+      "文档补充2"
+    ],
+    "topic": "Office 2000",
+    "difficulty": 2,
+    "dir": "c12",
+    "refId": "15"
+  },
+  {
+    "num": 16,
+    "type": "judge",
+    "stem": "在Word2000中标识一个列块，可以按下＜shift＞键不放，用鼠标拖动来完成。",
+    "answer": [
+      "F"
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "doc2-Word判断 · 居白多整理 · 居白多整理",
+      "url": "https://github.com/laodakebi380"
+    },
+    "id": "c12-055",
+    "explain": "**选中矩形列块（竖向文本块）的做法是按住 Alt 键后用鼠标拖动，或按 Ctrl+Shift+F8 进入列选择模式再扩展选取。**题干说按住 Shift 拖动，而 Shift 配合单击或拖动只做连续文本区域的普通选取，框不出列块，故错误。",
+    "tags": [
+      "参考资料",
+      "居白多整理",
+      "doc2-Word判断",
+      "Office",
+      "文档补充2"
+    ],
+    "topic": "Office 2000",
+    "difficulty": 2,
+    "dir": "c12",
+    "refId": "16"
+  },
+  {
+    "num": 17,
+    "type": "judge",
+    "stem": "在Word2000中，给某个文档插入页码，在该文档的任何一页进行插入操作，都可以使 所有页具有相应页码。",
+    "answer": [
+      "T"
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "doc2-Word判断 · 居白多整理 · 居白多整理",
+      "url": "https://github.com/laodakebi380"
+    },
+    "id": "c12-056",
+    "explain": "**页码属于页眉页脚内容，由“插入→页码”设置位置和对齐方式，其作用范围是整个节（文档不分节时就是整篇文档），所以在任何一页执行插入，每页都会在相应位置出现连续页码。**题干表述与这一机制相符，正确。",
+    "tags": [
+      "参考资料",
+      "居白多整理",
+      "doc2-Word判断",
+      "Office",
+      "文档补充2"
+    ],
+    "topic": "Office 2000",
+    "difficulty": 2,
+    "dir": "c12",
+    "refId": "17"
+  },
+  {
+    "num": 18,
+    "type": "judge",
+    "stem": "在Word2000中，不可以在一个表格中嵌套另一个表格。",
+    "answer": [
+      "F"
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "doc2-Word判断 · 居白多整理 · 居白多整理",
+      "url": "https://github.com/laodakebi380"
+    },
+    "id": "c12-057",
+    "explain": "**“不可以在一个表格中嵌套另一个表格”与事实相反：把插入点定位到某个单元格里，再用“表格→插入表格”或直接绘制表格，就能在单元格内再放一张表格，只是内层表格的宽度**受外层单元格限制。故该判断错误。",
+    "tags": [
+      "参考资料",
+      "居白多整理",
+      "doc2-Word判断",
+      "Office",
+      "文档补充2"
+    ],
+    "topic": "Office 2000",
+    "difficulty": 2,
+    "dir": "c12",
+    "refId": "18"
+  },
+  {
+    "num": 19,
+    "type": "judge",
+    "stem": "在Word2000文档中插入一幅图像，默认的情况下该图会位于文字之上。",
+    "answer": [
+      "F"
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "doc2-Word判断 · 居白多整理 · 居白多整理",
+      "url": "https://github.com/laodakebi380"
+    },
+    "id": "c12-058",
+    "explain": "**判断错误。** Word 2000 插入图片的默认版式是“嵌入型”，图片作为一个字符随文字排布，并不会默认浮在文字上方；要浮于文字上方，需要在“设置图片格式”中改成“浮于文字上方”等环绕方式。",
+    "tags": [
+      "参考资料",
+      "居白多整理",
+      "doc2-Word判断",
+      "Office",
+      "文档补充2"
+    ],
+    "topic": "Office 2000",
+    "difficulty": 2,
+    "dir": "c12",
+    "refId": "19"
+  },
+  {
+    "num": 20,
+    "type": "judge",
+    "stem": "在Word2000中，使用“分栏”按钮只能对文档分两栏。若分多栏，需要使用“分栏”对话 框进行设置。",
+    "answer": [
+      "F"
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "doc2-Word判断 · 居白多整理 · 居白多整理",
+      "url": "https://github.com/laodakebi380"
+    },
+    "id": "c12-059",
+    "explain": "**“分栏”按钮并不是只能分两栏：单击按钮旁的下拉箭头，可在网格中拖动选取栏数（最多四栏），需要更多栏或精确栏宽时再用“格式→分栏”对话框设定。**题干用“只能……若分多栏”把两栏当成唯一可能，属于绝对化表述，故判断为错。",
+    "tags": [
+      "参考资料",
+      "居白多整理",
+      "doc2-Word判断",
+      "Office",
+      "文档补充2"
+    ],
+    "topic": "Office 2000",
+    "difficulty": 2,
+    "dir": "c12",
+    "refId": "20"
+  },
+  {
+    "num": 2,
+    "type": "multi",
+    "stem": "把文档中选定内容送到剪贴板中可采用( )。",
+    "options": [
+      "剪切",
+      "粘贴",
+      "保存",
+      "插入",
+      "复制"
+    ],
+    "answer": [
+      "A",
+      "E"
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "doc2-Word多选 · 居白多整理 · 居白多整理",
+      "url": "https://github.com/laodakebi380"
+    },
+    "id": "c12-060",
+    "explain": "**送入剪贴板只有“剪切”和“复制”两条途径：前者把选中内容移入剪贴板并删除原处，后者复制一份放入剪贴板而保留原处。**粘贴是从剪贴板取出内容，保存是把文档写入磁盘，插入是把对象嵌入文档，都不向剪贴板送内容。",
+    "tags": [
+      "参考资料",
+      "居白多整理",
+      "doc2-Word多选",
+      "Office",
+      "文档补充2"
+    ],
+    "topic": "Office 2000",
+    "difficulty": 2,
+    "dir": "c12",
+    "refId": "2"
+  },
+  {
+    "num": 3,
+    "type": "multi",
+    "stem": "在Word 2000 文档窗口, ( )可弹出包括粘贴、字体等常用命令的快捷菜单。",
+    "options": [
+      "按＜Shift＞+＜F10＞键",
+      "按＜Ctrl＞+＜F10＞",
+      "按＜Alt＞+＜F10＞",
+      "单击鼠标右键"
+    ],
+    "answer": [
+      "A",
+      "D"
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "doc2-Word多选 · 居白多整理 · 居白多整理",
+      "url": "https://github.com/laodakebi380"
+    },
+    "id": "c12-061",
+    "explain": "**Shift+F10 就是键盘上的“快捷菜单键”，作用与单击鼠标右键相同，会弹出含剪切、复制、粘贴、字体等常用命令的快捷菜单。**Ctrl+F10 用于最大化窗口，Alt+F10 在 Word 中没有对应功能，所以选 A 和 D。",
+    "tags": [
+      "参考资料",
+      "居白多整理",
+      "doc2-Word多选",
+      "Office",
+      "文档补充2"
+    ],
+    "topic": "Office 2000",
+    "difficulty": 2,
+    "dir": "c12",
+    "refId": "3"
+  },
+  {
+    "num": 4,
+    "type": "multi",
+    "stem": "欲删除已选中的Word 2000文本(或图形), 可用( )进行操作。",
+    "options": [
+      "Del键",
+      "常用工具栏中的“剪切”按钮",
+      "Back space键",
+      "“编辑”菜单中“剪切”命令"
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "doc2-Word多选 · 居白多整理 · 居白多整理",
+      "url": "https://github.com/laodakebi380"
+    },
+    "id": "c12-062",
+    "explain": "**删除选中内容有四种等效做法：按 Del 键、按 Backspace 键、单击常用工具栏的“剪切”按钮、执行“编辑”菜单的“剪切”命令，后两者在删除的同时把内容送**入剪贴板。四个选项都能达到删除选中文本或图形的效果。",
+    "tags": [
+      "参考资料",
+      "居白多整理",
+      "doc2-Word多选",
+      "Office",
+      "文档补充2"
+    ],
+    "topic": "Office 2000",
+    "difficulty": 2,
+    "dir": "c12",
+    "refId": "4"
+  },
+  {
+    "num": 5,
+    "type": "multi",
+    "stem": "若以原文件名保存修改编辑过的文档，可( )进行操作。",
+    "options": [
+      "用“文件”菜单中“保存”命令。",
+      "单击“粘贴”按钮。",
+      "单击常用工具栏上的“保存”按钮。",
+      "单击“复制”按钮。"
+    ],
+    "answer": [
+      "A",
+      "C"
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "doc2-Word多选 · 居白多整理 · 居白多整理",
+      "url": "https://github.com/laodakebi380"
+    },
+    "id": "c12-063",
+    "explain": "**以原文件名保存，就是执行“文件”菜单的“保存”命令，或单击常用工具栏上的“保存”按钮，两者等价，都会把修改写回原文件并覆盖旧内容。**粘贴和复制操作的是剪贴板与选中内容，与存盘无关。",
+    "tags": [
+      "参考资料",
+      "居白多整理",
+      "doc2-Word多选",
+      "Office",
+      "文档补充2"
+    ],
+    "topic": "Office 2000",
+    "difficulty": 2,
+    "dir": "c12",
+    "refId": "5"
+  },
+  {
+    "num": 6,
+    "type": "multi",
+    "stem": "在Word 2000编辑状态下,若要调整左右边界, 可用( )进行操作。",
+    "options": [
+      "“格式”菜单中“分栏”命令。",
+      "“格式”菜单中“段落”命令。",
+      "移动标尺中的滑快来实现。",
+      "单击格式工具栏上的“字符缩放”按钮。"
+    ],
+    "answer": [
+      "B",
+      "C"
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "doc2-Word多选 · 居白多整理 · 居白多整理",
+      "url": "https://github.com/laodakebi380"
+    },
+    "id": "c12-064",
+    "explain": "**调整左右边界就是改变文本的左右缩进：在“格式→段落”的“缩进和间距”中设置左、右缩进值，或直接在水平标尺上拖动左缩进、右缩进滑块，两种方式等效。**“分栏”改变的是栏的划分，“字符缩放”改变的是字符宽高比例，都不调整左右边界。",
+    "tags": [
+      "参考资料",
+      "居白多整理",
+      "doc2-Word多选",
+      "Office",
+      "文档补充2"
+    ],
+    "topic": "Office 2000",
+    "difficulty": 2,
+    "dir": "c12",
+    "refId": "6"
+  },
+  {
+    "num": 8,
+    "type": "multi",
+    "stem": "复制被选中的文本，除可通过鼠标或键盘操作外，也可用“编辑”菜单命令来拷贝，具 体操作步骤为( )。",
+    "options": [
+      "先选定要复制的文本；",
+      "单击“编辑”菜单项,选其下拉菜单中“复制”命令，选中的内容被置于剪贴板；",
+      "单击“编辑”菜单项,选其下拉菜单中“剪切”命令，选中的内容被置于剪贴板；",
+      "将插入点置于指定位置；",
+      "单击“编辑”菜单项，选其下拉菜单中“粘贴”命令，剪贴板内容被置于当前插入点。"
+    ],
+    "answer": [
+      "A",
+      "B",
+      "D",
+      "E"
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "doc2-Word多选 · 居白多整理 · 居白多整理",
+      "url": "https://github.com/laodakebi380"
+    },
+    "id": "c12-065",
+    "explain": "**复制文本的完整步骤是：先选定文本，执行“复制”把内容送入剪贴板，再把插入点放到目标位置，最后执行“粘贴”。**选项中“剪切”会把原处内容删除，那是移动而非复制，所以 C 不能选，正确组合为 A、B、D、E。",
+    "tags": [
+      "参考资料",
+      "居白多整理",
+      "doc2-Word多选",
+      "Office",
+      "文档补充2"
+    ],
+    "topic": "Office 2000",
+    "difficulty": 2,
+    "dir": "c12",
+    "refId": "8"
+  },
+  {
+    "num": 9,
+    "type": "multi",
+    "stem": "欲移动选中的文本，可( )进行操作。",
+    "options": [
+      "单击“剪切”按钮，再移光标至指定位置，最后单击“粘贴”按钮。",
+      "将鼠标指针指向选中的文本上，按住鼠标左键，拖动所选文本至指定位置。",
+      "先按“F2”键，然后用光标移动键将光标置于指定位置，最后按回车键。",
+      "单击“编辑”菜单项/选其下拉菜单中“剪切”命令/移光标至指定位置/再单击“编辑”菜单 项/选其下拉菜单中“粘贴”命令。"
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "doc2-Word多选 · 居白多整理 · 居白多整理",
+      "url": "https://github.com/laodakebi380"
+    },
+    "id": "c12-066",
+    "explain": "**移动选中文本有几种等效操作：剪切后到目标处粘贴；按住左键直接拖到目标处；先按 F2，再用光标键定位、回车确认；或者用“编辑”菜单的剪切与粘贴配合完成。**四个选项描述的都是可行的移动方式。",
+    "tags": [
+      "参考资料",
+      "居白多整理",
+      "doc2-Word多选",
+      "Office",
+      "文档补充2"
+    ],
+    "topic": "Office 2000",
+    "difficulty": 2,
+    "dir": "c12",
+    "refId": "9"
+  },
+  {
+    "num": 10,
+    "type": "multi",
+    "stem": "在Word 2000中创建表格，可用( )进行操作。",
+    "options": [
+      "常用工具栏中的“插入表格”按钮。",
+      "常用工具栏中的“插入Microsoft 工作表”按钮。",
+      "“表格”菜单中的“插入表格”命令。",
+      "常用工具栏“表格和边框” 按钮。",
+      "“表格”菜单中的“绘制表格”命令，然后用画笔绘制表格。"
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E"
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "doc2-Word多选 · 居白多整理 · 居白多整理",
+      "url": "https://github.com/laodakebi380"
+    },
+    "id": "c12-067",
+    "explain": "**创建表格的入口很多：常用工具栏的“插入表格”按钮、工具栏上的“插入 Microsoft 工作表”按钮（嵌入电子表格）、“表格”菜单的“插入表格”命令、“表格和边**框”工具栏配合画笔绘制，以及“表格”菜单的“绘制表格”命令手工画表。五个选项都能在文档中生成表格。",
+    "tags": [
+      "参考资料",
+      "居白多整理",
+      "doc2-Word多选",
+      "Office",
+      "文档补充2"
+    ],
+    "topic": "Office 2000",
+    "difficulty": 2,
+    "dir": "c12",
+    "refId": "10"
+  },
+  {
+    "num": 11,
+    "type": "multi",
+    "stem": "下列能够启动Word2000方法有( )。",
+    "options": [
+      "单击“开始”，选择“程序”子菜单中“Microsoft Word”菜单项",
+      "在资源管理器窗口中，直接双击一个Word2000文档",
+      "单击“开始”，选择“文档”子菜单中任意一个文件名",
+      "单击桌面上的Word2000快捷图标按钮"
+    ],
+    "answer": [
+      "A",
+      "B"
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "doc2-Word多选 · 居白多整理 · 居白多整理",
+      "url": "https://github.com/laodakebi380"
+    },
+    "id": "c12-068",
+    "explain": "**启动 Word 可用“开始→程序→Microsoft Word”，也可在资源管理器中双击一个 Word 文档，通过文档关联把 Word 启动起来。**桌面图标需要双击才启动，“单击”不行；“开始→文档”里列出的是各类最近文档，随便点一个文件名未必是 Word 文档，也不能保证启动 Word。",
+    "tags": [
+      "参考资料",
+      "居白多整理",
+      "doc2-Word多选",
+      "Office",
+      "文档补充2"
+    ],
+    "topic": "Office 2000",
+    "difficulty": 2,
+    "dir": "c12",
+    "refId": "11"
+  },
+  {
+    "num": 12,
+    "type": "multi",
+    "stem": "在Word2000选择条区域中，下列操作正确的是( )。",
+    "options": [
+      "单击鼠标左键可以选择一行文本",
+      "单击鼠标左键可以选择一段文本",
+      "双击鼠标左键可以选择一段文本",
+      "三击鼠标左键可以选择整篇文本"
+    ],
+    "answer": [
+      "A",
+      "C",
+      "D"
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "doc2-Word多选 · 居白多整理 · 居白多整理",
+      "url": "https://github.com/laodakebi380"
+    },
+    "id": "c12-069",
+    "explain": "**选定栏是文字左侧的空白条，是选取文本的快捷区域：单击选一行，双击选一段，三击选整篇，这三个判断都成立。**单击选中一段与该区域的实际行为不符，故 B 不能选。",
+    "tags": [
+      "参考资料",
+      "居白多整理",
+      "doc2-Word多选",
+      "Office",
+      "文档补充2"
+    ],
+    "topic": "Office 2000",
+    "difficulty": 2,
+    "dir": "c12",
+    "refId": "12"
+  },
+  {
+    "num": 13,
+    "type": "multi",
+    "stem": "关于工具栏的说法正确的有( )。",
+    "options": [
+      "双击工具栏的空白区域，可以使工具栏变成浮动工具栏",
+      "工具栏的大小一般是固定的，不能改变，只可以改变其位置",
+      "在Word2000中，个性化的工具栏是指多个工具栏可以共享一行空间",
+      "双击浮动工具栏的标题栏，可以将其显示到屏幕顶端"
+    ],
+    "answer": [
+      "A",
+      "D"
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "doc2-Word多选 · 居白多整理 · 居白多整理",
+      "url": "https://github.com/laodakebi380"
+    },
+    "id": "c12-070",
+    "explain": "**Word 的工具栏可以停靠也可以浮动：双击工具栏的空白处（或拖动其移动柄）能让它变成浮动工具栏，双击浮动工具栏的标题栏又能把它停靠回窗口顶端。**工具栏的大小并非固定，拖动边缘可改变行数和形状；“多个工具栏共享一行”是并排停靠，不是个性化工具栏的含义，所以 B、C 不对。",
+    "tags": [
+      "参考资料",
+      "居白多整理",
+      "doc2-Word多选",
+      "Office",
+      "文档补充2"
+    ],
+    "topic": "Office 2000",
+    "difficulty": 2,
+    "dir": "c12",
+    "refId": "13"
+  },
+  {
+    "num": 14,
+    "type": "multi",
+    "stem": "下列说法正确的是( )。",
+    "options": [
+      "Word2000文档的默认文件扩展名为.DOC",
+      "普通文本模板扩展名为.DOT",
+      "向导类模板扩展名为.WIZ",
+      "Word2000备份文件扩展名为.BAK"
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C"
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "doc2-Word多选 · 居白多整理 · 居白多整理",
+      "url": "https://github.com/laodakebi380"
+    },
+    "id": "c12-071",
+    "explain": "**Word 2000 文档的默认扩展名是 .DOC，普通模板是 .DOT，向导类模板是 .WIZ，这三项表述正确。**备份文件用的是 .WBK 而不是 .BAK，因此 D 不选。",
+    "tags": [
+      "参考资料",
+      "居白多整理",
+      "doc2-Word多选",
+      "Office",
+      "文档补充2"
+    ],
+    "topic": "Office 2000",
+    "difficulty": 2,
+    "dir": "c12",
+    "refId": "14"
+  },
+  {
+    "num": 15,
+    "type": "multi",
+    "stem": "标识一个字块，下列说法正确的有( )。",
+    "options": [
+      "按下＜Ctrl＞键不放，单击句子的任意位置可以选择整句",
+      "按下＜Shift＞键不放，单击句子的任意位置可以选择整句",
+      "不按任何键，双击句子的任意位置可以选择整段文字",
+      "按下＜Ctrl＞键不放，双击句子的任意位置可以选择整段文字"
+    ],
+    "answer": [
+      "A",
+      "C"
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "doc2-Word多选 · 居白多整理 · 居白多整理",
+      "url": "https://github.com/laodakebi380"
+    },
+    "id": "c12-072",
+    "explain": "**按住 Ctrl 键单击句中任意位置可选中整句；不按任何键双击句中任意位置，选中的是该句所在的整段文字，这两条都是 Word 的固定约定。**Shift+单击只是把选区扩展到单击处，Ctrl+双击不产生选段效果，所以 B、D 错误。",
+    "tags": [
+      "参考资料",
+      "居白多整理",
+      "doc2-Word多选",
+      "Office",
+      "文档补充2"
+    ],
+    "topic": "Office 2000",
+    "difficulty": 2,
+    "dir": "c12",
+    "refId": "15"
+  },
+  {
+    "num": 16,
+    "type": "multi",
+    "stem": "在Word2000中，关于“打开”对话框说法错误的是( )。",
+    "options": [
+      "在“打开”对话框中，可以进行文档的复制操作",
+      "在“打开”对话框中，可以进行文档的移动操作",
+      "在“打开”对话框中，可以进行文档的修改编辑操作",
+      "在“打开”对话框中，可以进行文档的删除操作"
+    ],
+    "answer": [
+      "A",
+      "B",
+      "D"
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "doc2-Word多选 · 居白多整理 · 居白多整理",
+      "url": "https://github.com/laodakebi380"
+    },
+    "id": "c12-073",
+    "explain": "**“打开”对话框的职责是定位磁盘上的文件并把它打开，复制、移动文件属于资源管理器里的文件管理操作，删除也不是这个对话框的编辑动作，因此 A、B、D 三种说法都不成**立。命题把这些判为错误表述，是强调文件管理与文档内容编辑都不属于“打开”对话框提供的能力。",
+    "tags": [
+      "参考资料",
+      "居白多整理",
+      "doc2-Word多选",
+      "Office",
+      "文档补充2"
+    ],
+    "topic": "Office 2000",
+    "difficulty": 2,
+    "dir": "c12",
+    "refId": "16"
+  },
+  {
+    "num": 17,
+    "type": "multi",
+    "stem": "在Word2000中，关于“格式刷”按钮使用方法正确的是( )。",
+    "options": [
+      "单击“格式刷”按钮，可以复制多次文档的格式",
+      "单击“格式刷”按钮，只能复制一次文档的格式",
+      "双击“格式刷”按钮，可以复制多次文档的格式",
+      "三击“格式刷”按钮，可以复制多次文档的格式"
+    ],
+    "answer": [
+      "B",
+      "C"
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "doc2-Word多选 · 居白多整理 · 居白多整理",
+      "url": "https://github.com/laodakebi380"
+    },
+    "id": "c12-074",
+    "explain": "**格式刷的单击与双击含义不同：单击一次只把格式复制到下一个选中的对象，随即失效；双击则进入连续套用状态，可反复刷多个位置，再单击按钮或按 Esc 才退出。**三击没有这种连续效果，所以 B、C 正确。",
+    "tags": [
+      "参考资料",
+      "居白多整理",
+      "doc2-Word多选",
+      "Office",
+      "文档补充2"
+    ],
+    "topic": "Office 2000",
+    "difficulty": 2,
+    "dir": "c12",
+    "refId": "17"
+  },
+  {
+    "num": 18,
+    "type": "multi",
+    "stem": "下列关于字体格式设置说法错误的有( )。",
+    "options": [
+      "前面有双“T”图标的字体，可以实现屏幕显示与打印相一致的效果",
+      "前面有打印机图标的字体，可以实现屏幕显示与打印相一致的效果",
+      "字号设置，只是对字符垂直方向尺寸大小进行改变",
+      "字号设置，不仅可以对字符垂直方向尺寸大小进行改变，还可以对字符水平方向尺寸 大小进行改变"
+    ],
+    "answer": [
+      "B",
+      "C"
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "doc2-Word多选 · 居白多整理 · 居白多整理",
+      "url": "https://github.com/laodakebi380"
+    },
+    "id": "c12-075",
+    "explain": "**字体列表前的双 T 标记表示 TrueType 字体，屏幕显示与打印输出一致；带打印机图标的字体是打印机自带字体，屏幕上只是替代显示，打出来可能不同，所以 B **的说法错误。字号改变字符的整体大小，水平与垂直方向同时缩放，说“只改变垂直方向”不成立，C 也错；A 与 D 的表述反而是正确的。",
+    "tags": [
+      "参考资料",
+      "居白多整理",
+      "doc2-Word多选",
+      "Office",
+      "文档补充2"
+    ],
+    "topic": "Office 2000",
+    "difficulty": 2,
+    "dir": "c12",
+    "refId": "18"
+  },
+  {
+    "num": 19,
+    "type": "multi",
+    "stem": "下列关于段落格式化的说法正确的有( )。",
+    "options": [
+      "可以直接对选中的段落进行格式的设置",
+      "可以对插入点所在的段直接进行格式的设置",
+      "不可以在输入文本前，先进行段落格式的设置",
+      "可以在输入文本前，先进行段落格式的设置"
+    ],
+    "answer": [
+      "A",
+      "B",
+      "D"
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "doc2-Word多选 · 居白多整理 · 居白多整理",
+      "url": "https://github.com/laodakebi380"
+    },
+    "id": "c12-076",
+    "explain": "**段落格式既可以作用于选中的若干段落，也可以直接作用于插入点所在段落；在尚未输入正文时先把段落格式设好，之后键入的文字就按该格式排布。**C 说“不可以先设置”，与这一行为相反，因此 A、B、D 成立而 C 不选。",
+    "tags": [
+      "参考资料",
+      "居白多整理",
+      "doc2-Word多选",
+      "Office",
+      "文档补充2"
+    ],
+    "topic": "Office 2000",
+    "difficulty": 2,
+    "dir": "c12",
+    "refId": "19"
+  },
+  {
+    "num": 20,
+    "type": "multi",
+    "stem": "在图文进行混排时，可以使用( )图片环绕方式。",
+    "options": [
+      "四周型",
+      "嵌入型",
+      "穿越型",
+      "紧密型"
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "doc2-Word多选 · 居白多整理 · 居白多整理",
+      "url": "https://github.com/laodakebi380"
+    },
+    "id": "c12-077",
+    "explain": "**Word 的图片环绕方式包括嵌入型、四周型、紧密型、穿越型、衬于文字下方和浮于文字上方，图文混排时都可选用。**四个选项列出的四周型、嵌入型、穿越型、紧密型都在其中。",
+    "tags": [
+      "参考资料",
+      "居白多整理",
+      "doc2-Word多选",
+      "Office",
+      "文档补充2"
+    ],
+    "topic": "Office 2000",
+    "difficulty": 2,
+    "dir": "c12",
+    "refId": "20"
+  },
+  {
+    "num": 1,
+    "type": "single",
+    "stem": "打开Execl文档一般是指( )。",
+    "options": [
+      "把文档的内容从内存中读入，并显示出来",
+      "为指定文件开设一个新的、空的文档窗口",
+      "把文档的内容从磁盘中调入内存，并显示出来",
+      "显示并打印出指定文档的内容"
+    ],
+    "answer": [
+      "C"
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "doc2-Excel单选 · 居白多整理 · 居白多整理",
+      "url": "https://github.com/laodakebi380"
+    },
+    "id": "c12-078",
+    "explain": "**打开 Excel 文档是把磁盘上的工作簿文件读入内存，并在窗口中显示其内容，之后才能编辑。**把内容从内存写入磁盘是“保存”，为文件开设新的空文档窗口是“新建”，打印属于输出环节，都不是“打开”的含义。",
+    "tags": [
+      "参考资料",
+      "居白多整理",
+      "doc2-Excel单选",
+      "Office",
+      "文档补充2"
+    ],
+    "topic": "Office 2000",
+    "difficulty": 2,
+    "dir": "c12",
+    "refId": "1"
+  },
+  {
+    "num": 2,
+    "type": "single",
+    "stem": "Execl工作表标签栏(位于工作簿窗口的底部)上以白底黑字显示出的文件名是( )。",
+    "options": [
+      "工作簿所包含的工作表名字",
+      "正在打印的文件名",
+      "扩展名为.XLS的文件名",
+      "当前活动工作表的名字"
+    ],
+    "answer": [
+      "D"
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "doc2-Excel单选 · 居白多整理 · 居白多整理",
+      "url": "https://github.com/laodakebi380"
+    },
+    "id": "c12-079",
+    "explain": "**工作表标签栏上，正在操作的那张工作表标签以白底黑字突出显示，其余标签为灰底，这是区分活动工作表的标志。**标签上显示的是工作表名而不是工作簿文件名（.XLS 文件名出现在标题栏），也不是正在打印的文件名。",
+    "tags": [
+      "参考资料",
+      "居白多整理",
+      "doc2-Excel单选",
+      "Office",
+      "文档补充2"
+    ],
+    "topic": "Office 2000",
+    "difficulty": 2,
+    "dir": "c12",
+    "refId": "2"
+  },
+  {
+    "num": 4,
+    "type": "single",
+    "stem": "在Excel2000中，目前在打印预览状态，若要打印文件，( )。",
+    "options": [
+      "必须退出预览状态后才可以打印",
+      "在预览状态下也可以直接打印",
+      "在预览状态下不能打印",
+      "只能在预览状态打印"
+    ],
+    "answer": [
+      "B"
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "doc2-Excel单选 · 居白多整理 · 居白多整理",
+      "url": "https://github.com/laodakebi380"
+    },
+    "id": "c12-080",
+    "explain": "**打印预览窗口中带有“打印”按钮，预览满意后可以直接单击它输出，不必先退出预览。**预览与打印并不互斥，也不是只能在预览状态下打印。",
+    "tags": [
+      "参考资料",
+      "居白多整理",
+      "doc2-Excel单选",
+      "Office",
+      "文档补充2"
+    ],
+    "topic": "Office 2000",
+    "difficulty": 2,
+    "dir": "c12",
+    "refId": "4"
+  },
+  {
+    "num": 5,
+    "type": "single",
+    "stem": "在Excel2000中，数据筛选就是从数据清单中选取满足条件的数据，而将其中不满足条 件的数据( )。",
+    "options": [
+      "做上标记",
+      "排在后面",
+      "隐藏起来",
+      "全部删除"
+    ],
+    "answer": [
+      "C"
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "doc2-Excel单选 · 居白多整理 · 居白多整理",
+      "url": "https://github.com/laodakebi380"
+    },
+    "id": "c12-081",
+    "explain": "**筛选是按条件挑出符合要求的记录，不满足条件的行只是被隐藏起来，并不会从工作表中删除，取消筛选后它们会重新出现。**筛选既不做标记也不重排行序，要真正删除数据得用删除命令，所以选“隐藏起来”。",
+    "tags": [
+      "参考资料",
+      "居白多整理",
+      "doc2-Excel单选",
+      "Office",
+      "文档补充2"
+    ],
+    "topic": "Office 2000",
+    "difficulty": 2,
+    "dir": "c12",
+    "refId": "5"
+  },
+  {
+    "num": 6,
+    "type": "single",
+    "stem": "在安装Excel2000时，打开Office2000光盘，必须执行( )文件才能进行安装。",
+    "options": [
+      "setup.exe",
+      "setup.int",
+      "readme.doc",
+      "license.txt"
+    ],
+    "answer": [
+      "A"
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "doc2-Excel单选 · 居白多整理 · 居白多整理",
+      "url": "https://github.com/laodakebi380"
+    },
+    "id": "c12-082",
+    "explain": "**Office 2000 光盘的安装程序是 setup.exe，运行它才会启动安装向导。**setup.int 是配置文件，readme.doc 与 license.txt 分别是说明文档和许可协议，都不能用来安装。",
+    "tags": [
+      "参考资料",
+      "居白多整理",
+      "doc2-Excel单选",
+      "Office",
+      "文档补充2"
+    ],
+    "topic": "Office 2000",
+    "difficulty": 2,
+    "dir": "c12",
+    "refId": "6"
+  },
+  {
+    "num": 7,
+    "type": "single",
+    "stem": "在启动Excel2000之初，该应用程序自动为用户建立一个工作簿，名为( )。",
+    "options": [
+      "book2",
+      "book1",
+      "newbook",
+      "mybook"
+    ],
+    "answer": [
+      "B"
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "doc2-Excel单选 · 居白多整理 · 居白多整理",
+      "url": "https://github.com/laodakebi380"
+    },
+    "id": "c12-083",
+    "explain": "**Excel 启动时会自动新建一个空白工作簿，默认名称为 Book1，此后新建的依次叫 Book2、Book3。**newbook、mybook 都不是 Excel 的默认命名。",
+    "tags": [
+      "参考资料",
+      "居白多整理",
+      "doc2-Excel单选",
+      "Office",
+      "文档补充2"
+    ],
+    "topic": "Office 2000",
+    "difficulty": 2,
+    "dir": "c12",
+    "refId": "7"
+  },
+  {
+    "num": 8,
+    "type": "single",
+    "stem": "在启动Excel2000之初,在应用程序为用户建立的book1中，包含( )个工作表。",
+    "options": [
+      "4",
+      "5",
+      "3",
+      "1"
+    ],
+    "answer": [
+      "C"
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "doc2-Excel单选 · 居白多整理 · 居白多整理",
+      "url": "https://github.com/laodakebi380"
+    },
+    "id": "c12-084",
+    "explain": "**默认新建的 Book1 中包含 3 张工作表，标签依次为 Sheet1、Sheet2、Sheet3。**这个数量可在“工具→选项→常规”里修改，但初始状态下就是 3 张。",
+    "tags": [
+      "参考资料",
+      "居白多整理",
+      "doc2-Excel单选",
+      "Office",
+      "文档补充2"
+    ],
+    "topic": "Office 2000",
+    "difficulty": 2,
+    "dir": "c12",
+    "refId": "8"
+  },
+  {
+    "num": 9,
+    "type": "single",
+    "stem": "在Excel2000中，如果当前的Excel2000窗口中没有常用工具栏，用户应当采取( )操作来使它显示出来。",
+    "options": [
+      "单击视图菜单，选择工具栏，选择常用。",
+      "单击视图菜单，选择工具栏，选择格式。",
+      "单击格式菜单，选择插入，选择常用。",
+      "单击格式菜单，选择工具栏，选择常用。"
+    ],
+    "answer": [
+      "A"
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "doc2-Excel单选 · 居白多整理 · 居白多整理",
+      "url": "https://github.com/laodakebi380"
+    },
+    "id": "c12-085",
+    "explain": "**常用工具栏的显示由“视图”菜单的“工具栏”子菜单控制，在其中勾选“常用”即可显示。**该子菜单里的“格式”对应格式工具栏；“格式”菜单中并没有“插入”命令，也没有“工具栏”子菜单，所以其余三项的操作路径都不成立。",
+    "tags": [
+      "参考资料",
+      "居白多整理",
+      "doc2-Excel单选",
+      "Office",
+      "文档补充2"
+    ],
+    "topic": "Office 2000",
+    "difficulty": 2,
+    "dir": "c12",
+    "refId": "9"
+  },
+  {
+    "num": 10,
+    "type": "single",
+    "stem": "在Excel2000中，一个工作簿中，最多可包含( )个工作表。",
+    "options": [
+      "257",
+      "256",
+      "255",
+      "254"
+    ],
+    "answer": [
+      "C"
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "doc2-Excel单选 · 居白多整理 · 居白多整理",
+      "url": "https://github.com/laodakebi380"
+    },
+    "id": "c12-086",
+    "explain": "**Excel 2000 的一个工作簿最多可容纳 255 张工作表，超过这个上限就不能再插入。**256 容易与“每张工作表 256 列”混淆，257、254 都不是该版本的上限。",
+    "tags": [
+      "参考资料",
+      "居白多整理",
+      "doc2-Excel单选",
+      "Office",
+      "文档补充2"
+    ],
+    "topic": "Office 2000",
+    "difficulty": 2,
+    "dir": "c12",
+    "refId": "10"
+  },
+  {
+    "num": 11,
+    "type": "single",
+    "stem": "在Excel2000中，工作表sheet2中的A6单元格，应采用下列( )表示方式。",
+    "options": [
+      "sheet2 A6",
+      "sheet2!A6",
+      "sheet2:A6",
+      "sheet2*A6"
+    ],
+    "answer": [
+      "B"
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "doc2-Excel单选 · 居白多整理 · 居白多整理",
+      "url": "https://github.com/laodakebi380"
+    },
+    "id": "c12-087",
+    "explain": "**引用其他工作表上的单元格时，要在单元格地址前加“工作表名!”，所以 Sheet2 的 A6 写作 sheet2!A6。**冒号用于表示单元格区域，空格或星号都不是合法的引用符号。",
+    "tags": [
+      "参考资料",
+      "居白多整理",
+      "doc2-Excel单选",
+      "Office",
+      "文档补充2"
+    ],
+    "topic": "Office 2000",
+    "difficulty": 2,
+    "dir": "c12",
+    "refId": "11"
+  },
+  {
+    "num": 12,
+    "type": "single",
+    "stem": "在Excel2000中，在工作表的一个单元格中输入文字时，默认的对齐方式是( )。",
+    "options": [
+      "左对齐",
+      "右对齐",
+      "居中对齐",
+      "分散对齐"
+    ],
+    "answer": [
+      "A"
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "doc2-Excel单选 · 居白多整理 · 居白多整理",
+      "url": "https://github.com/laodakebi380"
+    },
+    "id": "c12-088",
+    "explain": "**在单元格中输入文字（文本）时，默认沿单元格左边界对齐；数字默认右对齐，逻辑值居中，这是 Excel 借对齐方式区分数据类型的一种显示约定。**右对齐、居中、分散对齐都需要手工设置。",
+    "tags": [
+      "参考资料",
+      "居白多整理",
+      "doc2-Excel单选",
+      "Office",
+      "文档补充2"
+    ],
+    "topic": "Office 2000",
+    "difficulty": 2,
+    "dir": "c12",
+    "refId": "12"
+  },
+  {
+    "num": 13,
+    "type": "single",
+    "stem": "在Excel2000中，在工作表中的一个单元格里，最多可存放( )个字符。",
+    "options": [
+      "32200",
+      "32000",
+      "33000",
+      "33300"
+    ],
+    "answer": [
+      "B"
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "doc2-Excel单选 · 居白多整理 · 居白多整理",
+      "url": "https://github.com/laodakebi380"
+    },
+    "id": "c12-089",
+    "explain": "**一个单元格最多可存放 32000 个字符，超出部分无法录入；而公式内容的长度上限是 1024 个字符，两者不是同一个限制。**32200、33000、33300 都超过了单元格的字符容量。",
+    "tags": [
+      "参考资料",
+      "居白多整理",
+      "doc2-Excel单选",
+      "Office",
+      "文档补充2"
+    ],
+    "topic": "Office 2000",
+    "difficulty": 2,
+    "dir": "c12",
+    "refId": "13"
+  },
+  {
+    "num": 14,
+    "type": "single",
+    "stem": "在Excel2000中，如果要在当前工作表Sheet2的B2单元格中计算工作表Sheet1的A1单 元格中的数据与工作表Sheet3的A1单元格中的数据相加之和，应输入公式( )。",
+    "options": [
+      "=A1+A1",
+      "=Sheet1!A1+A1",
+      "=Sheet1!A1+Sheet3!A1",
+      "=Sheet1A1+Sheet2A1"
+    ],
+    "answer": [
+      "C"
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "doc2-Excel单选 · 居白多整理 · 居白多整理",
+      "url": "https://github.com/laodakebi380"
+    },
+    "id": "c12-090",
+    "explain": "**跨工作表引用要用“表名!单元格地址”的写法，因此 Sheet1 的 A1 与 Sheet3 的 A1 相加应写成 =Sheet1!A1+Sheet3!A1。**公式写在 Sheet2 中，直接写 A1 引用的是本表的 A1，选项 A、B、D 的写法都不符合跨表引用规则。",
+    "tags": [
+      "参考资料",
+      "居白多整理",
+      "doc2-Excel单选",
+      "Office",
+      "文档补充2"
+    ],
+    "topic": "Office 2000",
+    "difficulty": 2,
+    "dir": "c12",
+    "refId": "14"
+  },
+  {
+    "num": 15,
+    "type": "single",
+    "stem": "在Excel2000中，工作簿指的是( )。",
+    "options": [
+      "当前的操作区域",
+      "一种记录方式",
+      "整个Excel2000文档",
+      "当前的整个工作表"
+    ],
+    "answer": [
+      "C"
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "doc2-Excel单选 · 居白多整理 · 居白多整理",
+      "url": "https://github.com/laodakebi380"
+    },
+    "id": "c12-091",
+    "explain": "**工作簿是 Excel 保存数据的基本文件单位，一个 .XLS 文件就是一个工作簿，其中可以包含多张工作表，所以“工作簿”指的就是整个 Excel 文档。**当前操作区域、某种记录方式、单张工作表都涵盖不了整个工作簿。",
+    "tags": [
+      "参考资料",
+      "居白多整理",
+      "doc2-Excel单选",
+      "Office",
+      "文档补充2"
+    ],
+    "topic": "Office 2000",
+    "difficulty": 2,
+    "dir": "c12",
+    "refId": "15"
+  },
+  {
+    "num": 17,
+    "type": "single",
+    "stem": "在Excel2000中，要使A1单元格为活动单元格，可以按( )。",
+    "options": [
+      "Ctrl+home",
+      "home",
+      "Alt+home",
+      "Ctrl+pageup"
+    ],
+    "answer": [
+      "A"
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "doc2-Excel单选 · 居白多整理 · 居白多整理",
+      "url": "https://github.com/laodakebi380"
+    },
+    "id": "c12-092",
+    "explain": "**Ctrl+Home 把活动单元格直接定位到工作表的 A1 单元格。**Home 只是回到当前行的 A 列，Alt+Home 没有这个作用，Ctrl+PgUp 是切换到上一张工作表标签。",
+    "tags": [
+      "参考资料",
+      "居白多整理",
+      "doc2-Excel单选",
+      "Office",
+      "文档补充2"
+    ],
+    "topic": "Office 2000",
+    "difficulty": 2,
+    "dir": "c12",
+    "refId": "17"
+  },
+  {
+    "num": 18,
+    "type": "single",
+    "stem": "在Excel2000中，通过按( )键，可以迅速到达你指定的单元格处。",
+    "options": [
+      "F9",
+      "F4",
+      "F2",
+      "F5"
+    ],
+    "answer": [
+      "D"
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "doc2-Excel单选 · 居白多整理 · 居白多整理",
+      "url": "https://github.com/laodakebi380"
+    },
+    "id": "c12-093",
+    "explain": "**F5 打开“定位”对话框，在“引用位置”中键入目标地址并确定即可跳到该单元格，Ctrl+G 的作用相同。**F9 用于重算，F4 切换绝对引用，F2 进入单元格编辑状态，都不做定位。",
+    "tags": [
+      "参考资料",
+      "居白多整理",
+      "doc2-Excel单选",
+      "Office",
+      "文档补充2"
+    ],
+    "topic": "Office 2000",
+    "difficulty": 2,
+    "dir": "c12",
+    "refId": "18"
+  },
+  {
+    "num": 19,
+    "type": "single",
+    "stem": "在Excel2000中，设置好小数位数为3后，12345将显示为( )。",
+    "options": [
+      "12345.000",
+      "12.345",
+      "12345",
+      "12,345"
+    ],
+    "answer": [
+      "A"
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "doc2-Excel单选 · 居白多整理 · 居白多整理",
+      "url": "https://github.com/laodakebi380"
+    },
+    "id": "c12-094",
+    "explain": "**设置小数位数为 3 只是改变显示格式，数值 12345 会按三位小数显示成 12345.000，实际存储的值不变。**12.345 是把它当成带小数点的数来处理，12345 是没有应用格式，12,345 是加了千位分隔符的显示，都不符合三位小数的设定。",
+    "tags": [
+      "参考资料",
+      "居白多整理",
+      "doc2-Excel单选",
+      "Office",
+      "文档补充2"
+    ],
+    "topic": "Office 2000",
+    "difficulty": 2,
+    "dir": "c12",
+    "refId": "19"
+  },
+  {
+    "num": 20,
+    "type": "single",
+    "stem": "在Excel2000中，可以通过( )来取消单元格中的数字格式化效果。",
+    "options": [
+      "执行编辑菜单中的清除命令中格式命令。",
+      "执行格式菜单中的单元格命令。",
+      "通过格式菜单中的条件格式命令。",
+      "办不到。"
+    ],
+    "answer": [
+      "A"
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "doc2-Excel单选 · 居白多整理 · 居白多整理",
+      "url": "https://github.com/laodakebi380"
+    },
+    "id": "c12-095",
+    "explain": "**要取消单元格已套用的数字格式，可执行“编辑→清除→格式”，把该单元格的格式连同数字格式一并去掉，恢复常规显示。**直接打开“格式→单元格”是重新设定格式而不是取消，条件格式管的是满足条件时的显示效果，都做不到“取消”。",
+    "tags": [
+      "参考资料",
+      "居白多整理",
+      "doc2-Excel单选",
+      "Office",
+      "文档补充2"
+    ],
+    "topic": "Office 2000",
+    "difficulty": 2,
+    "dir": "c12",
+    "refId": "20"
+  },
+  {
+    "num": 21,
+    "type": "single",
+    "stem": "如果想在Excel2000启动之初就打开多于三个工作表，可以( )。",
+    "options": [
+      "执行格式菜单的样式命令。",
+      "执行工具菜单的选项命令中的常规选项。",
+      "无法做到",
+      "执行工具菜单的修订命令。"
+    ],
+    "answer": [
+      "B"
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "doc2-Excel单选 · 居白多整理 · 居白多整理",
+      "url": "https://github.com/laodakebi380"
+    },
+    "id": "c12-096",
+    "explain": "**新建工作簿中工作表的张数由“工具→选项→常规”选项卡里的“新工作簿内的工作表数”决定，改成所需数量后新建的工作簿就按此生成。**样式命令管格式，修订命令管跟踪修改，都与工作表张数无关。",
+    "tags": [
+      "参考资料",
+      "居白多整理",
+      "doc2-Excel单选",
+      "Office",
+      "文档补充2"
+    ],
+    "topic": "Office 2000",
+    "difficulty": 2,
+    "dir": "c12",
+    "refId": "21"
+  },
+  {
+    "num": 22,
+    "type": "single",
+    "stem": "在Excel2000中，打印工作表时，表格线和行号列标( )打印出来。",
+    "options": [
+      "表格线可以打印但行号列标无法打印。",
+      "会",
+      "可以设置是否可以打印出来。",
+      "不会"
+    ],
+    "answer": [
+      "C"
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "doc2-Excel单选 · 居白多整理 · 居白多整理",
+      "url": "https://github.com/laodakebi380"
+    },
+    "id": "c12-097",
+    "explain": "**打印时是否输出表格线（网格线）和行号列标，由“页面设置”的“工作表”选项卡控制：勾选“网格线”“行号列标”就打印，取消勾选就不打印。**所以它们不是固定打印或不打印，而是可以设置的，应选“可以设置是否可以打印出来”。",
+    "tags": [
+      "参考资料",
+      "居白多整理",
+      "doc2-Excel单选",
+      "Office",
+      "文档补充2"
+    ],
+    "topic": "Office 2000",
+    "difficulty": 2,
+    "dir": "c12",
+    "refId": "22"
+  },
+  {
+    "num": 23,
+    "type": "single",
+    "stem": "在Excel2000中，编辑栏指的是( )。",
+    "options": [
+      "状态栏上方的区域。",
+      "工作表名称所在的那一个区域。",
+      "行列交叉处。",
+      "工具栏和工作表之间的区域。"
+    ],
+    "answer": [
+      "D"
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "doc2-Excel单选 · 居白多整理 · 居白多整理",
+      "url": "https://github.com/laodakebi380"
+    },
+    "id": "c12-098",
+    "explain": "**编辑栏位于工具栏下方、工作表区上方，左边是名称框（显示当前单元格地址），右边是编辑区（显示并编辑单元格内容）。**状态栏在窗口最底部，工作表名称在底部标签栏，行列交叉处是单元格本身。",
+    "tags": [
+      "参考资料",
+      "居白多整理",
+      "doc2-Excel单选",
+      "Office",
+      "文档补充2"
+    ],
+    "topic": "Office 2000",
+    "difficulty": 2,
+    "dir": "c12",
+    "refId": "23"
+  },
+  {
+    "num": 1,
+    "type": "judge",
+    "stem": "单元格是Execl 工作表的基本元素和最小的独立单位。",
+    "answer": [
+      "T"
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "doc2-Excel判断 · 居白多整理 · 居白多整理",
+      "url": "https://github.com/laodakebi380"
+    },
+    "id": "c12-099",
+    "explain": "**工作表由行和列组成，行列交叉处即单元格，一切数据的录入和公式的引用都以它为单位，所以单元格既是工作表的基本元素，也是不可再分的最小独立单位。**该说法成立。",
+    "tags": [
+      "参考资料",
+      "居白多整理",
+      "doc2-Excel判断",
+      "Office",
+      "文档补充2"
+    ],
+    "topic": "Office 2000",
+    "difficulty": 2,
+    "dir": "c12",
+    "refId": "1"
+  },
+  {
+    "num": 2,
+    "type": "judge",
+    "stem": "Execl 不仅能进行算术运算、比较运算，而且还能够进行文字运算。",
+    "answer": [
+      "T"
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "doc2-Excel判断 · 居白多整理 · 居白多整理",
+      "url": "https://github.com/laodakebi380"
+    },
+    "id": "c12-100",
+    "explain": "**Excel 的运算不限于数值：算术运算做加减乘除乘方，比较运算判断大小返回 TRUE 或 FALSE，连接运算用 & 把文本拼接起来，例如 =A1&“班” 可得**到“三班”。因此它能进行文字运算，说法正确。",
+    "tags": [
+      "参考资料",
+      "居白多整理",
+      "doc2-Excel判断",
+      "Office",
+      "文档补充2"
+    ],
+    "topic": "Office 2000",
+    "difficulty": 2,
+    "dir": "c12",
+    "refId": "2"
+  },
+  {
+    "num": 3,
+    "type": "judge",
+    "stem": "Execl 是电子表格软件，不能插入图片。",
+    "answer": [
+      "F"
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "doc2-Excel判断 · 居白多整理 · 居白多整理",
+      "url": "https://github.com/laodakebi380"
+    },
+    "id": "c12-101",
+    "explain": "**“不能插入图片”与事实不符。**Excel 通过“插入→图片”可以放入来自文件的图片、剪贴画和组织结构图，也能作为对象嵌入其他图形，电子表格软件同样支持图文混排，故该判断错误。",
+    "tags": [
+      "参考资料",
+      "居白多整理",
+      "doc2-Excel判断",
+      "Office",
+      "文档补充2"
+    ],
+    "topic": "Office 2000",
+    "difficulty": 2,
+    "dir": "c12",
+    "refId": "3"
+  },
+  {
+    "num": 4,
+    "type": "judge",
+    "stem": "Execl能与Word进行数据交换。",
+    "answer": [
+      "T"
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "doc2-Excel判断 · 居白多整理 · 居白多整理",
+      "url": "https://github.com/laodakebi380"
+    },
+    "id": "c12-102",
+    "explain": "**Excel 与 Word 之间有多种数据交换方式：在 Excel 中复制单元格区域粘贴到 Word 会生成表格，用“选择性粘贴”可建立链接，也可用“插入→对象”**把工作表嵌入或链接到 Word 文档。因此能交换数据，说法正确。",
+    "tags": [
+      "参考资料",
+      "居白多整理",
+      "doc2-Excel判断",
+      "Office",
+      "文档补充2"
+    ],
+    "topic": "Office 2000",
+    "difficulty": 2,
+    "dir": "c12",
+    "refId": "4"
+  },
+  {
+    "num": 5,
+    "type": "judge",
+    "stem": "在单元格中输入数字，如果数字太长，Execl将自动采用科学记数法显示数字。",
+    "answer": [
+      "T"
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "doc2-Excel判断 · 居白多整理 · 居白多整理",
+      "url": "https://github.com/laodakebi380"
+    },
+    "id": "c12-103",
+    "explain": "**单元格中输入的数字位数较多、超出列宽可显示的长度时，Excel 会自动改用科学记数法（如 1.23E+11）显示；列宽连科学记数法都容纳不下时则显示为 ####。**题干描述符合这一显示规则，正确。",
+    "tags": [
+      "参考资料",
+      "居白多整理",
+      "doc2-Excel判断",
+      "Office",
+      "文档补充2"
+    ],
+    "topic": "Office 2000",
+    "difficulty": 2,
+    "dir": "c12",
+    "refId": "5"
+  },
+  {
+    "num": 6,
+    "type": "judge",
+    "stem": "在Excel2000中，输入公式时，除非特别指明，通常使用绝对地址来引用单元格的位置 。",
+    "answer": [
+      "F"
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "doc2-Excel判断 · 居白多整理 · 居白多整理",
+      "url": "https://github.com/laodakebi380"
+    },
+    "id": "c12-104",
+    "explain": "**Excel 公式中默认使用的是相对引用，即直接写 A1、B2 这样的地址，公式复制到其他位置时引用会随行列偏移自动调整；只有在行号或列标前加 $ 才是绝对引用。**题干把默认情况说成绝对地址，与实际相反，故错误。",
+    "tags": [
+      "参考资料",
+      "居白多整理",
+      "doc2-Excel判断",
+      "Office",
+      "文档补充2"
+    ],
+    "topic": "Office 2000",
+    "difficulty": 2,
+    "dir": "c12",
+    "refId": "6"
+  },
+  {
+    "num": 7,
+    "type": "judge",
+    "stem": "在Excel2000中，要选定连续相邻的工作表，首先单击想要选定的第一个工作表，然后 按住Shift键，并单击想要选定的最后一个工作表。",
+    "answer": [
+      "T"
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "doc2-Excel判断 · 居白多整理 · 居白多整理",
+      "url": "https://github.com/laodakebi380"
+    },
+    "id": "c12-105",
+    "explain": "**选定连续相邻的多张工作表，正是先单击第一张标签，再按住 Shift 键单击最后一张，两端之间的所有工作表被成组选中，此后在组内任一工作表的操作会同时作用于全部选**中表。题干操作与规则一致，正确。",
+    "tags": [
+      "参考资料",
+      "居白多整理",
+      "doc2-Excel判断",
+      "Office",
+      "文档补充2"
+    ],
+    "topic": "Office 2000",
+    "difficulty": 2,
+    "dir": "c12",
+    "refId": "7"
+  },
+  {
+    "num": 8,
+    "type": "judge",
+    "stem": "在Excel2000中，选定不连续工作表时，在按住Ctrl键的同时，单击想要选定的各个工 作表即可。",
+    "answer": [
+      "T"
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "doc2-Excel判断 · 居白多整理 · 居白多整理",
+      "url": "https://github.com/laodakebi380"
+    },
+    "id": "c12-106",
+    "explain": "**按住 Ctrl 键逐个单击工作表标签，可以选中互不相邻的多张工作表，形成工作表组，用于同时输入数据或设置格式。**这与 Shift 选取连续区域的做法互为补充，题干表述正确。",
+    "tags": [
+      "参考资料",
+      "居白多整理",
+      "doc2-Excel判断",
+      "Office",
+      "文档补充2"
+    ],
+    "topic": "Office 2000",
+    "difficulty": 2,
+    "dir": "c12",
+    "refId": "8"
+  },
+  {
+    "num": 9,
+    "type": "judge",
+    "stem": "在Excel2000中，删除一个工作时，首先要选中要删除的工作表，然后执行“编辑”菜单 中的“删除工作表”命令。",
+    "answer": [
+      "T"
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "doc2-Excel判断 · 居白多整理 · 居白多整理",
+      "url": "https://github.com/laodakebi380"
+    },
+    "id": "c12-107",
+    "explain": "**删除工作表的规范操作是先切换到要删除的工作表使其被选中，再执行“编辑”菜单中的“删除工作表”命令。**题干描述的步骤与菜单路径一致，正确。",
+    "tags": [
+      "参考资料",
+      "居白多整理",
+      "doc2-Excel判断",
+      "Office",
+      "文档补充2"
+    ],
+    "topic": "Office 2000",
+    "difficulty": 2,
+    "dir": "c12",
+    "refId": "9"
+  },
+  {
+    "num": 10,
+    "type": "judge",
+    "stem": "在Excel2000中，要隐藏一个工作表，首先要选定它，然后执行“格式”菜单中的“工 作表”命令中的“隐藏”命令。",
+    "answer": [
+      "T"
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "doc2-Excel判断 · 居白多整理 · 居白多整理",
+      "url": "https://github.com/laodakebi380"
+    },
+    "id": "c12-108",
+    "explain": "**隐藏工作表分两步：先单击该工作表标签使其成为当前工作表，再执行“格式→工作表→隐藏”。**题干列出的两步操作与菜单路径完全对应，正确。",
+    "tags": [
+      "参考资料",
+      "居白多整理",
+      "doc2-Excel判断",
+      "Office",
+      "文档补充2"
+    ],
+    "topic": "Office 2000",
+    "difficulty": 2,
+    "dir": "c12",
+    "refId": "10"
+  },
+  {
+    "num": 11,
+    "type": "judge",
+    "stem": "在Excel2000中，要保护一个工作表，可在工具菜单中选择保护命令中的保护工作表 项。",
+    "answer": [
+      "T"
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "doc2-Excel判断 · 居白多整理 · 居白多整理",
+      "url": "https://github.com/laodakebi380"
+    },
+    "id": "c12-109",
+    "explain": "**保护工作表通过“工具→保护→保护工作表”完成，进入后可勾选允许用户进行的操作（如选定单元格、设置格式）并设定密码，防止他人随意改动内容。**题干给出的菜单路径正确。",
+    "tags": [
+      "参考资料",
+      "居白多整理",
+      "doc2-Excel判断",
+      "Office",
+      "文档补充2"
+    ],
+    "topic": "Office 2000",
+    "difficulty": 2,
+    "dir": "c12",
+    "refId": "11"
+  },
+  {
+    "num": 1,
+    "type": "multi",
+    "stem": "在下列叙述中,正确的是( )。",
+    "options": [
+      "Excel2000是基于Windows的电子表格处理软件。",
+      "Excel2000中用来处理和存储工作数据的文件称为工作薄。",
+      "图表是工作表数据的图形描述，图表就是工作表。",
+      "单元格是工作表的基本元素和最小的独立单位, 一个工作表中最多可以有256×16384个 单元格。"
+    ],
+    "answer": [
+      "A",
+      "B"
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "doc2-Excel多选 · 居白多整理 · 居白多整理",
+      "url": "https://github.com/laodakebi380"
+    },
+    "id": "c12-110",
+    "explain": "**Excel 2000 是运行于 Windows 的电子表格软件，用来处理和存储工作数据的文件就叫工作簿（.XLS），A、B 都正确。**图表是基于工作表数据生成的独立图形对象，可单独移动和打印，并不是工作表本身；单元格数量是 256 列 × 65536 行，选项 D 中的 16384 是后来版本才有的列数规模，两处都不对。",
+    "tags": [
+      "参考资料",
+      "居白多整理",
+      "doc2-Excel多选",
+      "Office",
+      "文档补充2"
+    ],
+    "topic": "Office 2000",
+    "difficulty": 2,
+    "dir": "c12",
+    "refId": "1"
+  },
+  {
+    "num": 2,
+    "type": "multi",
+    "stem": "Excel2000公式中使用的运算符包括( )。",
+    "options": [
+      "算术运算符: + - * / % ^",
+      "求模运算符: MOD",
+      "比较运算符: = ＜ ＜= ＞ ＞= ＜＞",
+      "连接运算符: &",
+      "逻辑运算符: NOT AND OR"
+    ],
+    "answer": [
+      "A",
+      "C",
+      "D"
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "doc2-Excel多选 · 居白多整理 · 居白多整理",
+      "url": "https://github.com/laodakebi380"
+    },
+    "id": "c12-111",
+    "explain": "**公式中可用的运算符分三类：算术运算符 + - * / % ^，比较运算符 =、＜、≤、＞、≥、≠，以及用 & 连接文本的连接运算符，A、C、D 列举正确。**MOD 取余与 NOT、AND、OR 在 Excel 中都是工作表函数，要写成 MOD(...)、AND(...) 这样的函数调用形式，不是运算符，故 B、E 不选。",
+    "tags": [
+      "参考资料",
+      "居白多整理",
+      "doc2-Excel多选",
+      "Office",
+      "文档补充2"
+    ],
+    "topic": "Office 2000",
+    "difficulty": 2,
+    "dir": "c12",
+    "refId": "2"
+  },
+  {
+    "num": 3,
+    "type": "multi",
+    "stem": "可通过如下( )方法,选择活动单元格。",
+    "options": [
+      "通过光标移动键选择新的活动单元格",
+      "用鼠标器直接选择活动单元格",
+      "用定位命令选择活动单元格：从“编辑”菜单中选择“定位”命令，在“定位”对话框的“引 用位置”文本框中，输入要选择的单元格地址，最后单击“确定”按钮。",
+      "用自动套用格式选择活动单元格"
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C"
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "doc2-Excel多选 · 居白多整理 · 居白多整理",
+      "url": "https://github.com/laodakebi380"
+    },
+    "id": "c12-112",
+    "explain": "**选择活动单元格有三种常用方式：用方向键移动、用鼠标直接单击、以及用“编辑→定位”（或按 F5）在对话框中输入地址后确定。**自动套用格式是给表格套用外观样式，不承担选取单元格的功能。",
+    "tags": [
+      "参考资料",
+      "居白多整理",
+      "doc2-Excel多选",
+      "Office",
+      "文档补充2"
+    ],
+    "topic": "Office 2000",
+    "difficulty": 2,
+    "dir": "c12",
+    "refId": "3"
+  },
+  {
+    "num": 4,
+    "type": "multi",
+    "stem": "在不同工作薄之间复制工作表的操作步骤为( )。",
+    "options": [
+      "打开要复制的工作表所在的源工作薄，选择要复制的一个或多个工作表；",
+      "从“编辑”菜单中选择“移动或复制工作表”命令,在“移动或复制工作表”对话框中，选择 “建立副本”；",
+      "从“编辑”菜单中选择“移动或复制工作表”命令,在“移动或复制工作表”对话框的“工作 薄”下拉列表中,选择目标工作薄的名字；",
+      "再从“移动或复制工作表”对话框的“下列选定工作表之前”列表框中，选择一个工作表 ，移动过去的工作表将放置在这个工作表之前；",
+      "最后单击“确定”按钮。"
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E"
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "doc2-Excel多选 · 居白多整理 · 居白多整理",
+      "url": "https://github.com/laodakebi380"
+    },
+    "id": "c12-113",
+    "explain": "**跨工作簿复制工作表的步骤依次是：打开源工作簿并选中要复制的工作表，执行“编辑→移动或复制工作表”，在对话框中勾选“建立副本”，再在“工作簿”下拉列表中选定目标工**作簿，最后指定放到哪个工作表之前并确定。少了“选择目标工作簿”这一步，复制只能留在原工作簿内，而 C 描述的正是这个必要环节。",
+    "tags": [
+      "参考资料",
+      "居白多整理",
+      "doc2-Excel多选",
+      "Office",
+      "文档补充2"
+    ],
+    "topic": "Office 2000",
+    "difficulty": 2,
+    "dir": "c12",
+    "refId": "4"
+  },
+  {
+    "num": 5,
+    "type": "multi",
+    "stem": "在一个新建立的工作表中，数字格式被约定为“常规”格式。用户可根据需要对数字格 式进行格式化。定义数字格式的步骤是( )。",
+    "options": [
+      "选择需要定义数字格式的单元格或范围；",
+      "从“格式”菜单中选择“单元格”命令，在“单元格格式”对话框中单击“数字”标签，根据 实际需要从其中选择一种格式；",
+      "从“格式”菜单中选择“工作表”，并选其右侧“重命名”，键盘输入新表名；",
+      "最后单击“确定”按钮。"
+    ],
+    "answer": [
+      "A",
+      "B",
+      "D"
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "doc2-Excel多选 · 居白多整理 · 居白多整理",
+      "url": "https://github.com/laodakebi380"
+    },
+    "id": "c12-114",
+    "explain": "**定义数字格式的步骤为：先选中要设置的单元格或区域，再执行“格式→单元格”，在“单元格格式”对话框的“数字”选项卡中选择所需的格式类别并确认。**选项 C 讲的是工作表重命名，属于另一项操作，与数字格式无关。",
+    "tags": [
+      "参考资料",
+      "居白多整理",
+      "doc2-Excel多选",
+      "Office",
+      "文档补充2"
+    ],
+    "topic": "Office 2000",
+    "difficulty": 2,
+    "dir": "c12",
+    "refId": "5"
+  },
+  {
+    "num": 6,
+    "type": "multi",
+    "stem": "一个工作表，由( )行，( )列构成。",
+    "options": [
+      "65537",
+      "256",
+      "65538",
+      "255",
+      "65536"
+    ],
+    "answer": [
+      "B",
+      "E"
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "doc2-Excel多选 · 居白多整理 · 居白多整理",
+      "url": "https://github.com/laodakebi380"
+    },
+    "id": "c12-115",
+    "explain": "**Excel 2000 的一张工作表由 256 列和 65536 行组成，列标从 A 到 IV，行号从 1 到 65536。**题目按“列、行”的顺序设空，所以列是 256，行是 65536。",
+    "tags": [
+      "参考资料",
+      "居白多整理",
+      "doc2-Excel多选",
+      "Office",
+      "文档补充2"
+    ],
+    "topic": "Office 2000",
+    "difficulty": 2,
+    "dir": "c12",
+    "refId": "6"
+  },
+  {
+    "num": 7,
+    "type": "multi",
+    "stem": "如果要对多个单元格输入相同的数据，可以按以下( )操作步骤执行。",
+    "options": [
+      "选定要输入数据的单元格区域。",
+      "输入数据",
+      "同时单击Ctrl和Shift键。",
+      "同时单击Ctrl和Enter键",
+      "同时单击Enter和Shift键"
+    ],
+    "answer": [
+      "A",
+      "B",
+      "D"
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "doc2-Excel多选 · 居白多整理 · 居白多整理",
+      "url": "https://github.com/laodakebi380"
+    },
+    "id": "c12-116",
+    "explain": "**要在多个单元格中填入相同数据，先选定包含目标在内的区域，在活动单元格中输入内容后按 Ctrl+Enter，所有被选中的单元格会同时得到该数据。**Ctrl+Shift 和 Enter+Shift 都没有这种批量填充作用。",
+    "tags": [
+      "参考资料",
+      "居白多整理",
+      "doc2-Excel多选",
+      "Office",
+      "文档补充2"
+    ],
+    "topic": "Office 2000",
+    "difficulty": 2,
+    "dir": "c12",
+    "refId": "7"
+  },
+  {
+    "num": 8,
+    "type": "multi",
+    "stem": "用户要创建新的工作表，可执行( )操作来完成。",
+    "options": [
+      "执行”文件”菜单中的”新建”命令。",
+      "执行“编辑”菜单中的“新建”命令。",
+      "单击常用工具栏中的“新建“按钮。",
+      "单击格式工具栏中的“新建“按钮。",
+      "执行“视图“菜单中的“新建”命令。"
+    ],
+    "answer": [
+      "A",
+      "C"
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "doc2-Excel多选 · 居白多整理 · 居白多整理",
+      "url": "https://github.com/laodakebi380"
+    },
+    "id": "c12-117",
+    "explain": "**新建工作簿的入口是“文件”菜单的“新建”命令或常用工具栏最左边的“新建”按钮，两者都能生成空白工作簿。**编辑菜单、格式工具栏和视图菜单中都没有“新建”命令。",
+    "tags": [
+      "参考资料",
+      "居白多整理",
+      "doc2-Excel多选",
+      "Office",
+      "文档补充2"
+    ],
+    "topic": "Office 2000",
+    "difficulty": 2,
+    "dir": "c12",
+    "refId": "8"
+  },
+  {
+    "num": 9,
+    "type": "multi",
+    "stem": "复制单元格中的数据的操作是( )。",
+    "options": [
+      "选定需要复制的单元格区域。",
+      "单击工具栏上的“复制”按钮。",
+      "选定目标单元格区域。",
+      "单击工具栏上的“剪切”按钮。",
+      "在目标单元格区域单击“粘贴”按钮。"
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C",
+      "E"
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "doc2-Excel多选 · 居白多整理 · 居白多整理",
+      "url": "https://github.com/laodakebi380"
+    },
+    "id": "c12-118",
+    "explain": "**复制单元格数据的流程是：选定源区域，单击“复制”按钮把内容送入剪贴板，选定目标区域，再执行“粘贴”。**选项 D 的“剪切”是移动数据用的，会把源单元格内容清空，不属于复制步骤。",
+    "tags": [
+      "参考资料",
+      "居白多整理",
+      "doc2-Excel多选",
+      "Office",
+      "文档补充2"
+    ],
+    "topic": "Office 2000",
+    "difficulty": 2,
+    "dir": "c12",
+    "refId": "9"
+  },
+  {
+    "num": 10,
+    "type": "multi",
+    "stem": "在Excel2000中，要打开查找对话框，其操作可是( )。",
+    "options": [
+      "执行”编辑”菜单中的”查找”命令。",
+      "执行”文件”菜单的”查找”命令。",
+      "快捷键方式Ctrl+F",
+      "快捷键方式Ctrl+S。",
+      "执行“视图”菜单中的“查找”命令。"
+    ],
+    "answer": [
+      "A",
+      "C"
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "doc2-Excel多选 · 居白多整理 · 居白多整理",
+      "url": "https://github.com/laodakebi380"
+    },
+    "id": "c12-119",
+    "explain": "**打开“查找”对话框可以执行“编辑”菜单中的“查找”命令，也可以直接按 Ctrl+F。**Excel 的“文件”和“视图”菜单里没有“查找”命令，Ctrl+S 是保存的快捷键。",
+    "tags": [
+      "参考资料",
+      "居白多整理",
+      "doc2-Excel多选",
+      "Office",
+      "文档补充2"
+    ],
+    "topic": "Office 2000",
+    "difficulty": 2,
+    "dir": "c12",
+    "refId": "10"
+  },
+  {
+    "num": 11,
+    "type": "multi",
+    "stem": "Excel2000的应用范围有( )。",
+    "options": [
+      "制作普通表格。",
+      "模拟运算和方案管理。",
+      "图表的设计。",
+      "进行数据库的设计。",
+      "大量的函数计算。"
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E"
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "doc2-Excel多选 · 居白多整理 · 居白多整理",
+      "url": "https://github.com/laodakebi380"
+    },
+    "id": "c12-120",
+    "explain": "**Excel 2000 的用途远不止画表格：它既能制作普通表格、完成大量函数计算，也能用图表把数据可视化，用模拟运算表和方案管理器做假设分析，还能通过数据清单、排**序筛选、数据透视等功能承担轻量数据库管理。因此五个选项都在它的应用范围之内。",
+    "tags": [
+      "参考资料",
+      "居白多整理",
+      "doc2-Excel多选",
+      "Office",
+      "文档补充2"
+    ],
+    "topic": "Office 2000",
+    "difficulty": 2,
+    "dir": "c12",
+    "refId": "11"
+  },
+  {
+    "num": 12,
+    "type": "multi",
+    "stem": "在Excel2000中，为工作表重新命名的方法是( )。",
+    "options": [
+      "在另存为对话框里重新输入一个名字。",
+      "右键单击工作表名称,执行重命名命令。",
+      "双击工作表的名称，再进行输入。",
+      "执行格式菜单的工作表项的重命名命令。",
+      "执行编辑菜单的工作表项的重命名命令。"
+    ],
+    "answer": [
+      "B",
+      "C",
+      "D"
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "doc2-Excel多选 · 居白多整理 · 居白多整理",
+      "url": "https://github.com/laodakebi380"
+    },
+    "id": "c12-121",
+    "explain": "**给工作表改名有三种常用做法：右键单击工作表标签选“重命名”，双击工作表标签后直接输入新名称，或执行“格式→工作表→重命名”命令。**另存为对话框改的是工作簿文件名，编辑菜单里也没有工作表重命名命令，所以 A、E 不选。",
+    "tags": [
+      "参考资料",
+      "居白多整理",
+      "doc2-Excel多选",
+      "Office",
+      "文档补充2"
+    ],
+    "topic": "Office 2000",
+    "difficulty": 2,
+    "dir": "c12",
+    "refId": "12"
+  },
+  {
+    "num": 13,
+    "type": "multi",
+    "stem": "退出Excel2000的操作可以是( )。",
+    "options": [
+      "点击窗口右上角的关闭按钮。",
+      "选择窗口菜单中的关闭命令。",
+      "选择文件菜单中的退出命令。",
+      "选择视图菜单中的退出命令。",
+      "使用快捷键Alt+F4"
+    ],
+    "answer": [
+      "A",
+      "C",
+      "E"
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "doc2-Excel多选 · 居白多整理 · 居白多整理",
+      "url": "https://github.com/laodakebi380"
+    },
+    "id": "c12-122",
+    "explain": "**退出 Excel 的常用方式有三种：单击窗口右上角的关闭按钮、执行“文件→退出”、按 Alt+F4。**Excel 的“窗口”菜单中没有“关闭”命令，“视图”菜单里也没有“退出”，这两条路径无效。",
+    "tags": [
+      "参考资料",
+      "居白多整理",
+      "doc2-Excel多选",
+      "Office",
+      "文档补充2"
+    ],
+    "topic": "Office 2000",
+    "difficulty": 2,
+    "dir": "c12",
+    "refId": "13"
+  },
+  {
+    "num": 14,
+    "type": "multi",
+    "stem": "打开一个Excel2000文件的操作可以是( )。",
+    "options": [
+      "在磁盘中找到该文件打开它。",
+      "在Excel2000中，选择文件菜单中的打开命令。",
+      "在Excel2000中，选择窗口菜单中的打开命令。",
+      "在Excel2000中，使用快捷键Ctrl+O",
+      "在Excel2000中，选择插入菜单中的打开命令。"
+    ],
+    "answer": [
+      "A",
+      "B",
+      "D"
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "doc2-Excel多选 · 居白多整理 · 居白多整理",
+      "url": "https://github.com/laodakebi380"
+    },
+    "id": "c12-123",
+    "explain": "**打开 Excel 文件可以在资源管理器中找到该文件双击打开，也可以在 Excel 内执行“文件→打开”或按 Ctrl+O。**窗口菜单和插入菜单里都没有“打开”命令。",
+    "tags": [
+      "参考资料",
+      "居白多整理",
+      "doc2-Excel多选",
+      "Office",
+      "文档补充2"
+    ],
+    "topic": "Office 2000",
+    "difficulty": 2,
+    "dir": "c12",
+    "refId": "14"
+  },
+  {
+    "num": 15,
+    "type": "multi",
+    "stem": "在Excel2000中,要对某个单元格中的文字颜色进行设置，可选择以下任一操作( )。",
+    "options": [
+      "点击格式工具栏里的字体颜色按钮。",
+      "点击常用工具栏里的字体颜色按钮。",
+      "选择格式菜单中的单元格命令中的字体选项卡。",
+      "单击鼠标右键，选择设置单元格格式命令中的字体选项卡。",
+      "选择编辑菜单中的格式设置命令。"
+    ],
+    "answer": [
+      "A",
+      "C",
+      "D"
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "doc2-Excel多选 · 居白多整理 · 居白多整理",
+      "url": "https://github.com/laodakebi380"
+    },
+    "id": "c12-124",
+    "explain": "**设置文字颜色可以单击“格式”工具栏上的字体颜色按钮，也可以执行“格式→单元格”进入“字体”选项卡设色，或右键选“设置单元格格式”后在“字体”选项卡中设置。**常用工具栏上没有字体颜色按钮，编辑菜单里也没有“格式设置”命令。",
+    "tags": [
+      "参考资料",
+      "居白多整理",
+      "doc2-Excel多选",
+      "Office",
+      "文档补充2"
+    ],
+    "topic": "Office 2000",
+    "difficulty": 2,
+    "dir": "c12",
+    "refId": "15"
+  },
+  {
+    "num": 16,
+    "type": "multi",
+    "stem": "在Excel2000中，要建立一个超级链接，可选择以下任一操作( )。",
+    "options": [
+      "点击常用工具栏里的超级链接按钮。",
+      "点击格式工具栏里的超级链接按钮。",
+      "选择插入菜单中的超级链接命令。",
+      "单击鼠标右键，选择超级链接命令。",
+      "选择工具菜单中的超级链接命令。"
+    ],
+    "answer": [
+      "A",
+      "C",
+      "D"
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "doc2-Excel多选 · 居白多整理 · 居白多整理",
+      "url": "https://github.com/laodakebi380"
+    },
+    "id": "c12-125",
+    "explain": "**建立超级链接可用常用工具栏的“插入超链接”按钮，也可执行“插入→超级链接”，或在单元格上右键选择“超级链接”。**格式工具栏没有这个按钮，工具菜单里也没有对应命令。",
+    "tags": [
+      "参考资料",
+      "居白多整理",
+      "doc2-Excel多选",
+      "Office",
+      "文档补充2"
+    ],
+    "topic": "Office 2000",
+    "difficulty": 2,
+    "dir": "c12",
+    "refId": "16"
+  },
+  {
+    "num": 21,
+    "type": "single",
+    "stem": "新建文档时，Word默认的字体和字号分别是（ ）。",
+    "options": [
+      "黑体、3号",
+      "楷体、4号",
+      "宋体、5号",
+      "仿宋、6号"
+    ],
+    "answer": [
+      "C"
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "doc3-单选题 · 居白多整理",
+      "url": "https://github.com/laodakebi380"
+    },
+    "id": "c10-229",
+    "explain": "**Word的默认模板把正文格式预设为宋体、五号字，新建文档时若不作修改就沿用这套格式。**黑体、楷体、仿宋是另外几种中文字体，3号、4号、6号是更大的字号，都不符合默认设置。需要统一调整长文档的字体字号时，修改“正文”样式即可一次生效。",
+    "tags": [
+      "参考资料",
+      "居白多整理",
+      "doc3-单选题",
+      "文档补充"
+    ],
+    "dir": "c12",
+    "refId": "x057",
+    "course": "ai-cs-a",
+    "key": "ai-cs-a/c10-229",
+    "topic": "doc3-单选题",
+    "difficulty": 2
+  },
+  {
+    "num": 22,
+    "type": "single",
+    "stem": "第一次保存Word文档时，系统将打开（ ）对话框。",
+    "options": [
+      "保存",
+      "另存为",
+      "新建",
+      "关闭"
+    ],
+    "answer": [
+      "B"
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "doc3-单选题 · 居白多整理",
+      "url": "https://github.com/laodakebi380"
+    },
+    "id": "c10-230",
+    "explain": "**文档第一次保存时还没有文件名和存放位置，Word必然弹出“另存为”对话框，让用户指定保存路径、文件名和保存类型。**只有已经保存过的文档再次存盘，才会因内容有改动而直接覆盖原文件。名为“保存”的对话框本身并不存在，“新建”“关闭”也与保存动作无关。",
+    "tags": [
+      "参考资料",
+      "居白多整理",
+      "doc3-单选题",
+      "文档补充"
+    ],
+    "dir": "c12",
+    "refId": "x058",
+    "course": "ai-cs-a",
+    "key": "ai-cs-a/c10-230",
+    "topic": "doc3-单选题",
+    "difficulty": 2
+  },
+  {
+    "num": 23,
+    "type": "single",
+    "stem": "在Word表格中，位于第三行第四列的单元格名称是（ ）。",
+    "options": [
+      "3∶4",
+      "4∶3",
+      "D3",
+      "C4"
+    ],
+    "answer": [
+      "C"
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "doc3-单选题 · 居白多整理",
+      "url": "https://github.com/laodakebi380"
+    },
+    "id": "c10-231",
+    "explain": "**Word表格的单元格名称沿用Excel的命名规则：列在前用字母表示，行在后用数字表示。**第三行第四列对应的列标是D、行号是3，故名称为D3；写成3∶4或4∶3是把行列顺序弄反了，C4则指第三列第四行。表格中的公式（如=SUM(D2:D4)）也依靠这套行列坐标引用单元格。",
+    "tags": [
+      "参考资料",
+      "居白多整理",
+      "doc3-单选题",
+      "文档补充"
+    ],
+    "dir": "c12",
+    "refId": "x059",
+    "course": "ai-cs-a",
+    "key": "ai-cs-a/c10-231",
+    "topic": "doc3-单选题",
+    "difficulty": 2
+  },
+  {
+    "num": 24,
+    "type": "single",
+    "stem": "Word编辑文档时，所见即所得的视图是（ ）。",
+    "options": [
+      "普通视图",
+      "页面视图",
+      "大纲视图",
+      "Web视图"
+    ],
+    "answer": [
+      "B"
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "doc3-单选题 · 居白多整理",
+      "url": "https://github.com/laodakebi380"
+    },
+    "id": "c10-232",
+    "explain": "**页面视图按纸张大小和页边距排版，直接显示页眉页脚、分栏、图片环绕等打印后的效果，所以被称为所见即所得。**普通视图侧重快速录入文字、简化了页面元素，大纲视图按标题层级折叠文档结构，Web视图模拟浏览器中的显示效果，三者都不能反映打印版面。",
+    "tags": [
+      "参考资料",
+      "居白多整理",
+      "doc3-单选题",
+      "文档补充"
+    ],
+    "dir": "c12",
+    "refId": "x060",
+    "course": "ai-cs-a",
+    "key": "ai-cs-a/c10-232",
+    "topic": "doc3-单选题",
+    "difficulty": 2
+  },
+  {
+    "num": 25,
+    "type": "single",
+    "stem": "新建的Excel工作簿中默认有（ ）张工作表。",
+    "options": [
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "answer": [
+      "B"
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "doc3-单选题 · 居白多整理",
+      "url": "https://github.com/laodakebi380"
+    },
+    "id": "c10-233",
+    "explain": "**Excel新建工作簿时使用的默认模板包含3张工作表，分别命名为Sheet1、Sheet2、Sheet3，需要时可以通过“插入工作表”增加。**2、4、5都不是默认值；较新的Excel版本把默认表数改成了1张，但本题按经典Office的默认设置作答应选3。工作表可以重命名、删除，标签栏右侧的按钮用来增删工作表。",
+    "tags": [
+      "参考资料",
+      "居白多整理",
+      "doc3-单选题",
+      "文档补充"
+    ],
+    "dir": "c12",
+    "refId": "x061",
+    "course": "ai-cs-a",
+    "key": "ai-cs-a/c10-233",
+    "topic": "doc3-单选题",
+    "difficulty": 2
+  },
+  {
+    "num": 26,
+    "type": "single",
+    "stem": "在Excel工作表的单元格中计算一组数据后出现########，这是由于（ ）所致。",
+    "options": [
+      "单元格显示宽度不够",
+      "计算数据出错",
+      "计算机公式出错",
+      "数据格式出错"
+    ],
+    "answer": [
+      "A"
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "doc3-单选题 · 居白多整理",
+      "url": "https://github.com/laodakebi380"
+    },
+    "id": "c10-234",
+    "explain": "**一串#是Excel的溢出提示：当数字或日期结果太长、当前列宽放不下时，单元格用#占位，把列宽拉宽或选择“自动调整列宽”即可正常显示。**若公式本身有错，Excel会返回#DIV/0!、#VALUE!等错误值，而不是####；数据格式不当也不会显示成#。所以它反映的是显示宽度不足，而非计算或格式出错。",
+    "tags": [
+      "参考资料",
+      "居白多整理",
+      "doc3-单选题",
+      "文档补充"
+    ],
+    "dir": "c12",
+    "refId": "x062",
+    "course": "ai-cs-a",
+    "key": "ai-cs-a/c10-234",
+    "topic": "doc3-单选题",
+    "difficulty": 2
+  },
+  {
+    "num": 27,
+    "type": "single",
+    "stem": "若在Excel的同一单元格中输入的文本有两个段落，则在第一段落输完后应使用（ ）键。",
+    "options": [
+      "Enter",
+      "Ctrl+Enter",
+      "Alt+Enter",
+      "Shift+Enter"
+    ],
+    "answer": [
+      "C"
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "doc3-单选题 · 居白多整理",
+      "url": "https://github.com/laodakebi380"
+    },
+    "id": "c10-235",
+    "explain": "**要在单元格内强制换行应按Alt+Enter，光标停在同一个单元格的下一行，相当于输入了软回车，两段文字仍属于该单元格的内容。**只按Enter会结束输入并把光标移到下一行单元格，Shift+Enter和Ctrl+Enter分别用于向上移动和批量填充，都不会在单元格内分段。分段后的文字会随列宽自动换行显示。",
+    "tags": [
+      "参考资料",
+      "居白多整理",
+      "doc3-单选题",
+      "文档补充"
+    ],
+    "dir": "c12",
+    "refId": "x063",
+    "course": "ai-cs-a",
+    "key": "ai-cs-a/c10-235",
+    "topic": "doc3-单选题",
+    "difficulty": 2
+  },
+  {
+    "num": 28,
+    "type": "single",
+    "stem": "用PowerPoint制作的演示文稿默认的扩展名是（ ）。",
+    "options": [
+      ".pwp",
+      ".ppt",
+      ".ppn",
+      ".pop"
+    ],
+    "answer": [
+      "B"
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "doc3-单选题 · 居白多整理",
+      "url": "https://github.com/laodakebi380"
+    },
+    "id": "c10-236",
+    "explain": "**PowerPoint保存演示文稿的默认扩展名是.ppt（新版为.pptx），.pwp、.ppn、.pop都是字母拼写上的干扰项。**扩展名用来标识文件类型，系统双击时据此调用相应程序打开。若用“另存为”改成其他格式（如.pps放映文件、.pdf），扩展名会随之改变。",
+    "tags": [
+      "参考资料",
+      "居白多整理",
+      "doc3-单选题",
+      "文档补充"
+    ],
+    "dir": "c12",
+    "refId": "x064",
+    "course": "ai-cs-a",
+    "key": "ai-cs-a/c10-236",
+    "topic": "doc3-单选题",
+    "difficulty": 2
+  },
+  {
+    "num": 1005,
+    "type": "fill",
+    "stem": "在Word中编辑页眉和页脚的命令在{{1}}菜单中。",
+    "blanks": [
+      {
+        "accept": [
+          "视图"
+        ],
+        "kind": "text"
+      }
+    ],
+    "answer": "",
+    "source": {
+      "type": "reference",
+      "ref": "doc3-填空题 · 居白多整理",
+      "url": "https://github.com/laodakebi380"
+    },
+    "id": "c10-297",
+    "explain": "**在Word 2003及更早版本中，“页眉和页脚”命令位于“视图”菜单下，执行后进入页眉页脚的编辑状态并弹出相应工具栏。**Word 2007以后该命令移到了“插入”菜单，但本题按经典版本作答应填“视图”。页眉页脚的内容会自动出现在每页（或按分节设置出现），常用于放置页码、文档标题。",
+    "tags": [
+      "参考资料",
+      "居白多整理",
+      "doc3-填空题",
+      "文档补充"
+    ],
+    "dir": "c12",
+    "refId": "x255",
+    "course": "ai-cs-a",
+    "key": "ai-cs-a/c10-297",
+    "topic": "doc3-填空题",
+    "difficulty": 2
+  },
+  {
+    "num": 1006,
+    "type": "fill",
+    "stem": "Excel工具栏上的Σ按钮功能是{{1}}。",
+    "blanks": [
+      {
+        "accept": [
+          "求和"
+        ],
+        "kind": "text"
+      }
+    ],
+    "answer": "",
+    "source": {
+      "type": "reference",
+      "ref": "doc3-填空题 · 居白多整理",
+      "url": "https://github.com/laodakebi380"
+    },
+    "id": "c10-298",
+    "explain": "**工具栏上的Σ（Sigma）按钮是“自动求和”按钮，会对当前单元格上方或左侧的连续数值区域快速求和，效果等同于输入=SUM(区域)。**它默认选中相邻的数据区，若要求和的区域不连续，需要先手动选定再点该按钮。所以这个按钮的功能是求和。",
+    "tags": [
+      "参考资料",
+      "居白多整理",
+      "doc3-填空题",
+      "文档补充"
+    ],
+    "dir": "c12",
+    "refId": "x256",
+    "course": "ai-cs-a",
+    "key": "ai-cs-a/c10-298",
+    "topic": "doc3-填空题",
+    "difficulty": 2
+  },
+  {
+    "num": 1007,
+    "type": "fill",
+    "stem": "PowerPoint普通试图中的三个工作区域是：大纲区、幻灯片区和{{1}}。",
+    "blanks": [
+      {
+        "accept": [
+          "备注区"
+        ],
+        "kind": "text"
+      }
+    ],
+    "answer": "",
+    "source": {
+      "type": "reference",
+      "ref": "doc3-填空题 · 居白多整理",
+      "url": "https://github.com/laodakebi380"
+    },
+    "id": "c10-299",
+    "explain": "**PowerPoint的普通视图把窗口分成三个区域：左侧大纲区（可切换为幻灯片缩略图）用于编辑和浏览文字大纲，右侧幻灯片区用于编辑当前幻灯片，下方备注区供演讲者写**提示。备注内容放映时观众看不到，只出现在演讲者视图或打印的备注页中。空白处应填备注区。",
+    "tags": [
+      "参考资料",
+      "居白多整理",
+      "doc3-填空题",
+      "文档补充"
+    ],
+    "dir": "c12",
+    "refId": "x257",
+    "course": "ai-cs-a",
+    "key": "ai-cs-a/c10-299",
+    "topic": "doc3-填空题",
+    "difficulty": 2
+  }
+]

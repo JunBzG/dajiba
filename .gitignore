@@ -1,0 +1,45 @@
+# 构建产物（Release 由 CI 生成附件；本地 dist 不提交）
+dist/
+
+# 依赖与缓存
+node_modules/
+tests/browser/node_modules/
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+*.tsbuildinfo
+
+# 测试产物与本地截图
+tests/artifacts/
+tests/baseline/
+tests/repro/
+tests/screenshots/
+*.log
+
+# 原始资料/私有参考（不要提交；版权与隐私原因）
+AI-A_reference/
+extract_v11/
+archive/
+publish/
+courses/ai-cs-a/extract/
+courses/ai-cs-a/syllabus.txt
+*.pdf
+*.doc
+*.docx
+*.ppt
+*.pptx
+*.xls
+*.xlsx
+
+# 本地/私密
+.env
+.env.*
+*.local
+*.bak
+
+# 操作系统/编辑器
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

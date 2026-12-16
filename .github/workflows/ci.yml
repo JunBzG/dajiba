@@ -1,0 +1,52 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+
+      - name: Install browser test runtime
+        run: bash tests/browser/setup-browser.sh
+
+      - name: Validate question banks
+        run: |
+          python3 tools/validate_course.py --all
+          python3 tools/validate_blank_kinds.py
+
+      - name: Build, smoke, browser & compatibility tests
+        run: node tools/preflight.mjs --python python3 --browser
+
+      - name: Upload test artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: browser-test-artifacts
+          path: tests/artifacts/
+          retention-days: 7
+          if-no-files-found: ignore
