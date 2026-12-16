@@ -37,6 +37,9 @@
 发布步骤：
 
 ```bash
+# 0) 依赖升级：按 [依赖升级与发版检查](依赖升级与发版检查.md) 统一检查 Actions 与 tests/browser 依赖；
+#    升级与本次发版放在同一个 PR，不单独开依赖 PR。
+
 # 1) 本地全量检查（会构建 dist/）
 node tools/preflight.mjs --python python3 --browser
 
@@ -72,7 +75,7 @@ Release 工作流会重新构建并测试，生成 `qimo-dajibaVX.Y.Z.html` 附�
 ## 6. 安全与依赖
 
 - 安全报告按 [SECURITY.md](../SECURITY.md) 私密处理；不要公开可复现细节。
-- 依赖仅用于浏览器测试（不进入成品单文件）；Dependabot 会按月检查 `tests/browser/package.json` 与 Actions。
+- 依赖仅用于浏览器测试（不进入成品单文件）；**Dependabot 自动版本更新 PR 已关闭**，依赖升级统一在发版前按 [依赖升级与发版检查](依赖升级与发版检查.md) 执行；未启用自动安全修复 PR。
 - 每次升级测试依赖后跑完整浏览器测试；不要引入会联网/上报的运行时依赖。
 - 不要把 token、账号、用户存档或 `.env` 提交进仓库；GitHub secret 只放 Actions 所需内容（当前工作流不需要额外 secret）。
 
