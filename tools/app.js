@@ -1148,6 +1148,7 @@ function makeSession(mode, opt){
     s.limit = (opt.minutes || c.exam.minutes || 30) * 60;
     s.examCfg = opt;
     s.revealMode = opt.revealMode || (c.exam && c.exam.revealMode) || 'immediate';
+    s.ansSec = {};
     s.t0all = Date.now();
   }
   return s;
@@ -1841,7 +1842,7 @@ function tplExamPicker(){
         <option value="immediate" ${reveal === 'immediate' ? 'selected' : ''}>立即显示答案与解析</option>
         <option value="after" ${reveal === 'after' ? 'selected' : ''}>交卷后统一评分和显示</option>
       </select></div>
-    ${reveal === 'after' ? '<div class="tiny">客观题答题后不显示对错；计算/综合为完成自评，仍可看参考答案。</div>' : ''}
+    ${reveal === 'after' ? '<div class="tiny">客观题作答后不显示对错，交卷前可反复修改；计算/综合为完成自评，仍可看参考答案。</div>' : ''}
   ` : `
     <div class="field"><div class="lb">题量<small>七个方向等量抽取</small></div>${numStep(state.examCount, 7, 100, 7, 'count')}</div>
     <div class="field"><div class="lb">时长<small>建议每 3~4 题留 1 分钟</small></div>${numStep(state.examMinutes, 5, 120, 5, 'minutes')}</div>
@@ -2281,7 +2282,11 @@ function runActionBar(q, answered, resp, revealed){
   let primary = deferredSelf
     ? '<button class="btn" disabled title="交卷后统一评分，交卷前不可查看参考答案">看参考答案</button>'
     : '<button class="btn" disabled>提交</button>';
-  if (!answered && q.type === 'multi'){
+  if (isAfterExamEditable() && (q.type === 'single' || q.type === 'multi' || q.type === 'judge')){
+    primary = '<button class="btn" disabled>交卷前可修改</button>';
+  }else if (q.type === 'fill' && isAfterExamEditable()){
+    primary = `<button class="btn primary grow" data-act="submitfill">${answered ? '更新答案' : '提交答案'}</button>`;
+  }else if (!answered && q.type === 'multi'){
     primary = `<button class="btn primary grow" data-act="submit" ${picked.length ? '' : 'disabled'}>提交答案${picked.length ? '（已选 ' + picked.length + ' 项）' : ''}</button>`;
   }else if (!answered && q.type === 'fill'){
     primary = '<button class="btn primary grow" data-act="submitfill">提交答案</button>';
@@ -2486,6 +2491,7 @@ function renderRun(){
   const flip = state.flashFlip;
   const c = courseOf(q);
   const feedback = examFeedbackOn();
+  const editAfter = isAfterExamEditable();
 
   // 选项渲染（单选/多选）
   const optsHtml = (q.options || []).map((text, origI) => {
@@ -2514,7 +2520,7 @@ function renderRun(){
     let mk = '';
     if (isFlash && flip) mk = isAns ? '✓' : '';
     else if (answered && feedback) mk = isAns ? '✓' : (isPicked ? '✗' : '');
-    return `<button class="${cls}" ${(!isFlash && answered) ? 'disabled' : ''} data-opt="${origL}">
+    return `<button class="${cls}" ${(!isFlash && answered && !editAfter) ? 'disabled' : ''} data-opt="${origL}">
       <span class="k">${dispL}</span><span class="v">${rich(text)}</span><span class="mk">${mk}</span></button>`;
   }).join('');
 
@@ -2594,7 +2600,7 @@ function renderRun(){
         if (q.answer[0] === v) cls += ' ok';
         else if (resp[0] === v) cls += ' bad';
       }else if (resp[0] === v) cls += ' sel';
-      return `<button class="${cls}" ${answered ? 'disabled' : ''} data-judge="${v}">
+      return `<button class="${cls}" ${answered && !editAfter ? 'disabled' : ''} data-judge="${v}">
         <span class="k">${v === 'T' ? '√' : '×'}</span><span class="v">${label}</span>
         <span class="mk">${answered && feedback ? (q.answer[0] === v ? '✓' : (resp[0] === v ? '✗' : '')) : ''}</span></button>`;
     };
@@ -2611,10 +2617,17 @@ function renderRun(){
 
   // 填空题
   if (q.type === 'fill'){
+    if (editAfter && answered && (!sess.fillDrafts || sess.fillDrafts[q.key] == null)){
+      sess.fillDrafts = sess.fillDrafts || {};
+      sess.fillDrafts[q.key] = (resp || []).slice();
+    }
+    const fillAnswered = editAfter ? false : answered;
     app.innerHTML = head + `
       <div class="qcard">
-        <div class="stem">${fillStem(q, answered, resp, feedback)}</div>
-        ${!answered && hasNumericBlanks(q) ? mathBarHtml() + '<div class="hint-line">数值空可点符号条输入 ² / √ / × / ÷；也可以直接输入数字。</div>' : (!answered ? '<div class="hint-line">答案不区分大小写与全半角；数字答案按数值比较。</div>' : '')}
+        <div class="stem">${fillStem(q, fillAnswered, resp, feedback)}</div>
+        ${editAfter
+          ? (hasNumericBlanks(q) ? mathBarHtml() : '') + '<div class="hint-line">交卷前可随时修改；输入会自动保存，改完不必再点提交。</div>'
+          : (!answered && hasNumericBlanks(q) ? mathBarHtml() + '<div class="hint-line">数值空可点符号条输入 ² / √ / × / ÷；也可以直接输入数字。</div>' : (!answered ? '<div class="hint-line">答案不区分大小写与全半角；数字答案按数值比较。</div>' : ''))}
       </div>
       ${runActionBar(q, answered, resp, false)}
       ${answered && feedback ? expBox(q, resp, correct) : ''}
@@ -2982,10 +2995,89 @@ function expBox(q, resp, correct){
 }
 
 /* ---- 作答处理 ---- */
+/** 交卷后统一评分/显示答案的模考：选择题（含多选/判断/填空）在交卷前可反复修改，不提前记历史。
+ *  正式记录/历史在交卷时一次性按最终答案写入（见 syncAfterExamFillDrafts / collectAfterExamObjective）。 */
+function isAfterExamEditable(){
+  return !!(sess && sess.mode === 'exam' && sess.revealMode === 'after' && sess.phase !== 'grading');
+}
+/** 记录/修改一道交卷后模式客观题的当前答案；作答时间记在 ansSec 里，交卷时用最后一次修改时间。 */
+function afterExamMark(q, resp){
+  if (!sess || !q) return;
+  const arr = Array.isArray(resp) ? resp.slice() : resp;
+  sess.ansSec = sess.ansSec || {};
+  sess.ansSec[q.key] = Math.min(300, Math.round((Date.now() - (sess.t0 || Date.now())) / 1000));
+  const empty = !arr || (Array.isArray(arr) && (!arr.length || arr.every(v => !String(v == null ? '' : v).trim())));
+  if (empty){
+    delete sess.answers[q.key];
+    delete sess.correct[q.key];
+  }else{
+    sess.answers[q.key] = arr;
+    sess.correct[q.key] = isCorrect(q, arr);
+  }
+  saveExamSession();
+}
+/** 交卷时把填空输入框里的最新内容同步成最终答案（避免改了输入框却没点“更新答案”而丢改动）。 */
+function syncAfterExamFillDrafts(s){
+  if (!s || s.revealMode !== 'after' || !s.fillDrafts) return;
+  s.list.forEach(q => {
+    if (q.type !== 'fill') return;
+    const dv = s.fillDrafts[q.key];
+    if (dv == null) return;
+    const vals = dv.map(v => String(v == null ? '' : v));
+    if (vals.every(v => !v.trim())){
+      delete s.answers[q.key]; delete s.correct[q.key];
+    }else{
+      s.answers[q.key] = vals;
+      s.correct[q.key] = isCorrect(q, vals);
+    }
+  });
+}
+/** 交卷后模式：交卷时把最终客观题答案一次性写入历史与 pending（统计/错题本只按最终答案计）。 */
+function collectAfterExamObjective(s){
+  if (!s || s.revealMode !== 'after') return;
+  s.pending = s.pending || [];
+  const seen = new Set(s.pending.map(p => p.id));
+  s.list.forEach(q => {
+    if (!SEQ_OBJ_TYPES.has(q.type) || s.answers[q.key] == null) return;
+    const resp = s.answers[q.key];
+    const correct = isCorrect(q, resp);
+    s.correct[q.key] = correct;
+    if (seen.has(q.key)){
+      // 兼容升级前已作答的 after 模考会话：旧版在答题时就写了 pending/history；
+      // 若用户升级后改了答案，这里同步为最终答案，避免历史/统计与报告不一致。
+      const old = s.pending.find(p => p.id === q.key);
+      if (old){
+        old.correct = correct;
+        if (Array.isArray(S.history)){
+          for (let i = S.history.length - 1; i >= 0; i--){
+            const h = S.history[i];
+            if (h.id === q.key && h.mode === 'exam'){
+              h.ok = correct;
+              h.answer = answerSnapshot(q, resp);
+              break;
+            }
+          }
+        }
+      }
+      return;
+    }
+    const sec = (s.ansSec && s.ansSec[q.key]) || 0;
+    recordHistory(q, correct, sec, 'exam', resp);
+    s.pending.push({ id: q.key, correct, sec });
+    seen.add(q.key);
+  });
+}
 function doAnswer(resp, timeout){
   if (!sess) return;
   const q = sess.list[sess.i];
-  if (!q || sess.answers[q.key] != null) return;
+  if (!q) return;
+  if (isAfterExamEditable() && SEQ_OBJ_TYPES.has(q.type)){
+    afterExamMark(q, resp);
+    state.reveal = false;
+    renderRun(); chrome();
+    return;
+  }
+  if (sess.answers[q.key] != null) return;
   sess.answers[q.key] = resp;
   const ok = isCorrect(q, resp);
   sess.correct[q.key] = ok;
@@ -3128,6 +3220,10 @@ function finishExam(auto){
   if (!auto && !confirm('确定交卷？未作答的题目按 0 分计。')){ startExamTimer(); return; }
   captureDraft();
   const s = sess;
+  if (s.revealMode === 'after'){
+    syncAfterExamFillDrafts(s);
+    collectAfterExamObjective(s);
+  }
   const cur = s.list[s.i];
   if (cur && s.revealMode === 'after' && (cur.type === 'calc' || cur.type === 'short')){
     const prev = s.answers[cur.key];
@@ -4136,13 +4232,17 @@ document.addEventListener('click', e => {
       recordAnswer(q, sess.correct[q.key], 3, 'flash', [L]); savePracticeSession();
       state.flashFlip = true; renderRun(); return;
     }
-    if (sess.answers[q.key] != null) return;
+    const editAfter = isAfterExamEditable();
+    if (sess.answers[q.key] != null && !editAfter) return;
     if (q.type === 'multi'){
       sess.picked = sess.picked || {};
       const cur = sess.picked[q.key] || [];
       const i = cur.indexOf(L);
       if (i >= 0) cur.splice(i, 1); else cur.push(L);
-      sess.picked[q.key] = cur; if (sess.mode === 'exam') saveExamSession(); else savePracticeSession(); renderRun();
+      sess.picked[q.key] = cur;
+      if (editAfter) afterExamMark(q, cur.slice());
+      else if (sess.mode === 'exam') saveExamSession(); else savePracticeSession();
+      renderRun();
     }else{
       doAnswer([L]);
     }
@@ -4155,7 +4255,7 @@ document.addEventListener('click', e => {
       sess.answers[q.key] = [g('data-judge')]; sess.correct[q.key] = isCorrect(q, [g('data-judge')]);
       recordAnswer(q, sess.correct[q.key], 3, 'flash', [g('data-judge')]); savePracticeSession(); state.flashFlip = true; renderRun(); return;
     }
-    if (sess.answers[q.key] != null) return;
+    if (sess.answers[q.key] != null && !isAfterExamEditable()) return;
     doAnswer([g('data-judge')]); return;
   }
   if (g('data-self')){
@@ -4432,7 +4532,7 @@ document.addEventListener('click', e => {
   if (act === 'submitfill'){
     const q = sess.list[sess.i];
     const vals = $$('.fillin').map(el => el.value);
-    if (vals.some(v => !String(v).trim())) return toast('还有空没填，请补全后再提交');
+    if (!isAfterExamEditable() && vals.some(v => !String(v).trim())) return toast('还有空没填，请补全后再提交');
     doAnswer(vals); return;
   }
   if (act === 'submit'){
@@ -4629,8 +4729,14 @@ document.addEventListener('input', e => {
   }
   if (e.target.classList && e.target.classList.contains('fillin')){
     if (!sess || !sess.list[sess.i]) return;
+    const fq = sess.list[sess.i];
     sess.fillDrafts = sess.fillDrafts || {};
-    sess.fillDrafts[sess.list[sess.i].key] = $$('.fillin').map(el => el.value);
+    const fvals = $$('.fillin').map(el => el.value);
+    sess.fillDrafts[fq.key] = fvals;
+    if (isAfterExamEditable()){
+      afterExamMark(fq, fvals);
+      return;
+    }
     if (sess.mode === 'exam'){ clearTimeout(examDraftTimer); examDraftTimer = setTimeout(saveExamSession, 500); }
     else { clearTimeout(practiceDraftTimer); practiceDraftTimer = setTimeout(savePracticeSession, 300); }
     return;
@@ -4759,7 +4865,7 @@ document.addEventListener('keydown', e => {
   if (!q){ return; }
 
   if (q.type === 'judge' && (k === '1' || k === '2' || k === 'T' || k === 'F' || k === 'A' || k === 'B')){
-    if (sess.answers[q.key] != null) return;
+    if (sess.answers[q.key] != null && !isAfterExamEditable()) return;
     const v = (k === '1' || k === 'T' || k === 'A') ? 'T' : 'F';
     doAnswer([v]); return;
   }
@@ -4768,13 +4874,16 @@ document.addEventListener('keydown', e => {
     const orig = opt.order[pos];
     if (orig == null || pos >= q.options.length) return;
     const L = LET[orig];
-    if (sess.answers[q.key] != null) return;
+    if (sess.answers[q.key] != null && !isAfterExamEditable()) return;
     if (q.type === 'multi'){
       sess.picked = sess.picked || {};
       const cur = sess.picked[q.key] || [];
       const i = cur.indexOf(L);
       if (i >= 0) cur.splice(i, 1); else cur.push(L);
-      sess.picked[q.key] = cur; if (sess.mode === 'exam') saveExamSession(); else savePracticeSession(); renderRun();
+      sess.picked[q.key] = cur;
+      if (isAfterExamEditable()) afterExamMark(q, cur.slice());
+      else if (sess.mode === 'exam') saveExamSession(); else savePracticeSession();
+      renderRun();
     }
     else doAnswer([L]);
     return;

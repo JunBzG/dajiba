@@ -743,8 +743,8 @@ await test('模考刷新后继续', async () => {
   await page.waitForTimeout(250);
   check((await page.locator('body').innerText()).includes('有一场未完成的模拟考'), '刷新后显示未完成提示');
   const t1 = await page.locator('#pendingtimer').innerText();
-  await page.waitForTimeout(1200);
-  const t2 = await page.locator('#pendingtimer').innerText();
+  let t2 = t1;
+  for (let i = 0; i < 8 && t2 === t1; i++){ await page.waitForTimeout(400); t2 = await page.locator('#pendingtimer').innerText(); }
   check(t1 !== t2, '未完成卡计时实时走动');
   await page.locator('[data-act="resumeexam"]').click();
   await page.waitForTimeout(400);
@@ -781,6 +781,144 @@ await test('模考交卷后统一显示', async () => {
   await page.waitForTimeout(350);
   check((await page.locator('body').innerText()).includes('试卷结构'), '交卷后显示报告');
   check(errors.length === 0, '无 console/pageerror: ' + errors.join(' | '));
+});
+
+/* 15b. 交卷后统一显示模式：客观题可反复修改，按最终答案计分 */
+await test('交卷后模式客观题可反复修改', async () => {
+  {
+    const { context, page, errors } = await open({ seed: baseStore() });
+    current.context = context; current.page = page;
+    await goto(page, pathToFileURL(HTML).href);
+    await page.locator('[data-course="ai-cs-a"]').first().click();
+    await page.waitForTimeout(250);
+    await page.locator('button.mode[data-mode="exam"]').click();
+    await page.waitForTimeout(250);
+    await page.locator('[data-set="examreveal"]').selectOption('after');
+    await page.waitForTimeout(150);
+    await page.locator('[data-act="customexam"]').click();
+    await page.waitForTimeout(200);
+    for (const t of ['single', 'multi', 'judge', 'fill', 'calc', 'short']) {
+      await page.locator(`[name=ce-n-${t}]`).fill(['single', 'multi', 'judge', 'fill'].includes(t) ? '1' : '0');
+      await page.locator(`[name=ce-pts-${t}]`).fill('1');
+    }
+    await page.locator('[data-act="savecustomexam"]').click();
+    await page.waitForTimeout(300);
+    await page.locator('[data-start="exam"]').click();
+    await page.waitForTimeout(350);
+    const info = await page.evaluate(() => ({ types: sess.list.map(q => q.type), n: sess.list.length }));
+    check(info.n === 4 && ['single', 'multi', 'judge', 'fill'].every(t => info.types.includes(t)), '自定义模考含四种客观题');
+    const idx = {}; info.types.forEach((t, i) => { idx[t] = i; });
+    const jump = async (t) => { await page.evaluate(i => gotoQuestion(i), idx[t]); await page.waitForTimeout(250); };
+
+    // 单选：键盘选中错误项后，可再按正确项改回
+    await jump('single');
+    const sq = await page.evaluate(i => { const q = sess.list[i]; return { key: q.key, ans: q.answer.slice(), optN: q.options.length }; }, idx.single);
+    const wrongS = ['A', 'B', 'C', 'D', 'E'].find(L => !sq.ans.includes(L) && 'ABCDE'.indexOf(L) < sq.optN);
+    check(!!wrongS, '存在单选干扰项');
+    await page.keyboard.press(wrongS);
+    await page.waitForTimeout(250);
+    check(await page.locator(`[data-opt="${sq.ans[0]}"]`).isEnabled(), '单选选后选项仍可点');
+    await page.keyboard.press(sq.ans[0]);
+    await page.waitForTimeout(250);
+    check(JSON.stringify(await page.evaluate(k => sess.answers[k], sq.key)) === JSON.stringify([sq.ans[0]]), '单选可改回正确答案');
+
+    // 判断：点错后可改选正确
+    await jump('judge');
+    const jq = await page.evaluate(i => { const q = sess.list[i]; return { key: q.key, ans: q.answer[0] }; }, idx.judge);
+    const wrongJ = jq.ans === 'T' ? 'F' : 'T';
+    await page.locator(`[data-judge="${wrongJ}"]`).click();
+    await page.waitForTimeout(250);
+    check(await page.locator(`[data-judge="${jq.ans}"]`).isEnabled(), '判断选后仍可改选');
+    await page.locator(`[data-judge="${jq.ans}"]`).click();
+    await page.waitForTimeout(250);
+    check(JSON.stringify(await page.evaluate(k => sess.answers[k], jq.key)) === JSON.stringify([jq.ans]), '判断可改回正确答案');
+
+    // 多选：点击即保存；可取消、重选、反复修改
+    await jump('multi');
+    const mq = await page.evaluate(i => { const q = sess.list[i]; return { key: q.key, ans: q.answer.slice(), optN: q.options.length }; }, idx.multi);
+    const wrongM = ['A', 'B', 'C', 'D', 'E'].find(L => !mq.ans.includes(L) && 'ABCDE'.indexOf(L) < mq.optN);
+    check(!!wrongM, '存在多选干扰项');
+    await page.locator(`[data-opt="${wrongM}"]`).click();
+    await page.waitForTimeout(200);
+    check(await page.evaluate(([k, L]) => (sess.answers[k] || []).includes(L), [mq.key, wrongM]), '多选选中即记入答案');
+    check(await page.locator(`[data-opt="${wrongM}"]`).isEnabled(), '多选选中后仍可点');
+    await page.locator(`[data-opt="${wrongM}"]`).click();
+    await page.waitForTimeout(200);
+    check(await page.evaluate(k => sess.answers[k] == null, mq.key), '多选全部取消后记为未答');
+    for (const L of mq.ans) { await page.locator(`[data-opt="${L}"]`).click(); await page.waitForTimeout(100); }
+    const mAns = await page.evaluate(k => (sess.answers[k] || []).slice().sort(), mq.key);
+    check(JSON.stringify(mAns) === JSON.stringify(mq.ans.slice().sort()), '多选改选后与正确答案一致');
+    check(await page.locator(`[data-opt="${mq.ans[0]}"]`).isEnabled(), '多选最终选中后仍可继续修改');
+
+    // 填空：先提交错误答案，仍保留输入框；改成正确后实时保存，再点更新仍可改
+    await jump('fill');
+    const fq = await page.evaluate(i => { const q = sess.list[i]; return { key: q.key, blanks: q.blanks.map(b => ({ accept: String(b.accept[0]), kind: b.kind || 'auto' })) }; }, idx.fill);
+    const wrongVals = fq.blanks.map(b => b.kind === 'number' ? '999999' : '错误答案');
+    for (let i = 0; i < fq.blanks.length; i++) await page.locator('.fillin').nth(i).fill(wrongVals[i]);
+    await page.waitForTimeout(250);
+    check(await page.locator('[data-act="submitfill"]').count() === 1, '交卷后模式填空有提交/更新按钮');
+    await page.locator('[data-act="submitfill"]').click();
+    await page.waitForTimeout(250);
+    check(await page.locator('.fillin').count() === fq.blanks.length, '填空提交后仍保留输入框');
+    for (let i = 0; i < fq.blanks.length; i++) await page.locator('.fillin').nth(i).fill(fq.blanks[i].accept);
+    await page.waitForTimeout(250);
+    const fAns = await page.evaluate(k => sess.answers[k], fq.key);
+    check(JSON.stringify(fAns) === JSON.stringify(fq.blanks.map(b => b.accept)), '填空修改后答案实时保存');
+    await page.locator('[data-act="submitfill"]').click();
+    await page.waitForTimeout(250);
+    check(await page.locator('.fillin').count() === fq.blanks.length, '填空更新答案后仍可修改');
+
+    // 交卷前：最终答案已保存，但不写历史/统计；交卷后按最终答案记一次
+    const pre = await page.evaluate(() => ({
+      pending: (sess.pending || []).length,
+      hist: (S.history || []).filter(h => h.mode === 'exam').length,
+      ans: Object.keys(sess.answers || {}).length
+    }));
+    check(pre.ans === 4, '交卷前保留 4 道最终答案');
+    check(pre.pending === 0 && pre.hist === 0, '交卷后模式：交卷前不写历史/统计');
+    current.shots.push(await shot(page, '25b-after-edit-before-submit'));
+    await page.evaluate(() => finishExam(true));
+    await page.waitForTimeout(450);
+    const rep = await page.evaluate(() => {
+      const r = S.exam[0];
+      return {
+        score: r.score, full: r.full, rows: r.rows.length, allOk: r.rows.every(x => x.ok),
+        hist: (S.history || []).filter(h => h.mode === 'exam').length,
+        counts: Object.values(S.q || {}).map(x => x.a),
+        wrong: Object.keys(S.wrong || {}).length
+      };
+    });
+    check(rep.rows === 4 && rep.allOk, '报告按最后一次修改的答案判分');
+    check(rep.score === 4 && rep.full === 4, '报告总分 4/4');
+    check(rep.hist === 4, '交卷后每题只写一条历史');
+    check(rep.counts.length === 4 && rep.counts.every(n => n === 1), '交卷后每题统计只累加一次');
+    check(rep.wrong === 0, '交卷前改错的答案不污染错题本');
+    check((await page.locator('body').innerText()).includes('试卷结构'), '交卷后生成报告');
+    check(errors.length === 0, '无 console/pageerror: ' + errors.join(' | '));
+    await context.close();
+  }
+
+  // 立即显示模式仍保持“答后锁定”，不受本次修改影响
+  {
+    const { context, page, errors } = await open({ seed: baseStore() });
+    current.context = context; current.page = page;
+    await goto(page, pathToFileURL(HTML).href);
+    await page.locator('button.mode[data-mode="exam"]').click();
+    await page.waitForTimeout(250);
+    await page.locator('[data-start="exam"]').click();
+    await page.waitForTimeout(350);
+    await page.evaluate(() => { const i = sess.list.findIndex(q => q.type === 'single'); if (i >= 0) gotoQuestion(i); });
+    await page.waitForTimeout(300);
+    const iq = await page.evaluate(() => ({ key: sess.list[sess.i].key, ans: sess.list[sess.i].answer.slice(), type: sess.list[sess.i].type }));
+    check(iq.type === 'single', '立即显示模式定位到单选题');
+    await page.locator(`[data-opt="${iq.ans[0]}"]`).click();
+    await page.waitForTimeout(300);
+    const allDisabled = await page.locator('.opt').evaluateAll(els => els.length > 0 && els.every(e => e.disabled));
+    check(allDisabled, '立即显示模式：答后选项锁定');
+    check(JSON.stringify(await page.evaluate(k => sess.answers[k], iq.key)) === JSON.stringify(iq.ans), '立即显示模式：答案保持');
+    check(errors.length === 0, '无 console/pageerror: ' + errors.join(' | '));
+    await context.close();
+  }
 });
 
 /* 16. 答题日志 */
@@ -1001,13 +1139,19 @@ await test('习概交卷后自评', async () => {
   const refBtn = page.getByRole('button', { name: '看参考答案', exact: true });
   check(await refBtn.count() === 1 && await refBtn.isDisabled(), '交卷后模式下看参考答案置灰');
   check(await page.locator('button[data-nav-run="1"]').first().isEnabled(), '交卷后统一评分：未作答也允许下一题');
+  const firstSubKey = await page.evaluate(() => sess.list[0].key);
   for (let i = 0; i < 4; i++) {
     if (i > 0) check(await page.locator('.essayin').inputValue() === '', '下一题不继承上一题作答');
-    await page.locator('.essayin').fill('测试作答 ' + (i + 1));
+    await page.locator('.essayin').fill(i === 0 ? '测试作答 1 初稿' : '测试作答 ' + (i + 1));
+    if (i === 0){
+      await page.locator('.essayin').fill('测试作答 1 修改稿');
+      check(await page.locator('.essayin').isEditable(), '交卷后模式主观题草稿可二次修改');
+    }
     await page.locator('button[data-nav-run="1"]').click();
     await page.waitForTimeout(300);
   }
   check((await page.locator('body').innerText()).includes('交卷后自评'), '交卷后进入主观题自评');
+  check(await page.evaluate(k => (sess && sess.answers && sess.answers[k] && sess.answers[k].text || '').includes('修改稿'), firstSubKey), '主观题按最后一次修改稿进入自评');
   await page.reload({ waitUntil: 'load' });
   await page.waitForTimeout(300);
   await page.locator('button.mode[data-mode="exam"]').click();

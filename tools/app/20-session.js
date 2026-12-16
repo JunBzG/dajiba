@@ -20,6 +20,7 @@ function saveExamSession(){
       i: sess.i,
       keys: sess.list.map(q => q.key),
       answers: sess.answers || {},
+      ansSec: sess.ansSec || {},
       drafts: sess.drafts || {},
       fillDrafts: sess.fillDrafts || {},
       correct: sess.correct || {},
@@ -139,6 +140,7 @@ function readExamSession(){
     const upgraded = v === 1;
     // v1 → v2：补齐后加字段，旧模考会话继续可恢复
     d.v = 2;
+    d.ansSec = d.ansSec || {};
     d.drafts = d.drafts || {};
     d.fillDrafts = d.fillDrafts || {};
     d.pointSel = d.pointSel || {};
@@ -167,6 +169,7 @@ function restoreExamSession(d){
     list,
     i: Math.max(0, Math.min(list.length - 1, Number(d.i) || 0)),
     answers: d.answers || {},
+    ansSec: d.ansSec || {},
     drafts: d.drafts || {},
     fillDrafts: d.fillDrafts || {},
     correct: d.correct || {},
