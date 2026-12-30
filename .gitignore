@@ -46,3 +46,8 @@ courses/ai-cs-a/syllabus.txt
 Thumbs.db
 .idea/
 .vscode/
+
+# 设计稿/作者包二进制与旧包（作者包 zip 作为 Release 资产，不入库）
+docs/design/mockups/
+docs/handoff/**/*.zip
+docs/handoff/**/期末大绩霸*.html

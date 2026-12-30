@@ -40,6 +40,8 @@ jobs:
           python3 tools/validate_blank_kinds.py
 
       - name: Build, smoke, browser & compatibility tests
+        # preflight 按当前 APP_VERSION 构建并检查：
+        # validate → build → verify_html → check_view → smoke2 → run.mjs → compat.mjs。
         run: node tools/preflight.mjs --python python3 --browser
 
       - name: Upload test artifacts

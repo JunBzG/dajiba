@@ -29,6 +29,8 @@ jobs:
         run: bash tests/browser/setup-browser.sh
 
       - name: Validate, build, and test
+        # preflight 按当前 APP_VERSION 构建/校验；随后 Prepare release asset 会用 tag 版本
+        # 再次核对构建文件名，tag 与 APP_VERSION 不一致时直接失败，避免错发版本。
         run: node tools/preflight.mjs --python python3 --browser
 
       - name: Prepare release asset
@@ -40,8 +42,21 @@ jobs:
             echo "Tag ${GITHUB_REF_NAME} does not match built file ${EXPECTED}" >&2
             exit 1
           fi
+          # 生成 qimo-dajibaV<tag>.html（Release 上传 App 单文件；作者包由维护者追加为 Release 资产）
           cp "$EXPECTED" "dist/qimo-dajibaV${VERSION}.html"
           ls -l "dist/qimo-dajibaV${VERSION}.html"
+
+      - name: Check curated release notes
+        # 人工发布说明随仓库维护（docs/releases/VX.Y.Z.md，当前 V2.2.0.md）；
+        # 缺失时只告警、不阻塞发布，兼容补丁 tag 尚未补说明的情况。
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          NOTES="docs/releases/V${VERSION}.md"
+          if [ -f "$NOTES" ]; then
+            echo "Curated release notes found: $NOTES"
+          else
+            echo "::warning::No curated release notes at $NOTES; GitHub auto-generated notes will be used."
+          fi
 
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2

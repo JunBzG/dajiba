@@ -7,7 +7,7 @@
     courses/<课程id>/*.json        题库（数组，可多个文件；按文件名排序拼接）
 
 用法：
-    python3 tools/build.py                 # 输出 dist/期末大绩霸V1.3.1.html
+    python3 tools/build.py                 # 输出 dist/期末大绩霸V2.2.0.html
     python3 tools/build.py out.html        # 指定输出文件
 
 做的事：
@@ -40,7 +40,7 @@ def course_folders():
 
 def load_questions(folder, meta, errs):
     files = sorted(p for p in glob.glob(os.path.join(folder, '*.json'))
-                   if os.path.basename(p) != 'course.json')
+                   if os.path.basename(p) not in ('course.json', 'knowledge.json'))
     qs = []
     dirs = {d['k'] for d in meta.get('dirs', [])}
     for path in files:
@@ -86,7 +86,7 @@ def load_questions(folder, meta, errs):
 
 
 def main():
-    outfile = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, 'dist', '期末大绩霸V1.3.1.html')
+    outfile = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, 'dist', '期末大绩霸V2.2.0.html')
     os.makedirs(os.path.dirname(os.path.abspath(outfile)), exist_ok=True)
     errs = []
     courses = []
@@ -122,6 +122,9 @@ def main():
             'icon': meta.get('icon', '📚'),
             'color': meta.get('color', '#2a5cf0'),
             'desc': meta.get('desc', ''),
+            'credits': meta.get('credits', ''),
+            'author': meta.get('author', ''),
+            'authorUrl': meta.get('authorUrl', ''),
             'order': meta.get('order', 99),
             'exam': meta.get('exam', {}),
             'dirs': meta['dirs'],
@@ -135,17 +138,33 @@ def main():
             print('  x', e)
         return 1
 
+    # 知识卡：存放在 course.json 的 knowledge 字段（按课程 id 命名空间）；旧版 knowledge.json 作为兼容回退
+    knowledge = {}
+    for folder in course_folders():
+        meta = json.load(open(os.path.join(folder, 'course.json'), encoding='utf-8'))
+        kd = meta.get('knowledge')
+        if kd is not None:
+            if not isinstance(kd, dict):
+                errs.append(f'{meta.get("id")}/course.json: knowledge 必须是对象')
+            else:
+                knowledge[meta.get('id')] = kd
+            continue
+        kp = os.path.join(folder, 'knowledge.json')
+        if os.path.isfile(kp):
+            try:
+                kd = json.load(open(kp, encoding='utf-8'))
+                if not isinstance(kd, dict):
+                    errs.append(f'{meta.get("id")}/knowledge.json: 顶层必须是对象')
+                else:
+                    knowledge[meta.get('id')] = kd
+            except Exception as e:  # noqa: BLE001
+                errs.append(f'{meta.get("id")}/knowledge.json: 解析失败 {e}')
     payload = {
         'v': 2,
         'built': datetime.date.today().isoformat(),
         'courses': courses,
+        'knowledge': knowledge,
     }
-    kp = os.path.join(ROOT, 'tools', 'knowledge-cards.json')
-    if os.path.isfile(kp):
-        try:
-            payload['knowledge'] = json.load(open(kp, encoding='utf-8'))
-        except Exception as e:  # noqa: BLE001
-            errs.append(f'knowledge-cards.json: 解析失败 {e}')
     if errs:
         print(f'自检发现 {len(errs)} 个问题：')
         for e in errs[:40]: print('  x', e)
@@ -155,12 +174,22 @@ def main():
     if PLACEHOLDER not in tpl:
         print('模板缺少占位符', PLACEHOLDER)
         return 1
+    # V2.0.0：显式按编号拼接 tools/app/*.js（不再使用旧的 tools/app.js 单体）
     app_dir = os.path.join(ROOT, 'tools', 'app')
+    module_order = ['10-model.js', '20-store.js', '30-select.js', '35-utils.js', '40-shell.js', '50-practice.js', '55-run.js', '60-lists.js', '65-builder.js', '68-search.js', '70-exam.js', '80-me.js', '90-events.js']
     modules = []
-    if os.path.isdir(app_dir):
-        for path in sorted(glob.glob(os.path.join(app_dir, '*.js'))):
-            modules.append(open(path, encoding='utf-8').read())
-    app_js = '\n'.join(modules + [open(os.path.join(ROOT, 'tools', 'app.js'), encoding='utf-8').read()])
+    for name in module_order:
+        path = os.path.join(app_dir, name)
+        if not os.path.isfile(path):
+            print(f'缺少模块: {path}')
+            return 1
+        modules.append(open(path, encoding='utf-8').read())
+    app_js = '\n'.join(modules)
+    css_path = os.path.join(app_dir, 'theme.css')
+    if not os.path.isfile(css_path):
+        print(f'缺少样式文件: {css_path}')
+        return 1
+    theme_css = open(css_path, encoding='utf-8').read()
     raw = json.dumps(payload, ensure_ascii=False, separators=(',', ':'))
     # 关键：避免题干里的 </script> 截断文档（JSON 允许 \/，内容不变）
     raw = raw.replace('</', '<\\/')
@@ -182,7 +211,7 @@ def main():
         print(f'自检发现 {len(errs)} 个问题：')
         for e in errs[:40]: print('  x', e)
         return 1
-    html = tpl.replace(PLACEHOLDER, raw).replace('__KATEX_CSS__', katex_css).replace('__KATEX_JS__', katex_js).replace('__APP__', app_js)
+    html = tpl.replace(PLACEHOLDER, raw).replace('__CSS__', theme_css).replace('__KATEX_CSS__', katex_css).replace('__KATEX_JS__', katex_js).replace('__APP__', app_js)
 
     with open(outfile, 'w', encoding='utf-8', newline='\n') as f:
         f.write(html)
