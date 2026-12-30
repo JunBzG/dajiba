@@ -11,7 +11,7 @@ import { pathToFileURL, fileURLToPath } from 'node:url';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-const HTML = fileURLToPath(new URL('../../dist/期末大绩霸V2.2.0.html', import.meta.url));
+const HTML = fileURLToPath(new URL('../../dist/期末大绩霸V2.4.0.html', import.meta.url));
 const URL_HTML = pathToFileURL(HTML).href;
 const RUN = new Date().toISOString().replace(/[:.]/g, '-');
 const OUT = fileURLToPath(new URL(`../artifacts/${RUN}/`, import.meta.url));
@@ -660,7 +660,7 @@ await test('我的：日志、导出 QMB4、导入合并/覆盖与预览', async
   await page.evaluate(() => { const q = curCourse().qs.find(x => x.type === 'single'); recordAnswer(q, true, 2, 'seq', [q.answer[0]], false); S.fav[q.key] = Date.now(); save(true); render(); });
   await nav(page, 'me');
   const mt = await appText(page);
-  for (const s of ['我的', '导入存档', '导出存档', '存档与迁移', '记录与工具']) includes(mt, s, '我的页：' + s);
+  for (const s of ['我的', '导入存档', '导出完整备份', '仅导出进度', '数据管理', '课程与课程库', '记录与工具']) includes(mt, s, '我的页：' + s);
   check(!/今日练习入口/.test(mt), '我的页无今日练习入口开关');
   // 日志
   await page.locator('[data-go="history"]').first().click(); await waitView(page, 'history');
@@ -944,7 +944,7 @@ await test('修订二：固定自评坞、2B 收起落点、圆形侧钮与判�
   eq(await page.evaluate(() => Number((sess.pointCur || {})[activeQ().key] || 0)), 3, '2B：只展开不改动，收起停在当前条');
 });
 
-await test('V2.2.0：知识卡按课程/公式渲染/导入题库携带', async () => {
+await test('V2.4.0：知识卡按课程/公式渲染/导入题库携带', async () => {
   const { page } = await fresh({}, { width: 1280, height: 900 });
   // 按课程取卡，不再使用全局 key
   const shapes = await page.evaluate(() => ({ ai: Object.keys(knowledgeFor({ id: 'ai-cs-a' })).length, xigai: Object.keys(knowledgeFor({ id: 'xigai' })).length, ai1: Object.keys(knowledgeFor({ id: 'ai-cs-a' })).includes('c1'), xigai1: Object.keys(knowledgeFor({ id: 'xigai' })).includes('c1') }));
@@ -969,7 +969,7 @@ await test('V2.2.0：知识卡按课程/公式渲染/导入题库携带', async 
   check(ik.body && ik.katex > 0, '导入课程知识卡可展示并渲染公式', ik);
 });
 
-await test('V2.2.0：知识卡章节筛选、最近列表课程色点、混刷下架与选题色点', async () => {
+await test('V2.4.0：知识卡章节筛选、最近列表课程色点、混刷下架与选题色点', async () => {
   const { page } = await fresh({}, { width: 1280, height: 900 });
   // 知识卡筛选：全部 + 各章；点章节只显示本章；不再有旧说明
   await page.locator('[data-act="open-knowledge"]').first().click(); await page.waitForTimeout(400);
@@ -1025,7 +1025,7 @@ await test('V2.2.0：知识卡章节筛选、最近列表课程色点、混刷�
   check(!/多学科混刷/.test(bt.text), '多学科混刷入口已下架');
 });
 
-await test('V2.2.0：左右滑切题（跟手/Q弹/锁定与末题不交卷）', async () => {
+await test('V2.4.0：左右滑切题（跟手/Q弹/锁定与末题不交卷）', async () => {
   const { page } = await fresh({}, { width: 390, height: 844 });
   await page.evaluate(() => { const keys = defaultKeysForCourse(curCourse()).filter(k => BY_KEY[k].type === 'single').slice(0, 3); createListFromKeys(keys, '滑动演示', { source: 'manual', switchTo: true, mode: 'seq' }); setRoundSize('seq', 10); S.mode = 'seq'; S.set.autoNext = false; save(true); render(); });
   await page.waitForTimeout(350); await page.locator('[data-testid="home-start"]').click(); await waitView(page, 'run'); await page.waitForTimeout(350); await dismissPrompt(page);
@@ -1076,7 +1076,7 @@ await test('V2.2.0：左右滑切题（跟手/Q弹/锁定与末题不交卷）',
   eq(await page.evaluate(() => sess.i), 1, '提交自评后左滑可进入下一题');
 });
 
-await test('V2.2.0：标题/副标题统一、字号层级、悬浮顶底栏与滚动收起', async () => {
+await test('V2.4.0：标题/副标题统一、字号层级、悬浮顶底栏与滚动收起', async () => {
   const { page } = await fresh({}, { width: 390, height: 844 });
   const hd = await page.evaluate(() => {
     const bar = document.querySelector('.topbar').getBoundingClientRect(), nav = document.querySelector('.bottom-nav').getBoundingClientRect();
@@ -1097,7 +1097,7 @@ await test('V2.2.0：标题/副标题统一、字号层级、悬浮顶底栏与�
   await page.locator('.bottom-nav [data-nav="me"]').click(); await waitView(page, 'me'); await page.waitForTimeout(350);
   const me = await page.evaluate(() => ({ title: document.querySelector('.page-head .page-title')?.innerText || '', sub: document.querySelector('.page-head .page-sub')?.innerText || '', eb: document.querySelectorAll('.eyebrow').length, desc: [...document.querySelectorAll('.setting-desc')].map(x => getComputedStyle(x).fontSize) }));
   eq(me.title, '我的', '我的大标题');
-  eq(me.sub, '课程、主题与数据管理。', '我的副标题');
+  check(/课程、备份与数据管理/.test(me.sub), '我的副标题');
   eq(me.eb, 0, '我的无 eyebrow');
   eq(me.desc.includes('12.5px'), true, '说明文字统一 12.5px');
   await page.locator('[data-go="history"]').first().click(); await waitView(page, 'history');
@@ -1137,7 +1137,7 @@ await test('V2.2.0：标题/副标题统一、字号层级、悬浮顶底栏与�
   eq(await page.evaluate(() => document.body.classList.contains('bars-tucked')), false, '回到顶部保持显示');
 });
 
-await test('V2.2.0：鼠标按下与答题坞状态变化不产生位移', async () => {
+await test('V2.4.0：鼠标按下与答题坞状态变化不产生位移', async () => {
   const { page } = await fresh({}, { width: 1280, height: 800 });
   // 开始胶囊：鼠标按下（未松开）期间位置/尺寸不变；桌面居中 transform 保留
   const r0 = await page.locator('[data-testid="home-start"]').boundingBox();
@@ -1190,7 +1190,7 @@ await test('V2.1.x：要点首次不预选；点击后先反馈选中再跳转�
   eq(await page.evaluate(() => ({ cur: Number((sess.pointCur || {})[activeQ().key] || 0), yesOn: !!document.querySelector('.ratecard-collapsed .rate-yes.on') })), { cur: 3, yesOn: true }, '最后一个要点点答到后保持选中');
 });
 
-await test('V2.2.0：题库修订（判断/要点）与材料框预览', async () => {
+await test('V2.4.0：题库修订（判断/要点）与材料框预览', async () => {
   const { page } = await fresh({}, { width: 390, height: 844 });
   const data = await page.evaluate(() => {
     const g = k => { const q = BY_KEY[k]; return { type: q.type, ans: q.answer || null, blanks: !!q.blanks, stem: q.stem, tags: q.tags || [], points: q.points || [], at: q.answerText || '' }; };
@@ -1230,7 +1230,7 @@ await test('V2.2.0：题库修订（判断/要点）与材料框预览', async (
   eq(await page.locator('.materialbox.matacc').getAttribute('data-open'), '0', '点右上角控件可收起');
 });
 
-await test('V2.2.0：选项区可左右滑动且轻触不误选', async () => {
+await test('V2.4.0：选项区可左右滑动且轻触不误选', async () => {
   const { page } = await fresh({}, { width: 390, height: 844 });
   await page.evaluate(() => { const keys = defaultKeysForCourse(curCourse()).filter(k => BY_KEY[k].type === 'single').slice(0, 3); createListFromKeys(keys, '选项滑动', { source: 'manual', switchTo: true, mode: 'seq' }); setRoundSize('seq', 10); S.mode = 'seq'; S.set.autoNext = false; save(true); render(); });
   await page.waitForTimeout(350); await page.locator('[data-testid="home-start"]').click(); await waitView(page, 'run'); await page.waitForTimeout(350); await dismissPrompt(page);
@@ -1259,7 +1259,7 @@ await test('V2.2.0：选项区可左右滑动且轻触不误选', async () => {
   eq(await page.evaluate(() => ({ i: sess.i, view: document.body.dataset.view })), { i: 1, view: 'run' }, '速览模式选项区左滑进入下一题');
 });
 
-await test('V2.2.0：证明题 kind 标签接口', async () => {
+await test('V2.4.0：证明题 kind 标签接口', async () => {
   const { page } = await fresh({}, { width: 390, height: 844 });
   const r = await page.evaluate(() => {
     const proof = { type: 'short', kind: 'proof', stem: '证明题' };

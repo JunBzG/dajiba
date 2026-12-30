@@ -1,58 +1,65 @@
-# 构建与校验脚本
+# 构建与校验脚本（V2.4.0）
 
-所有命令都在**仓库根目录**执行。当前版本 **V2.2.0**；默认构建产物 `dist/期末大绩霸V2.2.0.html`。
+所有命令都在**仓库根目录**执行。当前版本 **V2.4.0**；`python3 tools/build.py` 一次生成全量/核心双产物与 Pages 资产。
 
 ## 脚本
 
 | 脚本 | 作用 |
 |---|---|
-| `build.py` | 把 `courses/` + `tools/app/*.js`（按显式顺序拼接）+ `tools/app/theme.css` + `tools/template.html` + KaTeX + 知识卡打包成 `dist/期末大绩霸V2.2.0.html`。默认输出到 `dist/`；可传输出路径：`python3 tools/build.py out.html`。 |
+| `build.py` | 从 `courses/` 生成 `dist/期末大绩霸V2.4.0.html`（全量）与 `-core.html`（核心 3 门）、`qimo-dajibaV2.4.0*.html` 直链、Pages 入口 `index.html`/`full.html`；生成 `packs/official/*.qmb-bank.json`、`packs/registry.json`、`latest.json`；复制 `site/` 图标与 `site.webmanifest`；支持 `--no-site`。 |
+| `check_packs.py` | 校验 4 官方 + 社区示例包、`packs/registry.json`、`latest.json`、dist 下载/图标/Pages 产物的一致性；当前 26 项。 |
+| `check_icons.py` | 校验 favicon（base64 可解码/尺寸/完整闭合）、无 `line truncated`、`site/` 图标与 manifest、Pages 入口；离线/Pages 两种模式。 |
+| `check_view.mjs` | 静态一致性：模板/样式类、事件分支、数据属性、枚举、V2.4 新入口/幽灵/重置/备份/课程库；当前 86 项。 |
+| `verify_html.py` | 单文件结构体检：离线自洽、双构建数据（full 218 项 / core 200 项）、关键逻辑、V2.4 来源/存储/完整备份/课程库；接受 full 或 core 产物。 |
 | `validate_course.py` | 题库结构与质量校验：字段、id、答案范围、填空空位、题型、跨文件题干查重。`--all` 或指定文件。 |
-| `validate_blank_kinds.py` | 校验填空 `kind`（number/text）与 `expr:false` 的标注覆盖；在仓库根目录运行。 |
-| `verify_html.py` | 单文件结构体检：离线自洽（无外部请求）、标签配对、题库完整嵌入、关键功能/占位符存在；当前 199 项通过。 |
-| `check_view.mjs` | 静态一致性：模板/样式类、事件分支、数据属性、模式枚举、V2 页面与状态覆盖；当前 79 项通过；默认 `dist/期末大绩霸V2.2.0.html`。 |
-| `smoke2.mjs` | 真实 Chromium 快速烟测，71 项断言通过（默认折叠首页/悬浮开始、三槽坞、2A 要点卡、闪记、导入原位刷新、IME、禁用引导）；默认 `dist/期末大绩霸V2.2.0.html`。 |
-| `preflight.mjs` | 一键检查（非浏览器 6 步）：validate_course → validate_blank_kinds → build → verify_html → check_view → smoke2；加 `--browser` 再跑浏览器/兼容性测试（共 8 步）；默认 `--html dist/期末大绩霸V2.1.0.html`，支持 `--no-build`。 |
-| `check_dupes.py` | 题库近似题干查重（可选；`python3 tools/check_dupes.py [阈值]`）。 |
+| `validate_blank_kinds.py` | 校验填空 `kind`（number/text）与 `expr:false` 的标注覆盖。 |
+| `smoke2.mjs` | 真实 Chromium 烟测，71 项断言；默认 `dist/期末大绩霸V2.4.0.html`。 |
+| `preflight.mjs` | 一键检查：validate×2 → build（full+core+Pages）→ verify full/core → check_view full/core → check_icons 离线/Pages → check_packs → smoke2；`--browser` 再跑 run/compat/v24（共 14 项）。 |
+| `check_dupes.py` | 题库近似题干查重（可选）。 |
+| `gitee_sync.sh` | Gitee 镜像/发行版附件脚本；需 `GITEE_REPO`；无凭证时只输出提示、不执行远程操作；Gitee Pages 不可用。 |
 | `katex/` | 内联 KaTeX 的 JS/CSS/woff2 与 LICENSE。 |
 
 ## 前端源码布局（`tools/app/`）
 
-V2.0.0 起 App 由 `tools/app/*.js` 模块组成，**不再有 `tools/app.js` 单体文件**（旧 `tools/app.js` 与 `20-session.js` 已移除）；`build.py` 按显式 `module_order` 拼接，`theme.css` 注入模板 `__CSS__`：
+V2.4.0 起 App 仍按显式 `module_order` 拼接（无 `tools/app.js` 单体）：
 
 ```python
-module_order = ['10-model.js', '20-store.js', '30-select.js', '35-utils.js', '40-shell.js',
-                '50-practice.js', '55-run.js', '60-lists.js', '65-builder.js', '68-search.js',
-                '70-exam.js', '80-me.js', '90-events.js']
+module_order = ['10-model.js', '20-store.js', '22-packs.js', '30-select.js', '35-utils.js',
+                '40-shell.js', '50-practice.js', '55-run.js', '60-lists.js', '65-builder.js',
+                '68-search.js', '70-exam.js', '80-me.js', '85-catalog.js', '90-events.js']
 ```
 
 | 顺序 | 模块 | 职责 |
 |---|---|---|
 | 1 | `10-model.js` | 题型、`kind`、得分点、模式/常量等基础模型 |
-| 2 | `20-store.js` | 课程目录与题库索引、存档 v3、v1/v2 迁移、题目列表模型、统计、导入/导出数据层 |
-| 3 | `30-select.js` | 判分、顺序/混排、薄弱/每日抽题、列表会话构建、模考组卷、检索辅助 |
-| 4 | `35-utils.js` | 富文本/题目展示组件、填空符号条、答题记录/笔记组件 |
-| 5 | `40-shell.js` | 图标、弹窗/确认/snackbar、页面外壳、导航、主题、课程切换、专注模式 |
-| 6 | `50-practice.js` | 刷题页（当前列表/模式设置/今日练习/学习工具）与本轮小结 |
-| 7 | `55-run.js` | 运行界面（5 种刷法 + 模考答题）、作答、答题卡、题目详情、导航锁 |
-| 8 | `60-lists.js` | 选题页、列表管理、列表编辑（40 行/页分页）、批量/合并入口 |
-| 9 | `65-builder.js` | 新建/添加题目（10 种来源）、薄弱点生成、列表合并 |
-| 10 | `68-search.js` | 题库检索（跨课程、标签、勾选建列表/加入列表） |
-| 11 | `70-exam.js` | 模考设置、考试会话、待自评、交卷、报告 |
-| 12 | `80-me.js` | 我的、导出/导入存档、答题日志、偏好/主题、方向屏蔽、题库包、欢迎/题库格式 |
-| 13 | `90-events.js` | 事件委托、键盘、拖拽、自动保存、启动 |
-| — | `theme.css` | 三套主题风格（`editorial`/`fresh`/`zine`）× 明暗、组件、响应式、状态样式 |
+| 2 | `20-store.js` | 课程目录与统一安装模型（默认排序/卸载/恢复）、存档 v4、旧存档迁移、列表/范围/轮次、完整备份与 QMB4 数据层 |
+| 3 | `22-packs.js` | 课程包记录、IndexedDB（`qmb_packs_v1`）、旧 `qmb_banks_v1` 迁移、SHA-256、来源判定、安装/卸载/恢复/覆盖 |
+| 4 | `30-select.js` | 判分、顺序/混排、薄弱/每日抽题、列表会话构建、模考组卷、检索辅助 |
+| 5 | `35-utils.js` | 富文本/题目展示组件、填空符号条、答题记录/笔记组件 |
+| 6 | `40-shell.js` | 图标、弹窗/确认/snackbar、页面外壳、导航、主题、课程切换、专注模式 |
+| 7 | `50-practice.js` | 刷题页与本轮小结 |
+| 8 | `55-run.js` | 运行界面（5 种刷法 + 模考答题）、作答、答题卡、题目详情、导航锁 |
+| 9 | `60-lists.js` | 列表页与列表编辑 |
+| 10 | `65-builder.js` | 新建/添加题目、薄弱点生成、列表合并 |
+| 11 | `68-search.js` | 检索（跨课程、标签、勾选建列表/加入列表） |
+| 12 | `70-exam.js` | 模考组卷、会话、交卷、自评、报告 |
+| 13 | `80-me.js` | 我的（课程/数据管理/重置列表）、完整备份/仅导出进度、导入预览/确认、QMB4、日志、偏好/主题、题库包校验/导入/格式说明、欢迎 |
+| 14 | `85-catalog.js` | 课程库/更多课程、课程设置、方向设置、幽灵课程、缺课弹窗、检查更新、课程库刷新/安装/回退、数据管理重置逻辑 |
+| 15 | `90-events.js` | 事件委托、键盘、拖拽、下载/启动（先加载 IndexedDB 包再建目录/读存档） |
+| — | `theme.css` | 3 主题 × 明暗、组件、响应式、V2.4 课程库/幽灵/备份/更新样式 |
 
-> 模块顺序必须与 `build.py` 的 `module_order` 一致；改代码后请同步本表与 [docs/MAINTAINING.md](../docs/MAINTAINING.md)。
+> 模块布局/顺序改后须同步本表、`docs/MAINTAINING.md` 与 `build.py`。
 
 ## 模板
 
-`tools/template.html` 是页面骨架：侧边栏 + 顶部栏 + 运行栏 + 底部导航、SVG 图标 sprite、`noJsFallback`（微信文件预览提示），以及占位符：
+`tools/template.html`：侧边栏、顶部栏、运行栏、底部导航、SVG sprite、`noJsFallback`（含 V2.4 文案），占位符：
 
 - `__CSS__`：`tools/app/theme.css`
-- `__DATA__`：课程与题库 JSON
+- `__DATA__`：课程/题库/Registry/站点信息 JSON
 - `__KATEX_CSS__` / `__KATEX_JS__`：内联 KaTeX
 - `__APP__`：拼接后的 App 脚本
+- `__MANIFEST_LINK__`：Pages 入口注入 `<link rel="manifest" href="site.webmanifest">`；离线单文件留空
+- 单文件只内嵌 32×32 favicon（约 3.6 KB base64）；192/512/maskable/apple-touch 为 `site/` 静态文件（合计约 97 KB）
 
 ## 常用命令
 
@@ -60,22 +67,25 @@ module_order = ['10-model.js', '20-store.js', '30-select.js', '35-utils.js', '40
 python3 tools/validate_course.py --all
 python3 tools/validate_blank_kinds.py
 python3 tools/build.py
-python3 tools/verify_html.py dist/期末大绩霸V2.1.0.html
-node tools/check_view.mjs dist/期末大绩霸V2.1.0.html
-node tools/smoke2.mjs dist/期末大绩霸V2.1.0.html
+python3 tools/verify_html.py dist/期末大绩霸V2.4.0.html
+python3 tools/verify_html.py dist/期末大绩霸V2.4.0-core.html
+node tools/check_view.mjs dist/期末大绩霸V2.4.0.html
+node tools/smoke2.mjs dist/期末大绩霸V2.4.0.html
+python3 tools/check_packs.py
+python3 tools/check_icons.py dist/期末大绩霸V2.4.0.html --site dist
+python3 tools/check_icons.py dist/index.html --site dist --pages
 node tools/preflight.mjs --python python3 --browser
 ```
 
 ## 添加/修改题目的最小流程
 
-1. 阅读 `courses/<课程>/SPEC.md`（或 `courses/README.md`）。
-2. 修改对应 JSON；每题写清 `source`，不要提交原始资料。
+1. 阅读对应 `courses/<课程>/SPEC.md` / `README.md`。
+2. 修改 JSON；每题写清 `source`，不提交原始 PDF/扫描件。
 3. `python3 tools/validate_course.py --all` → 0 错误。
-4. `python3 tools/build.py` → 至少跑 `node tools/smoke2.mjs dist/期末大绩霸V2.1.0.html`。
-5. 涉及前端行为时跑 `node tests/browser/run.mjs`；涉及存档/旧版时跑 `compat.mjs`。
+4. `python3 tools/build.py` → 跑 `node tools/smoke2.mjs` 与 `python3 tools/check_packs.py`。
+5. 涉及前端行为：`node tests/browser/run.mjs`；存档/旧版：`compat.mjs`；V2.4 新功能：`v24.mjs`。
+6. 改了课程内容/知识卡/元数据后：屏幕截图用 `node tests/browser/v24-shots.mjs`（不要覆盖 `docs/images/v21` 历史图）。
 
 ## 浏览器测试
 
-`node tests/browser/run.mjs`（27 个用例 / 462 条断言）与 `node tests/browser/compat.mjs`（95 条断言）需要先构建；准备与覆盖范围见 [tests/browser/README.md](../tests/browser/README.md)。
-
-> 不提交 `dist/`、`tests/artifacts/`、`node_modules/`、原始 PDF/课件/笔记。CI 会重新构建并用同一套脚本验证。
+`run.mjs`（27 用例 / 464 断言）、`compat.mjs`（95 断言）、`v24.mjs`（9 用例 / 191 断言）、`smoke2.mjs`（71 断言）；`v24-shots.mjs` 生成 12 张 V2.4 截图。准备与覆盖范围见 [tests/browser/README.md](../tests/browser/README.md)。

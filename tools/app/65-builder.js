@@ -183,7 +183,7 @@ function tplBuilder(){
     config = `<div class="filter-chips">${dirs.map(d => {
       const hidden = isDirHidden(c.id, d.k);
       const dn = c.qs.filter(q => q.dir === d.k).length;
-      return `<button type="button" class="filter-chip ${b.dir === d.k ? 'on' : ''}" data-builder-dir="${esc(d.k)}">${esc(d.short || d.name)} · ${dn}${hidden ? ' · 已屏蔽' : ''}</button>`;
+      return `<button type="button" class="filter-chip ${b.dir === d.k ? 'on' : ''}" data-builder-dir="${esc(d.k)}">${esc((d.icon ? d.icon + ' ' : '') + (d.short || d.name))} · ${dn}${hidden ? ' · 已屏蔽' : ''}</button>`;
     }).join('')}</div>
     <div class="source-note">${icon('folder', 'sm')} 共 ${fmtInt(n)} 题，含该方向全部题型。</div>`;
   }else if (b.source === 'type'){
@@ -230,7 +230,7 @@ function tplBuilder(){
         <div class="manual-filters">
           <select class="select sm" data-builder-manual-scope aria-label="搜索范围"><option value="course" ${b.manualScope !== 'all' ? 'selected' : ''}>当前课程 · ${esc(c.short)}</option><option value="all" ${b.manualScope === 'all' ? 'selected' : ''}>全部课程 · ${ALLQ.length} 题</option></select>
           <select class="select sm" data-builder-manual-type aria-label="题型"><option value="">全部题型</option>${types.map(t => `<option value="${t.k}" ${b.manualType === t.k ? 'selected' : ''}>${esc(t.label)} · ${t.n}</option>`).join('')}</select>
-          <select class="select sm" data-builder-manual-dir aria-label="方向"><option value="">全部方向</option>${dirs.map(d => `<option value="${d.k}" ${b.manualDir === d.k ? 'selected' : ''}>${esc(d.short || d.name)}</option>`).join('')}</select>
+          <select class="select sm" data-builder-manual-dir aria-label="方向"><option value="">全部方向</option>${dirs.map(d => `<option value="${d.k}" ${b.manualDir === d.k ? 'selected' : ''}>${esc((d.icon ? d.icon + ' ' : '') + (d.short || d.name))}</option>`).join('')}</select>
           ${(b.manualQuery || b.manualType || b.manualDir || b.manualScope === 'all') ? `<button type="button" class="btn sm ghost" data-act="builder-manual-clear">${icon('refresh', 'sm')} 清除</button>` : ''}
         </div>
       </div>

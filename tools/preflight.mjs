@@ -4,7 +4,7 @@
  * 可选：--browser 追加真实浏览器端到端测试（run.mjs）与存档兼容性测试（compat.mjs）。
  *
  * 用法：
- *   node tools/preflight.mjs                              # 默认检查 dist/期末大绩霸V2.2.0.html
+ *   node tools/preflight.mjs                              # 默认检查 dist/期末大绩霸V2.4.0.html（全量）+ core（核心）
  *   node tools/preflight.mjs --html dist/xxx.html         # 指定构建产物路径（build.py 输出到该路径）
  *   node tools/preflight.mjs --python python3             # 指定 Python（默认 python3，可用环境变量 PYTHON）
  *   node tools/preflight.mjs --browser                    # 追加 Playwright 浏览器测试（需已安装浏览器）
@@ -27,36 +27,45 @@ const get = (k, d) => {
 };
 const has = k => args.includes(k);
 const py = get('--python', process.env.PYTHON || 'python3');
-const htmlArg = get('--html', path.join('dist', '期末大绩霸V2.2.0.html'));
+const htmlArg = get('--html', path.join('dist', '期末大绩霸V2.4.0.html'));
+const coreArg = get('--core', path.join('dist', '期末大绩霸V2.4.0-core.html'));
 const html = path.isAbsolute(htmlArg) ? htmlArg : path.resolve(ROOT, htmlArg);
 const withBrowser = has('--browser');
 const noBuild = has('--no-build');
 const relHtml = html.startsWith(ROOT + path.sep) ? path.relative(ROOT, html) : html;
+const core = path.isAbsolute(coreArg) ? coreArg : path.resolve(ROOT, coreArg);
+const relCore = core.startsWith(ROOT + path.sep) ? path.relative(ROOT, core) : core;
 
 if (has('--help') || has('-h')) {
-  console.log('用法: node tools/preflight.mjs [--html <输出文件>] [--python <python3>] [--browser] [--no-build]');
+  console.log('用法: node tools/preflight.mjs [--python <python3>] [--browser] [--no-build]（V2.4 同时检查 full + core + Pages 图标/结构）');
   process.exit(0);
 }
 
 const steps = [
   { id: 'validate_course', label: '题库校验', cmd: py, argv: ['tools/validate_course.py', '--all'], needsBuild: false },
   { id: 'validate_blank_kinds', label: '填空类型校验', cmd: py, argv: ['tools/validate_blank_kinds.py'], needsBuild: false },
-  ...(noBuild ? [] : [{ id: 'build', label: '构建单文件', cmd: py, argv: ['tools/build.py', html], needsBuild: false }]),
-  { id: 'verify_html', label: '结构检查', cmd: py, argv: ['tools/verify_html.py', html], needsBuild: true },
-  { id: 'check_view', label: '视图静态检查', cmd: 'node', argv: ['tools/check_view.mjs', html], needsBuild: true },
+  ...(noBuild ? [] : [{ id: 'build', label: '构建全量 + 核心 + Pages 资产', cmd: py, argv: ['tools/build.py'], needsBuild: false }]),
+  { id: 'verify_full', label: '结构检查 · 全量', cmd: py, argv: ['tools/verify_html.py', html], needsBuild: true },
+  { id: 'verify_core', label: '结构检查 · 核心', cmd: py, argv: ['tools/verify_html.py', core], needsBuild: true },
+  { id: 'check_view_full', label: '视图静态检查 · 全量', cmd: 'node', argv: ['tools/check_view.mjs', html], needsBuild: true },
+  { id: 'check_view_core', label: '视图静态检查 · 核心', cmd: 'node', argv: ['tools/check_view.mjs', core], needsBuild: true },
+  { id: 'check_icons_offline', label: '图标/manifest 检查 · 离线单文件', cmd: py, argv: ['tools/check_icons.py', html, '--site', path.dirname(html)], needsBuild: true },
+  { id: 'check_icons_pages', label: '图标/manifest 检查 · Pages 入口', cmd: py, argv: ['tools/check_icons.py', path.join(path.dirname(html), 'index.html'), '--site', path.dirname(html), '--pages'], needsBuild: true },
+  { id: 'check_packs', label: '课程包 / Registry / latest 一致性', cmd: py, argv: ['tools/check_packs.py'], needsBuild: true },
   { id: 'smoke2', label: '功能烟测', cmd: 'node', argv: ['tools/smoke2.mjs', html], needsBuild: true },
 ];
 if (withBrowser) {
   steps.push({ id: 'browser_run', label: '浏览器端到端测试', cmd: 'node', argv: ['tests/browser/run.mjs'], needsBuild: true });
   steps.push({ id: 'browser_compat', label: '存档兼容性测试', cmd: 'node', argv: ['tests/browser/compat.mjs'], needsBuild: true });
+  steps.push({ id: 'browser_v24', label: 'V2.4 专项浏览器测试', cmd: 'node', argv: ['tests/browser/v24.mjs'], needsBuild: true });
 }
 
-console.log(`[preflight] 目标产物：${relHtml}`);
+console.log(`[preflight] 目标产物：${relHtml}（全量） + ${relCore}（核心）`);
 console.log(`[preflight] Python：${py} · 浏览器测试：${withBrowser ? '开启' : '关闭'} · 构建：${noBuild ? '跳过' : '执行'}`);
 if (!noBuild && !withBrowser) console.log('[preflight] 提示：加 --browser 可追加 Playwright 端到端与存档兼容性测试');
 
-if (noBuild && !fs.existsSync(html)) {
-  console.error(`[preflight] ❌ 指定了 --no-build，但构建产物不存在：${relHtml}`);
+if (noBuild && (!fs.existsSync(html) || !fs.existsSync(core))) {
+  console.error(`[preflight] ❌ 指定了 --no-build，但构建产物不存在：${relHtml} / ${relCore}`);
   process.exit(1);
 }
 
@@ -73,10 +82,11 @@ for (let i = 0; i < steps.length; i++) {
     results.push({ ...step, status: 'skipped', ms: 0 });
     continue;
   }
-  if (step.needsBuild && !fs.existsSync(html)) {
-    console.log(`\n${no} ${step.label} —— 跳过（未找到构建产物 ${relHtml}）`);
+  const needed = step.id === 'verify_core' || step.id === 'check_view_core' ? core : html;
+  if (step.needsBuild && !fs.existsSync(needed)) {
+    console.log(`\n${no} ${step.label} —— 跳过（未找到构建产物 ${needed.startsWith(ROOT) ? path.relative(ROOT, needed) : needed}）`);
     results.push({ ...step, status: 'skipped', ms: 0 });
-    if (step.id === 'verify_html') buildFailed = true;
+    if (step.id === 'verify_full' || step.id === 'verify_core') buildFailed = true;
     continue;
   }
   console.log(`\n${no} ${step.label} —— ${step.cmd} ${step.argv.join(' ')}`);

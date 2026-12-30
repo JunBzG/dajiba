@@ -6,6 +6,13 @@
   "color": "#2a5cf0",
   "desc": "北京理工大学睿信书院 · 科技百科知识竞赛 · 七大方向 + 校史校情",
   "order": 3,
+  "updatedAt": "2026-12-16",
+  "version": "1.0.0",
+  "author": "JunBzG",
+  "authorUrl": "https://github.com/JunBzG/dajiba",
+  "license": "CC BY-NC-SA 4.0",
+  "homepage": "https://github.com/JunBzG/dajiba",
+  "changelog": "V2.4.0 课程包：启明杯科技百科题库。",
   "exam": {
     "minutes": 120,
     "note": "第一部分 基础知识综合（单选）80×1 + 第二部分 专业知识综合（不定项）60×3，部分上限 90 分 + 第三部分 综合素养提升（单选）10×1 = 180 分",
@@ -124,5 +131,7 @@
       "desc": "往年真题，覆盖七大方向",
       "pseudo": true
     }
-  ]
+  ],
+  "minAppVersion": "2.4.0",
+  "packFormatVersion": 2
 }

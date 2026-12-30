@@ -21,7 +21,7 @@
        MARKER_ATTRS，由 JS 写出供 CSS/测试读取的状态属性列在 OUTPUT_ATTRS。
      · 枚举：5 种刷法、4 个主导航、3 套主题（各带深浅）、sprite 图标全部核对。
 
-   用法：node tools/check_view.mjs [dist/期末大绩霸V2.2.0.html]
+   用法：node tools/check_view.mjs [dist/期末大绩霸V2.4.0.html]
    退出码：0 全通过；1 有失败项。 */
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -29,7 +29,7 @@ import path from 'node:path';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const arg = process.argv[2];
-const file = arg ? path.resolve(arg) : path.join(root, 'dist', '期末大绩霸V2.2.0.html');
+const file = arg ? path.resolve(arg) : path.join(root, 'dist', '期末大绩霸V2.4.0.html');
 const html = fs.readFileSync(file, 'utf8');
 
 // 直接检查构建产物：模板壳（head + body，到 DATA 之前）与拼接后的 app 脚本
@@ -60,6 +60,7 @@ const cssClasses = new Set([...themeCss.matchAll(/(?<!\\)\.([a-zA-Z_][\w-]*)/g)]
 // 静态 class="..."：去掉 ${...} 插值后的字面量 token
 const STATIC_ALLOW = new Set([
   'auto', // <html class="auto"> 初始占位；实际主题由 applyTheme 写入 data-theme / data-theme-style 驱动
+  'cls',  // 模板字符串插值变量名，经静态扫描后残留的占位；实际输出的是 ok/warn/bad 等状态类
 ]);
 const staticUsed = new Map();
 for (const m of src.matchAll(/class="([^"]*)"/g)) {
@@ -129,6 +130,15 @@ const MARKER_ATTRS = new Set([
   'data-run-mode',    // 运行态模式标记（CSS）
   'data-builder-mode',// 构建器模式标记（测试）
   'data-step',        // 构建器步骤标记（CSS）
+  'data-origin',      // 课程来源状态（展示/测试）
+  'data-bundled',     // 预装来源状态（展示/测试）
+  'data-overridden',  // 覆盖内置状态（展示/测试）
+  'data-pack-id',     // 课程库卡片标记（测试/CSS）
+  'data-pack-status', // 课程库卡片来源标记（测试/CSS）
+  'data-collection-id', // 集合卡片标记（测试）
+  'data-missing-course', // 缺课提示行标记（测试）
+  'data-course-row',  // 课程行标记（CSS）
+  'data-course-id',   // 课程设置/方向设置弹层标记（测试）
 ]);
 // 由 JS 写出、供 CSS/外部读取的状态属性（dataset），不作为事件输入
 const OUTPUT_ATTRS = new Set(['data-theme', 'data-theme-pref', 'data-theme-style', 'data-view']);
@@ -161,7 +171,7 @@ const validViews = new Set([...viewNavBlock.matchAll(/([\w-]+):\s*'([\w-]+)'/g)]
 validViews.add('run'); // 运行态由流程内部进入，不在 VIEW_NAV 左侧
 const goProduced = uniq([...src.matchAll(/data-go="([\w-]+)"/g)].map(m => m[1]));
 ok(`data-go 目标全部是合法视图（${goProduced.length} 个）`, goProduced.every(v => validViews.has(v)), goProduced.filter(v => !validViews.has(v)).join(', '));
-ok('VIEW_NAV 覆盖 4 个主导航与全部子视图', ['practice', 'lists', 'exam', 'me', 'editor', 'builder', 'search', 'history', 'summary', 'examreport', 'welcome', 'bankdoc'].every(v => validViews.has(v)), [...validViews].join(','));
+ok('VIEW_NAV 覆盖 4 个主导航与全部子视图', ['practice', 'lists', 'exam', 'me', 'editor', 'builder', 'search', 'history', 'summary', 'examreport', 'welcome', 'bankdoc', 'library', 'updates'].every(v => validViews.has(v)), [...validViews].join(','));
 const goLiterals = uniq([...app.matchAll(/go\('([\w-]+)'/g)].map(m => m[1]));
 ok('go() 字面量目标全部合法', goLiterals.every(v => validViews.has(v)), goLiterals.filter(v => !validViews.has(v)).join(', '));
 
@@ -314,6 +324,13 @@ const pathChecks = [
   ['模考：开始/交卷/自定义/模板/报告', ['start-exam', 'finish-exam', 'customexam', 'savecustomexam', 'savetemplate', 'report-wrong-list'].every(a => actsProduced.has(a)) && /function finalizeExam/.test(app)],
   ['课程切换 / 排序 / 题库包导入移除', actsProduced.has('open-course') && actsProduced.has('course-pick') && actsProduced.has('dobankimport') && /data-bank-remove/.test(app)],
   ['重命名 / 重置默认列表 / 清空全部进度', ['rename-save', 'list-reset-default', 'reset-all'].every(a => actsProduced.has(a))],
+  ['V2.4 课程库：更多课程 / 官方全量 / 社区集合 / 刷新 / 直接下载', ['go-library', 'registry-refresh', 'registry-install', 'install-collection'].every(a => actsProduced.has(a)) && /tplLibrary/.test(app) && /packs\/community/.test(app)],
+  ['V2.4 检查更新：手动 latest / 导出提醒 / 下载入口', actsProduced.has('check-update') && actsProduced.has('go-updates') && /function checkUpdateManual/.test(app) && /latest\.json/.test(app) && /更新前请先导出完整备份|更新前请先导出完整备份/.test(app)],
+  ['V2.4 完整备份与仅导出进度', actsProduced.has('export-full') && /function exportFullBackup/.test(app) && /qmb-full-backup/.test(app) && /function fullBackupPayload/.test(app) && /仅导出进度/.test(app)],
+  ['V2.4 幽灵课程与缺课弹窗', actsProduced.has('ghost-guide') && actsProduced.has('missing-install') && /function ghostCourses/.test(app) && /function openMissingCoursesDialog/.test(app) && /data-testid="missing-courses"/.test(app)],
+  ['V2.4 课程菜单/数据管理分离与单课程重置', actsProduced.has('course-menu') && actsProduced.has('reset-course') && actsProduced.has('course-uninstall') && actsProduced.has('open-dir-settings') && /function resetCourseData/.test(app) && /function openCourseDirSettings/.test(app) && /课程设置.*数据管理|课程操作/.test(app)],
+  ['V2.4 恢复预装 / 空状态 / 删空入口', actsProduced.has('restore-all-bundled') && actsProduced.has('restore-preinstall') && /function restoreAllBundledCourses/.test(app) && /function tplNoCourse/.test(app)],
+  ['V2.4 IndexedDB / 旧包迁移 / 来源按渠道', /qmb_packs_v1/.test(app) && /indexedDB/.test(app) && /function initPackStore/.test(app) && /function packSha256/.test(app) && /origin: 'local'/.test(app) && /community/.test(app)],
 ];
 for (const [name, cond] of pathChecks) ok(name, cond === true);
 

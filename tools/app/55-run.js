@@ -39,7 +39,9 @@ let state = {
   combo: 0,
   comboBest: 0,
   mathInput: null,
-  detailKey: null
+  detailKey: null,
+  library: { busy: '', collectionBusy: '', error: '', registrySource: '内置（离线可用）' },
+  update: { status: 'idle', latest: null, error: '', checkedAt: 0 }
 };
 function stopTimers(){
   clearInterval(timerId); clearInterval(tick);
@@ -63,7 +65,13 @@ function render(){
   app.dataset.view = view;
   if (view === 'run'){ paintRun(); return; }
   let html = '';
-  if (view === 'practice') html = bannerHtml() + tplPractice();
+  // 全部课程可卸载：允许删空；没有已安装课程时，课程相关页统一显示空状态与安装/恢复入口
+  const noCourse = !COURSES.length;
+  if (noCourse && ['practice', 'lists', 'editor', 'builder', 'exam', 'examreport', 'search', 'summary', 'run'].includes(view)){
+    if (view === 'run'){ persistRunBeforeLeave(); }
+    html = bannerHtml() + tplNoCourse();
+  }
+  else if (view === 'practice') html = bannerHtml() + tplPractice();
   else if (view === 'lists') html = bannerHtml() + tplLists();
   else if (view === 'editor') html = bannerHtml() + tplEditor();
   else if (view === 'builder') html = bannerHtml() + tplBuilder();
@@ -74,6 +82,8 @@ function render(){
   else if (view === 'search') html = bannerHtml() + tplSearch();
   else if (view === 'welcome') html = tplWelcome();
   else if (view === 'bankdoc') html = tplBankDoc();
+  else if (view === 'library') html = bannerHtml() + tplLibrary();
+  else if (view === 'updates') html = bannerHtml() + tplUpdates();
   else if (view === 'summary') html = bannerHtml() + tplSummary();
   else html = bannerHtml() + tplPractice();
   viewRoot.innerHTML = html;
