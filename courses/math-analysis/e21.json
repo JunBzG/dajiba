@@ -1,0 +1,671 @@
+[
+  {
+    "id": "e21-001",
+    "dir": "lim",
+    "topic": "极限计算（1的无穷次方型）",
+    "type": "calc",
+    "difficulty": 2,
+    "stem": "填空：$$\\lim_{x\\to 0}(e^x+x)^{\\frac1x}=$$ ______。",
+    "answerText": "这是 $1^\\infty$ 型极限。先取对数：$$\\ln(e^x+x)^{\\frac1x}=\\frac{\\ln(e^x+x)}{x}.$$ 当 $x\\to0$ 时 $e^x+x\\to1$，利用 $\\ln(1+u)\\sim u$（$u\\to0$）：$$\\frac{\\ln(e^x+x)}{x}=\\frac{\\ln\\bigl(1+(e^x+x-1)\\bigr)}{x}\\sim\\frac{e^x+x-1}{x}\\to1+1=2.$$ 所以原极限 $=e^{2}$。",
+    "points": [
+      {
+        "text": "将 $1^\\infty$ 型极限写成 $e^{\\frac{\\ln(e^x+x)}{x}}$（或取对数）",
+        "weight": 1
+      },
+      {
+        "text": "算出 $\\lim_{x\\to0}\\frac{\\ln(e^x+x)}{x}=2$",
+        "weight": 2
+      },
+      {
+        "text": "得出结果 $e^2$",
+        "weight": 1
+      }
+    ],
+    "explain": "$1^\\infty$ 型先化为 $e^{\\lim\\frac{\\ln(e^x+x)}{x}}$；分子用 $\\ln(1+u)\\sim u$ 得 $e^x+x-1\\sim2x$，故指数为 $2$。易错：把 $e^x+x$ 误当成 $e^x$ 而得到 $e$。",
+    "source": {
+      "type": "exam",
+      "ref": "2020-2021学年第一学期 工科数学分析（上）期末试题A卷 一、1"
+    },
+    "tags": [
+      "极限",
+      "1的无穷次方型",
+      "等价无穷小"
+    ]
+  },
+  {
+    "id": "e21-002",
+    "dir": "der",
+    "topic": "隐函数求导",
+    "type": "calc",
+    "difficulty": 2,
+    "stem": "填空：函数 $y=y(x)$ 由方程 $e^{2x+y}-\\cos(xy)=e-1$ 所确定，则 $y'(0)=$ ______。",
+    "answerText": "令 $x=0$，得 $e^{y}-1=e-1$，即 $y(0)=1$。方程两边对 $x$ 求导：$$e^{2x+y}(2+y')+\\sin(xy)\\,(y+xy')=0.$$ 代入 $x=0,\\ y=1$：$e(2+y'(0))+0\\cdot(1+0)=0$，得 $y'(0)=-2$。",
+    "points": [
+      {
+        "text": "由 $x=0$ 得 $y(0)=1$",
+        "weight": 1
+      },
+      {
+        "text": "正确写出隐函数求导式 $e^{2x+y}(2+y')+\\sin(xy)(y+xy')=0$",
+        "weight": 2
+      },
+      {
+        "text": "代入得 $y'(0)=-2$",
+        "weight": 1
+      }
+    ],
+    "explain": "先由 $x=0$ 定出 $y(0)=1$；对 $\\cos(xy)$ 求导得 $-\\sin(xy)(y+xy')$，移项变号易错。代入点 $(0,1)$ 即得 $y'(0)=-2$。",
+    "source": {
+      "type": "exam",
+      "ref": "2020-2021学年第一学期 工科数学分析（上）期末试题A卷 一、2"
+    },
+    "tags": [
+      "导数",
+      "隐函数求导"
+    ]
+  },
+  {
+    "id": "e21-003",
+    "dir": "app",
+    "topic": "斜渐近线",
+    "type": "calc",
+    "difficulty": 2,
+    "stem": "填空：曲线 $y=\\frac{x^2-2}{x+5}$ 的斜渐近线方程是 ______。",
+    "answerText": "作多项式除法：$$\\frac{x^2-2}{x+5}=x-5+\\frac{23}{x+5}.$$ 当 $x\\to\\pm\\infty$ 时 $\\frac{23}{x+5}\\to0$，故斜渐近线为 $y=x-5$。（也可按 $a=\\lim_{x\\to\\infty}\\frac yx=1$，$b=\\lim_{x\\to\\infty}(y-x)=-5$ 计算。）",
+    "points": [
+      {
+        "text": "求出斜率 $a=1$",
+        "weight": 2
+      },
+      {
+        "text": "求出截距 $b=-5$",
+        "weight": 1
+      },
+      {
+        "text": "写出渐近线方程 $y=x-5$",
+        "weight": 1
+      }
+    ],
+    "explain": "分子比分母高一次，做除法得 $x-5+\\frac{23}{x+5}$，余项趋于 $0$，故斜渐近线为 $y=x-5$。",
+    "source": {
+      "type": "exam",
+      "ref": "2020-2021学年第一学期 工科数学分析（上）期末试题A卷 一、3"
+    },
+    "tags": [
+      "渐近线",
+      "导数应用"
+    ]
+  },
+  {
+    "id": "e21-004",
+    "dir": "int",
+    "topic": "不定积分与原函数",
+    "type": "calc",
+    "difficulty": 1,
+    "stem": "填空：若 $\\int f(x)\\,dx=F(x)+C$，且 $x=at+b\\ (a\\neq0)$，则 $\\int f(t)\\,dt=$ ______。",
+    "answerText": "由 $\\int f(x)\\,dx=F(x)+C$ 知 $F'(x)=f(x)$，即 $F$ 是 $f$ 的一个原函数。不定积分只与积分变量有关，更换积分变量字母不改变原函数形式，故 $$\\int f(t)\\,dt=F(t)+C.$$ 题中条件 $x=at+b$ 是干扰项，不影响结果。（若题目要求的是 $\\int f(at+b)\\,dt$，则应为 $\\frac1aF(at+b)+C$。）",
+    "points": [
+      {
+        "text": "写出 $F'(x)=f(x)$，说明 $F$ 是 $f$ 的原函数",
+        "weight": 2
+      },
+      {
+        "text": "利用积分变量记号无关性",
+        "weight": 1
+      },
+      {
+        "text": "得 $\\int f(t)\\,dt=F(t)+C$",
+        "weight": 1
+      }
+    ],
+    "explain": "原函数的导数是被积函数，$(F(t))'=f(t)$，故 $\\int f(t)dt=F(t)+C$；换元条件 $x=at+b$ 与本题所求无关。",
+    "source": {
+      "type": "exam",
+      "ref": "2020-2021学年第一学期 工科数学分析（上）期末试题A卷 一、4"
+    },
+    "tags": [
+      "不定积分",
+      "原函数"
+    ]
+  },
+  {
+    "id": "e21-005",
+    "dir": "ode",
+    "topic": "一阶线性微分方程（反函数视角）",
+    "type": "calc",
+    "difficulty": 3,
+    "stem": "填空：微分方程 $y\\ln y\\,dx+(x-\\ln y)\\,dy=0$ 的通解为 ______。",
+    "answerText": "将 $x$ 视为 $y$ 的函数（$y\\gt0$，$y\\neq1$），方程化为 $$\\frac{dx}{dy}+\\frac{1}{y\\ln y}\\,x=\\frac1y.$$ 积分因子 $\\mu(y)=e^{\\int\\frac{dy}{y\\ln y}}=e^{\\ln|\\ln y|}$，取 $\\mu=\\ln y$，则 $$\\frac{d}{dy}(x\\ln y)=\\ln y\\cdot\\frac1y=\\frac{\\ln y}{y}.$$ 积分得 $$x\\ln y=\\frac12(\\ln y)^2+C,$$ 故通解为 $$x=\\frac12\\ln y+\\frac{C}{\\ln y},$$ 其中 $C$ 为任意常数。",
+    "points": [
+      {
+        "text": "把 $x$ 看作 $y$ 的函数，化为一阶线性方程 $\\frac{dx}{dy}+\\frac{x}{y\\ln y}=\\frac1y$",
+        "weight": 1
+      },
+      {
+        "text": "取积分因子 $\\mu=\\ln y$，得 $(x\\ln y)'=\\frac{\\ln y}{y}$",
+        "weight": 1
+      },
+      {
+        "text": "积分并写出通解 $x=\\frac12\\ln y+\\frac{C}{\\ln y}$",
+        "weight": 2
+      }
+    ],
+    "explain": "$y\\ln y\\,dx$ 与 $(x-\\ln y)dy$ 说明应把 $x$ 看成 $y$ 的函数：$\\frac{dx}{dy}+\\frac{x}{y\\ln y}=\\frac1y$，积分因子为 $\\ln y$，得 $(x\\ln y)'=\\frac{\\ln y}{y}$，积分即得通解。",
+    "source": {
+      "type": "exam",
+      "ref": "2020-2021学年第一学期 工科数学分析（上）期末试题A卷 一、5"
+    },
+    "tags": [
+      "常微分方程",
+      "一阶线性微分方程"
+    ]
+  },
+  {
+    "id": "e21-006",
+    "dir": "lim",
+    "topic": "定积分定义求极限",
+    "type": "calc",
+    "difficulty": 2,
+    "stem": "求极限 $$\\lim_{n\\to\\infty}\\left(\\frac{1}{n+1}+\\frac{1}{n+2}+\\cdots+\\frac{1}{n+n}\\right).$$",
+    "answerText": "提出 $\\frac1n$ 并写成和式：$$\\frac{1}{n+1}+\\frac{1}{n+2}+\\cdots+\\frac{1}{n+n}=\\frac1n\\sum_{i=1}^{n}\\frac{1}{1+\\frac in}.$$ 这是函数 $\\frac{1}{1+x}$ 在 $[0,1]$ 上的右端点黎曼和，因此极限为 $$\\int_0^1\\frac{dx}{1+x}=\\ln(1+x)\\Big|_0^1=\\ln2.$$",
+    "points": [
+      {
+        "text": "提出 $\\frac1n$，写成 $\\frac1n\\sum_{i=1}^n\\frac{1}{1+i/n}$",
+        "weight": 2
+      },
+      {
+        "text": "识别为 $[0,1]$ 上的定积分 $\\int_0^1\\frac{dx}{1+x}$",
+        "weight": 2
+      },
+      {
+        "text": "算出 $\\ln2$",
+        "weight": 1
+      }
+    ],
+    "explain": "先提公因子 $\\frac1n$，凑成 $\\sum \\frac1n g\\left(\\frac in\\right)$ 的形式，再化为 $[0,1]$ 上的定积分 $\\int_0^1\\frac{dx}{1+x}=\\ln2$。",
+    "source": {
+      "type": "exam",
+      "ref": "2020-2021学年第一学期 工科数学分析（上）期末试题A卷 二、1"
+    },
+    "tags": [
+      "极限",
+      "定积分定义"
+    ]
+  },
+  {
+    "id": "e21-007",
+    "dir": "lim",
+    "topic": "已知极限求参数",
+    "type": "calc",
+    "difficulty": 2,
+    "stem": "已知 $$\\lim_{x\\to\\pi}\\frac{a\\cos x+bx}{\\sin x}=5,$$ 求实数 $a$ 和 $b$ 的值。",
+    "answerText": "当 $x\\to\\pi$ 时分母 $\\sin x\\to0$，而极限存在且有限，故分子必趋于 $0$：$a\\cos\\pi+b\\pi=-a+b\\pi=0$，即 $a=b\\pi$。此时为 $\\frac00$ 型，用洛必达法则：$$\\lim_{x\\to\\pi}\\frac{a\\cos x+bx}{\\sin x}=\\lim_{x\\to\\pi}\\frac{-a\\sin x+b}{\\cos x}=\\frac{0+b}{-1}=-b=5,$$ 所以 $b=-5$，$a=-5\\pi$。",
+    "points": [
+      {
+        "text": "由分子趋于 $0$ 得 $-a+b\\pi=0$（即 $a=b\\pi$）",
+        "weight": 2
+      },
+      {
+        "text": "用洛必达法则得 $-b=5$",
+        "weight": 2
+      },
+      {
+        "text": "求出 $a=-5\\pi$、$b=-5$",
+        "weight": 1
+      }
+    ],
+    "explain": "分母趋于 $0$ 而极限有限，分子必趋于 $0$，得 $a=b\\pi$；再用洛必达得 $-b=5$，故 $b=-5$、$a=-5\\pi$。易错：$\\cos\\pi=-1$，分子求导为 $b-a\\sin x$。",
+    "source": {
+      "type": "exam",
+      "ref": "2020-2021学年第一学期 工科数学分析（上）期末试题A卷 二、2"
+    },
+    "tags": [
+      "极限",
+      "洛必达法则",
+      "确定参数"
+    ]
+  },
+  {
+    "id": "e21-008",
+    "dir": "int",
+    "topic": "定积分计算（分部积分）",
+    "type": "calc",
+    "difficulty": 2,
+    "stem": "设 $$\\int_0^a xe^{2x}\\,dx=\\frac14,$$ 求 $a$ 的值。",
+    "answerText": "分部积分：$$\\int_0^a xe^{2x}\\,dx=\\frac12\\int_0^a x\\,d(e^{2x})=\\frac12\\Big[xe^{2x}\\Big]_0^a-\\frac12\\int_0^a e^{2x}\\,dx=\\frac a2e^{2a}-\\frac14(e^{2a}-1).$$ 由题意 $$\\frac a2e^{2a}-\\frac14e^{2a}+\\frac14=\\frac14,$$ 即 $\\left(\\frac a2-\\frac14\\right)e^{2a}=0$。因 $e^{2a}\\gt0$，得 $a=\\frac12$。",
+    "points": [
+      {
+        "text": "分部积分求出 $\\int xe^{2x}dx=\\frac12xe^{2x}-\\frac14e^{2x}$",
+        "weight": 2
+      },
+      {
+        "text": "代入上下限得 $\\left(\\frac a2-\\frac14\\right)e^{2a}+\\frac14$",
+        "weight": 1
+      },
+      {
+        "text": "由等式解出 $a=\\frac12$",
+        "weight": 2
+      }
+    ],
+    "explain": "先求原函数 $\\frac12xe^{2x}-\\frac14e^{2x}$，再代入上下限；由 $\\left(\\frac a2-\\frac14\\right)e^{2a}+\\frac14=\\frac14$ 且 $e^{2a}\\neq0$ 得 $a=\\frac12$。",
+    "source": {
+      "type": "exam",
+      "ref": "2020-2021学年第一学期 工科数学分析（上）期末试题A卷 二、3"
+    },
+    "tags": [
+      "定积分",
+      "分部积分"
+    ]
+  },
+  {
+    "id": "e21-009",
+    "dir": "ode",
+    "topic": "二阶常系数非齐次线性方程",
+    "type": "calc",
+    "difficulty": 2,
+    "stem": "求微分方程 $y''+y=e^{2x}$ 的通解。",
+    "answerText": "特征方程为 $r^2+1=0$，特征根 $r=\\pm i$，对应齐次方程通解 $Y=C_1\\cos x+C_2\\sin x$。因 $\\lambda=2$ 不是特征根，设非齐次方程特解 $y^*=Ae^{2x}$，代入得 $(4+1)Ae^{2x}=e^{2x}$，故 $A=\\frac15$。所求通解为 $$y=C_1\\cos x+C_2\\sin x+\\frac15e^{2x},$$ 其中 $C_1,C_2$ 为任意常数。",
+    "points": [
+      {
+        "text": "写出特征方程并求出特征根 $\\pm i$",
+        "weight": 2
+      },
+      {
+        "text": "设特解 $Ae^{2x}$ 并求得 $A=\\frac15$",
+        "weight": 2
+      },
+      {
+        "text": "写出完整通解",
+        "weight": 1
+      }
+    ],
+    "explain": "特征根为 $\\pm i$，齐次通解 $C_1\\cos x+C_2\\sin x$；$\\lambda=2$ 为单根以外情形，特解取 $Ae^{2x}$，代入得 $5A=1$。",
+    "source": {
+      "type": "exam",
+      "ref": "2020-2021学年第一学期 工科数学分析（上）期末试题A卷 二、4"
+    },
+    "tags": [
+      "常微分方程",
+      "二阶常系数非齐次",
+      "待定系数法"
+    ]
+  },
+  {
+    "id": "e21-010",
+    "dir": "app",
+    "topic": "单调区间与极值",
+    "type": "calc",
+    "difficulty": 2,
+    "stem": "设 $y=f(x)=|x|e^{-x}$，试确定 $f(x)$ 的增减区间并求所有极值。",
+    "answerText": "分段讨论：当 $x\\lt0$ 时 $f(x)=-xe^{-x}$，$f'(x)=(x-1)e^{-x}\\lt0$；当 $x\\gt0$ 时 $f(x)=xe^{-x}$，$f'(x)=(1-x)e^{-x}$，在 $(0,1)$ 内为正、在 $(1,+\\infty)$ 内为负；$x=0$ 处左右导数分别为 $-1$ 与 $1$，故 $f'(0)$ 不存在。 因此 $f$ 在 $(-\\infty,0)$ 与 $(1,+\\infty)$ 内单调递减，在 $(0,1)$ 内单调递增；极小值为 $f(0)=0$，极大值为 $f(1)=e^{-1}$。",
+    "points": [
+      {
+        "text": "分 $x\\lt0$ 与 $x\\gt0$ 求导数表达式",
+        "weight": 2
+      },
+      {
+        "text": "判断单调区间 $(-\\infty,0)$、$(1,+\\infty)$ 递减，$(0,1)$ 递增",
+        "weight": 2
+      },
+      {
+        "text": "求出极小值 $f(0)=0$ 与极大值 $f(1)=e^{-1}$",
+        "weight": 2
+      }
+    ],
+    "explain": "含绝对值需分段求导，注意 $x=0$ 是不可导的极小值点；$f'(x)=(1-x)e^{-x}$ 在 $x=1$ 处由正变负，得极大值 $e^{-1}$。",
+    "source": {
+      "type": "exam",
+      "ref": "2020-2021学年第一学期 工科数学分析（上）期末试题A卷 三"
+    },
+    "tags": [
+      "导数应用",
+      "单调性",
+      "极值"
+    ]
+  },
+  {
+    "id": "e21-011",
+    "dir": "der",
+    "topic": "分段函数的导数（导数定义）",
+    "type": "calc",
+    "difficulty": 3,
+    "stem": "设函数 $$f(x)=\\begin{cases}g(x)\\sin\\frac1x,&x\\neq0,\\\\0,&x=0,\\end{cases}$$ 其中 $g(x)$ 是可导函数，且 $g(0)=g'(0)=0$。试对任意实数 $x$，求 $f'(x)$。",
+    "answerText": "当 $x\\neq0$ 时，由乘积法则与复合函数求导法则：$$f'(x)=g'(x)\\sin\\frac1x+g(x)\\cos\\frac1x\\cdot\\left(-\\frac1{x^2}\\right)=g'(x)\\sin\\frac1x-\\frac{g(x)}{x^2}\\cos\\frac1x.$$ 当 $x=0$ 时用导数定义：$$f'(0)=\\lim_{x\\to0}\\frac{f(x)-f(0)}{x}=\\lim_{x\\to0}\\frac{g(x)}{x}\\cdot\\sin\\frac1x=\\lim_{x\\to0}\\frac{g(x)-g(0)}{x-0}\\cdot\\sin\\frac1x=g'(0)\\cdot\\lim_{x\\to0}\\sin\\frac1x=0,$$ 这里 $\\frac{g(x)-g(0)}{x-0}\\to g'(0)=0$ 是无穷小，而 $\\left|\\sin\\frac1x\\right|\\le1$ 有界。 所以 $$f'(x)=\\begin{cases}g'(x)\\sin\\frac1x-\\frac{g(x)}{x^2}\\cos\\frac1x,&x\\neq0,\\\\0,&x=0.\\end{cases}$$",
+    "points": [
+      {
+        "text": "$x\\neq0$ 时正确求导得 $g'(x)\\sin\\frac1x-\\frac{g(x)}{x^2}\\cos\\frac1x$",
+        "weight": 3
+      },
+      {
+        "text": "$x=0$ 时用定义并利用 $g(0)=g'(0)=0$ 得 $f'(0)=0$",
+        "weight": 3
+      },
+      {
+        "text": "分段写出 $f'(x)$",
+        "weight": 2
+      }
+    ],
+    "explain": "在 $x\\neq0$ 处直接用求导法则；在 $x=0$ 处必须用定义，将 $\\frac{g(x)}{x}=\\frac{g(x)-g(0)}{x-0}\\to g'(0)=0$ 与有界因子 $\\sin\\frac1x$ 相乘得 $0$。",
+    "source": {
+      "type": "exam",
+      "ref": "2020-2021学年第一学期 工科数学分析（上）期末试题A卷 四"
+    },
+    "tags": [
+      "导数",
+      "导数定义",
+      "分段函数"
+    ]
+  },
+  {
+    "id": "e21-012",
+    "dir": "app",
+    "topic": "参数方程求导与曲率",
+    "type": "calc",
+    "difficulty": 3,
+    "stem": "求曲线 $$\\begin{cases}x=t-\\ln(1+t^2),\\\\y=\\arctan t\\end{cases}$$ 在 $t=2$ 处的曲率及曲率半径。",
+    "answerText": "$$x'(t)=1-\\frac{2t}{1+t^2}=\\frac{(t-1)^2}{1+t^2},\\qquad y'(t)=\\frac1{1+t^2},$$ 故 $$\\frac{dy}{dx}=\\frac{y'(t)}{x'(t)}=\\frac{1}{(t-1)^2},\\qquad \\left.\\frac{dy}{dx}\\right|_{t=2}=1.$$ 又 $$\\frac{d^2y}{dx^2}=\\frac{\\frac{d}{dt}\\left(\\frac{dy}{dx}\\right)}{x'(t)}=\\frac{-\\frac{2}{(t-1)^3}}{\\frac{(t-1)^2}{1+t^2}}=-\\frac{2(1+t^2)}{(t-1)^5},\\qquad \\left.\\frac{d^2y}{dx^2}\\right|_{t=2}=-10.$$ 于是曲率 $$K=\\frac{|y''|}{\\left(1+(y')^2\\right)^{3/2}}=\\frac{10}{2^{3/2}}=\\frac{5}{\\sqrt2}=\\frac{5\\sqrt2}{2},$$ 曲率半径 $$\\rho=\\frac1K=\\frac{\\sqrt2}{5}.$$",
+    "points": [
+      {
+        "text": "求出一阶导数 $\\frac{dy}{dx}=\\frac{1}{(t-1)^2}$ 及 $t=2$ 时值为 $1$",
+        "weight": 2
+      },
+      {
+        "text": "求出二阶导数 $\\frac{d^2y}{dx^2}=-\\frac{2(1+t^2)}{(t-1)^5}$ 及 $t=2$ 时值为 $-10$",
+        "weight": 2
+      },
+      {
+        "text": "算出曲率 $K=\\frac{5}{\\sqrt2}$",
+        "weight": 1
+      },
+      {
+        "text": "算出曲率半径 $\\rho=\\frac{\\sqrt2}{5}$",
+        "weight": 1
+      }
+    ],
+    "explain": "参数方程的二阶导数要再除以 $x'(t)$；$t=2$ 时 $y'=1$、$y''=-10$，代入 $K=\\frac{|y''|}{(1+y'^2)^{3/2}}=\\frac{5}{\\sqrt2}$，曲率半径 $\\rho=\\frac1K=\\frac{\\sqrt2}{5}$。",
+    "source": {
+      "type": "exam",
+      "ref": "2020-2021学年第一学期 工科数学分析（上）期末试题A卷 五"
+    },
+    "tags": [
+      "导数应用",
+      "曲率",
+      "参数方程求导"
+    ]
+  },
+  {
+    "id": "e21-013",
+    "dir": "lim",
+    "topic": "等价无穷小与泰勒公式",
+    "type": "calc",
+    "difficulty": 3,
+    "stem": "设函数 $f(x)=x+a\\ln(1+x)+bx\\sin x$，$g(x)=kx^3$。若 $f(x)$ 与 $g(x)$ 在 $x\\to0$ 时是等价无穷小，求 $a,b,k$ 的值。",
+    "answerText": "展开：$$\\ln(1+x)=x-\\frac{x^2}{2}+\\frac{x^3}{3}+o(x^3),\\qquad \\sin x=x-\\frac{x^3}{6}+o(x^3),$$ 于是 $$x\\sin x=x^2-\\frac{x^4}{6}+o(x^3),$$ $$f(x)=(1+a)x+\\left(b-\\frac a2\\right)x^2+\\frac a3x^3+o(x^3).$$ 由 $f(x)\\sim kx^3$ 知低次项系数为零：$$1+a=0,\\qquad b-\\frac a2=0,\\qquad \\frac a3=k.$$ 解得 $$a=-1,\\qquad b=-\\frac12,\\qquad k=-\\frac13.$$",
+    "points": [
+      {
+        "text": "写出 $\\ln(1+x)$ 与 $x\\sin x$ 展开至 $x^3$ 项",
+        "weight": 2
+      },
+      {
+        "text": "整理得 $f(x)=(1+a)x+\\left(b-\\frac a2\\right)x^2+\\frac a3x^3+o(x^3)$",
+        "weight": 2
+      },
+      {
+        "text": "令 $1+a=0$、$b-\\frac a2=0$ 得 $a=-1$、$b=-\\frac12$",
+        "weight": 2
+      },
+      {
+        "text": "得 $k=\\frac a3=-\\frac13$",
+        "weight": 2
+      }
+    ],
+    "explain": "按 $x$ 展开到 $x^3$：$x\\sin x=x^2+o(x^3)$ 不含 $x^3$ 项，故 $k=\\frac a3$；令 $x$、$x^2$ 项系数为 $0$ 得 $a=-1$、$b=\\frac a2=-\\frac12$，从而 $k=-\\frac13$。",
+    "source": {
+      "type": "exam",
+      "ref": "2020-2021学年第一学期 工科数学分析（上）期末试题A卷 六"
+    },
+    "tags": [
+      "极限",
+      "等价无穷小",
+      "泰勒公式"
+    ]
+  },
+  {
+    "id": "e21-014",
+    "dir": "int",
+    "topic": "定积分的物理应用（引力）",
+    "type": "calc",
+    "difficulty": 3,
+    "stem": "设有一半径为 $R$、中心角为 $\\varphi$ 的圆弧形细棒，其线密度为常数 $\\mu$，在圆心处有一质量为 $m$ 的质点 $M$。求细棒对质点 $M$ 的引力。",
+    "answerText": "以圆心为极点、中心角的角平分线为极轴建立极坐标系，则细棒为 $r=R$，$\\theta\\in\\left[-\\frac\\varphi2,\\frac\\varphi2\\right]$。取角微元 $[\\theta,\\theta+d\\theta]$，其质量 $dm=\\mu R\\,d\\theta$，对 $M$ 的引力大小 $$dF=G\\frac{m\\cdot dm}{R^2}=\\frac{Gm\\mu}{R}\\,d\\theta,$$ 方向由 $M$ 指向该弧元。由对称性，垂直于角平分线方向的分力相互抵消，合力沿角平分线方向：$$F=\\int_{-\\varphi/2}^{\\varphi/2}\\frac{Gm\\mu}{R}\\cos\\theta\\,d\\theta=\\frac{Gm\\mu}{R}\\cdot2\\sin\\frac\\varphi2=\\frac{2Gm\\mu}{R}\\sin\\frac\\varphi2.$$ 引力方向自圆心沿中心角的角平分线指向细棒（弧的中点），其中 $G$ 为引力常数（答案中常记作 $k$）。",
+    "points": [
+      {
+        "text": "建立极坐标系并写出弧元质量 $dm=\\mu R\\,d\\theta$",
+        "weight": 2
+      },
+      {
+        "text": "写出引力微元 $dF=\\frac{Gm\\mu}{R}d\\theta$",
+        "weight": 2
+      },
+      {
+        "text": "由对称性说明合力沿角平分线方向",
+        "weight": 2
+      },
+      {
+        "text": "积分求出 $F=\\frac{2Gm\\mu}{R}\\sin\\frac\\varphi2$",
+        "weight": 2
+      }
+    ],
+    "explain": "先由对称性判断合力沿角平分线；线元质量 $\\mu R\\,d\\theta$ 到圆心距离为 $R$，分力 $dF_x=\\frac{Gm\\mu}{R}\\cos\\theta\\,d\\theta$，在 $\\left[-\\frac\\varphi2,\\frac\\varphi2\\right]$ 上积分得 $\\frac{2Gm\\mu}{R}\\sin\\frac\\varphi2$。",
+    "source": {
+      "type": "exam",
+      "ref": "2020-2021学年第一学期 工科数学分析（上）期末试题A卷 七"
+    },
+    "tags": [
+      "定积分",
+      "物理应用",
+      "引力"
+    ]
+  },
+  {
+    "id": "e21-015",
+    "dir": "int",
+    "topic": "旋转体体积",
+    "type": "calc",
+    "difficulty": 2,
+    "stem": "设 $D_1$ 由抛物线 $y=2x^2$ 和直线 $x=a$、$x=2$ 及 $y=0$ 所围成，$D_2$ 由抛物线 $y=2x^2$ 和直线 $y=0$、$x=a$ 所围成，其中 $0\\lt a\\lt2$。求 $D_1$ 绕 $x$ 轴旋转而成的旋转体体积 $V_1$，以及 $D_2$ 绕 $y$ 轴旋转而成的旋转体体积 $V_2$。",
+    "answerText": "$D_1$ 绕 $x$ 轴旋转，用圆盘法：$$V_1=\\pi\\int_a^2(2x^2)^2\\,dx=4\\pi\\int_a^2x^4\\,dx=\\frac{4\\pi}{5}(32-a^5).$$ $D_2=\\{(x,y):0\\le x\\le a,\\ 0\\le y\\le2x^2\\}$ 绕 $y$ 轴旋转，用柱壳法：$$V_2=2\\pi\\int_0^a x\\cdot2x^2\\,dx=4\\pi\\cdot\\frac{a^4}{4}=\\pi a^4.$$（也可用垫圈法：$V_2=\\pi a^2\\cdot2a^2-\\pi\\int_0^{2a^2}\\frac y2\\,dy=\\pi a^4$。）",
+    "points": [
+      {
+        "text": "写出 $V_1=\\pi\\int_a^2(2x^2)^2dx$",
+        "weight": 2
+      },
+      {
+        "text": "算出 $V_1=\\frac{4\\pi}{5}(32-a^5)$",
+        "weight": 1
+      },
+      {
+        "text": "用柱壳法（或垫圈法）建立 $V_2$ 的积分",
+        "weight": 1
+      },
+      {
+        "text": "算出 $V_2=\\pi a^4$",
+        "weight": 1
+      }
+    ],
+    "explain": "绕 $x$ 轴用圆盘法 $\\pi\\int y^2dx$，得 $V_1=\\frac{4\\pi}{5}(32-a^5)$；绕 $y$ 轴用柱壳法 $2\\pi\\int xy\\,dx$（$y=2x^2$），得 $V_2=\\pi a^4$。",
+    "source": {
+      "type": "exam",
+      "ref": "2020-2021学年第一学期 工科数学分析（上）期末试题A卷 八、(1)"
+    },
+    "tags": [
+      "定积分",
+      "旋转体体积",
+      "几何应用"
+    ]
+  },
+  {
+    "id": "e21-016",
+    "dir": "app",
+    "topic": "最值问题（体积和的最大值）",
+    "type": "calc",
+    "difficulty": 2,
+    "stem": "设 $D_1$ 由抛物线 $y=2x^2$ 和直线 $x=a$、$x=2$ 及 $y=0$ 所围成，$D_2$ 由抛物线 $y=2x^2$ 和直线 $y=0$、$x=a$ 所围成，其中 $0\\lt a\\lt2$。设 $V_1$ 是 $D_1$ 绕 $x$ 轴旋转所得旋转体的体积，$V_2$ 是 $D_2$ 绕 $y$ 轴旋转所得旋转体的体积。当 $a$ 为何值时，$V_1+V_2$ 取得最大值？试求此最大值。",
+    "answerText": "由 $V_1=\\frac{4\\pi}{5}(32-a^5)$，$V_2=\\pi a^4$，得 $$V(a)=V_1+V_2=\\frac{4\\pi}{5}(32-a^5)+\\pi a^4.$$ 求导：$$V'(a)=-4\\pi a^4+4\\pi a^3=4\\pi a^3(1-a).$$ 当 $0\\lt a\\lt1$ 时 $V'(a)\\gt0$，$V$ 单调递增；当 $1\\lt a\\lt2$ 时 $V'(a)\\lt0$，$V$ 单调递减。故 $a=1$ 时 $V$ 取最大值，最大值为 $$V(1)=\\frac{4\\pi}{5}(32-1)+\\pi=\\frac{124\\pi}{5}+\\pi=\\frac{129\\pi}{5}.$$",
+    "points": [
+      {
+        "text": "写出 $V(a)=\\frac{4\\pi}{5}(32-a^5)+\\pi a^4$ 并求导得 $V'(a)=4\\pi a^3(1-a)$",
+        "weight": 1
+      },
+      {
+        "text": "由单调性确定最大值点为 $a=1$",
+        "weight": 1
+      },
+      {
+        "text": "算出最大值 $\\frac{129\\pi}{5}$",
+        "weight": 1
+      }
+    ],
+    "explain": "把 $V_1,V_2$ 相加后对 $a$ 求导，$V'(a)=4\\pi a^3(1-a)$，在 $a=1$ 由正变负，故最大值点为 $a=1$，$V_{\\max}=\\frac{124\\pi}{5}+\\pi=\\frac{129\\pi}{5}$。",
+    "source": {
+      "type": "exam",
+      "ref": "2020-2021学年第一学期 工科数学分析（上）期末试题A卷 八、(2)"
+    },
+    "tags": [
+      "导数应用",
+      "最值",
+      "旋转体体积"
+    ]
+  },
+  {
+    "id": "e21-017",
+    "dir": "ode",
+    "topic": "一阶微分方程的应用（阻力与速度成正比）",
+    "type": "calc",
+    "difficulty": 3,
+    "stem": "某游艇在速度为 $5\\,\\mathrm{m/s}$ 时关闭发动机靠惯性在河道滑行。假设游艇滑行时所受到的阻力与其速度成正比。已知 $4$ 秒钟后游艇的速度为 $2.5\\,\\mathrm{m/s}$。求游艇速度 $v$ 与时间 $t$ 的关系 $v(t)$，并求游艇滑行的最长距离。",
+    "answerText": "设游艇质量为 $m$，所受阻力为 $-kv$（$k\\gt0$）。由牛顿第二定律 $$m\\frac{dv}{dt}=-kv,\\qquad v(0)=5,\\ v(4)=2.5.$$ 分离变量积分得 $v=Ce^{-\\frac kmt}$，由 $v(0)=5$ 得 $C=5$；由 $v(4)=2.5$ 得 $e^{-\\frac{4k}{m}}=\\frac12$，即 $\\frac km=\\frac{\\ln2}{4}$。所以 $$v(t)=5e^{-\\frac{\\ln2}{4}t}=5\\cdot2^{-t/4}.$$ 滑行的最长距离为 $$s=\\int_0^{+\\infty}v(t)\\,dt=\\int_0^{+\\infty}5e^{-\\frac{\\ln2}{4}t}\\,dt=\\frac{5}{\\frac{\\ln2}{4}}=\\frac{20}{\\ln2}\\ (\\mathrm{m}).$$",
+    "points": [
+      {
+        "text": "列出方程 $m\\frac{dv}{dt}=-kv$ 及条件 $v(0)=5$、$v(4)=2.5$",
+        "weight": 2
+      },
+      {
+        "text": "解出 $v(t)=5e^{-\\frac{\\ln2}{4}t}$",
+        "weight": 3
+      },
+      {
+        "text": "算反常积分得最长距离 $\\frac{20}{\\ln2}$",
+        "weight": 3
+      }
+    ],
+    "explain": "阻力与速度成正比给出 $m\\frac{dv}{dt}=-kv$，解得指数衰减 $v=5\\cdot2^{-t/4}$；最长距离为 $v(t)$ 在 $[0,+\\infty)$ 上的反常积分 $\\int_0^{+\\infty}v\\,dt=\\frac{20}{\\ln2}$。",
+    "source": {
+      "type": "exam",
+      "ref": "2020-2021学年第一学期 工科数学分析（上）期末试题A卷 九"
+    },
+    "tags": [
+      "常微分方程",
+      "可分离变量",
+      "物理应用"
+    ]
+  },
+  {
+    "id": "e21-018",
+    "dir": "app",
+    "topic": "单调性与函数符号的证明",
+    "type": "short",
+    "difficulty": 2,
+    "stem": "设函数 $f(x)$ 在 $[a,b]$ 上连续，在 $(a,b)$ 内可导，且 $f'(x)\\gt0$。若 $\\lim_{x\\to a^+}\\frac{f(2x-a)}{x-a}$ 存在，证明：在 $(a,b)$ 内，$f(x)\\gt0$。",
+    "kind": "proof",
+    "answerText": "当 $x\\to a^+$ 时，分母 $x-a\\to0^+$，而 $\\frac{f(2x-a)}{x-a}$ 的极限存在且有限，故分子必趋于 $0$：$$\\lim_{x\\to a^+}f(2x-a)=0.$$ 由于 $2x-a\\to a$，而 $f$ 在 $x=a$ 处连续，得 $f(a)=0$。又 $f'(x)\\gt0$ 对一切 $x\\in(a,b)$ 成立，故 $f$ 在 $[a,b]$ 上严格单调递增（对任意 $a\\le x_1\\lt x_2\\le b$，由拉格朗日中值定理 $f(x_2)-f(x_1)=f'(\\xi)(x_2-x_1)\\gt0$）。于是对任意 $x\\in(a,b)$ 有 $f(x)\\gt f(a)=0$。证毕。",
+    "points": [
+      {
+        "text": "由极限存在推出 $\\lim_{x\\to a^+}f(2x-a)=0$，再由连续性得 $f(a)=0$",
+        "weight": 1
+      },
+      {
+        "text": "由 $f'(x)\\gt0$ 说明 $f$ 严格单增，从而 $f(x)\\gt f(a)=0$",
+        "weight": 1
+      }
+    ],
+    "explain": "分母趋于 $0$ 而极限有限，分子必趋于 $0$，结合连续性得 $f(a)=0$；再由 $f'\\gt0$ 知 $f$ 严格递增，故 $x\\in(a,b)$ 时 $f(x)\\gt f(a)=0$。",
+    "source": {
+      "type": "exam",
+      "ref": "2020-2021学年第一学期 工科数学分析（上）期末试题A卷 十、(1)"
+    },
+    "tags": [
+      "导数应用",
+      "单调性",
+      "证明"
+    ]
+  },
+  {
+    "id": "e21-019",
+    "dir": "app",
+    "topic": "柯西中值定理",
+    "type": "short",
+    "difficulty": 3,
+    "stem": "设函数 $f(x)$ 在 $[a,b]$ 上连续，在 $(a,b)$ 内可导，且 $f'(x)\\gt0$。若 $\\lim_{x\\to a^+}\\frac{f(2x-a)}{x-a}$ 存在，证明：存在 $\\xi\\in(a,b)$，使 $$\\frac{b^2-a^2}{\\int_a^b f(x)\\,dx}=\\frac{2\\xi}{f(\\xi)}.$$",
+    "kind": "proof",
+    "answerText": "先说明 $f(a)=0$：$x\\to a^+$ 时分母 $x-a\\to0^+$ 而极限存在，故 $f(2x-a)\\to0$，由连续性得 $f(a)=0$。 令 $$F(x)=x^2,\\qquad G(x)=\\int_a^x f(t)\\,dt,\\qquad x\\in[a,b].$$ 则 $F,G$ 在 $[a,b]$ 上连续、在 $(a,b)$ 内可导，且 $F'(x)=2x$，$G'(x)=f(x)$；由 $f$ 连续、$f'\\gt0$ 知 $f$ 在 $(a,b)$ 内严格递增且 $f(a)=0$，故对 $x\\in(a,b)$ 有 $f(x)\\gt0$，特别地 $G'(x)=f(x)\\gt0$。又 $$G(b)-G(a)=\\int_a^b f(x)\\,dx\\gt0.$$ 由柯西中值定理，存在 $\\xi\\in(a,b)$ 使 $$\\frac{F(b)-F(a)}{G(b)-G(a)}=\\frac{F'(\\xi)}{G'(\\xi)},$$ 即 $$\\frac{b^2-a^2}{\\int_a^b f(x)\\,dx}=\\frac{2\\xi}{f(\\xi)}.$$ 证毕。",
+    "points": [
+      {
+        "text": "说明 $f(a)=0$，并构造 $F(x)=x^2$、$G(x)=\\int_a^x f(t)dt$",
+        "weight": 1
+      },
+      {
+        "text": "验证 $F,G$ 满足柯西中值定理条件（尤其 $G'(x)=f(x)\\gt0$）",
+        "weight": 1
+      },
+      {
+        "text": "应用柯西中值定理得出所证等式",
+        "weight": 1
+      }
+    ],
+    "explain": "把 $x^2$ 与变上限积分 $G(x)=\\int_a^x f(t)dt$ 配对用柯西中值定理：$\\frac{b^2-a^2}{\\int_a^b f}=\\frac{2\\xi}{f(\\xi)}$。关键是先由第(1)问得 $f(a)=0$ 且 $f(x)\\gt0$，从而 $G$ 的导数不为零。",
+    "source": {
+      "type": "exam",
+      "ref": "2020-2021学年第一学期 工科数学分析（上）期末试题A卷 十、(2)"
+    },
+    "tags": [
+      "导数应用",
+      "柯西中值定理",
+      "证明"
+    ]
+  },
+  {
+    "id": "e21-020",
+    "dir": "app",
+    "topic": "拉格朗日中值定理",
+    "type": "short",
+    "difficulty": 3,
+    "stem": "设函数 $f(x)$ 在 $[a,b]$ 上连续，在 $(a,b)$ 内可导，且 $f'(x)\\gt0$，$\\lim_{x\\to a^+}\\frac{f(2x-a)}{x-a}$ 存在。设 $\\xi\\in(a,b)$ 是第(2)问中满足 $\\frac{b^2-a^2}{\\int_a^b f(x)\\,dx}=\\frac{2\\xi}{f(\\xi)}$ 的点。证明：在 $(a,b)$ 内存在与 $\\xi$ 相异的点 $\\eta$，使 $$f'(\\eta)(b^2-a^2)=\\frac{2\\xi}{\\xi-a}\\int_a^b f(x)\\,dx.$$",
+    "kind": "proof",
+    "answerText": "由第(1)问知 $f(a)=0$。因为 $\\xi\\in(a,b)$，故 $f$ 在 $[a,\\xi]$ 上连续、在 $(a,\\xi)$ 内可导，由拉格朗日中值定理，存在 $\\eta\\in(a,\\xi)\\subset(a,b)$ 使 $$f(\\xi)-f(a)=f'(\\eta)(\\xi-a),$$ 即 $f(\\xi)=f'(\\eta)(\\xi-a)$。由于 $\\eta\\lt\\xi$，故 $\\eta\\neq\\xi$。代入第(2)问的等式 $$\\frac{b^2-a^2}{\\int_a^b f(x)\\,dx}=\\frac{2\\xi}{f(\\xi)},$$ 得 $$\\frac{b^2-a^2}{\\int_a^b f(x)\\,dx}=\\frac{2\\xi}{f'(\\eta)(\\xi-a)},$$ 整理即 $$f'(\\eta)(b^2-a^2)=\\frac{2\\xi}{\\xi-a}\\int_a^b f(x)\\,dx.$$ 证毕。",
+    "points": [
+      {
+        "text": "说明 $f(a)=0$，在 $[a,\\xi]$ 上应用拉格朗日中值定理得 $f(\\xi)=f'(\\eta)(\\xi-a)$",
+        "weight": 1
+      },
+      {
+        "text": "指出 $\\eta\\in(a,\\xi)$ 故 $\\eta\\neq\\xi$",
+        "weight": 1
+      },
+      {
+        "text": "代入第(2)问等式并整理得所证结论",
+        "weight": 1
+      }
+    ],
+    "explain": "注意 $f(\\xi)=f(\\xi)-f(a)$，在 $[a,\\xi]$ 上用拉格朗日中值定理得 $f(\\xi)=f'(\\eta)(\\xi-a)$，再代入第(2)问的等式即可；$\\eta\\in(a,\\xi)$ 自动与 $\\xi$ 不同。",
+    "source": {
+      "type": "exam",
+      "ref": "2020-2021学年第一学期 工科数学分析（上）期末试题A卷 十、(3)"
+    },
+    "tags": [
+      "导数应用",
+      "拉格朗日中值定理",
+      "证明"
+    ]
+  }
+]

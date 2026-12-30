@@ -1,0 +1,1332 @@
+[
+  {
+    "id": "t1x-001",
+    "dir": "lim",
+    "topic": "幂指函数极限",
+    "type": "calc",
+    "difficulty": 2,
+    "stem": "求极限：$$\\lim_{x\\to 0}(\\cos x)^{\\frac{1}{\\ln(1+x^2)}}.$$",
+    "answerText": "设 $y=(\\cos x)^{\\frac{1}{\\ln(1+x^2)}}$，取对数得 $\\ln y=\\frac{\\ln\\cos x}{\\ln(1+x^2)}$。当 $x\\to0$ 时，$\\ln\\cos x=\\ln\\bigl(1+(\\cos x-1)\\bigr)\\sim\\cos x-1\\sim-\\frac{x^2}{2}$，且 $\\ln(1+x^2)\\sim x^2$，故 $\\ln y\\to-\\frac12$。于是原极限为 $e^{-\\frac12}=\\frac{1}{\\sqrt e}$。",
+    "points": [
+      {
+        "text": "取对数化幂指函数为商式",
+        "weight": 1
+      },
+      {
+        "text": "用等价无穷小得指数极限为 -1/2",
+        "weight": 2
+      },
+      {
+        "text": "还原指数得 e^{-1/2}",
+        "weight": 2
+      }
+    ],
+    "explain": "幂指函数先取对数；$\\ln\\cos x\\sim-\\frac{x^2}{2}$，$\\ln(1+x^2)\\sim x^2$。易错点是求出对数极限后忘记还原指数。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第一章 习题1-9 第1题(1)"
+    },
+    "tags": [
+      "极限",
+      "幂指函数",
+      "等价无穷小"
+    ]
+  },
+  {
+    "id": "t1x-002",
+    "dir": "lim",
+    "topic": "根式极限",
+    "type": "calc",
+    "difficulty": 3,
+    "stem": "求极限（$a\\gt0$）：$$\\lim_{x\\to a^+}\\frac{\\sqrt x-\\sqrt a+\\sqrt{x-a}}{\\sqrt{x^2-a^2}}.$$",
+    "answerText": "令 $t=x-a\\to0^+$，则 $\\sqrt x-\\sqrt a=\\frac{x-a}{\\sqrt x+\\sqrt a}=\\frac{t}{\\sqrt{a+t}+\\sqrt a}$，$\\sqrt{x^2-a^2}=\\sqrt{t(2a+t)}$。于是\n$$原式=\\lim_{t\\to0^+}\\frac{\\frac{t}{\\sqrt{a+t}+\\sqrt a}+\\sqrt t}{\\sqrt{t(2a+t)}}=\\lim_{t\\to0^+}\\frac{1}{\\sqrt{2a+t}}\\left(\\frac{\\sqrt t}{\\sqrt{a+t}+\\sqrt a}+1\\right)=\\frac{1}{\\sqrt{2a}}.$$",
+    "points": [
+      {
+        "text": "令 t=x-a 并按根式有理化化简",
+        "weight": 2
+      },
+      {
+        "text": "分子分母同除 sqrt(t) 后求极限",
+        "weight": 2
+      },
+      {
+        "text": "得到 1/sqrt(2a)",
+        "weight": 1
+      }
+    ],
+    "explain": "关键是换元 $t=x-a$ 后同除 $\\sqrt t$，含 $\\sqrt t$ 的项趋于 0；$x\\to a^+$ 保证各根号有意义。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第一章 习题1-9 第1题(2)"
+    },
+    "tags": [
+      "极限",
+      "根式",
+      "有理化"
+    ]
+  },
+  {
+    "id": "t1x-003",
+    "dir": "lim",
+    "topic": "指数型极限",
+    "type": "calc",
+    "difficulty": 2,
+    "stem": "求极限：$$\\lim_{x\\to+\\infty}(3^x+9^x)^{\\frac1x}.$$",
+    "answerText": "提出主项 $9^x$：$(3^x+9^x)^{\\frac1x}=9\\left(1+3^{-x}\\right)^{\\frac1x}$。记 $u=\\left(1+3^{-x}\\right)^{\\frac1x}$，则 $\\ln u=\\frac{\\ln(1+3^{-x})}{x}\\to0$（因为 $3^{-x}\\to0$ 且 $\\ln(1+3^{-x})\\sim3^{-x}$），故 $u\\to1=e^0$。所以原极限为 $9$。",
+    "points": [
+      {
+        "text": "提取最大底数 9^x，化出因子 9",
+        "weight": 2
+      },
+      {
+        "text": "证明剩余部分 (1+3^{-x})^{1/x} 极限为 1",
+        "weight": 2
+      }
+    ],
+    "explain": "指数型：提出增长最快的 $9^x$，剩余因子的对数 $\\frac{\\ln(1+3^{-x})}{x}\\to0$，其极限为 1。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第一章 习题1-9 第1题(3)"
+    },
+    "tags": [
+      "极限",
+      "指数函数",
+      "提取主部"
+    ]
+  },
+  {
+    "id": "t1x-004",
+    "dir": "lim",
+    "topic": "等价无穷小",
+    "type": "calc",
+    "difficulty": 2,
+    "stem": "求极限：$$\\lim_{x\\to0}\\frac{3\\sin x+x^2\\cos\\frac1x}{(1+\\cos x)\\ln(1+x)}.$$",
+    "answerText": "当 $x\\to0$ 时，$3\\sin x=3x+o(x)$，而 $\\left|x^2\\cos\\frac1x\\right|\\le x^2=o(x)$，故分子 $=3x+o(x)$。分母 $(1+\\cos x)\\ln(1+x)\\sim2\\cdot x$。因此\n$$原式=\\lim_{x\\to0}\\frac{3x+o(x)}{2x}=\\frac32.$$",
+    "points": [
+      {
+        "text": "用 sin x~x 处理第一项",
+        "weight": 1
+      },
+      {
+        "text": "判断 x^2 cos(1/x)=o(x)",
+        "weight": 2
+      },
+      {
+        "text": "分母 (1+cos x)ln(1+x)~2x 并得 3/2",
+        "weight": 2
+      }
+    ],
+    "explain": "拆项后分别用等价无穷小；$x^2\\cos\\frac1x$ 是高阶无穷小，不能把它当作主部 $x^2$。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第一章 习题1-9 第1题(4)"
+    },
+    "tags": [
+      "极限",
+      "等价无穷小",
+      "无穷小阶"
+    ]
+  },
+  {
+    "id": "t1x-005",
+    "dir": "lim",
+    "topic": "夹逼准则",
+    "type": "calc",
+    "difficulty": 2,
+    "stem": "求极限：$$\\lim_{n\\to\\infty}\\left(\\frac1{n^2+n+1}+\\frac2{n^2+n+2}+\\cdots+\\frac n{n^2+n+n}\\right).$$",
+    "answerText": "记 $S_n=\\sum_{k=1}^n\\frac{k}{n^2+n+k}$。由 $n^2+n+1\\le n^2+n+k\\le n^2+2n$ 得\n$$\\frac{\\sum_{k=1}^n k}{n^2+2n}\\le S_n\\le\\frac{\\sum_{k=1}^n k}{n^2+n+1},\\qquad \\sum_{k=1}^n k=\\frac{n(n+1)}2.$$\n即 $\\frac{n(n+1)}{2(n^2+2n)}\\le S_n\\le\\frac{n(n+1)}{2(n^2+n+1)}$，两端极限均为 $\\frac12$，由夹逼准则得极限 $\\frac12$。",
+    "points": [
+      {
+        "text": "对每项分母作上下界放缩",
+        "weight": 2
+      },
+      {
+        "text": "求和得 n(n+1)/2",
+        "weight": 1
+      },
+      {
+        "text": "两端取极限均为 1/2，由夹逼得结论",
+        "weight": 2
+      }
+    ],
+    "explain": "分母随 $k$ 变化不能逐项取极限；用夹逼准则，把每项分母统一放大和缩小，两端都化为 $\\frac{n(n+1)}{2(n^2+n+1)}$ 型。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第一章 习题1-9 第1题(5)"
+    },
+    "tags": [
+      "极限",
+      "夹逼准则",
+      "数列极限"
+    ]
+  },
+  {
+    "id": "t1x-006",
+    "dir": "lim",
+    "topic": "三角极限",
+    "type": "calc",
+    "difficulty": 2,
+    "stem": "求极限：$$\\lim_{x\\to\\infty}x\\left[\\sin\\ln\\left(1+\\frac3x\\right)-\\sin\\ln\\left(1+\\frac1x\\right)\\right].$$",
+    "answerText": "记 $\\alpha=\\ln(1+\\frac3x)$，$\\beta=\\ln(1+\\frac1x)$，则 $\\alpha,\\beta\\to0$。由和差化积\n$$\\sin\\alpha-\\sin\\beta=2\\cos\\frac{\\alpha+\\beta}{2}\\sin\\frac{\\alpha-\\beta}{2}.$$\n因 $\\cos\\frac{\\alpha+\\beta}{2}\\to1$，$\\sin\\frac{\\alpha-\\beta}{2}\\sim\\frac{\\alpha-\\beta}{2}$，故 $\\sin\\alpha-\\sin\\beta\\sim\\alpha-\\beta$。于是原式 $=\\lim_{x\\to\\infty}x(\\alpha-\\beta)$，而\n$$x(\\alpha-\\beta)=x\\ln\\frac{1+3/x}{1+1/x}=x\\ln\\left(1+\\frac2{x+1}\\right)\\sim x\\cdot\\frac2{x+1}\\to2.$$\n所以极限为 $2$。",
+    "points": [
+      {
+        "text": "令 α,β 并用和差化积",
+        "weight": 2
+      },
+      {
+        "text": "用 cos→1、sin u~u 得 sinα-sinβ~α-β",
+        "weight": 1
+      },
+      {
+        "text": "计算 x(α-β)=x ln(1+2/(x+1))→2",
+        "weight": 2
+      }
+    ],
+    "explain": "先用和差化积把 $\\sin\\alpha-\\sin\\beta$ 化为 $\\alpha-\\beta$ 的等价形式，再对 $x\\ln\\frac{x+3}{x+1}$ 用 $\\ln(1+u)\\sim u$。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第一章 习题1-9 第1题(6)"
+    },
+    "tags": [
+      "极限",
+      "和差化积",
+      "等价无穷小"
+    ]
+  },
+  {
+    "id": "t1x-007",
+    "dir": "lim",
+    "topic": "根式极限",
+    "type": "calc",
+    "difficulty": 3,
+    "stem": "求极限：$$\\lim_{x\\to0}\\frac{\\sqrt{1+\\tan x}-\\sqrt{1+\\sin x}}{x(1-\\cos x)}.$$",
+    "answerText": "分子有理化：\n$$\\sqrt{1+\\tan x}-\\sqrt{1+\\sin x}=\\frac{\\tan x-\\sin x}{\\sqrt{1+\\tan x}+\\sqrt{1+\\sin x}}.$$\n又 $\\tan x-\\sin x=\\tan x(1-\\cos x)$，代入并约去 $1-\\cos x$，得\n$$原式=\\lim_{x\\to0}\\frac{\\tan x}{x}\\cdot\\frac{1}{\\sqrt{1+\\tan x}+\\sqrt{1+\\sin x}}=1\\cdot\\frac12=\\frac12.$$",
+    "points": [
+      {
+        "text": "分子有理化",
+        "weight": 2
+      },
+      {
+        "text": "用 tan x-sin x=tan x(1-cos x) 约分",
+        "weight": 2
+      },
+      {
+        "text": "剩余部分极限为 1/2",
+        "weight": 1
+      }
+    ],
+    "explain": "根式差先有理化；$\\tan x-\\sin x=\\tan x(1-\\cos x)$ 与分母的 $1-\\cos x$ 恰好约去，剩下 $\\frac{\\tan x}{x}\\to1$ 和根式之和趋于 2。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第一章 习题1-9 第1题(7)"
+    },
+    "tags": [
+      "极限",
+      "有理化",
+      "等价无穷小"
+    ]
+  },
+  {
+    "id": "t1x-008",
+    "dir": "lim",
+    "topic": "三角极限",
+    "type": "calc",
+    "difficulty": 2,
+    "stem": "求极限：$$\\lim_{x\\to\\frac\\pi4}\\tan2x\\,\\tan\\left(\\frac\\pi4-x\\right).$$",
+    "answerText": "令 $u=\\frac\\pi4-x\\to0$，则 $2x=\\frac\\pi2-2u$，$\\tan2x=\\tan\\left(\\frac\\pi2-2u\\right)=\\cot2u$。于是\n$$原式=\\lim_{u\\to0}\\cot2u\\,\\tan u=\\lim_{u\\to0}\\frac{\\tan u}{\\tan2u}=\\lim_{u\\to0}\\frac{u}{2u}=\\frac12.$$",
+    "points": [
+      {
+        "text": "换元 u=π/4-x",
+        "weight": 1
+      },
+      {
+        "text": "化为 cot2u·tan u",
+        "weight": 2
+      },
+      {
+        "text": "用 tan u~u、tan 2u~2u 得 1/2",
+        "weight": 2
+      }
+    ],
+    "explain": "换元后 $\\tan2x=\\cot2u$，再用 $\\tan u\\sim u$、$\\tan2u\\sim2u$；注意余角公式的符号。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第一章 习题1-9 第1题(8)"
+    },
+    "tags": [
+      "极限",
+      "换元",
+      "等价无穷小"
+    ]
+  },
+  {
+    "id": "t1x-009",
+    "dir": "lim",
+    "topic": "幂指函数极限",
+    "type": "calc",
+    "difficulty": 2,
+    "stem": "求极限：$$\\lim_{x\\to0}\\left(\\frac{\\cos x}{\\cos2x}\\right)^{\\frac1{x^2}}.$$",
+    "answerText": "设 $y=\\left(\\frac{\\cos x}{\\cos2x}\\right)^{\\frac1{x^2}}$，取对数得 $\\ln y=\\frac{\\ln\\cos x-\\ln\\cos2x}{x^2}$。当 $x\\to0$ 时，$\\ln\\cos x\\sim\\cos x-1\\sim-\\frac{x^2}{2}$，$\\ln\\cos2x\\sim\\cos2x-1\\sim-2x^2$，故分子 $\\sim-\\frac{x^2}{2}+2x^2=\\frac32x^2$，于是 $\\ln y\\to\\frac32$，原极限为 $e^{\\frac32}$。",
+    "points": [
+      {
+        "text": "取对数化为商式",
+        "weight": 1
+      },
+      {
+        "text": "分别展开 ln cos x 与 ln cos 2x",
+        "weight": 2
+      },
+      {
+        "text": "得指数极限 3/2 并还原",
+        "weight": 2
+      }
+    ],
+    "explain": "先取对数；$\\ln\\cos x\\sim-\\frac{x^2}{2}$，$\\ln\\cos2x\\sim-2x^2$，相减得 $\\frac32x^2$，再恢复指数。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第一章 习题1-9 第1题(9)"
+    },
+    "tags": [
+      "极限",
+      "幂指函数",
+      "等价无穷小"
+    ]
+  },
+  {
+    "id": "t1x-010",
+    "dir": "lim",
+    "topic": "幂指函数极限",
+    "type": "calc",
+    "difficulty": 2,
+    "stem": "求极限：$$\\lim_{x\\to0}\\left[\\tan\\left(\\frac\\pi4-x\\right)\\right]^{\\cot x}.$$",
+    "answerText": "设 $y=\\left[\\tan\\left(\\frac\\pi4-x\\right)\\right]^{\\cot x}$，取对数得 $\\ln y=\\cot x\\ln\\tan\\left(\\frac\\pi4-x\\right)$。由\n$$\\tan\\left(\\frac\\pi4-x\\right)=\\frac{1-\\tan x}{1+\\tan x},$$\n得 $\\ln\\tan\\left(\\frac\\pi4-x\\right)=\\ln(1-\\tan x)-\\ln(1+\\tan x)\\sim-\\tan x-\\tan x=-2\\tan x$。又 $\\cot x\\sim\\frac1x$，故 $\\ln y\\to\\frac1x\\cdot(-2x)=-2$，原极限为 $e^{-2}$。",
+    "points": [
+      {
+        "text": "取对数",
+        "weight": 1
+      },
+      {
+        "text": "用正切差角公式化简并展开对数",
+        "weight": 2
+      },
+      {
+        "text": "cot x~1/x 得指数极限 -2，还原 e^{-2}",
+        "weight": 2
+      }
+    ],
+    "explain": "幂指函数取对数，关键恒等式 $\\tan\\left(\\frac\\pi4-x\\right)=\\frac{1-\\tan x}{1+\\tan x}$；对数主部为 $-2\\tan x$，乘 $\\cot x\\sim\\frac1x$ 得 $-2$。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第一章 习题1-9 第1题(10)"
+    },
+    "tags": [
+      "极限",
+      "幂指函数",
+      "三角恒等变换"
+    ]
+  },
+  {
+    "id": "t1x-011",
+    "dir": "lim",
+    "topic": "数列极限",
+    "type": "calc",
+    "difficulty": 3,
+    "stem": "求极限（$a,b\\gt0$）：$$\\lim_{n\\to\\infty}\\left(\\frac{\\sqrt[n]{a}+\\sqrt[n]{b}}2\\right)^n.$$",
+    "answerText": "设 $y=\\left(\\frac{a^{1/n}+b^{1/n}}2\\right)^n$，取对数得 $\\ln y=n\\ln\\frac{a^{1/n}+b^{1/n}}2$。由\n$$a^{1/n}=e^{\\frac{\\ln a}{n}}=1+\\frac{\\ln a}{n}+O\\left(\\frac1{n^2}\\right),\\qquad b^{1/n}=1+\\frac{\\ln b}{n}+O\\left(\\frac1{n^2}\\right),$$\n得 $\\frac{a^{1/n}+b^{1/n}}2=1+\\frac{\\ln(ab)}{2n}+O\\left(\\frac1{n^2}\\right)$。于是 $\\ln y=n\\left(\\frac{\\ln(ab)}{2n}+O\\left(\\frac1{n^2}\\right)\\right)\\to\\frac12\\ln(ab)$，故原极限为 $e^{\\frac12\\ln(ab)}=\\sqrt{ab}$。",
+    "points": [
+      {
+        "text": "取对数",
+        "weight": 1
+      },
+      {
+        "text": "对 a^{1/n}、b^{1/n} 作一阶展开",
+        "weight": 2
+      },
+      {
+        "text": "得对数极限为 ln√(ab)，还原为 √(ab)",
+        "weight": 2
+      }
+    ],
+    "explain": "$1^\\infty$ 型：$a^{1/n}=1+\\frac{\\ln a}{n}+O(\\frac1{n^2})$，平均后对数的首项为 $\\frac{\\ln(ab)}{2n}$，极限为 $\\sqrt{ab}$。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第一章 习题1-9 第1题(11)"
+    },
+    "tags": [
+      "极限",
+      "幂指函数",
+      "一阶展开"
+    ]
+  },
+  {
+    "id": "t1x-012",
+    "dir": "lim",
+    "topic": "三角极限",
+    "type": "calc",
+    "difficulty": 2,
+    "stem": "求极限：$$\\lim_{x\\to0}\\left(\\cot x-\\frac{e^{2x}}{\\sin x}\\right).$$",
+    "answerText": "通分得原式 $=\\lim_{x\\to0}\\frac{\\cos x-e^{2x}}{\\sin x}$。当 $x\\to0$ 时，\n$$\\cos x=1-\\frac{x^2}{2}+o(x^2),\\qquad e^{2x}=1+2x+2x^2+o(x^2),$$\n故分子 $=\\cos x-e^{2x}=-2x+o(x)$，分母 $\\sin x\\sim x$，所以极限为 $\\frac{-2x}{x}=-2$。",
+    "points": [
+      {
+        "text": "通分化为 (cos x-e^{2x})/sin x",
+        "weight": 1
+      },
+      {
+        "text": "展开 cos x 与 e^{2x} 到一阶",
+        "weight": 2
+      },
+      {
+        "text": "分子 ~ -2x、分母 ~ x，得 -2",
+        "weight": 2
+      }
+    ],
+    "explain": "先通分（$\\cot x=\\frac{\\cos x}{\\sin x}$），分子展开到一阶得 $-2x$；若把 $e^{2x}$ 直接当成 1 会漏掉一次项。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第一章 习题1-9 第1题(12)"
+    },
+    "tags": [
+      "极限",
+      "通分",
+      "泰勒展开"
+    ]
+  },
+  {
+    "id": "t1x-013",
+    "dir": "lim",
+    "topic": "幂指函数极限",
+    "type": "calc",
+    "difficulty": 2,
+    "stem": "求极限：$$\\lim_{x\\to\\infty}\\left(\\frac1x+2^{\\frac1x}\\right)^x.$$",
+    "answerText": "令 $t=\\frac1x\\to0^+$，原式 $=\\lim_{t\\to0^+}(t+2^t)^{\\frac1t}$。取对数，$\\ln y=\\frac{\\ln(t+2^t)}t$。由 $2^t=e^{t\\ln2}=1+t\\ln2+o(t)$，得 $t+2^t=1+t(1+\\ln2)+o(t)$，故 $\\ln(t+2^t)\\sim t(1+\\ln2)$，于是 $\\ln y\\to1+\\ln2$，原极限为 $e^{1+\\ln2}=2e$。",
+    "points": [
+      {
+        "text": "令 t=1/x 换元",
+        "weight": 1
+      },
+      {
+        "text": "展开 2^t=1+t ln2+o(t)",
+        "weight": 2
+      },
+      {
+        "text": "取对数求极限得 1+ln2，还原为 2e",
+        "weight": 2
+      }
+    ],
+    "explain": "换元后为 $1^\\infty$ 型；$2^t=1+t\\ln2+o(t)$，故 $t+2^t=1+(1+\\ln2)t+o(t)$，极限 $e^{1+\\ln2}=2e$。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第一章 习题1-9 第1题(13)"
+    },
+    "tags": [
+      "极限",
+      "幂指函数",
+      "换元"
+    ]
+  },
+  {
+    "id": "t1x-014",
+    "dir": "lim",
+    "topic": "三角极限",
+    "type": "calc",
+    "difficulty": 2,
+    "stem": "求极限：$$\\lim_{x\\to+\\infty}\\left(\\sin\\sqrt{x^2+1}-\\sin x\\right).$$",
+    "answerText": "由和差化积，\n$$原式=\\lim_{x\\to+\\infty}2\\cos\\frac{\\sqrt{x^2+1}+x}2\\sin\\frac{\\sqrt{x^2+1}-x}2.$$\n其中余弦因子有界；而 $\\sqrt{x^2+1}-x=\\frac1{\\sqrt{x^2+1}+x}\\to0$，故 $\\sin\\frac{\\sqrt{x^2+1}-x}2\\to0$。因此极限为 $0$。",
+    "points": [
+      {
+        "text": "用和差化积",
+        "weight": 2
+      },
+      {
+        "text": "有理化得 sqrt(x^2+1)-x→0",
+        "weight": 2
+      },
+      {
+        "text": "有界量乘无穷小得 0",
+        "weight": 1
+      }
+    ],
+    "explain": "两个 $\\sin$ 各自振荡，必须和差化积；$\\sqrt{x^2+1}-x\\to0$，被有界余弦因子控制。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第一章 习题1-9 第1题(14)"
+    },
+    "tags": [
+      "极限",
+      "和差化积",
+      "有界量"
+    ]
+  },
+  {
+    "id": "t1x-015",
+    "dir": "lim",
+    "topic": "幂指函数极限",
+    "type": "calc",
+    "difficulty": 2,
+    "stem": "求极限（$a,b,c\\gt0$）：$$\\lim_{x\\to0}\\left(\\frac{a^x+b^x+c^x}{3}\\right)^{\\frac1x}.$$",
+    "answerText": "设 $y=\\left(\\frac{a^x+b^x+c^x}{3}\\right)^{\\frac1x}$，取对数得 $\\ln y=\\frac1x\\ln\\frac{a^x+b^x+c^x}3$。由 $a^x=e^{x\\ln a}=1+x\\ln a+o(x)$（同理 $b^x,c^x$），得\n$$\\frac{a^x+b^x+c^x}3=1+\\frac x3\\ln(abc)+o(x),$$\n故 $\\ln y\\to\\frac13\\ln(abc)$，原极限为 $(abc)^{\\frac13}$。",
+    "points": [
+      {
+        "text": "取对数",
+        "weight": 1
+      },
+      {
+        "text": "三个指数一阶展开",
+        "weight": 2
+      },
+      {
+        "text": "得指数极限 (1/3)ln(abc)，还原 (abc)^{1/3}",
+        "weight": 2
+      }
+    ],
+    "explain": "$1^\\infty$ 型：$a^x=1+x\\ln a+o(x)$，三项平均后对数的首项为 $\\frac{x}{3}\\ln(abc)$，极限为 $(abc)^{1/3}$。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第一章 习题1-9 第1题(15)"
+    },
+    "tags": [
+      "极限",
+      "幂指函数",
+      "等价无穷小"
+    ]
+  },
+  {
+    "id": "t1x-016",
+    "dir": "lim",
+    "topic": "幂指函数极限",
+    "type": "calc",
+    "difficulty": 2,
+    "stem": "求极限：$$\\lim_{x\\to1}\\frac{x^x-1}{x\\ln x}.$$",
+    "answerText": "当 $x\\to1$ 时，$x\\ln x\\to0$，且 $x^x=e^{x\\ln x}$。由 $e^u-1\\sim u$（$u\\to0$）得 $x^x-1=e^{x\\ln x}-1\\sim x\\ln x$。故\n$$原式=\\lim_{x\\to1}\\frac{x\\ln x}{x\\ln x}=1.$$\n也可用洛必达法则验证：$\\lim_{x\\to1}\\frac{x^x(\\ln x+1)}{\\ln x+1}=1$。",
+    "points": [
+      {
+        "text": "把 x^x 写成 e^{x ln x}",
+        "weight": 1
+      },
+      {
+        "text": "用 e^u-1~u 得 x^x-1~x ln x",
+        "weight": 2
+      },
+      {
+        "text": "比值得 1",
+        "weight": 1
+      }
+    ],
+    "explain": "$x^x-1=e^{x\\ln x}-1\\sim x\\ln x$，与分母 $x\\ln x$ 同阶，比为 1；也可换元 $x=1+t$。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第一章 习题1-9 第1题(16)"
+    },
+    "tags": [
+      "极限",
+      "等价无穷小",
+      "幂指函数"
+    ]
+  },
+  {
+    "id": "t1x-017",
+    "dir": "lim",
+    "topic": "根式极限",
+    "type": "calc",
+    "difficulty": 3,
+    "stem": "求极限：$$\\lim_{x\\to-\\infty}\\frac{\\sqrt{4x^2+x-1}+x+1}{\\sqrt{x^2+\\sin x}}.$$",
+    "answerText": "因 $x\\to-\\infty$，有 $|x|=-x$，故\n$$\\sqrt{4x^2+x-1}=-2x\\sqrt{1+\\frac1{4x}-\\frac1{4x^2}}=-2x\\left(1+\\frac1{8x}+O\\left(\\frac1{x^2}\\right)\\right)=-2x-\\frac14+o(1),$$\n$$\\sqrt{x^2+\\sin x}=-x\\sqrt{1+\\frac{\\sin x}{x^2}}=-x\\left(1+o(1)\\right).$$\n于是分子 $=-x+\\frac34+o(1)$，分母 $=-x+o(|x|)$，故原式 $\\to\\frac{-x}{-x}=1$。",
+    "points": [
+      {
+        "text": "判断 x<0，开平方取 |x|=-x",
+        "weight": 2
+      },
+      {
+        "text": "对分子根式作渐近展开",
+        "weight": 2
+      },
+      {
+        "text": "分子分母同除以 -x，得 1",
+        "weight": 2
+      }
+    ],
+    "explain": "$x\\to-\\infty$ 时 $\\sqrt{x^2}=-x$，这是符号易错点；把根式展开到常数项，分母主部为 $-x$，比值趋于 1。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第一章 习题1-9 第1题(17)"
+    },
+    "tags": [
+      "极限",
+      "根式",
+      "无穷大展开"
+    ]
+  },
+  {
+    "id": "t1x-018",
+    "dir": "lim",
+    "topic": "根式极限",
+    "type": "calc",
+    "difficulty": 2,
+    "stem": "求极限：$$\\lim_{x\\to+\\infty}\\left(\\sqrt{x+\\sqrt x}-\\sqrt x\\right).$$",
+    "answerText": "分子有理化：\n$$原式=\\lim_{x\\to+\\infty}\\frac{\\sqrt x}{\\sqrt{x+\\sqrt x}+\\sqrt x}=\\lim_{x\\to+\\infty}\\frac1{\\sqrt{1+\\frac1{\\sqrt x}}+1}=\\frac12.$$",
+    "points": [
+      {
+        "text": "分子有理化",
+        "weight": 2
+      },
+      {
+        "text": "分子分母同除 √x",
+        "weight": 1
+      },
+      {
+        "text": "得 1/2",
+        "weight": 1
+      }
+    ],
+    "explain": "根式差用有理化，分子只剩 $\\sqrt x$；同除 $\\sqrt x$ 后 $\\frac1{\\sqrt x}\\to0$，分母趋于 $1+1=2$。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第一章 习题1-9 第1题(18)"
+    },
+    "tags": [
+      "极限",
+      "有理化",
+      "根式"
+    ]
+  },
+  {
+    "id": "t1x-019",
+    "dir": "lim",
+    "topic": "三角极限",
+    "type": "calc",
+    "difficulty": 3,
+    "stem": "求极限（$x\\ne0$）：$$\\lim_{n\\to\\infty}\\cos\\frac x2\\cos\\frac x{2^2}\\cdots\\cos\\frac x{2^n}.$$",
+    "answerText": "记 $P_n=\\prod_{k=1}^n\\cos\\frac x{2^k}$，$S_n=2^n\\sin\\frac x{2^n}$。反复用 $\\sin2\\theta=2\\sin\\theta\\cos\\theta$ 得 $S_nP_n=\\sin x$，故\n$$P_n=\\frac{\\sin x}{2^n\\sin\\frac x{2^n}}.$$\n而 $2^n\\sin\\frac x{2^n}=x\\cdot\\frac{\\sin(x/2^n)}{x/2^n}\\to x$（$x\\ne0$），所以 $\\lim_{n\\to\\infty}P_n=\\frac{\\sin x}{x}$。",
+    "points": [
+      {
+        "text": "构造 2^n sin(x/2^n) 并用倍角公式逐项消去",
+        "weight": 2
+      },
+      {
+        "text": "得 P_n=sin x/(2^n sin(x/2^n))",
+        "weight": 2
+      },
+      {
+        "text": "用 sin u/u→1 得 sin x/x",
+        "weight": 1
+      }
+    ],
+    "explain": "关键技巧是乘除 $2^n\\sin\\frac{x}{2^n}$，用倍角公式逐项消去；$x\\ne0$ 保证分母最终不为 0。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第一章 习题1-9 第1题(19)"
+    },
+    "tags": [
+      "极限",
+      "三角恒等变换",
+      "数列极限"
+    ]
+  },
+  {
+    "id": "t1x-020",
+    "dir": "lim",
+    "topic": "数列极限",
+    "type": "calc",
+    "difficulty": 2,
+    "stem": "求极限：$$\\lim_{n\\to\\infty}\\left(\\frac1{n^3}+\\frac{1+2}{n^3}+\\cdots+\\frac{1+2+\\cdots+n}{n^3}\\right).$$",
+    "answerText": "第 $k$ 项分子为 $1+2+\\cdots+k=\\frac{k(k+1)}2$，故和式\n$$S_n=\\frac1{n^3}\\sum_{k=1}^n\\frac{k(k+1)}2=\\frac{n(n+1)(n+2)}{6n^3}$$\n（利用 $\\sum_{k=1}^n k(k+1)=\\frac{n(n+1)(n+2)}3$）。于是 $\\lim_{n\\to\\infty}S_n=\\frac16$。",
+    "points": [
+      {
+        "text": "写出通项 k(k+1)/2",
+        "weight": 1
+      },
+      {
+        "text": "求和的公式 n(n+1)(n+2)/6",
+        "weight": 2
+      },
+      {
+        "text": "除以 n^3 取极限得 1/6",
+        "weight": 1
+      }
+    ],
+    "explain": "先求 $\\sum_{k=1}^n\\frac{k(k+1)}2=\\frac{n(n+1)(n+2)}6$，再除以 $n^3$ 取极限得 $\\frac16$。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第一章 习题1-9 第1题(20)"
+    },
+    "tags": [
+      "极限",
+      "数列极限",
+      "求和"
+    ]
+  },
+  {
+    "id": "t1x-021",
+    "dir": "lim",
+    "topic": "夹逼准则",
+    "type": "short",
+    "kind": "proof",
+    "difficulty": 2,
+    "stem": "已知 $x_n\\le a\\le y_n$，且 $\\lim_{n\\to\\infty}(y_n-x_n)=0$。证明：$\\lim_{n\\to\\infty}y_n=\\lim_{n\\to\\infty}x_n=a$。",
+    "answerText": "由 $x_n\\le a\\le y_n$ 得\n$$0\\le y_n-a\\le y_n-x_n,\\qquad 0\\le a-x_n\\le y_n-x_n.$$\n已知 $\\lim_{n\\to\\infty}(y_n-x_n)=0$，由夹逼准则，$\\lim_{n\\to\\infty}(y_n-a)=0$ 且 $\\lim_{n\\to\\infty}(a-x_n)=0$，即 $\\lim_{n\\to\\infty}y_n=a$，$\\lim_{n\\to\\infty}x_n=a$。",
+    "points": [
+      {
+        "text": "由不等式得到 0≤y_n-a≤y_n-x_n 与 0≤a-x_n≤y_n-x_n",
+        "weight": 2
+      },
+      {
+        "text": "用夹逼准则得两个偏差都趋于 0",
+        "weight": 2
+      },
+      {
+        "text": "得出极限均为 a",
+        "weight": 1
+      }
+    ],
+    "explain": "夹逼准则的变体：$|x_n-a|\\le y_n-x_n$、$|y_n-a|\\le y_n-x_n$，右端趋于零，两个数列都被夹到 $a$。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第一章 习题1-9 第2题"
+    },
+    "tags": [
+      "极限",
+      "夹逼准则",
+      "数列极限",
+      "证明"
+    ]
+  },
+  {
+    "id": "t1x-022",
+    "dir": "lim",
+    "topic": "数列极限",
+    "type": "calc",
+    "difficulty": 2,
+    "stem": "设函数 $f(x)=a^x$（$0\\lt a\\lt1$），求极限 $$\\lim_{n\\to\\infty}\\frac{1}{n^2}\\left[f(1)f(2)\\cdots f(n)\\right].$$",
+    "answerText": "$f(1)f(2)\\cdots f(n)=a^{1+2+\\cdots+n}=a^{\\frac{n(n+1)}2}$。因 $0\\lt a\\lt1$ 且 $\\frac{n(n+1)}2\\ge n$（$n\\ge1$），故\n$$0\\lt a^{\\frac{n(n+1)}2}\\le a^n,\\qquad 0\\lt\\frac{a^{\\frac{n(n+1)}2}}{n^2}\\le\\frac{a^n}{n^2}.$$\n又当 $0\\lt a\\lt1$ 时 $\\frac{a^n}{n^2}\\to0$（指数衰减快于多项式；例如令 $a=\\frac1{1+h}$，$h\\gt0$，则 $\\frac{a^n}{n^2}=\\frac1{n^2(1+h)^n}\\to0$）。由夹逼准则，原极限为 $0$。",
+    "points": [
+      {
+        "text": "把乘积化为 a^{n(n+1)/2}",
+        "weight": 2
+      },
+      {
+        "text": "利用 0<a<1 放缩到 a^n/n^2",
+        "weight": 2
+      },
+      {
+        "text": "由夹逼准则得 0",
+        "weight": 1
+      }
+    ],
+    "explain": "乘积指数求和得 $a^{\\frac{n(n+1)}2}$；因 $0\\lt a\\lt1$，它比 $a^n$ 还小，除以 $n^2$ 仍趋于 0。注意题中是 $\\frac1{n^2}$ 乘在括号外，不是括号的指数。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第一章 习题1-9 第3题"
+    },
+    "tags": [
+      "极限",
+      "数列极限",
+      "夹逼准则"
+    ]
+  },
+  {
+    "id": "t1x-023",
+    "dir": "lim",
+    "topic": "多项式极限",
+    "type": "calc",
+    "difficulty": 3,
+    "stem": "设 $p(x)$ 是多项式，且 $\\lim_{x\\to\\infty}\\frac{p(x)-2x^3}{x^2}=1$，$\\lim_{x\\to0}\\frac{p(x)}x=3$，求 $p(x)$。",
+    "answerText": "设 $p(x)=b_mx^m+\\cdots+b_1x+b_0$。由 $\\lim_{x\\to0}\\frac{p(x)}x=3$ 存在，得 $b_0=p(0)=0$，且 $b_1=\\lim_{x\\to0}\\frac{p(x)}x=3$。由 $\\lim_{x\\to\\infty}\\frac{p(x)-2x^3}{x^2}=1$ 存在且非零，知 $p(x)-2x^3$ 的最高次项为 $x^2$，故 $m=3$、$b_3=2$、$b_2=1$（若 $m\\gt3$ 或 $m\\lt3$，比值分别趋于无穷或 0）。因此 $p(x)=2x^3+x^2+3x$。",
+    "points": [
+      {
+        "text": "由 x→0 的极限得常数项 0 与一次项系数 3",
+        "weight": 2
+      },
+      {
+        "text": "由 x→∞ 的极限确定三次项系数 2 与二次项系数 1",
+        "weight": 2
+      },
+      {
+        "text": "写出 p(x)=2x^3+x^2+3x",
+        "weight": 1
+      }
+    ],
+    "explain": "从零点处极限读出 $p(0)=0$、一次项系数 $=3$；从无穷远处读出三次项系数 2、二次项系数 1，低次项相对 $x^2$ 可忽略。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第一章 习题1-9 第4题"
+    },
+    "tags": [
+      "极限",
+      "多项式",
+      "待定系数"
+    ]
+  },
+  {
+    "id": "t1x-024",
+    "dir": "lim",
+    "topic": "待定常数",
+    "type": "calc",
+    "difficulty": 2,
+    "stem": "确定常数 $a,b$，使 $$\\lim_{x\\to2}\\frac{x^2+ax+b}{x^2-x-2}=2.$$",
+    "answerText": "分母 $x^2-x-2=(x-2)(x+1)\\to0$，而极限存在，故分子在 $x=2$ 处为 0：$4+2a+b=0$，即 $b=-2a-4$。于是\n$$x^2+ax+b=x^2+ax-2a-4=(x-2)(x+a+2),$$\n原式 $=\\lim_{x\\to2}\\frac{x+a+2}{x+1}=\\frac{a+4}3=2$，得 $a=2$，$b=-8$。",
+    "points": [
+      {
+        "text": "由分子在 x=2 处为 0 得 b=-2a-4",
+        "weight": 2
+      },
+      {
+        "text": "因式分解并约去 (x-2)",
+        "weight": 1
+      },
+      {
+        "text": "代入极限条件 a+4=6，得 a=2,b=-8",
+        "weight": 2
+      }
+    ],
+    "explain": "“分母趋于 0 而极限有限”推出分子也趋于 0，这是因式分解的入口；约去 $(x-2)$ 后代入求得 $a$。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第一章 习题1-9 第5题(1)"
+    },
+    "tags": [
+      "极限",
+      "待定系数",
+      "因式分解"
+    ]
+  },
+  {
+    "id": "t1x-025",
+    "dir": "lim",
+    "topic": "待定常数",
+    "type": "calc",
+    "difficulty": 2,
+    "stem": "确定常数 $a$，使 $$\\lim_{x\\to\\infty}\\left(\\frac{x+2a}{x-a}\\right)^x=8.$$",
+    "answerText": "$\\frac{x+2a}{x-a}=1+\\frac{3a}{x-a}$，故\n$$\\lim_{x\\to\\infty}\\left(1+\\frac{3a}{x-a}\\right)^x=\\lim_{x\\to\\infty}\\left[\\left(1+\\frac{3a}{x-a}\\right)^{\\frac{x-a}{3a}}\\right]^{\\frac{3ax}{x-a}}=e^{3a}.$$\n由 $e^{3a}=8$ 得 $3a=\\ln8=3\\ln2$，故 $a=\\ln2$。",
+    "points": [
+      {
+        "text": "变形为 1+3a/(x-a)",
+        "weight": 1
+      },
+      {
+        "text": "用重要极限得 e^{3a}",
+        "weight": 2
+      },
+      {
+        "text": "解 e^{3a}=8 得 a=ln2",
+        "weight": 1
+      }
+    ],
+    "explain": "$1^\\infty$ 型标准极限：$\\left(1+\\frac{3a}{x-a}\\right)^x\\to e^{3a}$，因为指数 $x\\cdot\\frac{3a}{x-a}\\to3a$。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第一章 习题1-9 第5题(2)"
+    },
+    "tags": [
+      "极限",
+      "重要极限",
+      "待定系数"
+    ]
+  },
+  {
+    "id": "t1x-026",
+    "dir": "lim",
+    "topic": "待定常数",
+    "type": "calc",
+    "difficulty": 3,
+    "stem": "确定常数 $a,b$，使 $$\\lim_{n\\to\\infty}\\frac{n^a}{n^b-(n-1)^b}=1992.$$",
+    "answerText": "当 $n\\to\\infty$ 时，\n$$n^b-(n-1)^b=n^b\\left[1-\\left(1-\\frac1n\\right)^b\\right]=n^b\\left[\\frac bn+o\\left(\\frac1n\\right)\\right]\\sim b\\,n^{b-1},$$\n故原式 $\\sim\\frac{n^{a-b+1}}{b}$。因极限为非零有限数 $1992$，须 $a-b+1=0$ 且 $\\frac1b=1992$，得 $b=\\frac1{1992}$，$a=b-1=-\\frac{1991}{1992}$。",
+    "points": [
+      {
+        "text": "展开 n^b-(n-1)^b ~ b n^{b-1}",
+        "weight": 2
+      },
+      {
+        "text": "比较幂次得 a-b+1=0",
+        "weight": 1
+      },
+      {
+        "text": "由系数得 b=1/1992，a=-1991/1992",
+        "weight": 2
+      }
+    ],
+    "explain": "用 $(1-\\frac1n)^b=1-\\frac bn+o(\\frac1n)$；非零有限极限要求分子次数等于分母主项次数，且主部系数为 $1/b=1992$。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第一章 习题1-9 第5题(3)"
+    },
+    "tags": [
+      "极限",
+      "数列极限",
+      "等价无穷小",
+      "待定系数"
+    ]
+  },
+  {
+    "id": "t1x-027",
+    "dir": "lim",
+    "topic": "待定常数",
+    "type": "calc",
+    "difficulty": 3,
+    "stem": "确定常数 $a,b$，使 $$\\lim_{x\\to1}\\frac{\\sin^2(x-1)}{x^2+ax+b}=1.$$",
+    "answerText": "分子 $\\sin^2(x-1)\\sim(x-1)^2$。若 $1+a+b\\ne0$，分母趋于非零数而分子趋于 0，极限为 0，矛盾；故 $a+b+1=0$。此时\n$$x^2+ax+b=(x-1)(x+a+1),$$\n原式 $=\\lim_{x\\to1}\\frac{(x-1)^2}{(x-1)(x+a+1)}=\\lim_{x\\to1}\\frac{x-1}{x+a+1}$。要使该极限等于 $1\\ne0$，必须分子分母同阶，即 $a+1=-1$，$a=-2$（此时 $x+a+1=x-1$），从而 $b=1$。代回得 $\\lim_{x\\to1}\\frac{\\sin^2(x-1)}{(x-1)^2}=1$，符合题意。",
+    "points": [
+      {
+        "text": "由极限不为 0 推出分母在 x=1 处为 0",
+        "weight": 1
+      },
+      {
+        "text": "分子等价于 (x-1)^2，分母需含二重因子得 a=-2",
+        "weight": 2
+      },
+      {
+        "text": "得 b=1 并验证",
+        "weight": 2
+      }
+    ],
+    "explain": "分子是二阶无穷小，若分母只含一阶因子 $(x-1)$，极限为 0；要极限为 1，分母必须也以 $(x-1)^2$ 为主部，故 $a=-2,b=1$。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第一章 习题1-9 第5题(4)"
+    },
+    "tags": [
+      "极限",
+      "待定系数",
+      "等价无穷小"
+    ]
+  },
+  {
+    "id": "t1x-028",
+    "dir": "lim",
+    "topic": "待定常数",
+    "type": "calc",
+    "difficulty": 2,
+    "stem": "设 $\\lim_{x\\to-1}\\frac{x^3-ax^2-x+4}{x+1}=L$（$L$ 为有限数），求 $a,L$ 的值。",
+    "answerText": "分母 $x+1\\to0$ 而极限有限，故分子在 $x=-1$ 处为 0：$-1-a+1+4=0$，得 $a=4$。此时\n$$x^3-4x^2-x+4=(x-4)(x^2-1)=(x-4)(x-1)(x+1),$$\n故 $L=\\lim_{x\\to-1}(x-4)(x-1)=(-5)(-2)=10$。",
+    "points": [
+      {
+        "text": "由分母趋于 0 且极限存在得 a=4",
+        "weight": 2
+      },
+      {
+        "text": "因式分解分子并约去 (x+1)",
+        "weight": 1
+      },
+      {
+        "text": "得 L=10",
+        "weight": 1
+      }
+    ],
+    "explain": "与待定系数题同理：分母趋于 0 且极限存在，分子必趋于 0（因式定理）；再分解求极限。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第一章 习题1-9 第6题"
+    },
+    "tags": [
+      "极限",
+      "待定系数",
+      "因式分解"
+    ]
+  },
+  {
+    "id": "t1x-029",
+    "dir": "lim",
+    "topic": "待定常数",
+    "type": "calc",
+    "difficulty": 3,
+    "stem": "确定常数 $c$，使极限 $\\lim_{x\\to+\\infty}\\left[(x^5+7x^4+2)^c-x\\right]$ 存在且不为零，并求出该极限值。",
+    "answerText": "当 $x\\to+\\infty$ 时，\n$$(x^5+7x^4+2)^c=x^{5c}\\left(1+\\frac7x+\\frac2{x^5}\\right)^c.$$\n要使它与 $x$ 的差有有限极限，主项必须是 $x$，故 $5c=1$，$c=\\frac15$（若 $5c\\lt1$ 极限为 $-\\infty$，若 $5c\\gt1$ 极限为 $+\\infty$）。此时\n$$(x^5+7x^4+2)^{\\frac15}=x\\left(1+\\frac7x+\\frac2{x^5}\\right)^{\\frac15}=x\\left(1+\\frac{7}{5x}+O\\left(\\frac1{x^2}\\right)\\right)=x+\\frac75+o(1),$$\n故所求极限为 $\\frac75$。",
+    "points": [
+      {
+        "text": "提出 x^{5c} 并比较主项得 5c=1，c=1/5",
+        "weight": 2
+      },
+      {
+        "text": "用 (1+u)^{1/5}=1+u/5+O(u^2) 展开",
+        "weight": 2
+      },
+      {
+        "text": "得极限 7/5",
+        "weight": 1
+      }
+    ],
+    "explain": "差值要收敛只能 $5c=1$；再用 $(1+u)^{1/5}=1+\\frac u5+O(u^2)$ 截到常数项，二次项乘 $x$ 后仍趋于 0。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第一章 习题1-9 第7题"
+    },
+    "tags": [
+      "极限",
+      "等价无穷小",
+      "待定系数"
+    ]
+  },
+  {
+    "id": "t1x-030",
+    "dir": "lim",
+    "topic": "无穷小阶",
+    "type": "calc",
+    "difficulty": 3,
+    "stem": "已知 $\\lim_{x\\to0}\\frac{\\sqrt{1+\\frac{f(x)}{\\sin x}}-1}{x(e^x-1)}=A\\ne0$，求常数 $c$ 及正整数 $k$，使 $f(x)\\sim cx^k$（$x\\to0$）。",
+    "answerText": "分母 $x(e^x-1)\\sim x^2\\to0$，而极限为有限数，故分子趋于 0，即 $\\sqrt{1+\\frac{f(x)}{\\sin x}}\\to1$，从而 $\\frac{f(x)}{\\sin x}\\to0$。记 $u=\\frac{f(x)}{\\sin x}$，则\n$$\\sqrt{1+u}-1=\\frac{u}{\\sqrt{1+u}+1}\\sim\\frac u2,$$\n故分子 $\\sim\\frac{f(x)}{2\\sin x}\\sim\\frac{f(x)}{2x}$。于是原式 $\\sim\\frac{f(x)}{2x^3}\\to A$，即 $\\frac{f(x)}{x^3}\\to2A\\ne0$。所以 $k=3$，$c=2A$，即 $f(x)\\sim2Ax^3$。",
+    "points": [
+      {
+        "text": "由极限存在推出 f(x)/sin x→0",
+        "weight": 1
+      },
+      {
+        "text": "用 sqrt(1+u)-1~u/2 化简分子",
+        "weight": 2
+      },
+      {
+        "text": "结合分母 ~x^2 得 f(x)~2A x^3，确定 c=2A,k=3",
+        "weight": 2
+      }
+    ],
+    "explain": "根式差 $\\sqrt{1+u}-1\\sim\\frac u2$；分母 $x(e^x-1)\\sim x^2$；合起来 $f(x)\\sim2Ax^3$，故 $k=3$，$c=2A$。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第一章 习题1-9 第8题"
+    },
+    "tags": [
+      "极限",
+      "等价无穷小",
+      "无穷小阶"
+    ]
+  },
+  {
+    "id": "t1x-031",
+    "dir": "lim",
+    "topic": "函数连续",
+    "type": "calc",
+    "difficulty": 2,
+    "stem": "若\n$$f(x)=\\begin{cases}e^{\\frac1x}, & x\\lt0,\\\\ 3x, & 0\\lt x\\lt1,\\\\ e^{2ax}-e^{ax}+1, & x\\ge1,\\end{cases}$$\n在 $x=1$ 处连续，求 $a$ 的值。",
+    "answerText": "在 $x=1$ 处，左极限 $\\lim_{x\\to1^-}f(x)=\\lim_{x\\to1^-}3x=3$，而 $f(1)=e^{2a}-e^a+1$。连续要求 $f(1)=\\lim_{x\\to1^-}f(x)$，即\n$$e^{2a}-e^a+1=3,\\qquad (e^a)^2-e^a-2=0,$$\n$$(e^a-2)(e^a+1)=0.$$\n因 $e^a\\gt0$，得 $e^a=2$，故 $a=\\ln2$。",
+    "points": [
+      {
+        "text": "求左极限为 3",
+        "weight": 1
+      },
+      {
+        "text": "由连续性列方程 e^{2a}-e^a+1=3",
+        "weight": 2
+      },
+      {
+        "text": "解二次方程并舍去 e^a=-1，得 a=ln2",
+        "weight": 2
+      }
+    ],
+    "explain": "分段点连续性只需比较 $x\\to1^-$ 的极限与 $f(1)$；解 $e^{2a}-e^a-2=0$ 时注意 $e^a\\gt0$，舍去 $e^a=-1$。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第一章 习题1-9 第9题"
+    },
+    "tags": [
+      "连续",
+      "分段函数",
+      "极限"
+    ]
+  },
+  {
+    "id": "t1x-032",
+    "dir": "lim",
+    "topic": "分段函数极限",
+    "type": "calc",
+    "difficulty": 3,
+    "stem": "设 $f(x)=\\lim_{n\\to\\infty}\\frac{x^{2n+1}+(a-1)x^n-1}{x^{2n}-ax^n-1}$（$a\\ne0$），求 $f(x)$。",
+    "answerText": "按 $|x|$ 与 1 的大小讨论：\n当 $|x|\\lt1$ 时，$x^n\\to0$，$x^{2n}\\to0$，故 $f(x)=\\frac{0-1}{0-1}=1$；\n当 $|x|\\gt1$ 时，分子分母同除 $x^{2n}$，得\n$$f(x)=\\lim_{n\\to\\infty}\\frac{x+(a-1)x^{-n}-x^{-2n}}{1-ax^{-n}-x^{-2n}}=x;$$\n当 $x=1$ 时，$f(1)=\\frac{1+(a-1)-1}{1-a-1}=\\frac{a-1}{-a}=\\frac{1-a}{a}$；\n当 $x=-1$ 时，$x^{2n}=1$，$x^{2n+1}=-1$，$x^n=(-1)^n$，原式 $=\\frac{-1+(a-1)(-1)^n-1}{1-a(-1)^n-1}=\\frac{1-a}{a}+\\frac{2(-1)^n}{a}$，随 $n$ 的奇偶性振荡，极限不存在（$a\\ne0$）。\n所以\n$$f(x)=\\begin{cases}1, & |x|\\lt1,\\\\ x, & |x|\\gt1,\\\\ \\frac{1-a}{a}, & x=1,\\end{cases}$$\n而 $x=-1$ 处极限不存在，$f$ 在该点无定义。",
+    "points": [
+      {
+        "text": "|x|<1 时得 f(x)=1",
+        "weight": 1
+      },
+      {
+        "text": "|x|>1 时同除 x^{2n} 得 f(x)=x",
+        "weight": 2
+      },
+      {
+        "text": "x=1 时任取值得 (1-a)/a",
+        "weight": 1
+      },
+      {
+        "text": "x=-1 时指出 (-1)^n 振荡、极限不存在",
+        "weight": 2
+      }
+    ],
+    "explain": "这是“$\\lim_{n\\to\\infty}$”型分段函数，按 $|x|$ 与 1 的大小比较；$x=-1$ 处出现 $(-1)^n$，奇偶子列极限不同。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第一章 习题1-9 第10题(1)"
+    },
+    "tags": [
+      "极限",
+      "分段函数",
+      "讨论"
+    ]
+  },
+  {
+    "id": "t1x-033",
+    "dir": "lim",
+    "topic": "函数连续",
+    "type": "calc",
+    "difficulty": 3,
+    "stem": "设 $f(x)=\\lim_{n\\to\\infty}\\frac{x^{2n+1}+(a-1)x^n-1}{x^{2n}-ax^n-1}$（$a\\ne0$）。若当 $x\\ge0$ 时 $f(x)$ 连续，求 $a$ 的值。",
+    "answerText": "由上一题，在 $[0,+\\infty)$ 上：\n$$f(x)=\\begin{cases}1, & 0\\le x\\lt1,\\\\ \\frac{1-a}{a}, & x=1,\\\\ x, & x\\gt1.\\end{cases}$$\n在 $x=1$ 处连续需 $\\lim_{x\\to1^-}f(x)=\\lim_{x\\to1^+}f(x)=f(1)$，即 $1=1=\\frac{1-a}{a}$，得 $a=\\frac12$。此时 $f$ 在 $[0,1)$ 上恒为 1，在 $(1,+\\infty)$ 上为 $x$，在 $x=1$ 处值为 1，各段均连续，故 $a=\\frac12$ 符合要求。",
+    "points": [
+      {
+        "text": "写出 x≥0 时 f 的分段表达式",
+        "weight": 2
+      },
+      {
+        "text": "由 x=1 连续得 (1-a)/a=1",
+        "weight": 2
+      },
+      {
+        "text": "得 a=1/2 并验证全区间连续",
+        "weight": 1
+      }
+    ],
+    "explain": "连续要求 $f(1)=\\frac{1-a}{a}$ 与左右极限（都为 1）相等；解得 $a=\\frac12$，其余各段本身连续。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第一章 习题1-9 第10题(2)"
+    },
+    "tags": [
+      "连续",
+      "分段函数",
+      "极限"
+    ]
+  },
+  {
+    "id": "t1x-034",
+    "dir": "lim",
+    "topic": "函数连续",
+    "type": "calc",
+    "difficulty": 3,
+    "stem": "确定 $a,b$ 的值，使函数\n$$f(x)=\\begin{cases}e^x(\\sin x+\\cos x), & x\\gt0,\\\\ a, & x=0,\\\\ b\\arctan\\frac1x, & x\\lt0\\end{cases}$$\n在 $x=0$ 处连续。",
+    "answerText": "右极限：$\\lim_{x\\to0^+}e^x(\\sin x+\\cos x)=1\\cdot(0+1)=1$；\n左极限：因 $x\\to0^-$ 时 $\\frac1x\\to-\\infty$，故 $\\arctan\\frac1x\\to-\\frac\\pi2$，于是 $\\lim_{x\\to0^-}b\\arctan\\frac1x=-\\frac{\\pi b}{2}$；又 $f(0)=a$。连续要求\n$$a=1=-\\frac{\\pi b}{2},$$\n故 $a=1$，$b=-\\frac2\\pi$。",
+    "points": [
+      {
+        "text": "求右极限 1",
+        "weight": 1
+      },
+      {
+        "text": "求左极限 -πb/2",
+        "weight": 2
+      },
+      {
+        "text": "令三者相等得 a=1,b=-2/π",
+        "weight": 2
+      }
+    ],
+    "explain": "关键是 $\\lim_{x\\to0^-}\\arctan\\frac1x=-\\frac\\pi2$（不是 $\\frac\\pi2$）；分段点连续即左右极限都等于 $f(0)$。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第一章 习题1-9 第11题"
+    },
+    "tags": [
+      "连续",
+      "分段函数",
+      "左右极限"
+    ]
+  },
+  {
+    "id": "t1x-035",
+    "dir": "lim",
+    "topic": "连续性证明",
+    "type": "short",
+    "kind": "proof",
+    "difficulty": 2,
+    "stem": "设函数 $g(x)$ 在 $x=0$ 处连续，$g(0)=0$，且 $|f(x)|\\le|g(x)|$。证明：$f(x)$ 在 $x=0$ 处连续。",
+    "answerText": "在 $|f(x)|\\le|g(x)|$ 中令 $x=0$，得 $|f(0)|\\le|g(0)|=0$，故 $f(0)=0$。又 $g$ 在 $0$ 处连续，故 $\\lim_{x\\to0}g(x)=g(0)=0$，从而 $\\lim_{x\\to0}|g(x)|=0$。于是\n$$0\\le|f(x)-f(0)|=|f(x)|\\le|g(x)|\\to0\\quad(x\\to0).$$\n由夹逼准则，$\\lim_{x\\to0}f(x)=f(0)$，即 $f$ 在 $x=0$ 处连续。",
+    "points": [
+      {
+        "text": "令 x=0 得 f(0)=0",
+        "weight": 2
+      },
+      {
+        "text": "写出 0≤|f(x)-f(0)|≤|g(x)|",
+        "weight": 2
+      },
+      {
+        "text": "由 g 的连续性及夹逼得 f 在 0 处连续",
+        "weight": 1
+      }
+    ],
+    "explain": "先由 $|f(0)|\\le|g(0)|=0$ 得 $f(0)=0$，再用 $|f(x)-f(0)|\\le|g(x)|\\to0$ 的夹逼。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第一章 习题1-9 第12题"
+    },
+    "tags": [
+      "连续",
+      "夹逼准则",
+      "证明"
+    ]
+  },
+  {
+    "id": "t1x-036",
+    "dir": "lim",
+    "topic": "连续性证明",
+    "type": "short",
+    "kind": "proof",
+    "difficulty": 3,
+    "stem": "设函数 $f(x)$ 对一切 $x_1,x_2$ 满足 $f(x_1+x_2)=f(x_1)f(x_2)$，且 $f(x)$ 在 $x=0$ 处连续。证明：$f(x)$ 在 $(-\\infty,+\\infty)$ 内连续。",
+    "answerText": "令 $x_1=x_2=0$，得 $f(0)=f(0)^2$，故 $f(0)=0$ 或 $f(0)=1$。\n\n若 $f(0)=0$，则对任意 $x$，$f(x)=f(x+0)=f(x)f(0)=0$，$f$ 为常数函数，处处连续。\n\n若 $f(0)=1$，由 $f$ 在 0 处连续知 $\\lim_{h\\to0}f(h)=f(0)=1$。对任意 $x$，\n$$f(x+h)=f(x)f(h),$$\n故 $\\lim_{h\\to0}f(x+h)=f(x)\\lim_{h\\to0}f(h)=f(x)$，即 $f$ 在 $x$ 处连续。由 $x$ 的任意性，$f$ 在 $(-\\infty,+\\infty)$ 内连续。",
+    "points": [
+      {
+        "text": "由 f(0)=f(0)^2 得 f(0)=0 或 1",
+        "weight": 2
+      },
+      {
+        "text": "f(0)=0 时 f 恒为 0，处处连续",
+        "weight": 1
+      },
+      {
+        "text": "f(0)=1 时用 f(x+h)=f(x)f(h) 及 f(h)→1 证任意点连续",
+        "weight": 2
+      }
+    ],
+    "explain": "由 $f(0)=f(0)^2$ 分两种情形；$f(0)=1$ 时把任意点的增量转到 0 点，利用乘积保持连续性。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第一章 习题1-9 第13题"
+    },
+    "tags": [
+      "连续",
+      "函数方程",
+      "证明"
+    ]
+  },
+  {
+    "id": "t1x-037",
+    "dir": "lim",
+    "topic": "零点定理",
+    "type": "short",
+    "kind": "proof",
+    "difficulty": 4,
+    "stem": "证明方程 $\\frac{a_1}{x-\\lambda_1}+\\frac{a_2}{x-\\lambda_2}+\\frac{a_3}{x-\\lambda_3}=0$ 在 $(\\lambda_1,\\lambda_2)$、$(\\lambda_2,\\lambda_3)$ 内各恰有一个实根，其中 $a_1,a_2,a_3$ 均为正常数，且 $\\lambda_1\\lt\\lambda_2\\lt\\lambda_3$。",
+    "answerText": "记 $F(x)=\\frac{a_1}{x-\\lambda_1}+\\frac{a_2}{x-\\lambda_2}+\\frac{a_3}{x-\\lambda_3}$，它在除去 $\\lambda_1,\\lambda_2,\\lambda_3$ 的区间上连续。\n\n存在性：在 $(\\lambda_1,\\lambda_2)$ 内，$\\lim_{x\\to\\lambda_1^+}F(x)=+\\infty$（$a_1/(x-\\lambda_1)\\to+\\infty$，其余两项有界），$\\lim_{x\\to\\lambda_2^-}F(x)=-\\infty$（$a_2/(x-\\lambda_2)\\to-\\infty$，其余两项有界）。故可取 $x_1$ 靠近 $\\lambda_1$ 使 $F(x_1)\\gt0$，取 $x_2$ 靠近 $\\lambda_2$ 使 $F(x_2)\\lt0$。$F$ 在 $[x_1,x_2]$ 上连续，由零点定理，$(x_1,x_2)\\subset(\\lambda_1,\\lambda_2)$ 内至少有一根。同理由 $\\lim_{x\\to\\lambda_2^+}F(x)=+\\infty$、$\\lim_{x\\to\\lambda_3^-}F(x)=-\\infty$，在 $(\\lambda_2,\\lambda_3)$ 内也至少有一根。\n\n唯一性：对每个 $j$，$\\frac1{x-\\lambda_j}$ 在区间 $(\\lambda_1,\\lambda_2)$ 和 $(\\lambda_2,\\lambda_3)$ 内均严格单调递减（这两个区间都不含 $\\lambda_j$），乘以正常数 $a_j$ 后仍严格递减，故 $F$ 在这两个区间上均严格单调递减，从而每个区间内至多有一个零点。结合存在性，每个区间内恰有一个根。",
+    "points": [
+      {
+        "text": "由 λ1 与 λ2 两侧 F 分别趋于 +∞ 与 -∞，用零点定理证存在性",
+        "weight": 2
+      },
+      {
+        "text": "同理证 (λ2,λ3) 内存在根",
+        "weight": 2
+      },
+      {
+        "text": "说明 F 在各区间上严格递减，证唯一性",
+        "weight": 2
+      }
+    ],
+    "explain": "存在性用零点定理与 $\\lambda_i$ 两侧 $F$ 趋于 $\\pm\\infty$ 的性态；唯一性用每个 $\\frac{a_j}{x-\\lambda_j}$ 在区间上严格递减，从而 $F$ 严格递减。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第一章 习题1-9 第14题"
+    },
+    "tags": [
+      "连续",
+      "零点定理",
+      "单调性",
+      "证明"
+    ]
+  },
+  {
+    "id": "t1x-038",
+    "dir": "lim",
+    "topic": "零点定理",
+    "type": "short",
+    "kind": "proof",
+    "difficulty": 2,
+    "stem": "设函数 $f(x)=x^n+a_1x^{n-1}+\\cdots+a_{n-1}x+a_n$。若 $a_n\\gt0$，且 $n$ 为奇数，证明：方程 $f(x)=0$ 至少有一负根。",
+    "answerText": "$f$ 是多项式，在 $\\mathbb{R}$ 上连续，且 $f(0)=a_n\\gt0$。又 $n$ 为奇数，首项系数为 1，故当 $x\\to-\\infty$ 时 $f(x)\\to-\\infty$。于是存在 $M\\lt0$ 使 $f(M)\\lt0$。由零点定理，在 $[M,0]$ 上连续且两端函数值异号，故存在 $\\xi\\in(M,0)$ 使 $f(\\xi)=0$，即方程至少有一负根。",
+    "points": [
+      {
+        "text": "指出 f(0)=a_n>0",
+        "weight": 2
+      },
+      {
+        "text": "由 n 为奇数得 x→-∞ 时 f(x)→-∞，取 M<0 使 f(M)<0",
+        "weight": 2
+      },
+      {
+        "text": "在 [M,0] 上用零点定理得负根",
+        "weight": 1
+      }
+    ],
+    "explain": "符号比较在 $x=0$ 与 $x\\to-\\infty$ 两处进行，$n$ 为奇数保证 $x^n\\to-\\infty$ 主导，从而得到负根。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第一章 习题1-9 第15题(1)"
+    },
+    "tags": [
+      "连续",
+      "零点定理",
+      "证明"
+    ]
+  },
+  {
+    "id": "t1x-039",
+    "dir": "lim",
+    "topic": "零点定理",
+    "type": "short",
+    "kind": "proof",
+    "difficulty": 2,
+    "stem": "设函数 $f(x)=x^n+a_1x^{n-1}+\\cdots+a_{n-1}x+a_n$。若 $a_n\\lt0$，证明：方程 $f(x)=0$ 至少有一正根。",
+    "answerText": "$f$ 在 $\\mathbb{R}$ 上连续，且 $f(0)=a_n\\lt0$。当 $x\\to+\\infty$ 时首项 $x^n$ 主导，$f(x)\\to+\\infty$，故存在 $N\\gt0$ 使 $f(N)\\gt0$。由零点定理，在 $[0,N]$ 上存在 $\\xi\\in(0,N)$ 使 $f(\\xi)=0$，即方程至少有一正根。",
+    "points": [
+      {
+        "text": "指出 f(0)=a_n<0",
+        "weight": 2
+      },
+      {
+        "text": "由 x→+∞ 时 f(x)→+∞，取 N>0 使 f(N)>0",
+        "weight": 2
+      },
+      {
+        "text": "在 [0,N] 上用零点定理得正根",
+        "weight": 1
+      }
+    ],
+    "explain": "正根由 $f(0)\\lt0$ 与 $x\\to+\\infty$ 时 $f(x)\\to+\\infty$ 的符号变化得到，与 $n$ 的奇偶无关。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第一章 习题1-9 第15题(2)"
+    },
+    "tags": [
+      "连续",
+      "零点定理",
+      "证明"
+    ]
+  },
+  {
+    "id": "t1x-040",
+    "dir": "lim",
+    "topic": "零点定理",
+    "type": "short",
+    "kind": "proof",
+    "difficulty": 2,
+    "stem": "设函数 $f(x)=x^n+a_1x^{n-1}+\\cdots+a_{n-1}x+a_n$。若 $a_n\\lt0$，且 $n$ 为偶数，证明：方程 $f(x)=0$ 至少有一个正根和一个负根。",
+    "answerText": "$f$ 在 $\\mathbb{R}$ 上连续，且 $f(0)=a_n\\lt0$。$n$ 为偶数时首项 $x^n$ 在 $x\\to+\\infty$ 与 $x\\to-\\infty$ 时都趋于 $+\\infty$，故 $f(x)\\to+\\infty$ 于两端：存在 $N_1\\gt0$ 使 $f(N_1)\\gt0$，存在 $N_2\\lt0$ 使 $f(N_2)\\gt0$。由零点定理，分别在 $(0,N_1)$ 与 $(N_2,0)$ 内存在根，即至少有一个正根和一个负根。",
+    "points": [
+      {
+        "text": "指出 f(0)=a_n<0",
+        "weight": 1
+      },
+      {
+        "text": "由 n 为偶数得两端趋于 +∞，取 N1>0、N2<0 使 f>0",
+        "weight": 2
+      },
+      {
+        "text": "在两个区间上分别用零点定理得正根和负根",
+        "weight": 2
+      }
+    ],
+    "explain": "$n$ 为偶数使 $f$ 在 $x\\to\\pm\\infty$ 都趋于 $+\\infty$，与 $f(0)\\lt0$ 在两侧各构成一次符号变化。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第一章 习题1-9 第15题(3)"
+    },
+    "tags": [
+      "连续",
+      "零点定理",
+      "证明"
+    ]
+  }
+]

@@ -1,0 +1,1035 @@
+[
+  {
+    "id": "t2x-001",
+    "dir": "der",
+    "topic": "导数定义",
+    "type": "calc",
+    "difficulty": 1,
+    "stem": "设 $f(x)=\\sqrt[3]{x}\\sin x$，求 $f'(0)$。",
+    "answerText": "由导数定义，\n$$f'(0)=\\lim_{x\\to0}\\frac{f(x)-f(0)}{x-0}=\\lim_{x\\to0}\\frac{\\sqrt[3]{x}\\sin x}{x}=\\lim_{x\\to0}\\frac{\\sin x}{x}\\cdot x^{\\frac13}=1\\cdot0=0.$$\n故 $f'(0)=0$。",
+    "points": [
+      {
+        "text": "写出导数定义式 $f'(0)=\\lim\\limits_{x\\to0}\\dfrac{\\sqrt[3]{x}\\sin x}{x}$",
+        "weight": 2
+      },
+      {
+        "text": "化为 $\\dfrac{\\sin x}{x}\\cdot x^{\\frac13}$",
+        "weight": 2
+      },
+      {
+        "text": "利用 $\\lim\\limits_{x\\to0}\\dfrac{\\sin x}{x}=1$ 得 $f'(0)=0$",
+        "weight": 1
+      }
+    ],
+    "explain": "在 $x=0$ 处只能用导数定义；$\\sin x\\sim x$，差商化为 $\\frac{\\sin x}{x}\\cdot x^{\\frac13}$，前者趋于 $1$、后者趋于 $0$。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第二章 习题2-6 第1题"
+    },
+    "tags": [
+      "导数定义",
+      "极限计算",
+      "初等函数"
+    ]
+  },
+  {
+    "id": "t2x-002",
+    "dir": "der",
+    "topic": "导数定义与充分条件",
+    "type": "short",
+    "difficulty": 3,
+    "stem": "设 $f(x)$ 在 $x=a$ 的某个邻域内有定义，下列条件中哪些是 $f(x)$ 在 $x=a$ 可导的充分条件？说明理由。\n(1) $\\lim\\limits_{h\\to+\\infty}h\\left[f\\left(a+\\frac1h\\right)-f(a)\\right]$ 存在；\n(2) $\\lim\\limits_{h\\to0}\\frac{f(a+2h)-f(a+h)}{h}$ 存在；\n(3) $\\lim\\limits_{h\\to0}\\frac{f(a)-f(a-h)}{h}$ 存在；\n(4) $\\lim\\limits_{x\\to0}\\frac{f(1-\\cos x)-f(0)}{x^2}$ 存在。",
+    "answerText": "(1) 令 $t=\\frac1h$，则 $h\\to+\\infty$ 时 $t\\to0^+$，所给极限等于 $\\lim\\limits_{t\\to0^+}\\frac{f(a+t)-f(a)}{t}=f'_+(a)$，只保证右导数存在。反例：$f(x)=|x-a|$ 在 $x=a$ 的右导数为 $1$，但在 $x=a$ 不可导。故 (1) 不是充分条件。\n(2) 所给极限只涉及 $f$ 在 $a$ 附近的值，与 $f(a)$ 无关。反例：取 $f(a)=0$，而当 $x\\ne a$ 时 $f(x)=1$，则 $h\\ne0$ 充分小时 $f(a+2h)=f(a+h)=1$，差商恒为 $0$，极限存在，但 $f$ 在 $x=a$ 不连续，不可导。故 (2) 不是充分条件。\n(3) 令 $t=-h$，则 $h\\to0$ 时 $t\\to0$，且\n$$\\frac{f(a)-f(a-h)}{h}=\\frac{f(a+t)-f(a)}{t}.$$\n由所给极限存在知 $\\lim\\limits_{t\\to0}\\frac{f(a+t)-f(a)}{t}$ 存在，即 $f'(a)$ 存在。故 (3) 是充分条件。\n(4) 因为 $1-\\cos x=\\frac{x^2}{2}+o(x^2)\\ge0$，该极限只反映 $f$ 在 $0$ 的右侧沿 $1-\\cos x$ 趋于 $0$ 时的性态，不能保证 $f$ 在 $0$ 可导。反例：$f(t)=t\\ (t\\ge0)$，$f(t)=2t\\ (t\\lt0)$，则当 $x\\ne0$ 时 $1-\\cos x\\gt0$，所给极限为 $\\lim\\limits_{x\\to0}\\frac{1-\\cos x}{x^2}=\\frac12$，存在，但 $f'_+(0)=1$、$f'_-(0)=2$，$f$ 在 $0$ 不可导。故 (4) 不是充分条件。\n综上，只有 (3) 是 $f(x)$ 在 $x=a$ 可导的充分条件。",
+    "points": [
+      {
+        "text": "令 $t=\\frac1h$ 识别 (1) 只是右导数 $f'_+(a)$，并用 $|x-a|$ 说明不充分",
+        "weight": 2
+      },
+      {
+        "text": "说明 (2) 与 $f(a)$ 无关、不保证连续，并举出反例",
+        "weight": 2
+      },
+      {
+        "text": "对 (3) 作代换 $t=-h$ 化为双侧导数定义，判定充分",
+        "weight": 2
+      },
+      {
+        "text": "说明 (4) 仅从右侧沿 $1-\\cos x$ 趋于 $0$，并举反例",
+        "weight": 2
+      }
+    ],
+    "explain": "可导要求双侧差商极限存在且相等。(1) 令 $t=1/h$ 后只是右导数；(2) 的差商与 $f(a)$ 无关、不保证连续；(4) 中 $1-\\cos x\\ge0$ 只从右侧趋于 $0$；(3) 作代换 $t=-h$ 后正是双侧导数定义。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第二章 习题2-6 第2题"
+    },
+    "tags": [
+      "导数定义",
+      "充分条件",
+      "左右导数",
+      "反例"
+    ]
+  },
+  {
+    "id": "t2x-003",
+    "dir": "der",
+    "topic": "不可导点",
+    "type": "calc",
+    "difficulty": 2,
+    "stem": "求 $f(x)=(x^2-x-2)|x^3-x|$ 的不可导点。",
+    "answerText": "$x^3-x=x(x-1)(x+1)$，绝对值内为零的点为 $x=-1,0,1$；其余各点处函数由初等函数复合而成，可导。\n在 $x=0$ 附近，\n$$\\frac{f(x)-f(0)}{x}=\\frac{(x^2-x-2)|x|}{x}\\cdot|x^2-1|.$$\n当 $x\\to0^-$ 时 $\\frac{|x|}{x}\\to-1$，差商趋于 $2$；当 $x\\to0^+$ 时 $\\frac{|x|}{x}\\to1$，差商趋于 $-2$。左右导数不等，故 $x=0$ 不可导。\n在 $x=1$ 附近，\n$$f(x)=(x-1)(x+2)|x-1||x(x+1)|=(x-1)|x-1|\\cdot(x+2)|x(x+1)|.$$\n而 $g(t)=t|t|$ 在 $t=0$ 可导且 $g'(0)=0$，其余因子在 $x=1$ 可导，故 $f$ 在 $x=1$ 可导，且 $f'(1)=0$。\n同理，在 $x=-1$ 附近 $f(x)=(x+1)|x+1|\\cdot(x-2)|x(x-1)|$，故 $f$ 在 $x=-1$ 可导，且 $f'(-1)=0$。\n所以 $f(x)$ 的不可导点只有 $x=0$。",
+    "points": [
+      {
+        "text": "找出绝对值内的零点 $x=-1,0,1$，并说明其余点可导",
+        "weight": 1
+      },
+      {
+        "text": "求 $x=0$ 处左右导数分别为 $2$ 与 $-2$",
+        "weight": 2
+      },
+      {
+        "text": "利用 $t|t|$ 在 $0$ 可导说明 $x=\\pm1$ 处可导且导数为 $0$",
+        "weight": 2
+      },
+      {
+        "text": "结论：不可导点只有 $x=0$",
+        "weight": 1
+      }
+    ],
+    "explain": "绝对值函数在单零点处一般不可导，但若另一因子在该点也为零，可用 $t|t|$ 在 $0$ 处可导来“抵消”；$x=\\pm1$ 处正属此情形。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第二章 习题2-6 第3(1)题"
+    },
+    "tags": [
+      "不可导点",
+      "绝对值函数",
+      "左右导数",
+      "分段讨论"
+    ]
+  },
+  {
+    "id": "t2x-004",
+    "dir": "der",
+    "topic": "不可导点",
+    "type": "calc",
+    "difficulty": 3,
+    "stem": "求 $f(x)=\\lim\\limits_{n\\to\\infty}\\sqrt[n]{1+|x|^{3n}}$ 的不可导点。",
+    "answerText": "按 $|x|$ 的范围求极限：\n当 $|x|\\lt1$ 时 $|x|^{3n}\\to0$，故 $f(x)=1$；\n当 $|x|\\gt1$ 时\n$$f(x)=|x|^3\\left(1+\\frac{1}{|x|^{3n}}\\right)^{\\frac1n}\\to|x|^3;$$\n当 $|x|=1$ 时 $f(x)=2^{\\frac1n}\\to1$。\n所以\n$$f(x)=\\begin{cases}1, & |x|\\le1,\\\\ |x|^3, & |x|\\gt1.\\end{cases}$$\n在 $x=1$ 处左导数为 $0$，右导数为 $(x^3)'\\big|_{x=1}=3$；在 $x=-1$ 处左导数为 $(-x^3)'\\big|_{x=-1}=-3$，右导数为 $0$，左右导数均不相等，故 $x=1$、$x=-1$ 均不可导。\n在 $(-1,1)$ 内 $f\\equiv1$ 可导；在 $|x|\\gt1$ 内 $f=\\pm x^3$ 可导。\n故不可导点为 $x=1$ 与 $x=-1$。",
+    "points": [
+      {
+        "text": "分 $|x|\\lt1$、$|x|\\gt1$、$|x|=1$ 求出 $f$ 的分段表达式",
+        "weight": 2
+      },
+      {
+        "text": "求 $x=1$ 处左右导数 $0$ 与 $3$",
+        "weight": 2
+      },
+      {
+        "text": "求 $x=-1$ 处左右导数 $-3$ 与 $0$",
+        "weight": 1
+      },
+      {
+        "text": "结论：不可导点为 $x=\\pm1$",
+        "weight": 1
+      }
+    ],
+    "explain": "先按 $|x|$ 与 $1$ 的大小求出极限得到分段函数，再检查分段点 $x=\\pm1$ 的左右导数；$x=\\pm1$ 处连续但左右导数不等。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第二章 习题2-6 第3(2)题"
+    },
+    "tags": [
+      "不可导点",
+      "极限函数",
+      "分段函数",
+      "左右导数"
+    ]
+  },
+  {
+    "id": "t2x-005",
+    "dir": "der",
+    "topic": "导数定义",
+    "type": "short",
+    "difficulty": 3,
+    "stem": "设 $f$ 是定义在 $(-\\infty,+\\infty)$ 上的函数，$f(x)\\ne0$，$f'(0)=1$，且对任意 $x,y\\in(-\\infty,+\\infty)$ 有 $f(x+y)=f(x)f(y)$。证明：$f$ 在 $(-\\infty,+\\infty)$ 上可导，且 $f'(x)=f(x)$。",
+    "kind": "proof",
+    "answerText": "令 $x=y=0$，得 $f(0)=f(0)^2$，又 $f(0)\\ne0$，所以 $f(0)=1$。\n任取 $x\\in(-\\infty,+\\infty)$，由 $f(x+h)=f(x)f(h)$ 得\n$$\\frac{f(x+h)-f(x)}{h}=f(x)\\cdot\\frac{f(h)-f(0)}{h}.$$\n因为 $f'(0)=1$，即 $\\lim\\limits_{h\\to0}\\frac{f(h)-f(0)}{h}=1$，所以\n$$\\lim_{h\\to0}\\frac{f(x+h)-f(x)}{h}=f(x)\\cdot1=f(x).$$\n故 $f$ 在 $x$ 处可导且 $f'(x)=f(x)$。由 $x$ 的任意性，$f$ 在 $(-\\infty,+\\infty)$ 上可导，且 $f'(x)=f(x)$。",
+    "points": [
+      {
+        "text": "由 $f(x+y)=f(x)f(y)$ 及 $f(x)\\ne0$ 得 $f(0)=1$",
+        "weight": 1
+      },
+      {
+        "text": "写出差商 $\\dfrac{f(x+h)-f(x)}{h}=f(x)\\dfrac{f(h)-f(0)}{h}$",
+        "weight": 2
+      },
+      {
+        "text": "由 $f'(0)=1$ 取极限得 $f'(x)=f(x)$，并说明 $x$ 任意",
+        "weight": 2
+      }
+    ],
+    "explain": "由 $f(x+y)=f(x)f(y)$ 得 $f(x+h)=f(x)f(h)$，把差商写成 $f(x)\\cdot\\frac{f(h)-f(0)}{h}$，再用 $f'(0)=1$。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第二章 习题2-6 第4题"
+    },
+    "tags": [
+      "导数定义",
+      "函数方程",
+      "可导性"
+    ]
+  },
+  {
+    "id": "t2x-006",
+    "dir": "der",
+    "topic": "复合函数求导",
+    "type": "calc",
+    "difficulty": 2,
+    "stem": "设 $x=y^2+y$，$u=(x^2+x)^{\\frac32}$，求 $\\frac{dy}{du}$。",
+    "answerText": "由 $x=y^2+y$ 得 $\\frac{dx}{dy}=2y+1$；由 $u=(x^2+x)^{\\frac32}$ 得\n$$\\frac{du}{dx}=\\frac32(x^2+x)^{\\frac12}(2x+1)=\\frac32(2x+1)\\sqrt{x^2+x}.$$\n所以\n$$\\frac{dy}{du}=\\frac{1}{\\frac{du}{dy}}=\\frac{1}{\\frac{du}{dx}\\cdot\\frac{dx}{dy}}=\\frac{2}{3(2y+1)(2x+1)\\sqrt{x^2+x}},$$\n其中 $x=y^2+y$。",
+    "points": [
+      {
+        "text": "求 $\\dfrac{dx}{dy}=2y+1$",
+        "weight": 1
+      },
+      {
+        "text": "求 $\\dfrac{du}{dx}=\\dfrac32(2x+1)\\sqrt{x^2+x}$",
+        "weight": 2
+      },
+      {
+        "text": "由 $\\dfrac{dy}{du}=\\dfrac{1}{(du/dx)(dx/dy)}$ 得结果并注明 $x=y^2+y$",
+        "weight": 2
+      }
+    ],
+    "explain": "链式法则：$\\frac{dy}{du}=\\frac{1}{du/dy}=\\frac{1}{(du/dx)(dx/dy)}$；注意 $x$ 与 $y$ 由 $x=y^2+y$ 联系。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第二章 习题2-6 第5题"
+    },
+    "tags": [
+      "复合函数求导",
+      "反函数求导",
+      "链式法则"
+    ]
+  },
+  {
+    "id": "t2x-007",
+    "dir": "der",
+    "topic": "二阶导数",
+    "type": "calc",
+    "difficulty": 3,
+    "stem": "设 $f(x)$ 可导，且导数有界，$g(x)=f(x)\\sin^2 x$，求 $g''(0)$。",
+    "answerText": "先求 $g'(x)$：\n$$g'(x)=f'(x)\\sin^2x+2f(x)\\sin x\\cos x=f'(x)\\sin^2x+f(x)\\sin2x,\\qquad g'(0)=0.$$\n由导数定义\n$$g''(0)=\\lim_{x\\to0}\\frac{g'(x)-g'(0)}{x}=\\lim_{x\\to0}\\left(f'(x)\\frac{\\sin^2x}{x}+2f(x)\\frac{\\sin x\\cos x}{x}\\right).$$\n由于 $|f'(x)|\\le M$，有 $\\left|f'(x)\\frac{\\sin^2x}{x}\\right|\\le M|\\sin x|\\to0$；又 $f$ 在 $x=0$ 可导从而连续，$f(x)\\to f(0)$，且 $\\frac{\\sin x\\cos x}{x}\\to1$，故第二项趋于 $2f(0)$。\n所以 $g''(0)=2f(0)$。",
+    "points": [
+      {
+        "text": "求出 $g'(x)=f'(x)\\sin^2x+f(x)\\sin2x$ 且 $g'(0)=0$",
+        "weight": 2
+      },
+      {
+        "text": "写出 $g''(0)=\\lim\\limits_{x\\to0}\\dfrac{g'(x)}{x}$ 并拆成两项",
+        "weight": 1
+      },
+      {
+        "text": "利用导数有界证明 $f'(x)\\dfrac{\\sin^2x}{x}\\to0$",
+        "weight": 2
+      },
+      {
+        "text": "利用 $f$ 的连续性得 $g''(0)=2f(0)$",
+        "weight": 2
+      }
+    ],
+    "explain": "求 $g''(0)$ 需用导数定义，因为 $f'$ 未必连续；$f'$ 有界保证 $f'(x)\\sin^2x/x\\to0$，$f$ 可导保证连续。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第二章 习题2-6 第6题"
+    },
+    "tags": [
+      "二阶导数",
+      "导数定义",
+      "有界函数",
+      "连续性"
+    ]
+  },
+  {
+    "id": "t2x-008",
+    "dir": "der",
+    "topic": "分段函数连续性",
+    "type": "calc",
+    "difficulty": 3,
+    "stem": "讨论函数\n$$f(x)=\\begin{cases}\\dfrac{x}{1-e^{\\frac1x}}, & x\\ne0,\\\\ 0, & x=0\\end{cases}$$\n在 $x=0$ 处的连续性和可导性。",
+    "answerText": "连续性：当 $x\\to0^+$ 时 $\\frac1x\\to+\\infty$，$e^{\\frac1x}\\to+\\infty$，故 $f(x)=\\frac{x}{1-e^{\\frac1x}}\\to0$；当 $x\\to0^-$ 时 $\\frac1x\\to-\\infty$，$e^{\\frac1x}\\to0$，故 $f(x)\\to\\frac{0}{1}=0$。又 $f(0)=0$，所以 $\\lim\\limits_{x\\to0}f(x)=f(0)$，$f$ 在 $x=0$ 连续。\n可导性：\n$$f'(0)=\\lim_{x\\to0}\\frac{f(x)-f(0)}{x}=\\lim_{x\\to0}\\frac{1}{1-e^{\\frac1x}}.$$\n当 $x\\to0^+$ 时分母趋于 $-\\infty$，极限为 $0$；当 $x\\to0^-$ 时分母趋于 $1$，极限为 $1$。左右极限不相等，故 $f'(0)$ 不存在，$f$ 在 $x=0$ 不可导。",
+    "points": [
+      {
+        "text": "求 $x\\to0^+$ 时 $f(x)\\to0$",
+        "weight": 1
+      },
+      {
+        "text": "求 $x\\to0^-$ 时 $f(x)\\to0$，从而由 $f(0)=0$ 得连续",
+        "weight": 2
+      },
+      {
+        "text": "将差商化为 $\\dfrac{1}{1-e^{1/x}}$，求左右极限 $0$ 与 $1$",
+        "weight": 2
+      },
+      {
+        "text": "结论：在 $x=0$ 连续但不可导",
+        "weight": 1
+      }
+    ],
+    "explain": "关键在 $e^{1/x}$ 当 $x\\to0^+$ 趋于 $+\\infty$、当 $x\\to0^-$ 趋于 $0$，两侧极限不同，导致连续但不可导。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第二章 习题2-6 第7题"
+    },
+    "tags": [
+      "分段函数",
+      "连续性",
+      "可导性",
+      "单侧极限"
+    ]
+  },
+  {
+    "id": "t2x-009",
+    "dir": "der",
+    "topic": "隐函数求导",
+    "type": "calc",
+    "difficulty": 2,
+    "stem": "设 $y=y(x)$ 由方程 $y^2f(x)+xf(y)=x^2$ 确定，其中 $f(x)$ 是 $x$ 的可微函数，求 $dy$。",
+    "answerText": "方程两边对 $x$ 求导（注意 $y$ 是 $x$ 的函数）：\n$$2yy'f(x)+y^2f'(x)+f(y)+xf'(y)y'=2x.$$\n移项整理得\n$$\\bigl(2yf(x)+xf'(y)\\bigr)y'=2x-y^2f'(x)-f(y),$$\n所以\n$$y'=\\frac{2x-y^2f'(x)-f(y)}{2yf(x)+xf'(y)},$$\n从而\n$$dy=\\frac{2x-y^2f'(x)-f(y)}{2yf(x)+xf'(y)}\\,dx.$$\n（需 $2yf(x)+xf'(y)\\ne0$。）",
+    "points": [
+      {
+        "text": "对 $y^2f(x)$ 求导得 $2yy'f(x)+y^2f'(x)$",
+        "weight": 2
+      },
+      {
+        "text": "对 $xf(y)$ 求导得 $f(y)+xf'(y)y'$",
+        "weight": 2
+      },
+      {
+        "text": "解出 $y'$ 并写成微分形式 $dy=y'dx$",
+        "weight": 2
+      }
+    ],
+    "explain": "隐函数求导：$y$ 是 $x$ 的函数，$f(y)$ 求导产生 $f'(y)y'$；最后写成微分形式 $dy=y'dx$。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第二章 习题2-6 第8题"
+    },
+    "tags": [
+      "隐函数求导",
+      "微分",
+      "复合函数求导"
+    ]
+  },
+  {
+    "id": "t2x-010",
+    "dir": "der",
+    "topic": "极限函数可导性",
+    "type": "calc",
+    "difficulty": 3,
+    "stem": "设函数 $f(x)=\\lim\\limits_{n\\to\\infty}\\frac{x^2e^{n(x-1)}+ax+b}{e^{n(x-1)}+1}$，问 $a,b$ 为何值时，$f(x)$ 可导？并求出 $f'(x)$。",
+    "answerText": "当 $x\\gt1$ 时 $e^{n(x-1)}\\to+\\infty$，分子分母同除以 $e^{n(x-1)}$ 得 $f(x)=x^2$；\n当 $x\\lt1$ 时 $e^{n(x-1)}\\to0$，得 $f(x)=ax+b$；\n当 $x=1$ 时 $f(1)=\\frac{1+a+b}{2}$。\n即\n$$f(x)=\\begin{cases}x^2, & x\\gt1,\\\\ \\dfrac{1+a+b}{2}, & x=1,\\\\ ax+b, & x\\lt1.\\end{cases}$$\n$f$ 在 $x=1$ 可导必在 $x=1$ 连续，故\n$$a+b=f(1^-)=f(1)=\\frac{1+a+b}{2},\\qquad 1=f(1^+)=f(1),$$\n由此得 $a+b=1$，此时 $f(1)=1$。\n再考虑 $x=1$ 处导数：左导数 $(ax+b)'\\big|_{x=1}=a$，右导数 $(x^2)'\\big|_{x=1}=2$，可导要求 $a=2$，于是 $b=-1$。\n此时\n$$f(x)=\\begin{cases}x^2, & x\\ge1,\\\\ 2x-1, & x\\lt1,\\end{cases}\\qquad\nf'(x)=\\begin{cases}2x, & x\\ge1,\\\\ 2, & x\\lt1,\\end{cases}$$\n且 $x=1$ 处左右导数都等于 $2$，$f$ 处处可导。\n故 $a=2$，$b=-1$，$f'(x)=\\begin{cases}2x, & x\\ge1,\\\\ 2, & x\\lt1.\\end{cases}$",
+    "points": [
+      {
+        "text": "分 $x\\gt1$、$x=1$、$x\\lt1$ 求出 $f$ 的分段表达式",
+        "weight": 2
+      },
+      {
+        "text": "由连续性得 $a+b=1$",
+        "weight": 2
+      },
+      {
+        "text": "由左右导数相等得 $a=2$，$b=-1$",
+        "weight": 2
+      },
+      {
+        "text": "写出 $f'(x)$ 并验证 $x=1$ 处 $f'(1)=2$",
+        "weight": 1
+      }
+    ],
+    "explain": "先对 $x\\gt1$、$x\\lt1$、$x=1$ 分别求 $n\\to\\infty$ 的极限；可导必连续定 $a+b$，左右导数相等定 $a$。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第二章 习题2-6 第9题"
+    },
+    "tags": [
+      "极限函数",
+      "分段函数",
+      "可导性",
+      "左右导数"
+    ]
+  },
+  {
+    "id": "t2x-011",
+    "dir": "der",
+    "topic": "分段函数二阶可导",
+    "type": "calc",
+    "difficulty": 3,
+    "stem": "设 $\\varphi$ 在 $(-\\infty,x_0]$ 上是二阶可导函数，试求 $a,b,c$，使函数\n$$f(x)=\\begin{cases}\\varphi(x), & x\\le x_0,\\\\ a(x-x_0)^2+b(x-x_0)+c, & x\\gt x_0\\end{cases}$$\n二阶可导。",
+    "answerText": "$f$ 二阶可导，则 $f$ 与 $f'$ 在 $x_0$ 处连续，且 $f''(x_0)$ 存在。\n由 $f$ 在 $x_0$ 连续：$f(x_0^+)=c=\\varphi(x_0)$，故 $c=\\varphi(x_0)$。\n由 $f'$ 在 $x_0$ 连续：当 $x\\gt x_0$ 时 $f'(x)=2a(x-x_0)+b$，故 $f'(x_0^+)=b$；又 $f'(x_0^-)=\\varphi'(x_0)$，于是 $b=\\varphi'(x_0)$。\n当 $x\\gt x_0$ 时 $f''(x)=2a$，故 $f''(x_0^+)=2a$；又 $f''(x_0^-)=\\varphi''(x_0)$，于是 $a=\\frac12\\varphi''(x_0)$。\n此时 $f$ 在 $x_0$ 两侧的二阶导数都趋于 $\\varphi''(x_0)$，且 $f'$ 连续，故 $f$ 在 $x_0$ 二阶可导。\n故 $a=\\frac12\\varphi''(x_0)$，$b=\\varphi'(x_0)$，$c=\\varphi(x_0)$。",
+    "points": [
+      {
+        "text": "由 $f$ 在 $x_0$ 连续得 $c=\\varphi(x_0)$",
+        "weight": 1
+      },
+      {
+        "text": "由 $f'$ 在 $x_0$ 连续得 $b=\\varphi'(x_0)$",
+        "weight": 2
+      },
+      {
+        "text": "由左右二阶导数相等得 $2a=\\varphi''(x_0)$",
+        "weight": 2
+      },
+      {
+        "text": "结论：$a=\\frac12\\varphi''(x_0)$，$b=\\varphi'(x_0)$，$c=\\varphi(x_0)$",
+        "weight": 1
+      }
+    ],
+    "explain": "二阶可导要求 $f$、$f'$ 在 $x_0$ 连续且左右二阶导数相等；逐阶比较得 $c$、$b$、$a$。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第二章 习题2-6 第10题"
+    },
+    "tags": [
+      "二阶可导",
+      "分段函数",
+      "连续性",
+      "左右导数"
+    ]
+  },
+  {
+    "id": "t2x-012",
+    "dir": "der",
+    "topic": "导数定义与周期性",
+    "type": "calc",
+    "difficulty": 2,
+    "stem": "以 $4$ 为周期的函数 $f(x)$ 在 $(-\\infty,+\\infty)$ 内可导，且 $\\lim\\limits_{x\\to0}\\frac{f(1)-f(1-x)}{2x}=-1$，求 $f'(5)$。",
+    "answerText": "令 $t=-x$，则 $x\\to0$ 时 $t\\to0$，且\n$$\\lim_{x\\to0}\\frac{f(1)-f(1-x)}{2x}=\\lim_{t\\to0}\\frac{f(1)-f(1+t)}{-2t}=\\frac12\\lim_{t\\to0}\\frac{f(1+t)-f(1)}{t}=\\frac12f'(1).$$\n由 $\\frac12f'(1)=-1$ 得 $f'(1)=-2$。\n因为 $f$ 以 $4$ 为周期，$f(5+h)=f(1+4+h)=f(1+h)$，$f(5)=f(1)$，故\n$$f'(5)=\\lim_{h\\to0}\\frac{f(5+h)-f(5)}{h}=\\lim_{h\\to0}\\frac{f(1+h)-f(1)}{h}=f'(1)=-2.$$\n所以 $f'(5)=-2$。",
+    "points": [
+      {
+        "text": "作代换 $t=-x$ 将已知极限化为 $\\frac12f'(1)$",
+        "weight": 2
+      },
+      {
+        "text": "求得 $f'(1)=-2$",
+        "weight": 1
+      },
+      {
+        "text": "由周期性及导数定义得 $f'(5)=f'(1)$",
+        "weight": 2
+      }
+    ],
+    "explain": "把已知极限中的 $1-x$ 换成 $1+t$ 即得 $\\frac12f'(1)$；周期函数的导数仍以 $4$ 为周期（也可用定义直接验证）。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第二章 习题2-6 第11题"
+    },
+    "tags": [
+      "导数定义",
+      "周期性",
+      "极限计算"
+    ]
+  },
+  {
+    "id": "t2x-013",
+    "dir": "der",
+    "topic": "导数定义与抽象函数",
+    "type": "short",
+    "difficulty": 2,
+    "stem": "设 $f(x)$ 对任意的 $x$ 满足 $f(1+x)=af(x)$，且 $f'(0)=b$，其中 $a,b$ 均为非零常数，讨论 $f'(1)$ 的存在性。",
+    "answerText": "由 $f(1+x)=af(x)$ 取 $x=0$ 得 $f(1)=af(0)$。\n考察 $x=1$ 处的差商：\n$$\\frac{f(1+h)-f(1)}{h}=\\frac{af(h)-af(0)}{h}=a\\cdot\\frac{f(h)-f(0)}{h}.$$\n因为 $f'(0)=b$ 存在，所以当 $h\\to0$ 时上式趋于 $ab$，即\n$$f'(1)=\\lim_{h\\to0}\\frac{f(1+h)-f(1)}{h}=ab.$$\n故 $f'(1)$ 存在，且 $f'(1)=ab$。",
+    "points": [
+      {
+        "text": "由 $f(1+x)=af(x)$ 得 $f(1)=af(0)$",
+        "weight": 1
+      },
+      {
+        "text": "将 $x=1$ 处差商化为 $a\\dfrac{f(h)-f(0)}{h}$",
+        "weight": 2
+      },
+      {
+        "text": "取极限得 $f'(1)=ab$，从而 $f'(1)$ 存在",
+        "weight": 2
+      }
+    ],
+    "explain": "用 $x=1$ 处导数定义，借助 $f(1+h)=af(h)$ 与 $f(1)=af(0)$ 把差商化为 $x=0$ 处差商的 $a$ 倍。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第二章 习题2-6 第12题"
+    },
+    "tags": [
+      "导数定义",
+      "抽象函数",
+      "存在性"
+    ]
+  },
+  {
+    "id": "t2x-014",
+    "dir": "der",
+    "topic": "复合函数求导",
+    "type": "calc",
+    "difficulty": 2,
+    "stem": "若 $g(x)=\\begin{cases}x^2\\cos\\frac1x, & x\\ne0,\\\\ 0, & x=0,\\end{cases}$ $f(x)$ 在 $x=0$ 处可导，求 $\\left.\\left[f(g(x))\\right]'\\right|_{x=0}$。",
+    "answerText": "先看 $g$ 在 $0$ 处：$g(0)=0$，且\n$$g'(0)=\\lim_{x\\to0}\\frac{g(x)-g(0)}{x}=\\lim_{x\\to0}x\\cos\\frac1x=0.$$\n由于 $f$ 在 $0=g(0)$ 处可导，且 $g$ 在 $x=0$ 处可导，由复合函数求导的链式法则，\n$$\\left.\\left[f(g(x))\\right]'\\right|_{x=0}=f'(g(0))\\cdot g'(0)=f'(0)\\cdot0=0.$$\n故所求为 $0$。",
+    "points": [
+      {
+        "text": "由定义求 $g'(0)=\\lim\\limits_{x\\to0}x\\cos\\frac1x=0$",
+        "weight": 2
+      },
+      {
+        "text": "写出链式法则 $f'(g(0))\\cdot g'(0)$",
+        "weight": 2
+      },
+      {
+        "text": "得结果 $0$",
+        "weight": 1
+      }
+    ],
+    "explain": "内函数在 $0$ 可导、外函数在 $g(0)=0$ 可导，链式法则仍可用；$g'(0)=0$ 使结果为 $0$。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第二章 习题2-6 第13题"
+    },
+    "tags": [
+      "复合函数求导",
+      "导数定义",
+      "分段函数"
+    ]
+  },
+  {
+    "id": "t2x-015",
+    "dir": "der",
+    "topic": "反函数求导",
+    "type": "calc",
+    "difficulty": 2,
+    "stem": "若 $f(x)$ 是可导函数，且 $f'(x)=\\sin^2(\\sin(x+1))$，$f(0)=4$，$x=\\varphi(y)$ 是 $f(x)$ 的反函数，求 $\\varphi'(4)$。",
+    "answerText": "由 $f(0)=4$ 知反函数 $\\varphi$ 在 $y=4$ 处对应 $x=0$。由反函数求导公式\n$$\\varphi'(4)=\\frac{1}{f'(0)}.$$\n而 $f'(0)=\\sin^2(\\sin(0+1))=\\sin^2(\\sin1)$，所以\n$$\\varphi'(4)=\\frac{1}{\\sin^2(\\sin1)}.$$\n这里 $\\sin1$ 表示 $1$ 弧度的正弦。",
+    "points": [
+      {
+        "text": "由 $f(0)=4$ 得 $\\varphi'(4)=\\dfrac{1}{f'(0)}$",
+        "weight": 2
+      },
+      {
+        "text": "计算 $f'(0)=\\sin^2(\\sin1)$",
+        "weight": 2
+      },
+      {
+        "text": "给出结果 $\\dfrac{1}{\\sin^2(\\sin1)}$",
+        "weight": 1
+      }
+    ],
+    "explain": "反函数求导公式 $\\varphi'(y)=1/f'(x)$；注意 $f(0)=4$ 对应 $y=4$，再代入 $f'(0)$。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第二章 习题2-6 第14题"
+    },
+    "tags": [
+      "反函数求导",
+      "复合函数",
+      "导数计算"
+    ]
+  },
+  {
+    "id": "t2x-016",
+    "dir": "der",
+    "topic": "导数性质",
+    "type": "short",
+    "difficulty": 2,
+    "stem": "证明：可导的周期函数的导数仍是周期函数。",
+    "kind": "proof",
+    "answerText": "设 $f$ 是可导的周期函数，$T\\ne0$ 是它的一个周期，即 $f(x+T)=f(x)$。\n由导数定义，\n$$f'(x+T)=\\lim_{h\\to0}\\frac{f(x+T+h)-f(x+T)}{h}=\\lim_{h\\to0}\\frac{f(x+h)-f(x)}{h}=f'(x).$$\n所以 $f'$ 也是以 $T$ 为周期的周期函数。",
+    "points": [
+      {
+        "text": "设周期为 $T$，写出 $f(x+T)=f(x)$",
+        "weight": 1
+      },
+      {
+        "text": "用导数定义比较 $f'(x+T)$ 与 $f'(x)$",
+        "weight": 2
+      },
+      {
+        "text": "结论：$f'$ 仍是以 $T$ 为周期的周期函数",
+        "weight": 1
+      }
+    ],
+    "explain": "用导数定义比较 $f'(x+T)$ 与 $f'(x)$；也可对 $f(x+T)=f(x)$ 两边求导。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第二章 习题2-6 第15(1)题"
+    },
+    "tags": [
+      "导数",
+      "周期函数",
+      "导数定义"
+    ]
+  },
+  {
+    "id": "t2x-017",
+    "dir": "der",
+    "topic": "导数性质",
+    "type": "short",
+    "difficulty": 2,
+    "stem": "证明：可导的偶函数的导数是奇函数。",
+    "kind": "proof",
+    "answerText": "设 $f$ 是可导的偶函数，即对任意 $x$ 有 $f(-x)=f(x)$。对等式两边关于 $x$ 求导，左边用复合函数求导，得\n$$-f'(-x)=f'(x),$$\n即 $f'(-x)=-f'(x)$。所以 $f'$ 是奇函数。",
+    "points": [
+      {
+        "text": "写出偶函数关系 $f(-x)=f(x)$",
+        "weight": 1
+      },
+      {
+        "text": "两边求导得 $-f'(-x)=f'(x)$",
+        "weight": 2
+      },
+      {
+        "text": "结论：$f'$ 为奇函数",
+        "weight": 1
+      }
+    ],
+    "explain": "对恒等式 $f(-x)=f(x)$ 两边求导，左边用复合函数求导产生负号。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第二章 习题2-6 第15(2)题"
+    },
+    "tags": [
+      "导数",
+      "偶函数",
+      "奇函数"
+    ]
+  },
+  {
+    "id": "t2x-018",
+    "dir": "der",
+    "topic": "导数性质",
+    "type": "short",
+    "difficulty": 2,
+    "stem": "证明：可导的奇函数的导数是偶函数。",
+    "kind": "proof",
+    "answerText": "设 $f$ 是可导的奇函数，即对任意 $x$ 有 $f(-x)=-f(x)$。两边对 $x$ 求导，左边用复合函数求导，得\n$$-f'(-x)=-f'(x),$$\n即 $f'(-x)=f'(x)$。所以 $f'$ 是偶函数。",
+    "points": [
+      {
+        "text": "写出奇函数关系 $f(-x)=-f(x)$",
+        "weight": 1
+      },
+      {
+        "text": "两边求导得 $-f'(-x)=-f'(x)$",
+        "weight": 2
+      },
+      {
+        "text": "化简得 $f'(-x)=f'(x)$，即 $f'$ 为偶函数",
+        "weight": 1
+      }
+    ],
+    "explain": "对恒等式 $f(-x)=-f(x)$ 两边求导，两边负号相消。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第二章 习题2-6 第15(3)题"
+    },
+    "tags": [
+      "导数",
+      "奇函数",
+      "偶函数"
+    ]
+  },
+  {
+    "id": "t2x-019",
+    "dir": "lim",
+    "topic": "间断点类型",
+    "type": "short",
+    "difficulty": 3,
+    "stem": "设 $f(x)$ 是不恒等于零的奇函数，且 $f'(0)$ 存在，$g(x)=\\frac{f(x)}{x}$，判断 $x=0$ 是 $g(x)$ 的哪一类间断点。",
+    "answerText": "因为 $f$ 是奇函数，在 $f(-x)=-f(x)$ 中令 $x=0$ 得 $f(0)=-f(0)$，故 $f(0)=0$。又 $f'(0)$ 存在，由导数定义\n$$\\lim_{x\\to0}g(x)=\\lim_{x\\to0}\\frac{f(x)}{x}=\\lim_{x\\to0}\\frac{f(x)-f(0)}{x-0}=f'(0),$$\n极限存在且有限。$g$ 在 $x=0$ 处无定义，而在 $x=0$ 附近 $g$ 有定义，故 $x=0$ 是 $g(x)$ 的可去间断点（补充定义 $g(0)=f'(0)$ 后 $g$ 在 $x=0$ 连续）。",
+    "points": [
+      {
+        "text": "由奇函数得 $f(0)=0$",
+        "weight": 1
+      },
+      {
+        "text": "由导数定义得 $\\lim\\limits_{x\\to0}g(x)=f'(0)$ 存在",
+        "weight": 2
+      },
+      {
+        "text": "判定 $x=0$ 为可去间断点",
+        "weight": 1
+      }
+    ],
+    "explain": "奇函数必有 $f(0)=0$，于是 $g(x)=\\frac{f(x)-f(0)}{x}$ 的极限就是 $f'(0)$，存在有限，故为可去间断点。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第二章 习题2-6 第16题"
+    },
+    "tags": [
+      "间断点分类",
+      "可去间断点",
+      "导数定义",
+      "奇函数"
+    ]
+  },
+  {
+    "id": "t2x-020",
+    "dir": "der",
+    "topic": "导数定义与极限",
+    "type": "calc",
+    "difficulty": 3,
+    "stem": "设曲线 $y=f(x)$ 与 $y=\\sin x$ 在原点相切，求 $\\lim\\limits_{n\\to\\infty}n^{\\frac12}\\sqrt{f\\left(\\frac2n\\right)}$。",
+    "answerText": "两曲线在原点相切，故 $f(0)=\\sin0=0$，且 $f'(0)=\\cos0=1$。于是\n$$\\lim_{t\\to0^+}\\frac{f(t)}{t}=f'(0)=1,$$\n所以 $t\\gt0$ 充分小时 $f(t)\\gt0$，且\n$$n\\,f\\left(\\frac2n\\right)=2\\cdot\\frac{f\\left(\\frac2n\\right)}{\\frac2n}\\xrightarrow{n\\to\\infty}2.$$\n所以\n$$\\lim_{n\\to\\infty}n^{\\frac12}\\sqrt{f\\left(\\frac2n\\right)}=\\lim_{n\\to\\infty}\\sqrt{n\\,f\\left(\\frac2n\\right)}=\\sqrt2.$$\n故极限为 $\\sqrt2$。",
+    "points": [
+      {
+        "text": "由相切得 $f(0)=0$、$f'(0)=1$",
+        "weight": 2
+      },
+      {
+        "text": "把原式化为 $\\sqrt{n\\,f(2/n)}$",
+        "weight": 1
+      },
+      {
+        "text": "由导数定义得 $n\\,f(2/n)\\to2$",
+        "weight": 2
+      },
+      {
+        "text": "得极限 $\\sqrt2$",
+        "weight": 1
+      }
+    ],
+    "explain": "相切给出 $f(0)=0$、$f'(0)=1$；根号内约去 $n$ 后，$n f(2/n)\\to2$。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第二章 习题2-6 第17题"
+    },
+    "tags": [
+      "导数定义",
+      "曲线相切",
+      "极限计算"
+    ]
+  },
+  {
+    "id": "t2x-021",
+    "dir": "der",
+    "topic": "指数函数极限",
+    "type": "calc",
+    "difficulty": 2,
+    "stem": "设 $\\lim\\limits_{x\\to a}\\frac{f(x)-b}{x-a}=A$，求 $\\lim\\limits_{x\\to a}\\frac{e^{f(x)}-e^b}{x-a}$。",
+    "answerText": "由已知极限存在知 $\\lim\\limits_{x\\to a}\\bigl(f(x)-b\\bigr)=0$，即 $\\lim\\limits_{x\\to a}f(x)=b$。\n$$\\frac{e^{f(x)}-e^b}{x-a}=e^b\\cdot\\frac{e^{f(x)-b}-1}{f(x)-b}\\cdot\\frac{f(x)-b}{x-a}.$$\n记 $u=f(x)-b$，则 $u\\to0$，且 $\\lim\\limits_{u\\to0}\\frac{e^u-1}{u}=1$（$u=0$ 时 $e^u-1=u+o(u)$，结论仍成立），而 $\\lim\\limits_{x\\to a}\\frac{f(x)-b}{x-a}=A$。故\n$$\\lim_{x\\to a}\\frac{e^{f(x)}-e^b}{x-a}=e^b\\cdot1\\cdot A=Ae^b.$$\n所以所求极限为 $Ae^b$。",
+    "points": [
+      {
+        "text": "由已知极限得 $f(x)\\to b$",
+        "weight": 1
+      },
+      {
+        "text": "提取 $e^b$ 并配凑 $\\dfrac{e^{f(x)-b}-1}{f(x)-b}$",
+        "weight": 2
+      },
+      {
+        "text": "利用 $\\lim\\limits_{u\\to0}\\dfrac{e^u-1}{u}=1$",
+        "weight": 1
+      },
+      {
+        "text": "得结果 $Ae^b$",
+        "weight": 1
+      }
+    ],
+    "explain": "已知极限说明 $f(x)\\to b$；用 $e^u-1\\sim u$（$u=f(x)-b\\to0$）即可，$A=0$ 时同样成立。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第二章 习题2-6 第18题"
+    },
+    "tags": [
+      "极限计算",
+      "等价无穷小",
+      "指数函数"
+    ]
+  },
+  {
+    "id": "t2x-022",
+    "dir": "der",
+    "topic": "导数定义求极限",
+    "type": "calc",
+    "difficulty": 2,
+    "stem": "设函数 $f(x)$ 在 $x=1$ 处可导，且 $f'(1)=1$，求 $\\lim\\limits_{x\\to0}\\frac{f(1+x)+f(1+2\\sin x)-2f(1-3\\tan x)}{x}$。",
+    "answerText": "当 $x\\to0$ 时，$x\\to0$、$2\\sin x\\to0$、$-3\\tan x\\to0$，且在分子中加减 $f(1)+f(1)-2f(1)$，得\n$$\\frac{f(1+x)+f(1+2\\sin x)-2f(1-3\\tan x)}{x}\n=\\frac{f(1+x)-f(1)}{x}+\\frac{f(1+2\\sin x)-f(1)}{x}-2\\frac{f(1-3\\tan x)-f(1)}{x}.$$\n由 $f$ 在 $x=1$ 可导及导数定义，\n$$\\frac{f(1+x)-f(1)}{x}\\to f'(1),$$\n$$\\frac{f(1+2\\sin x)-f(1)}{x}=\\frac{f(1+2\\sin x)-f(1)}{2\\sin x}\\cdot\\frac{2\\sin x}{x}\\to2f'(1),$$\n$$\\frac{f(1-3\\tan x)-f(1)}{x}=\\frac{f(1-3\\tan x)-f(1)}{-3\\tan x}\\cdot\\frac{-3\\tan x}{x}\\to-3f'(1).$$\n所以原式 $=f'(1)+2f'(1)-2\\cdot\\bigl(-3f'(1)\\bigr)=9f'(1)=9$。",
+    "points": [
+      {
+        "text": "在分子中加减 $f(1)+f(1)-2f(1)$，拆成三个差商",
+        "weight": 2
+      },
+      {
+        "text": "分别求得三个极限 $f'(1)$、$2f'(1)$、$-3f'(1)$",
+        "weight": 2
+      },
+      {
+        "text": "代入 $f'(1)=1$ 得结果 $9$",
+        "weight": 1
+      }
+    ],
+    "explain": "在分子中加上 $f(1)+f(1)-2f(1)=0$，拆成三个差商，分别用导数定义。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第二章 习题2-6 第19题"
+    },
+    "tags": [
+      "导数定义",
+      "极限计算",
+      "复合函数"
+    ]
+  },
+  {
+    "id": "t2x-023",
+    "dir": "der",
+    "topic": "极坐标切线",
+    "type": "short",
+    "difficulty": 3,
+    "stem": "证明曲线 $\\rho=a(1+\\cos\\theta)$ 与 $\\rho=a(1-\\cos\\theta)$ 是垂直相交的。",
+    "kind": "proof",
+    "answerText": "联立两曲线方程得 $1+\\cos\\theta=1-\\cos\\theta$，即 $\\cos\\theta=0$，$\\theta=\\pm\\frac\\pi2$，此时 $\\rho=a$。两曲线交于 $\\theta=\\frac\\pi2$ 与 $\\theta=-\\frac\\pi2$ 对应的两点。\n对极坐标曲线 $\\rho=\\rho(\\theta)$，切线斜率为\n$$\\frac{dy}{dx}=\\frac{\\rho'\\sin\\theta+\\rho\\cos\\theta}{\\rho'\\cos\\theta-\\rho\\sin\\theta}.$$\n记 $\\rho_1=a(1+\\cos\\theta)$，$\\rho_2=a(1-\\cos\\theta)$，则 $\\rho_1'=-a\\sin\\theta$，$\\rho_2'=a\\sin\\theta$。\n在 $\\theta=\\frac\\pi2$ 处：$\\rho_1=a$，$\\rho_1'=-a$，斜率 $k_1=\\frac{-a\\cdot1+0}{0-a\\cdot1}=1$；$\\rho_2=a$，$\\rho_2'=a$，斜率 $k_2=\\frac{a\\cdot1+0}{0-a\\cdot1}=-1$。$k_1k_2=-1$。\n在 $\\theta=-\\frac\\pi2$ 处：$\\rho_1=a$，$\\rho_1'=a$，斜率 $k_1=\\frac{-a+0}{0+a}=-1$；$\\rho_2=a$，$\\rho_2'=-a$，斜率 $k_2=\\frac{a+0}{0+a}=1$。$k_1k_2=-1$。\n两交点处两曲线切线的斜率乘积均为 $-1$，即切线互相垂直，故两曲线垂直相交。",
+    "points": [
+      {
+        "text": "联立求交点 $\\theta=\\pm\\frac\\pi2$，$\\rho=a$",
+        "weight": 2
+      },
+      {
+        "text": "写出极坐标切线斜率公式并求 $\\rho_1'$、$\\rho_2'$",
+        "weight": 2
+      },
+      {
+        "text": "在 $\\theta=\\frac\\pi2$ 处得斜率 $1$ 与 $-1$，乘积为 $-1$",
+        "weight": 1
+      },
+      {
+        "text": "在 $\\theta=-\\frac\\pi2$ 处得斜率 $-1$ 与 $1$，乘积为 $-1$",
+        "weight": 2
+      }
+    ],
+    "explain": "极坐标曲线切线斜率公式 $\\frac{dy}{dx}=\\frac{\\rho'\\sin\\theta+\\rho\\cos\\theta}{\\rho'\\cos\\theta-\\rho\\sin\\theta}$；两曲线分别在 $\\theta=\\pm\\frac\\pi2$ 处相交，逐点验证斜率乘积为 $-1$。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第二章 习题2-6 第20题"
+    },
+    "tags": [
+      "极坐标",
+      "切线斜率",
+      "垂直相交"
+    ]
+  },
+  {
+    "id": "t2x-024",
+    "dir": "der",
+    "topic": "曲线相切",
+    "type": "calc",
+    "difficulty": 3,
+    "stem": "试确定正数 $\\lambda$ 的值，使曲线 $\\frac{x^2}{a^2}+\\frac{y^2}{b^2}=1$ 与 $xy=\\lambda$ 相切，并求出切线方程。",
+    "answerText": "设切点为 $(x_0,y_0)$，则 $x_0y_0=\\lambda\\gt0$。由椭圆方程求导得 $\\frac{2x}{a^2}+\\frac{2yy'}{b^2}=0$，切线斜率 $k_1=-\\frac{b^2x_0}{a^2y_0}$；由 $xy=\\lambda$ 得 $y=\\frac{\\lambda}{x}$，切线斜率 $k_2=-\\frac{\\lambda}{x_0^2}=-\\frac{y_0}{x_0}$。\n相切要求 $k_1=k_2$：\n$$-\\frac{b^2x_0}{a^2y_0}=-\\frac{y_0}{x_0}\\ \\Rightarrow\\ b^2x_0^2=a^2y_0^2\\ \\Rightarrow\\ y_0=\\pm\\frac{b}{a}x_0.$$\n代入椭圆方程：\n$$\\frac{x_0^2}{a^2}+\\frac{y_0^2}{b^2}=\\frac{2x_0^2}{a^2}=1,$$\n得 $x_0^2=\\frac{a^2}{2}$，$y_0^2=\\frac{b^2}{2}$。又 $x_0y_0=\\lambda\\gt0$，故切点为\n$$\\left(\\frac{a}{\\sqrt2},\\frac{b}{\\sqrt2}\\right),\\qquad\\left(-\\frac{a}{\\sqrt2},-\\frac{b}{\\sqrt2}\\right),$$\n且 $\\lambda=x_0y_0=\\frac{ab}{2}$。\n椭圆在点 $(x_0,y_0)$ 处的切线为 $\\frac{x_0x}{a^2}+\\frac{y_0y}{b^2}=1$。代入两切点分别得\n$$\\frac{x}{a\\sqrt2}+\\frac{y}{b\\sqrt2}=1,\\quad\\text{即}\\quad\\frac xa+\\frac yb=\\sqrt2,$$\n$$\\frac{x}{a\\sqrt2}+\\frac{y}{b\\sqrt2}=-1,\\quad\\text{即}\\quad\\frac xa+\\frac yb=-\\sqrt2.$$\n故 $\\lambda=\\frac{ab}{2}$（$a,b\\gt0$），切线方程为 $\\frac xa+\\frac yb=\\sqrt2$ 和 $\\frac xa+\\frac yb=-\\sqrt2$。",
+    "points": [
+      {
+        "text": "写出两曲线在切点处的斜率并令其相等",
+        "weight": 2
+      },
+      {
+        "text": "得 $b^2x_0^2=a^2y_0^2$，结合椭圆方程求出切点坐标",
+        "weight": 2
+      },
+      {
+        "text": "得 $\\lambda=\\dfrac{ab}{2}$",
+        "weight": 1
+      },
+      {
+        "text": "写出两条切线 $\\dfrac xa+\\dfrac yb=\\pm\\sqrt2$",
+        "weight": 2
+      }
+    ],
+    "explain": "相切即两曲线在切点斜率相等，同时切点在两曲线上；由椭圆切点式切线方程。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第二章 习题2-6 第21题"
+    },
+    "tags": [
+      "曲线相切",
+      "椭圆",
+      "切线方程",
+      "隐函数求导"
+    ]
+  },
+  {
+    "id": "t2x-025",
+    "dir": "der",
+    "topic": "曲线相切",
+    "type": "calc",
+    "difficulty": 3,
+    "stem": "已知椭圆 $4x^2+y^2=5$，试求与此椭圆切于点 $(1,-1)$ 和点 $(-1,-1)$ 的抛物线方程。",
+    "answerText": "椭圆 $4x^2+y^2=5$ 两边求导得 $8x+2yy'=0$，即 $y'=-\\frac{4x}{y}$。\n在 $(1,-1)$ 处椭圆切线斜率为 $-\\frac{4\\cdot1}{-1}=4$；在 $(-1,-1)$ 处为 $-\\frac{4\\cdot(-1)}{-1}=-4$。\n两个切点关于 $y$ 轴对称，抛物线也关于 $y$ 轴对称，设其方程为 $y=px^2+q$，则 $y'=2px$。\n由在 $(1,-1)$ 处相切，$2p=4$，得 $p=2$；又抛物线过 $(1,-1)$，$-1=2+q$，得 $q=-3$。\n所以抛物线为 $y=2x^2-3$。检验：在 $(-1,-1)$ 处 $y'=2\\cdot2\\cdot(-1)=-4$，与椭圆在该点切线斜率相同，且过该点，故确实相切。\n故所求抛物线方程为 $y=2x^2-3$（即 $2x^2-y-3=0$）。",
+    "points": [
+      {
+        "text": "求椭圆在两个切点处的切线斜率 $4$ 与 $-4$",
+        "weight": 2
+      },
+      {
+        "text": "设 $y=px^2+q$，由 $(1,-1)$ 处斜率得 $p=2$",
+        "weight": 2
+      },
+      {
+        "text": "由过点得 $q=-3$，并验证 $(-1,-1)$ 处相切",
+        "weight": 2
+      },
+      {
+        "text": "结论 $y=2x^2-3$",
+        "weight": 1
+      }
+    ],
+    "explain": "两个切点关于 $y$ 轴对称，设抛物线为 $y=px^2+q$，用切点处斜率与过点条件定 $p,q$，并回代验证。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第二章 习题2-6 第22题"
+    },
+    "tags": [
+      "曲线相切",
+      "抛物线",
+      "切线斜率"
+    ]
+  },
+  {
+    "id": "t2x-026",
+    "dir": "der",
+    "topic": "椭圆光学性质",
+    "type": "short",
+    "difficulty": 4,
+    "stem": "将一光源放在椭圆 $\\frac{x^2}{a^2}+\\frac{y^2}{b^2}=1$ 的一个焦点上，试证光线射至椭圆上经反射后必通过另一个焦点。",
+    "kind": "proof",
+    "answerText": "设 $c^2=a^2-b^2$（$a\\gt b\\gt0$），两焦点为 $F_1(-c,0)$、$F_2(c,0)$。在椭圆上任取一点 $P(x_0,y_0)$，椭圆在该点的外法向量可取为\n$$\\mathbf n=\\left(\\frac{x_0}{a^2},\\frac{y_0}{b^2}\\right).$$\n记 $r_1=|PF_1|$，$r_2=|PF_2|$，则\n$$r_1=a+\\frac ca x_0,\\qquad r_2=a-\\frac ca x_0.$$\n计算\n$$\\overrightarrow{PF_1}\\cdot\\mathbf n=(-c-x_0)\\frac{x_0}{a^2}-y_0\\frac{y_0}{b^2}=-\\frac{cx_0}{a^2}-\\left(\\frac{x_0^2}{a^2}+\\frac{y_0^2}{b^2}\\right)=-\\frac{cx_0}{a^2}-1=-\\frac{r_1}{a},$$\n$$\\overrightarrow{PF_2}\\cdot\\mathbf n=(c-x_0)\\frac{x_0}{a^2}-y_0\\frac{y_0}{b^2}=\\frac{cx_0}{a^2}-1=-\\frac{r_2}{a}.$$\n因此 $\\overrightarrow{PF_1}$、$\\overrightarrow{PF_2}$ 与法线 $\\mathbf n$ 夹角余弦的绝对值分别为\n$$\\frac{|\\overrightarrow{PF_1}\\cdot\\mathbf n|}{r_1|\\mathbf n|}=\\frac{1}{a|\\mathbf n|},\\qquad \\frac{|\\overrightarrow{PF_2}\\cdot\\mathbf n|}{r_2|\\mathbf n|}=\\frac{1}{a|\\mathbf n|},$$\n二者相等，即两条焦半径 $PF_1$、$PF_2$ 与椭圆在 $P$ 点的法线成相等的锐角，从而与切线也成相等的锐角。\n从 $F_1$ 射向 $P$ 的入射光线方向为 $-\\overrightarrow{PF_1}$，它经 $P$ 反射后应沿 $\\overrightarrow{PF_2}$ 方向出射；由上述等角关系（入射角等于反射角），$\\overrightarrow{PF_2}$ 正是反射光线方向。因此反射光线必经过另一焦点 $F_2$。",
+    "points": [
+      {
+        "text": "设焦点坐标并写出椭圆在 $P$ 点的法向量",
+        "weight": 2
+      },
+      {
+        "text": "用椭圆方程化简得 $\\overrightarrow{PF_1}\\cdot\\mathbf n=-\\dfrac{r_1}{a}$、$\\overrightarrow{PF_2}\\cdot\\mathbf n=-\\dfrac{r_2}{a}$",
+        "weight": 2
+      },
+      {
+        "text": "推出两焦半径与法线（及切线）成等角",
+        "weight": 2
+      },
+      {
+        "text": "由反射定律说明反射光线沿 $PF_2$ 通过另一焦点",
+        "weight": 1
+      }
+    ],
+    "explain": "反射定律归结为两焦半径与法线成等角；用椭圆方程消去 $y_0^2/b^2$，结合焦半径公式 $r_{1,2}=a\\pm\\frac ca x_0$ 比较夹角余弦。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第二章 习题2-6 第23题"
+    },
+    "tags": [
+      "椭圆",
+      "切线",
+      "反射定律",
+      "证明"
+    ]
+  },
+  {
+    "id": "t2x-027",
+    "dir": "der",
+    "topic": "相关变化率",
+    "type": "calc",
+    "difficulty": 3,
+    "stem": "甲船以 $6\\,\\mathrm{km/h}$ 的速率向东行驶，乙船以 $8\\,\\mathrm{km/h}$ 的速率向南行驶，在中午十二点整，乙船位于甲船之北 $16\\,\\mathrm{km}$ 处，问下午一点整两船相离的速率为多少？",
+    "answerText": "以正午十二点甲船位置为原点，$x$ 轴向东、$y$ 轴向北，设 $t$ 为中午十二点后经过的小时数。则甲船位置为 $(6t,0)$，乙船位置为 $(0,16-8t)$，两船距离 $s(t)$ 满足\n$$s^2=36t^2+(16-8t)^2.$$\n下午一点即 $t=1$，此时 $s=\\sqrt{36+64}=10$。\n对 $t$ 求导：\n$$2ss'=72t-16(16-8t)=200t-256.$$\n代入 $t=1$，$s=10$：$20s'=-56$，得 $s'=-2.8$。\n所以下午一点整两船距离的变化率为 $-2.8\\,\\mathrm{km/h}$，即此时两船距离以 $2.8\\,\\mathrm{km/h}$ 的速率缩短（两船相互靠近）。",
+    "points": [
+      {
+        "text": "建立甲、乙船位置坐标并列出 $s^2=36t^2+(16-8t)^2$",
+        "weight": 2
+      },
+      {
+        "text": "得 $t=1$ 时 $s=10$",
+        "weight": 1
+      },
+      {
+        "text": "求导得 $2ss'=200t-256$",
+        "weight": 2
+      },
+      {
+        "text": "代入得 $s'=-2.8\\,\\mathrm{km/h}$，并说明距离在缩短",
+        "weight": 1
+      }
+    ],
+    "explain": "建立坐标得 $s^2=36t^2+(16-8t)^2$，对 $t$ 求导；注意结果符号表示距离在减小。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第二章 习题2-6 第24题"
+    },
+    "tags": [
+      "相关变化率",
+      "隐函数求导",
+      "导数应用"
+    ]
+  },
+  {
+    "id": "t2x-028",
+    "dir": "der",
+    "topic": "相关变化率",
+    "type": "calc",
+    "difficulty": 3,
+    "stem": "一半径为 $1$ 的轮子沿 $x$ 轴向右做无滑动地滚动，设轮子中心以匀速 $v$ 运动，$M(x,y)$ 是轮子边缘一定点，且 $t=0$ 时 $M$ 在原点，求 $x$ 的速率与 $y$ 的速率。",
+    "answerText": "由于无滑动，轮心速度为 $v$，半径 $R=1$，故轮子转动的角速度大小为 $\\omega=v$；轮子向右滚动，转向为顺时针。\n$t$ 时刻轮心为 $(vt,1)$。$t=0$ 时 $M$ 在原点，即相对轮心的向量为 $(0,-1)$。经过时间 $t$，该向量顺时针转过角 $vt$，变为\n$$\\bigl(-\\sin(vt),-\\cos(vt)\\bigr),$$\n所以\n$$M:\\ x=vt-\\sin(vt),\\qquad y=1-\\cos(vt).$$\n于是\n$$\\frac{dx}{dt}=v-v\\cos(vt)=v\\bigl(1-\\cos(vt)\\bigr),\\qquad \\frac{dy}{dt}=v\\sin(vt).$$\n即 $x$ 的速率为 $v\\bigl(1-\\cos(vt)\\bigr)$，$y$ 的速率为 $v\\sin(vt)$。",
+    "points": [
+      {
+        "text": "由无滑动条件得角速度 $\\omega=v$（顺时针）",
+        "weight": 2
+      },
+      {
+        "text": "写出 $M$ 的坐标 $x=vt-\\sin(vt)$，$y=1-\\cos(vt)$",
+        "weight": 3
+      },
+      {
+        "text": "求导得速率 $v(1-\\cos vt)$ 与 $v\\sin vt$",
+        "weight": 2
+      }
+    ],
+    "explain": "无滑动给出角速度 $\\omega=v$；$M$ 从最低点出发随轮子顺时针转动，相对轮心的向量为 $(-\\sin vt,-\\cos vt)$。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第二章 习题2-6 第25题"
+    },
+    "tags": [
+      "相关变化率",
+      "参数方程",
+      "复合函数求导"
+    ]
+  },
+  {
+    "id": "t2x-029",
+    "dir": "der",
+    "topic": "切线方程",
+    "type": "calc",
+    "difficulty": 3,
+    "stem": "一太空飞机沿曲线 $y=x^2$ 由左向右飞行，当它关闭发动机时，将继续沿着那时刻所在点的切线飞行，如果它要到达点 $(4,15)$，那么它应该在哪点关闭发动机？",
+    "answerText": "设关闭发动机的点为 $(x_0,x_0^2)$。由 $y'=2x$，该点处切线为\n$$y-x_0^2=2x_0(x-x_0).$$\n切线经过 $(4,15)$，代入得\n$$15-x_0^2=2x_0(4-x_0)\\ \\Rightarrow\\ 15-x_0^2=8x_0-2x_0^2\\ \\Rightarrow\\ x_0^2-8x_0+15=0,$$\n解得 $x_0=3$ 或 $x_0=5$，对应点 $(3,9)$ 与 $(5,25)$。两点处的切线都经过 $(4,15)$（分别为 $y=6x-9$ 与 $y=10x-25$）。\n但太空飞机由左向右飞行，关闭发动机后沿切线方向继续向前。在 $(5,25)$ 处切线方向指向右上方（$x$ 增大方向），而 $(4,15)$ 在该点的左下方（$x=4\\lt5$），沿切线前进不能到达；在 $(3,9)$ 处切线向前经过 $(4,15)$。\n所以应在点 $(3,9)$ 处关闭发动机。",
+    "points": [
+      {
+        "text": "写出切线方程 $y-x_0^2=2x_0(x-x_0)$",
+        "weight": 2
+      },
+      {
+        "text": "代入 $(4,15)$ 得 $x_0^2-8x_0+15=0$，解得 $x_0=3,5$",
+        "weight": 2
+      },
+      {
+        "text": "结合“由左向右飞行”的方向性排除 $(5,25)$",
+        "weight": 2
+      },
+      {
+        "text": "结论：应在 $(3,9)$ 处关闭发动机",
+        "weight": 1
+      }
+    ],
+    "explain": "切线过 $(4,15)$ 给出 $x_0^2-8x_0+15=0$ 有两根；结合“由左向右飞行”的方向性排除 $x_0=5$。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第二章 习题2-6 第26题"
+    },
+    "tags": [
+      "切线方程",
+      "曲线相切",
+      "相关变化率"
+    ]
+  }
+]

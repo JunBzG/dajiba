@@ -1,0 +1,783 @@
+[
+  {
+    "id": "t3e-001",
+    "dir": "app",
+    "topic": "微分中值定理",
+    "type": "short",
+    "kind": "proof",
+    "difficulty": 3,
+    "stem": "设 $f(x)$ 和 $g(x)$ 都是可导函数，证明：在 $f(x)$ 的两个零点之间一定存在 $f'(x)+f(x)g'(x)$ 的零点。",
+    "explain": "看到 $f'+fg'$ 应想到乘积求导公式，构造辅助函数 $F(x)=f(x)e^{g(x)}$，其导数为 $e^{g(x)}[f'+fg']$。$f$ 的两个零点也是 $F$ 的零点，在二者之间用罗尔定理。注意 $e^{g(x)}\\ne0$，所以可约去该因子。",
+    "answerText": "构造辅助函数 $F(x)=f(x)e^{g(x)}$。设 $x_1\\lt x_2$ 是 $f(x)$ 的两个零点，则 $F(x_1)=F(x_2)=0$。由 $f,g$ 可导知 $F$ 在 $[x_1,x_2]$ 上连续、在 $(x_1,x_2)$ 内可导，由罗尔定理，存在 $\\xi\\in(x_1,x_2)$ 使 $F'(\\xi)=0$。而 $F'(x)=f'(x)e^{g(x)}+f(x)e^{g(x)}g'(x)=e^{g(x)}\\left[f'(x)+f(x)g'(x)\\right]$，且 $e^{g(\\xi)}\\ne0$，故 $f'(\\xi)+f(\\xi)g'(\\xi)=0$，即 $\\xi$ 是 $f'(x)+f(x)g'(x)$ 的零点。",
+    "points": [
+      {
+        "text": "构造 $F(x)=f(x)e^{g(x)}$，并说明 $f$ 的两个零点也是 $F$ 的零点",
+        "weight": 2
+      },
+      {
+        "text": "验证 $F$ 在两根之间满足罗尔定理条件，得出存在 $\\xi$ 使 $F'(\\xi)=0$",
+        "weight": 2
+      },
+      {
+        "text": "求导得 $F'=e^{g}[f'+fg']$，并利用 $e^{g(\\xi)}\\ne0$ 得到 $f'(\\xi)+f(\\xi)g'(\\xi)=0$",
+        "weight": 2
+      }
+    ],
+    "tags": [
+      "罗尔定理",
+      "辅助函数",
+      "证明"
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第三章 综合例题 例1"
+    }
+  },
+  {
+    "id": "t3e-002",
+    "dir": "app",
+    "topic": "微分中值定理",
+    "type": "short",
+    "kind": "proof",
+    "difficulty": 3,
+    "stem": "设 $f(x)$ 和 $g(x)$ 在 $[a,b]$ 上存在二阶导数，且 $g''(x)\\ne0$，$f(a)=f(b)=g(a)=g(b)=0$。证明：在 $(a,b)$ 内 $g(x)\\ne0$。",
+    "explain": "用反证法：若 $g$ 在 $(a,b)$ 内还有零点 $c$，则 $g$ 有三个零点，连续两次用罗尔定理可得 $g''$ 在 $(a,b)$ 内有零点，与 $g''(x)\\ne0$ 矛盾。注意由 $g(a)=g(c)=g(b)=0$ 分别得到两个导函数零点，再对 $g'$ 用一次罗尔定理。",
+    "answerText": "用反证法。假设存在 $c\\in(a,b)$ 使 $g(c)=0$。由 $g(a)=g(c)=0$，对 $g$ 在 $[a,c]$ 上用罗尔定理，存在 $x_1\\in(a,c)$ 使 $g'(x_1)=0$；由 $g(c)=g(b)=0$，对 $g$ 在 $[c,b]$ 上用罗尔定理，存在 $x_2\\in(c,b)$ 使 $g'(x_2)=0$。因为 $g$ 二阶可导，$g'$ 在 $[x_1,x_2]$ 上连续、在 $(x_1,x_2)$ 内可导，再用罗尔定理，存在 $x_3\\in(x_1,x_2)\\subset(a,b)$ 使 $g''(x_3)=0$，这与已知 $g''(x)\\ne0$ 矛盾。故在 $(a,b)$ 内 $g(x)\\ne0$。",
+    "points": [
+      {
+        "text": "反设存在 $c\\in(a,b)$ 使 $g(c)=0$，并分别在 $[a,c]$、$[c,b]$ 上用罗尔定理",
+        "weight": 2
+      },
+      {
+        "text": "得到 $g'(x_1)=g'(x_2)=0$，再对 $g'$ 用罗尔定理",
+        "weight": 2
+      },
+      {
+        "text": "得出 $g''$ 在 $(a,b)$ 内有零点，与 $g''(x)\\ne0$ 矛盾，完成证明",
+        "weight": 2
+      }
+    ],
+    "tags": [
+      "罗尔定理",
+      "反证法",
+      "二阶导数"
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第三章 综合例题 例2"
+    }
+  },
+  {
+    "id": "t3e-003",
+    "dir": "app",
+    "topic": "微分中值定理",
+    "type": "short",
+    "kind": "proof",
+    "difficulty": 4,
+    "stem": "设 $f(x)$ 和 $g(x)$ 在 $[a,b]$ 上存在二阶导数，且 $g''(x)\\ne0$，$f(a)=f(b)=g(a)=g(b)=0$。证明：在 $(a,b)$ 内至少存在一点 $\\xi$，使 $\\frac{f(\\xi)}{g(\\xi)}=\\frac{f''(\\xi)}{g''(\\xi)}$。",
+    "explain": "把结论交叉相乘为 $f(\\xi)g''(\\xi)-f''(\\xi)g(\\xi)=0$，它正好是 $F(x)=f(x)g'(x)-f'(x)g(x)$ 的导数。由端点条件 $F(a)=F(b)=0$，用罗尔定理。最后除以 $g(\\xi)g''(\\xi)$ 时需用上一小题 $g(x)$ 在 $(a,b)$ 内不为零。",
+    "answerText": "令 $F(x)=f(x)g'(x)-f'(x)g(x)$。由 $f(a)=g(a)=0$ 得 $F(a)=0$，由 $f(b)=g(b)=0$ 得 $F(b)=0$。$F$ 在 $[a,b]$ 上连续、在 $(a,b)$ 内可导，由罗尔定理，存在 $\\xi\\in(a,b)$ 使 $F'(\\xi)=0$。而 $F'(x)=f'(x)g'(x)+f(x)g''(x)-f''(x)g(x)-f'(x)g'(x)=f(x)g''(x)-f''(x)g(x)$，故 $f(\\xi)g''(\\xi)=f''(\\xi)g(\\xi)$。已知 $g''(\\xi)\\ne0$；又若 $g(\\xi)=0$，则由 $g(a)=g(b)=g(\\xi)=0$ 两次应用罗尔定理可得 $g''$ 在 $(a,b)$ 内有零点，与 $g''(x)\\ne0$ 矛盾，故 $g(\\xi)\\ne0$。于是两边同除以 $g(\\xi)g''(\\xi)$ 得 $\\frac{f(\\xi)}{g(\\xi)}=\\frac{f''(\\xi)}{g''(\\xi)}$。",
+    "points": [
+      {
+        "text": "构造 $F(x)=f(x)g'(x)-f'(x)g(x)$，并由端点条件得 $F(a)=F(b)=0$",
+        "weight": 3
+      },
+      {
+        "text": "用罗尔定理得 $F'(\\xi)=0$，展开求得 $f(\\xi)g''(\\xi)=f''(\\xi)g(\\xi)$",
+        "weight": 2
+      },
+      {
+        "text": "说明 $g(\\xi)\\ne0$、$g''(\\xi)\\ne0$，从而得到 $\\frac{f(\\xi)}{g(\\xi)}=\\frac{f''(\\xi)}{g''(\\xi)}$",
+        "weight": 2
+      }
+    ],
+    "tags": [
+      "罗尔定理",
+      "辅助函数",
+      "证明"
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第三章 综合例题 例2"
+    }
+  },
+  {
+    "id": "t3e-004",
+    "dir": "app",
+    "topic": "微分中值定理",
+    "type": "short",
+    "kind": "proof",
+    "difficulty": 3,
+    "stem": "设函数 $f(x)$ 在 $[0,1]$ 上连续，在 $(0,1)$ 内二阶可导，$f(0)=f(1)$。证明：存在 $\\xi\\in(0,1)$，使 $f''(\\xi)=\\frac{2f'(\\xi)}{1-\\xi}$。",
+    "explain": "将结论改写为 $2(\\xi-1)f'(\\xi)+(\\xi-1)^2f''(\\xi)=0$，可见它是 $F(x)=(x-1)^2f'(x)$ 的导数为零。先用罗尔定理于 $f$ 得到 $f'(c)=0$，再在 $[c,1]$ 上对 $F$ 用罗尔定理。这里的关键是配凑因子 $(x-1)^2$，使求导后出现 $\\frac{2f'(\\xi)}{1-\\xi}$ 的形式。",
+    "answerText": "令 $F(x)=(x-1)^2f'(x)$。由 $f(0)=f(1)$ 及罗尔定理，存在 $c\\in(0,1)$ 使 $f'(c)=0$，从而 $F(c)=0$；又 $F(1)=0$。由 $f$ 二阶可导知 $F$ 在 $[c,1]$ 上连续、在 $(c,1)$ 内可导，由罗尔定理存在 $\\xi\\in(c,1)\\subset(0,1)$ 使 $F'(\\xi)=0$。计算得 $F'(x)=2(x-1)f'(x)+(x-1)^2f''(x)$，于是 $2(\\xi-1)f'(\\xi)+(\\xi-1)^2f''(\\xi)=0$。因 $\\xi\\in(c,1)$ 故 $\\xi\\ne1$，两边除以 $\\xi-1$ 得 $2f'(\\xi)+(\\xi-1)f''(\\xi)=0$，即 $f''(\\xi)=\\frac{2f'(\\xi)}{1-\\xi}$。",
+    "points": [
+      {
+        "text": "由 $f(0)=f(1)$ 用罗尔定理得到 $c$ 使 $f'(c)=0$",
+        "weight": 2
+      },
+      {
+        "text": "构造 $F(x)=(x-1)^2f'(x)$，并验证 $F(c)=F(1)=0$",
+        "weight": 2
+      },
+      {
+        "text": "对 $F$ 用罗尔定理求出 $F'$，约去 $\\xi-1$ 得到所证等式",
+        "weight": 2
+      }
+    ],
+    "tags": [
+      "罗尔定理",
+      "辅助函数",
+      "证明"
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第三章 综合例题 例3"
+    }
+  },
+  {
+    "id": "t3e-005",
+    "dir": "app",
+    "topic": "微分中值定理",
+    "type": "short",
+    "kind": "proof",
+    "difficulty": 3,
+    "stem": "设 $f(x)$ 在 $[a,b]$ 上连续，在 $(a,b)$ 内可导，$f'(x)\\ne0$。证明：存在 $\\xi,\\eta\\in(a,b)$，使 $\\frac{f'(\\xi)}{f'(\\eta)}=\\frac{e^b-e^a}{b-a}e^{-\\eta}$。",
+    "explain": "等式右端含 $\\frac{e^b-e^a}{b-a}$ 和 $e^{-\\eta}$，提示分别对 $f$ 用拉格朗日中值定理、对 $f$ 与 $e^x$ 用柯西中值定理。由 $f'(x)\\ne0$ 保证 $f(b)\\ne f(a)$，从而可作除法。",
+    "answerText": "先说明 $f(b)\\ne f(a)$：若 $f(b)=f(a)$，由罗尔定理存在 $c\\in(a,b)$ 使 $f'(c)=0$，与 $f'(x)\\ne0$ 矛盾。对 $f$ 在 $[a,b]$ 上用拉格朗日中值定理，存在 $\\xi\\in(a,b)$ 使 $\\frac{f(b)-f(a)}{b-a}=f'(\\xi)$。对 $f$ 与 $e^x$ 在 $[a,b]$ 上用柯西中值定理，存在 $\\eta\\in(a,b)$ 使 $\\frac{f(b)-f(a)}{e^b-e^a}=\\frac{f'(\\eta)}{e^\\eta}$，即 $f'(\\eta)=\\frac{e^\\eta[f(b)-f(a)]}{e^b-e^a}$。两式相除并利用 $f(b)-f(a)\\ne0$：$\\frac{f'(\\xi)}{f'(\\eta)}=\\frac{\\frac{f(b)-f(a)}{b-a}}{\\frac{e^\\eta[f(b)-f(a)]}{e^b-e^a}}=\\frac{e^b-e^a}{b-a}e^{-\\eta}$。",
+    "points": [
+      {
+        "text": "由 $f'(x)\\ne0$ 证明 $f(b)\\ne f(a)$",
+        "weight": 1
+      },
+      {
+        "text": "用拉格朗日中值定理得到 $\\xi$ 使 $\\frac{f(b)-f(a)}{b-a}=f'(\\xi)$",
+        "weight": 2
+      },
+      {
+        "text": "对 $f$ 与 $e^x$ 用柯西中值定理得到 $\\eta$ 的关系式",
+        "weight": 2
+      },
+      {
+        "text": "两式相除化简得 $\\frac{f'(\\xi)}{f'(\\eta)}=\\frac{e^b-e^a}{b-a}e^{-\\eta}$",
+        "weight": 2
+      }
+    ],
+    "tags": [
+      "拉格朗日中值定理",
+      "柯西中值定理",
+      "证明"
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第三章 综合例题 例4"
+    }
+  },
+  {
+    "id": "t3e-006",
+    "dir": "app",
+    "topic": "微分中值定理",
+    "type": "short",
+    "kind": "proof",
+    "difficulty": 4,
+    "stem": "设 $f(x)$ 在 $[a,b]$ 上连续，在 $(a,b)$ 内可导，$f(a)=f(b)=1$。证明：存在 $\\xi,\\eta\\in(a,b)$，使 $e^{\\eta-\\xi}\\bigl(f(\\eta)+f'(\\eta)\\bigr)=1$。",
+    "explain": "看到 $f+ f'$ 应想到 $(e^xf)'=e^x(f+f')$，对 $F(x)=e^xf(x)$ 用拉格朗日中值定理得到 $\\eta$；等式中的 $e^{-\\xi}$ 来自对 $e^x$ 用拉格朗日中值定理得到的 $\\frac{e^b-e^a}{b-a}=e^\\xi$。两式联立即得。也可令 $F(x)=e^x(f(x)-1)$ 用罗尔定理并取 $\\xi=\\eta$。",
+    "answerText": "令 $F(x)=e^xf(x)$。$F$ 在 $[a,b]$ 上连续、在 $(a,b)$ 内可导，由拉格朗日中值定理，存在 $\\eta\\in(a,b)$ 使 $\\frac{F(b)-F(a)}{b-a}=F'(\\eta)$，即 $\\frac{e^bf(b)-e^af(a)}{b-a}=e^\\eta[f(\\eta)+f'(\\eta)]$。由 $f(a)=f(b)=1$ 得 $e^\\eta[f(\\eta)+f'(\\eta)]=\\frac{e^b-e^a}{b-a}$。再对 $e^x$ 在 $[a,b]$ 上用拉格朗日中值定理，存在 $\\xi\\in(a,b)$ 使 $\\frac{e^b-e^a}{b-a}=e^\\xi$。于是 $e^\\eta[f(\\eta)+f'(\\eta)]=e^\\xi$，两边乘 $e^{-\\xi}$ 得 $e^{\\eta-\\xi}\\bigl(f(\\eta)+f'(\\eta)\\bigr)=1$。",
+    "points": [
+      {
+        "text": "构造 $F(x)=e^xf(x)$，用拉格朗日中值定理得到 $e^\\eta(f(\\eta)+f'(\\eta))=\\frac{e^b-e^a}{b-a}$",
+        "weight": 3
+      },
+      {
+        "text": "对 $e^x$ 用拉格朗日中值定理得到 $\\frac{e^b-e^a}{b-a}=e^\\xi$",
+        "weight": 2
+      },
+      {
+        "text": "联立得到 $e^{\\eta-\\xi}(f(\\eta)+f'(\\eta))=1$",
+        "weight": 2
+      }
+    ],
+    "tags": [
+      "拉格朗日中值定理",
+      "辅助函数",
+      "证明"
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第三章 综合例题 例5"
+    }
+  },
+  {
+    "id": "t3e-007",
+    "dir": "app",
+    "topic": "极值判定",
+    "type": "short",
+    "difficulty": 2,
+    "stem": "设 $f(0)=0$，且 $\\lim\\limits_{x\\to0}\\frac{f(x)}{x^2}=2$，判断 $f(0)$ 是否为 $f(x)$ 的极值。",
+    "explain": "由极限为 $2$ 且分母趋于 $0$，先得 $f(x)\\to0=f(0)$，从而 $f$ 在 $0$ 处连续。再由极限保号性，在 $0$ 的去心邻域内 $f(x)/x^2\\gt0$，故 $f(x)\\gt0=f(0)$，所以是极小值。可顺带算出 $f'(0)=0$。",
+    "answerText": "由 $\\lim\\limits_{x\\to0}\\frac{f(x)}{x^2}=2$ 可知 $\\lim\\limits_{x\\to0}f(x)=\\lim\\limits_{x\\to0}x^2\\cdot\\frac{f(x)}{x^2}=0=f(0)$，故 $f$ 在 $x=0$ 处连续，且 $f'(0)=\\lim\\limits_{x\\to0}\\frac{f(x)-f(0)}{x}=\\lim\\limits_{x\\to0}x\\cdot\\frac{f(x)}{x^2}=0$。由极限保号性，存在 $\\delta\\gt0$，当 $0\\lt|x|\\lt\\delta$ 时有 $\\frac{f(x)}{x^2}\\gt0$，即 $f(x)\\gt0=f(0)$。由极值的定义，$f(0)$ 是 $f(x)$ 的极小值（严格极小值）。",
+    "points": [
+      {
+        "text": "推出 $f$ 在 $0$ 处连续且 $f'(0)=0$",
+        "weight": 2
+      },
+      {
+        "text": "由极限保号性得到去心邻域内 $f(x)\\gt0=f(0)$",
+        "weight": 2
+      },
+      {
+        "text": "得出结论 $f(0)$ 为极小值",
+        "weight": 1
+      }
+    ],
+    "tags": [
+      "极限保号性",
+      "极值",
+      "导数定义"
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第三章 综合例题 例6"
+    }
+  },
+  {
+    "id": "t3e-008",
+    "dir": "app",
+    "topic": "极值与拐点",
+    "type": "short",
+    "difficulty": 3,
+    "stem": "设 $f(x)$ 有连续二阶导数，且 $f'(1)=0$，$\\lim\\limits_{x\\to1}\\frac{f''(x)}{|x-1|}=-1$。判断 $f(1)$ 是否为函数 $f(x)$ 的极值，$(1,f(1))$ 是否为曲线 $y=f(x)$ 的拐点。",
+    "explain": "由极限为 $-1$ 及保号性，在 $x=1$ 两侧的充分小邻域内都有 $f''(x)\\lt0$，于是 $f'$ 单调减少，结合 $f'(1)=0$ 判断 $f'$ 在 $1$ 两侧的符号。极值第一充分条件给出极大值；而 $f''$ 在 $1$ 两侧不变号，故不是拐点。",
+    "answerText": "由 $\\lim\\limits_{x\\to1}\\frac{f''(x)}{|x-1|}=-1\\lt0$ 及极限保号性，存在 $\\delta\\gt0$，当 $0\\lt|x-1|\\lt\\delta$ 时 $\\frac{f''(x)}{|x-1|}\\lt0$，从而 $f''(x)\\lt0$。于是 $f'(x)$ 在 $(1-\\delta,1)$ 和 $(1,1+\\delta)$ 内都严格单调减少。又 $f'(1)=0$，故当 $x\\in(1-\\delta,1)$ 时 $f'(x)\\gt f'(1)=0$；当 $x\\in(1,1+\\delta)$ 时 $f'(x)\\lt f'(1)=0$。由极值第一充分条件，$f(1)$ 是极大值。因 $f''(x)$ 在 $x=1$ 两侧的充分小邻域内恒为负，不改变符号，所以 $(1,f(1))$ 不是曲线 $y=f(x)$ 的拐点。",
+    "points": [
+      {
+        "text": "由极限保号性得到 $x=1$ 两侧充分小邻域内 $f''(x)\\lt0$",
+        "weight": 2
+      },
+      {
+        "text": "判断 $f'$ 在 $x=1$ 左正右负，得 $f(1)$ 为极大值",
+        "weight": 2
+      },
+      {
+        "text": "指出 $f''$ 不变号，$(1,f(1))$ 不是拐点",
+        "weight": 2
+      }
+    ],
+    "tags": [
+      "极值",
+      "拐点",
+      "极限保号性"
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第三章 综合例题 例6"
+    }
+  },
+  {
+    "id": "t3e-009",
+    "dir": "app",
+    "topic": "不等式证明",
+    "type": "short",
+    "kind": "proof",
+    "difficulty": 3,
+    "stem": "设 $e\\lt a\\lt b\\lt e^2$，证明：$\\ln^2 b-\\ln^2 a\\gt\\frac{4}{e^2}(b-a)$。",
+    "explain": "把不等式移项，构造 $f(x)=\\ln^2x-\\frac{4}{e^2}x$ 并证明其在 $(e,e^2)$ 上单调增加。求二阶导数 $f''(x)=\\frac{2(1-\\ln x)}{x^2}$，在 $(e,e^2)$ 上为负，故 $f'$ 单调减少；再由 $f'(e^2)=0$ 得 $f'\\gt0$。",
+    "answerText": "令 $f(x)=\\ln^2x-\\frac{4}{e^2}x$，$x\\in(e,e^2)$。则 $f'(x)=\\frac{2\\ln x}{x}-\\frac{4}{e^2}$，$f''(x)=\\frac{2(1-\\ln x)}{x^2}$。当 $x\\in(e,e^2)$ 时 $\\ln x\\gt1$，故 $f''(x)\\lt0$，因此 $f'(x)$ 在 $(e,e^2)$ 上严格单调减少。又 $f'(e^2)=\\frac{2\\cdot2}{e^2}-\\frac{4}{e^2}=0$，所以当 $x\\in(e,e^2)$ 时 $f'(x)\\gt f'(e^2)=0$，$f(x)$ 在 $(e,e^2)$ 上严格单调增加。由 $e\\lt a\\lt b\\lt e^2$ 得 $f(b)\\gt f(a)$，即 $\\ln^2b-\\frac{4}{e^2}b\\gt\\ln^2a-\\frac{4}{e^2}a$，整理得 $\\ln^2b-\\ln^2a\\gt\\frac{4}{e^2}(b-a)$。",
+    "points": [
+      {
+        "text": "构造 $f(x)=\\ln^2x-\\frac{4}{e^2}x$，求导得 $f'(x)=\\frac{2\\ln x}{x}-\\frac{4}{e^2}$",
+        "weight": 2
+      },
+      {
+        "text": "求 $f''(x)=\\frac{2(1-\\ln x)}{x^2}\\lt0$，得 $f'$ 单调减少",
+        "weight": 2
+      },
+      {
+        "text": "由 $f'(e^2)=0$ 得 $f'\\gt0$，从而 $f$ 单调增加，得出 $f(b)\\gt f(a)$ 并整理",
+        "weight": 2
+      }
+    ],
+    "tags": [
+      "不等式证明",
+      "单调性",
+      "二阶导数"
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第三章 综合例题 例7"
+    }
+  },
+  {
+    "id": "t3e-010",
+    "dir": "lim",
+    "topic": "极限与麦克劳林公式",
+    "type": "calc",
+    "difficulty": 3,
+    "stem": "已知函数 $f(x)$ 在 $x=0$ 的某邻域内有连续导数，且 $\\lim\\limits_{x\\to0}\\left(\\frac{\\sin x}{x^2}+\\frac{f(x)}{x}\\right)=2$，求 $f(0)$ 及 $f'(0)$。",
+    "explain": "先通分为 $\\frac{\\sin x+xf(x)}{x^2}\\to2$，即分子与 $2x^2$ 是等价无穷小。将 $\\sin x$ 和 $f(x)$ 用带佩亚诺余项的麦克劳林公式展开到 $x^2$ 项，比较系数即可。",
+    "answerText": "通分得 $\\lim\\limits_{x\\to0}\\frac{\\sin x+xf(x)}{x^2}=2$。由 $f$ 在 $0$ 的邻域内有连续导数，有 $f(x)=f(0)+f'(0)x+o(x)$，又 $\\sin x=x+o(x^2)$，故 $\\sin x+xf(x)=x+o(x^2)+xf(0)+f'(0)x^2+o(x^2)=(1+f(0))x+f'(0)x^2+o(x^2)$。由于该式除以 $x^2$ 的极限为 $2$，比较同次幂系数得 $1+f(0)=0$，$f'(0)=2$，即 $f(0)=-1$，$f'(0)=2$。",
+    "points": [
+      {
+        "text": "通分为 $\\frac{\\sin x+xf(x)}{x^2}\\to2$",
+        "weight": 1
+      },
+      {
+        "text": "写出 $\\sin x=x+o(x^2)$ 及 $f(x)=f(0)+f'(0)x+o(x)$ 并代入",
+        "weight": 2
+      },
+      {
+        "text": "比较系数得 $f(0)=-1$，$f'(0)=2$",
+        "weight": 2
+      }
+    ],
+    "tags": [
+      "极限",
+      "麦克劳林公式",
+      "待定常数"
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第三章 综合例题 例8"
+    }
+  },
+  {
+    "id": "t3e-011",
+    "dir": "app",
+    "topic": "方程根的存在性",
+    "type": "short",
+    "kind": "proof",
+    "difficulty": 3,
+    "stem": "设 $f(x)$ 在 $[a,+\\infty)$ 上连续，在 $(a,+\\infty)$ 内可导，且 $f(a)\\gt0$，$f'(x)\\lt k\\lt0$（$k$ 为常数）。证明：方程 $f(x)=0$ 在 $(a,+\\infty)$ 内有唯一的实根。",
+    "explain": "存在性：对 $x\\gt a$ 用拉格朗日中值定理，由 $f'\\lt k\\lt0$ 得 $f(x)$ 的上界 $f(a)+k(x-a)$，它趋于 $-\\infty$，故 $f$ 在充分远处为负，再用介值定理。唯一性：$f'\\lt0$ 说明 $f$ 严格单调减少。",
+    "answerText": "任取 $x\\gt a$，由拉格朗日中值定理，存在 $b_x\\in(a,x)$ 使 $f(x)-f(a)=f'(b_x)(x-a)$。因 $f'(b_x)\\lt k\\lt0$ 且 $x-a\\gt0$，得 $f(x)\\lt f(a)+k(x-a)$。令 $x\\to+\\infty$，由 $k\\lt0$ 知 $f(a)+k(x-a)\\to-\\infty$，故 $\\lim\\limits_{x\\to+\\infty}f(x)=-\\infty$。于是存在充分大的 $M\\gt a$ 使 $f(M)\\lt0$。又 $f(a)\\gt0$，由连续函数介值定理，存在 $\\xi\\in(a,M)$ 使 $f(\\xi)=0$，即 $f(x)=0$ 在 $(a,+\\infty)$ 内有根。因 $f'(x)\\lt0$，$f$ 在 $[a,+\\infty)$ 上严格单调减少，故方程的根唯一。",
+    "points": [
+      {
+        "text": "用拉格朗日中值定理得 $f(x)\\lt f(a)+k(x-a)$",
+        "weight": 2
+      },
+      {
+        "text": "由 $k\\lt0$ 推出 $\\lim\\limits_{x\\to+\\infty}f(x)=-\\infty$，并结合 $f(a)\\gt0$ 用介值定理得到存在性",
+        "weight": 2
+      },
+      {
+        "text": "由 $f'(x)\\lt0$ 得严格单调性，说明根唯一",
+        "weight": 2
+      }
+    ],
+    "tags": [
+      "拉格朗日中值定理",
+      "介值定理",
+      "方程根"
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第三章 综合例题 例9"
+    }
+  },
+  {
+    "id": "t3e-012",
+    "dir": "app",
+    "topic": "最值应用",
+    "type": "calc",
+    "difficulty": 3,
+    "stem": "求 $y$ 轴上定点 $(0,b)$ 到抛物线 $x^2=4y$ 的最短距离。",
+    "explain": "设抛物线上点为 $(x,y)$，则 $x^2=4y$，距离平方可化为关于 $y\\ge0$ 的函数 $f(y)=4y+(y-b)^2$。求驻点 $y=b-2$，需按 $b\\gt2$ 与 $b\\le2$ 讨论驻点是否在 $[0,+\\infty)$ 内。$b\\le2$ 时最小值在端点 $y=0$ 取得。",
+    "answerText": "设 $(x,y)$ 为抛物线 $x^2=4y$ 上任一点（$y\\ge0$），它到 $(0,b)$ 的距离平方为 $f(y)=x^2+(y-b)^2=4y+(y-b)^2$，$y\\ge0$。$f'(y)=4+2(y-b)=2(y-b+2)$，$f''(y)=2\\gt0$。令 $f'(y)=0$ 得 $y=b-2$。当 $b\\gt2$ 时，$b-2\\gt0$，$y=b-2$ 是 $(0,+\\infty)$ 内唯一驻点且为极小值点，故最小值 $d_{\\min}=\\sqrt{f(b-2)}=\\sqrt{4(b-2)+4}=2\\sqrt{b-1}$。当 $b\\le2$ 时，$b-2\\le0$ 不在 $(0,+\\infty)$ 内，且对任意 $y\\gt0$ 有 $f'(y)=2(y-b+2)\\gt0$，$f$ 在 $[0,+\\infty)$ 上单调增加，故最小值在 $y=0$（即原点）处取得，$d_{\\min}=\\sqrt{b^2}=|b|$（当 $b\\ge0$ 时即 $d_{\\min}=b$）。",
+    "points": [
+      {
+        "text": "建立距离平方函数 $f(y)=4y+(y-b)^2$（$y\\ge0$），并求导得驻点 $y=b-2$",
+        "weight": 2
+      },
+      {
+        "text": "$b\\gt2$ 时求得 $d_{\\min}=2\\sqrt{b-1}$",
+        "weight": 2
+      },
+      {
+        "text": "$b\\le2$ 时说明最小值在 $y=0$ 处，$d_{\\min}=|b|$（$b\\ge0$ 时为 $b$）",
+        "weight": 2
+      }
+    ],
+    "tags": [
+      "最值",
+      "分类讨论",
+      "距离"
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第三章 综合例题 例10"
+    }
+  },
+  {
+    "id": "t3e-013",
+    "dir": "app",
+    "topic": "最值应用",
+    "type": "calc",
+    "difficulty": 4,
+    "stem": "有一段拐角为直角的通道，其中一段的宽度为 $2m$，另一段的宽度为 $3m$。现有一根长为 $7m$ 的钢管，问能否水平地将钢管抬过这一通道？",
+    "explain": "设钢管与宽 $3m$ 通道的走向成角 $\\theta$，钢管处于极限位置时同时接触拐角，能通过的最大长度为 $l(\\theta)=\\frac{2}{\\cos\\theta}+\\frac{3}{\\sin\\theta}$。求 $l$ 的最小值：令导数为零得 $\\tan\\theta=\\sqrt[3]{\\frac32}$，代入得 $l_{\\min}=(\\sqrt[3]4+\\sqrt[3]9)^{\\frac32}\\approx7.023$。钢管的长度 $7\\lt l_{\\min}$，故能通过。",
+    "answerText": "设钢管与宽 $3m$ 通道的走向成角 $\\theta\\in(0,\\frac{\\pi}{2})$。钢管处于极限位置时同时接触拐角，此时在两段通道内的长度分别为 $\\frac{2}{\\cos\\theta}$ 与 $\\frac{3}{\\sin\\theta}$，能通过的临界长度 $l(\\theta)=\\frac{2}{\\cos\\theta}+\\frac{3}{\\sin\\theta}$，$\\theta\\in(0,\\frac{\\pi}{2})$。求导得 $l'(\\theta)=\\frac{2\\sin\\theta}{\\cos^2\\theta}-\\frac{3\\cos\\theta}{\\sin^2\\theta}$。令 $l'(\\theta)=0$ 得 $2\\sin^3\\theta=3\\cos^3\\theta$，即 $\\tan\\theta=\\sqrt[3]{\\frac32}$。该方程在 $(0,\\frac{\\pi}{2})$ 内仅有唯一解，且 $\\theta$ 较小时 $l'\\lt0$、较大时 $l'\\gt0$，故该点是最小值点。记 $a=\\sqrt[3]2$，$b=\\sqrt[3]3$，则 $\\tan\\theta=\\frac{b}{a}$，$\\sin\\theta=\\frac{b}{\\sqrt{a^2+b^2}}$，$\\cos\\theta=\\frac{a}{\\sqrt{a^2+b^2}}$。于是 $l_{\\min}=\\frac{2\\sqrt{a^2+b^2}}{a}+\\frac{3\\sqrt{a^2+b^2}}{b}=\\sqrt{a^2+b^2}\\cdot\\frac{2b+3a}{ab}$。由 $a^3=2$，$b^3=3$ 得 $2b+3a=a^3b+ab^3=ab(a^2+b^2)$，故 $l_{\\min}=\\sqrt{a^2+b^2}\\cdot(a^2+b^2)=(a^2+b^2)^{\\frac32}=(\\sqrt[3]4+\\sqrt[3]9)^{\\frac32}\\approx7.023$。因为钢管长 $7m\\lt l_{\\min}$，所以能够水平地将钢管抬过通道。",
+    "points": [
+      {
+        "text": "设角 $\\theta$，写出临界长度 $l(\\theta)=\\frac{2}{\\cos\\theta}+\\frac{3}{\\sin\\theta}$",
+        "weight": 2
+      },
+      {
+        "text": "求导并令 $l'=0$，得 $\\tan\\theta=\\sqrt[3]{\\frac32}$，并说明为最小值点",
+        "weight": 2
+      },
+      {
+        "text": "计算 $l_{\\min}=(\\sqrt[3]4+\\sqrt[3]9)^{\\frac32}\\approx7.023$",
+        "weight": 2
+      },
+      {
+        "text": "与 $7$ 比较，得出能够通过",
+        "weight": 1
+      }
+    ],
+    "tags": [
+      "最值",
+      "导数应用",
+      "几何应用"
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第三章 综合例题 例11"
+    }
+  },
+  {
+    "id": "t3e-014",
+    "dir": "app",
+    "topic": "泰勒公式",
+    "type": "short",
+    "kind": "proof",
+    "difficulty": 4,
+    "stem": "设 $f(x)$ 在 $[0,1]$ 上二阶可导，$|f(x)|\\le a$，$|f''(x)|\\le b$，$c$ 为 $(0,1)$ 内任意一点。证明：$|f'(c)|\\le 2a+\\frac{b}{2}$。",
+    "explain": "在点 $c$ 处写一阶泰勒公式，分别在 $x=0$ 和 $x=1$ 处取值并相减，把 $f'(c)$ 单独解出。用 $|f(0)|,|f(1)|\\le a$ 及 $|f''|\\le b$ 放缩，最后注意 $(1-c)^2+c^2=1-2c(1-c)\\le1$。",
+    "answerText": "在点 $x=c$ 处写带拉格朗日余项的一阶泰勒公式：对 $x\\in[0,1]$，存在 $\\xi_x$ 介于 $x$ 与 $c$ 之间，使 $f(x)=f(c)+f'(c)(x-c)+\\frac{f''(\\xi_x)}{2}(x-c)^2$。分别令 $x=0$ 和 $x=1$：$f(0)=f(c)-cf'(c)+\\frac{f''(\\xi_1)}{2}c^2$，$f(1)=f(c)+(1-c)f'(c)+\\frac{f''(\\xi_2)}{2}(1-c)^2$，其中 $\\xi_1\\in(0,c)$，$\\xi_2\\in(c,1)$。两式相减得 $f(1)-f(0)=f'(c)+\\frac{f''(\\xi_2)}{2}(1-c)^2-\\frac{f''(\\xi_1)}{2}c^2$，即 $f'(c)=f(1)-f(0)-\\frac{f''(\\xi_2)}{2}(1-c)^2+\\frac{f''(\\xi_1)}{2}c^2$。取绝对值并放缩：$|f'(c)|\\le|f(1)|+|f(0)|+\\frac b2(1-c)^2+\\frac b2c^2\\le2a+\\frac b2\\left[(1-c)^2+c^2\\right]=2a+\\frac b2\\left[1-2c(1-c)\\right]\\le2a+\\frac b2$。",
+    "points": [
+      {
+        "text": "在 $c$ 处写出一阶泰勒公式，并分别代入 $x=0$、$x=1$",
+        "weight": 3
+      },
+      {
+        "text": "两式相减，解出 $f'(c)$ 的表达式",
+        "weight": 2
+      },
+      {
+        "text": "取绝对值放缩，得 $|f'(c)|\\le2a+\\frac b2[1-2c(1-c)]\\le2a+\\frac b2$",
+        "weight": 2
+      }
+    ],
+    "tags": [
+      "泰勒公式",
+      "不等式证明",
+      "导数估计"
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第三章 综合例题 例12"
+    }
+  },
+  {
+    "id": "t3e-015",
+    "dir": "app",
+    "topic": "泰勒公式",
+    "type": "short",
+    "kind": "proof",
+    "difficulty": 4,
+    "stem": "设 $f(x)$ 在 $[-1,1]$ 上具有三阶连续导数，且 $f(-1)=0$，$f(1)=1$，$f'(0)=0$。证明：存在 $\\xi\\in(-1,1)$，使 $f'''(\\xi)=3$。",
+    "explain": "在 $x=0$ 处写带拉格朗日余项的二阶麦克劳林公式，利用 $f'(0)=0$；分别代入 $x=-1$ 与 $x=1$ 并相减消去 $f(0)$、$f''(0)$，得到两个三阶导数值的算术平均为 $3$。最后对连续函数 $f'''$ 用介值定理。",
+    "answerText": "由 $f'(0)=0$，把 $f(x)$ 在 $x=0$ 处展成麦克劳林公式：对 $x\\in[-1,1]$，存在 $\\eta$ 介于 $0$ 与 $x$ 之间，使 $f(x)=f(0)+\\frac{f''(0)}{2}x^2+\\frac{f'''(\\eta)}{3!}x^3$。令 $x=-1$，得 $0=f(-1)=f(0)+\\frac{f''(0)}{2}-\\frac{f'''(\\eta_1)}{6}$，其中 $\\eta_1\\in(-1,0)$；令 $x=1$，得 $1=f(1)=f(0)+\\frac{f''(0)}{2}+\\frac{f'''(\\eta_2)}{6}$，其中 $\\eta_2\\in(0,1)$。两式相减得 $1=\\frac{f'''(\\eta_1)+f'''(\\eta_2)}{6}$，即 $\\frac{f'''(\\eta_1)+f'''(\\eta_2)}{2}=3$。因为 $f'''$ 在闭区间 $[\\eta_1,\\eta_2]\\subset(-1,1)$ 上连续，设它在该区间上的最小值为 $m$、最大值为 $M$，则 $m\\le\\frac{f'''(\\eta_1)+f'''(\\eta_2)}{2}\\le M$。由连续函数的介值定理，存在 $\\xi\\in[\\eta_1,\\eta_2]\\subset(-1,1)$ 使 $f'''(\\xi)=3$。",
+    "points": [
+      {
+        "text": "写出在 $x=0$ 处的麦克劳林公式（利用 $f'(0)=0$），并分别代入 $x=-1$ 与 $x=1$",
+        "weight": 3
+      },
+      {
+        "text": "两式相减得 $\\frac{f'''(\\eta_1)+f'''(\\eta_2)}{2}=3$",
+        "weight": 2
+      },
+      {
+        "text": "对连续的 $f'''$ 用介值定理，得到 $\\xi$ 使 $f'''(\\xi)=3$",
+        "weight": 2
+      }
+    ],
+    "tags": [
+      "泰勒公式",
+      "介值定理",
+      "三阶导数"
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第三章 综合例题 例13"
+    }
+  },
+  {
+    "id": "t3e-016",
+    "dir": "app",
+    "topic": "曲率与弧微分",
+    "type": "calc",
+    "difficulty": 4,
+    "stem": "设 $\\rho=\\rho(x)$ 是抛物线 $y=\\sqrt{x}$ 上任一点 $M(x,y)$（$x\\ge1$）处的曲率半径，$s=s(x)$ 是该抛物线上介于点 $A(1,1)$ 与 $M$ 之间的弧长，计算 $3\\rho\\frac{d^2\\rho}{ds^2}-\\left(\\frac{d\\rho}{ds}\\right)^2$ 的值。",
+    "explain": "先由曲率公式算出 $\\rho=\\frac12(4x+1)^{\\frac32}$，再注意 $\\frac{d\\rho}{ds}=\\frac{d\\rho/dx}{ds/dx}$、$\\frac{d^2\\rho}{ds^2}=\\frac{d}{dx}\\left(\\frac{d\\rho}{ds}\\right)\\cdot\\frac{dx}{ds}$。弧微分 $ds=\\sqrt{1+y'^2}\\,dx$。代入化简后 $x$ 项恰好抵消，结果为常数 $9$。",
+    "answerText": "$y=\\sqrt x$，故 $y'=\\frac{1}{2\\sqrt x}$，$y''=-\\frac{1}{4x^{\\frac32}}$。曲率半径 $\\rho=\\frac{(1+y'^2)^{\\frac32}}{|y''|}=\\frac{\\left(1+\\frac{1}{4x}\\right)^{\\frac32}}{\\frac{1}{4x^{\\frac32}}}=\\frac12(4x+1)^{\\frac32}$，故 $d\\rho=3(4x+1)^{\\frac12}\\,dx$。弧微分 $ds=\\sqrt{1+y'^2}\\,dx=\\sqrt{1+\\frac{1}{4x}}\\,dx$。于是 $\\frac{d\\rho}{ds}=\\frac{3(4x+1)^{\\frac12}}{\\sqrt{1+\\frac{1}{4x}}}=6\\sqrt x$。再求导：$\\frac{d^2\\rho}{ds^2}=\\frac{d}{dx}(6\\sqrt x)\\cdot\\frac{dx}{ds}=\\frac{3}{\\sqrt x}\\cdot\\frac{1}{\\sqrt{1+\\frac{1}{4x}}}=\\frac{6}{\\sqrt{4x+1}}$。所以 $3\\rho\\frac{d^2\\rho}{ds^2}-\\left(\\frac{d\\rho}{ds}\\right)^2=3\\cdot\\frac12(4x+1)^{\\frac32}\\cdot\\frac{6}{\\sqrt{4x+1}}-(6\\sqrt x)^2=9(4x+1)-36x=9$。",
+    "points": [
+      {
+        "text": "由 $y',y''$ 算出 $\\rho=\\frac12(4x+1)^{\\frac32}$ 与 $ds=\\sqrt{1+\\frac{1}{4x}}\\,dx$",
+        "weight": 2
+      },
+      {
+        "text": "求得 $\\frac{d\\rho}{ds}=6\\sqrt x$ 及 $\\frac{d^2\\rho}{ds^2}=\\frac{6}{\\sqrt{4x+1}}$",
+        "weight": 2
+      },
+      {
+        "text": "代入化简得结果为 $9$",
+        "weight": 2
+      }
+    ],
+    "tags": [
+      "曲率半径",
+      "弧微分",
+      "参数求导"
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第三章 综合例题 例14"
+    }
+  },
+  {
+    "id": "t3e-017",
+    "dir": "app",
+    "topic": "极值判定",
+    "type": "short",
+    "difficulty": 3,
+    "stem": "设函数 $f(x)$ 满足方程 $xf''(x)+3x[f'(x)]^2=1-e^{-x}$（$x$ 为任意实数），且在 $x=c$ 处 $f(x)$ 取得极值，判断 $f(c)$ 是极大值还是极小值。",
+    "explain": "极值点处 $f'(c)=0$，代入原方程求 $f''(c)$ 的符号：$c\\ne0$ 时 $f''(c)=\\frac{1-e^{-c}}{c}$，分子与 $c$ 同号，故为正。$c=0$ 时需单独处理：由 $f''$ 存在得 $f'$ 连续；利用方程求出 $\\lim f''(x)=1$，再用洛必达法则算 $f''(0)=1\\gt0$。",
+    "answerText": "因为 $f'(x)$ 存在且 $f$ 在 $x=c$ 处取得极值，由费马定理 $f'(c)=0$。若 $c\\ne0$，在原方程中令 $x=c$ 得 $cf''(c)=1-e^{-c}$，即 $f''(c)=\\frac{1-e^{-c}}{c}$。当 $c\\gt0$ 时 $1-e^{-c}\\gt0$；当 $c\\lt0$ 时 $1-e^{-c}\\lt0$，且分母 $c\\lt0$，所以两种情形下都有 $f''(c)\\gt0$。若 $c=0$，由 $f''(x)$ 存在知 $f'$ 可导从而连续，$f'(0)=0$，$\\lim\\limits_{x\\to0}f'(x)=0$。由方程 $f''(x)=\\frac{1-e^{-x}}{x}-3[f'(x)]^2$（$x\\ne0$）可知 $\\lim\\limits_{x\\to0}f''(x)=1$。再由导数定义与洛必达法则，$f''(0)=\\lim\\limits_{x\\to0}\\frac{f'(x)-f'(0)}{x}=\\lim\\limits_{x\\to0}\\frac{f'(x)}{x}=\\lim\\limits_{x\\to0}f''(x)=1\\gt0$。综上总有 $f''(c)\\gt0$，由极值第二充分条件，$f(c)$ 是极小值。",
+    "points": [
+      {
+        "text": "由费马定理得 $f'(c)=0$；$c\\ne0$ 时得 $f''(c)=\\frac{1-e^{-c}}{c}\\gt0$",
+        "weight": 2
+      },
+      {
+        "text": "$c=0$ 时说明 $f'$ 连续、$f'(0)=0$，并求出 $\\lim\\limits_{x\\to0}f''(x)=1$",
+        "weight": 2
+      },
+      {
+        "text": "用洛必达法则得 $f''(0)=1\\gt0$，结论 $f(c)$ 为极小值",
+        "weight": 2
+      }
+    ],
+    "tags": [
+      "极值",
+      "二阶导数",
+      "洛必达法则"
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第三章 综合例题 例15"
+    }
+  },
+  {
+    "id": "t3e-018",
+    "dir": "app",
+    "topic": "极值与拐点",
+    "type": "short",
+    "difficulty": 4,
+    "stem": "设函数 $f(x)$ 满足关系式 $f''(x)+[f'(x)]^2=x$，且 $f'(0)=0$，判断 $f(0)$ 是否为 $f(x)$ 的极值，$(0,f(0))$ 是否为曲线 $y=f(x)$ 的拐点。",
+    "explain": "先由关系式得 $f''(0)=0$，求导得 $f'''(0)=1$。要判断极值与拐点，关键是 $f'''$ 在 $0$ 附近为正：由 $f''=x-(f')^2$ 知 $f''$ 连续，再求导得 $f'''=1-2f'f''$ 连续。用麦克劳林公式看 $f(x)-f(0)$ 与 $f''(x)$ 在 $0$ 两侧的符号，二者都变号，故不是极值而是拐点。",
+    "answerText": "由 $f''(x)=x-[f'(x)]^2$ 及 $f'(0)=0$ 得 $f''(0)=0$。因为 $f'$ 可导故连续，$f''=x-(f')^2$ 也连续；对关系式求导得 $f'''(x)+2f'(x)f''(x)=1$，即 $f'''(x)=1-2f'(x)f''(x)$，故 $f'''$ 存在且连续，$f'''(0)=1\\gt0$。于是存在 $\\delta\\gt0$，当 $x\\in(-\\delta,\\delta)$ 时 $f'''(x)\\gt0$。由麦克劳林公式，对 $x\\in(-\\delta,\\delta)$ 存在 $\\xi_1,\\xi_2$ 介于 $0$ 与 $x$ 之间，使 $f(x)=f(0)+f'(0)x+\\frac{f''(0)}{2}x^2+\\frac{f'''(\\xi_1)}{6}x^3=f(0)+\\frac{f'''(\\xi_1)}{6}x^3$，$f''(x)=f''(0)+f'''(\\xi_2)x=f'''(\\xi_2)x$。由于 $f'''(\\xi_1)\\gt0$、$f'''(\\xi_2)\\gt0$，当 $x$ 在 $0$ 两侧变动时 $f(x)-f(0)$ 与 $x^3$ 同号、$f''(x)$ 与 $x$ 同号，二者都改变符号。因此 $f(0)$ 不是 $f(x)$ 的极值，而 $(0,f(0))$ 是曲线 $y=f(x)$ 的拐点。",
+    "points": [
+      {
+        "text": "由关系式得 $f''(0)=0$，求导得 $f'''(0)=1$ 并说明 $f'''$ 连续",
+        "weight": 2
+      },
+      {
+        "text": "说明 $0$ 的某邻域内 $f'''(x)\\gt0$，并写出 $f(x)-f(0)=\\frac{f'''(\\xi_1)}{6}x^3$、$f''(x)=f'''(\\xi_2)x$",
+        "weight": 2
+      },
+      {
+        "text": "判断 $f(x)-f(0)$、$f''(x)$ 在 $0$ 两侧变号，得出不是极值、是拐点",
+        "weight": 2
+      }
+    ],
+    "tags": [
+      "极值",
+      "拐点",
+      "泰勒公式"
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第三章 综合例题 例15"
+    }
+  },
+  {
+    "id": "t3e-019",
+    "dir": "lim",
+    "topic": "函数连续性",
+    "type": "calc",
+    "difficulty": 2,
+    "stem": "设 $f(x)=\\begin{cases}\\frac{\\varphi(x)-\\cos x}{x},&x\\ne0,\\\\ a,&x=0,\\end{cases}$ 其中 $\\varphi(x)$ 具有二阶连续导数，且 $\\varphi(0)=1$。确定 $a$ 的值，使 $f(x)$ 在 $x=0$ 处连续。",
+    "explain": "求 $x\\to0$ 时 $f(x)$ 的极限，拆成 $\\frac{\\varphi(x)-\\varphi(0)}{x}+\\frac{1-\\cos x}{x}$。前者是 $\\varphi'(0)$，后者趋于 $0$。令极限等于 $f(0)=a$ 即可。",
+    "answerText": "$\\lim\\limits_{x\\to0}f(x)=\\lim\\limits_{x\\to0}\\frac{\\varphi(x)-\\cos x}{x}=\\lim\\limits_{x\\to0}\\left[\\frac{\\varphi(x)-\\varphi(0)}{x}+\\frac{1-\\cos x}{x}\\right]$。由 $\\varphi(0)=1$ 及导数定义，第一项趋于 $\\varphi'(0)$；又 $\\lim\\limits_{x\\to0}\\frac{1-\\cos x}{x}=\\lim\\limits_{x\\to0}\\frac{2\\sin^2\\frac x2}{x}=0$。故 $\\lim\\limits_{x\\to0}f(x)=\\varphi'(0)$。要使 $f(x)$ 在 $x=0$ 处连续，须 $a=f(0)=\\lim\\limits_{x\\to0}f(x)$，即 $a=\\varphi'(0)$。",
+    "points": [
+      {
+        "text": "拆分极限为 $\\frac{\\varphi(x)-\\varphi(0)}{x}+\\frac{1-\\cos x}{x}$",
+        "weight": 2
+      },
+      {
+        "text": "得 $\\lim\\limits_{x\\to0}f(x)=\\varphi'(0)$",
+        "weight": 2
+      },
+      {
+        "text": "由连续性条件得 $a=\\varphi'(0)$",
+        "weight": 1
+      }
+    ],
+    "tags": [
+      "连续性",
+      "导数定义",
+      "极限"
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第三章 综合例题 例16"
+    }
+  },
+  {
+    "id": "t3e-020",
+    "dir": "der",
+    "topic": "导数计算",
+    "type": "calc",
+    "difficulty": 3,
+    "stem": "设 $f(x)=\\begin{cases}\\frac{\\varphi(x)-\\cos x}{x},&x\\ne0,\\\\ a,&x=0,\\end{cases}$ 其中 $\\varphi(x)$ 具有二阶连续导数，$\\varphi(0)=1$，且 $a=\\varphi'(0)$（使 $f$ 在 $0$ 处连续）。求 $f'(x)$。",
+    "explain": "$x\\ne0$ 时用商的求导法则。$x=0$ 时必须用导数定义：$f'(0)=\\lim\\limits_{x\\to0}\\frac{\\varphi(x)-\\cos x-x\\varphi'(0)}{x^2}$，为 $\\frac00$ 型，用一次洛必达法则后拆成 $\\frac{\\varphi'(x)-\\varphi'(0)}{x}$ 与 $\\frac{\\sin x}{x}$，分别趋于 $\\varphi''(0)$ 与 $1$。",
+    "answerText": "当 $x\\ne0$ 时，由商的求导法则，$f'(x)=\\frac{x[\\varphi'(x)+\\sin x]-[\\varphi(x)-\\cos x]}{x^2}$。当 $x=0$ 时，按导数定义并取 $a=\\varphi'(0)$：$f'(0)=\\lim\\limits_{x\\to0}\\frac{f(x)-f(0)}{x}=\\lim\\limits_{x\\to0}\\frac{\\varphi(x)-\\cos x-x\\varphi'(0)}{x^2}$。这是 $\\frac00$ 型，用洛必达法则：$f'(0)=\\lim\\limits_{x\\to0}\\frac{\\varphi'(x)+\\sin x-\\varphi'(0)}{2x}=\\frac12\\lim\\limits_{x\\to0}\\left[\\frac{\\varphi'(x)-\\varphi'(0)}{x}+\\frac{\\sin x}{x}\\right]=\\frac12\\left[\\varphi''(0)+1\\right]$。综上，$f'(x)=\\frac{x[\\varphi'(x)+\\sin x]-[\\varphi(x)-\\cos x]}{x^2}$（$x\\ne0$），$f'(0)=\\frac{\\varphi''(0)+1}{2}$。",
+    "points": [
+      {
+        "text": "$x\\ne0$ 时由商的求导法则写出 $f'(x)=\\frac{x[\\varphi'(x)+\\sin x]-[\\varphi(x)-\\cos x]}{x^2}$",
+        "weight": 2
+      },
+      {
+        "text": "$x=0$ 时写出导数定义式并化为 $\\frac{0}{0}$ 型极限",
+        "weight": 2
+      },
+      {
+        "text": "用洛必达法则求得 $f'(0)=\\frac{\\varphi''(0)+1}{2}$",
+        "weight": 2
+      }
+    ],
+    "tags": [
+      "导数定义",
+      "分段函数",
+      "洛必达法则"
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第三章 综合例题 例16"
+    }
+  },
+  {
+    "id": "t3e-021",
+    "dir": "der",
+    "topic": "导数的连续性",
+    "type": "short",
+    "difficulty": 3,
+    "stem": "设 $f(x)=\\begin{cases}\\frac{\\varphi(x)-\\cos x}{x},&x\\ne0,\\\\ a,&x=0,\\end{cases}$ 其中 $\\varphi(x)$ 具有二阶连续导数，$\\varphi(0)=1$，且 $a=\\varphi'(0)$。讨论 $f'(x)$ 在 $x=0$ 处的连续性。",
+    "explain": "先求 $x\\ne0$ 时的 $f'(x)$，再求 $\\lim\\limits_{x\\to0}f'(x)$。对 $\\frac{x[\\varphi'(x)+\\sin x]-[\\varphi(x)-\\cos x]}{x^2}$ 用洛必达法则，分子求导后 $\\varphi'+\\sin x$ 项相消，得极限 $\\frac{\\varphi''(0)+1}{2}$。与 $f'(0)$ 比较即可判断连续。",
+    "answerText": "当 $x\\ne0$ 时 $f'(x)=\\frac{x[\\varphi'(x)+\\sin x]-[\\varphi(x)-\\cos x]}{x^2}$。求极限 $\\lim\\limits_{x\\to0}f'(x)=\\lim\\limits_{x\\to0}\\frac{x[\\varphi'(x)+\\sin x]-[\\varphi(x)-\\cos x]}{x^2}$。这是 $\\frac00$ 型，用洛必达法则：分子求导得 $[\\varphi'(x)+\\sin x]+x[\\varphi''(x)+\\cos x]-[\\varphi'(x)+\\sin x]=x[\\varphi''(x)+\\cos x]$，故 $\\lim\\limits_{x\\to0}f'(x)=\\lim\\limits_{x\\to0}\\frac{x[\\varphi''(x)+\\cos x]}{2x}=\\frac{\\varphi''(0)+1}{2}$。由(2)知 $f'(0)=\\frac{\\varphi''(0)+1}{2}$，所以 $\\lim\\limits_{x\\to0}f'(x)=f'(0)$，即 $f'(x)$ 在 $x=0$ 处连续。",
+    "points": [
+      {
+        "text": "写出 $x\\ne0$ 时 $f'(x)$ 的表达式并求 $\\lim\\limits_{x\\to0}f'(x)$",
+        "weight": 2
+      },
+      {
+        "text": "用洛必达法则求得极限为 $\\frac{\\varphi''(0)+1}{2}$",
+        "weight": 2
+      },
+      {
+        "text": "与 $f'(0)$ 比较，得出 $f'$ 在 $x=0$ 处连续",
+        "weight": 2
+      }
+    ],
+    "tags": [
+      "导数的连续性",
+      "洛必达法则",
+      "分段函数"
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第三章 综合例题 例16"
+    }
+  },
+  {
+    "id": "t3e-022",
+    "dir": "app",
+    "topic": "泰勒公式",
+    "type": "calc",
+    "difficulty": 3,
+    "stem": "当 $x\\to0$ 时，要使 $f(x)=a-\\frac{x^2}{2}+e^x+x\\ln(1+x^2)+(b+c\\cos x)\\sin x$ 是比 $x^3$ 高阶的无穷小，$a,b,c$ 应该等于多少？",
+    "explain": "将各项展开到 $x^3$ 项：$e^x=1+x+\\frac{x^2}{2}+\\frac{x^3}{6}+o(x^3)$，$x\\ln(1+x^2)=x^3+o(x^3)$，$b\\sin x=b\\left(x-\\frac{x^3}{6}\\right)+o(x^3)$，$c\\cos x\\sin x=\\frac c2\\sin2x=cx-\\frac{2c}{3}x^3+o(x^3)$。合并同类项，令常数项、一次项、三次项系数全为零（二次项自动为零）。",
+    "answerText": "利用麦克劳林公式展开到 $x^3$：$e^x=1+x+\\frac{x^2}{2}+\\frac{x^3}{6}+o(x^3)$；$x\\ln(1+x^2)=x\\cdot x^2+o(x^3)=x^3+o(x^3)$；$b\\sin x=b\\left(x-\\frac{x^3}{6}\\right)+o(x^3)$；$c\\cos x\\sin x=\\frac c2\\sin2x=\\frac c2\\left[2x-\\frac{(2x)^3}{6}\\right]+o(x^3)=cx-\\frac{2c}{3}x^3+o(x^3)$。代入整理得 $f(x)=(a+1)+(1+b+c)x+\\left(-\\frac12+\\frac12\\right)x^2+\\left(\\frac16+1-\\frac b6-\\frac{2c}{3}\\right)x^3+o(x^3)=(a+1)+(1+b+c)x+\\left(\\frac76-\\frac b6-\\frac{2c}{3}\\right)x^3+o(x^3)$。要使 $f(x)$ 是比 $x^3$ 高阶的无穷小，须各低次项系数都为零：$a+1=0$，$1+b+c=0$，$\\frac76-\\frac b6-\\frac{2c}{3}=0$。由第一式 $a=-1$；后两式化为 $b+c=-1$，$b+4c=7$，解得 $b=-\\frac{11}{3}$，$c=\\frac83$。所以 $a=-1$，$b=-\\frac{11}{3}$，$c=\\frac83$。",
+    "points": [
+      {
+        "text": "正确展开 $e^x$、$x\\ln(1+x^2)$、$\\sin x$、$\\cos x\\sin x$ 到 $x^3$ 项",
+        "weight": 2
+      },
+      {
+        "text": "合并得 $f(x)=(a+1)+(1+b+c)x+\\left(\\frac76-\\frac b6-\\frac{2c}{3}\\right)x^3+o(x^3)$",
+        "weight": 2
+      },
+      {
+        "text": "令各系数为零并解出 $a=-1$，$b=-\\frac{11}{3}$，$c=\\frac83$",
+        "weight": 2
+      }
+    ],
+    "tags": [
+      "泰勒公式",
+      "无穷小阶",
+      "待定常数"
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第三章 综合例题 例17"
+    }
+  },
+  {
+    "id": "t3e-023",
+    "dir": "lim",
+    "topic": "极限与泰勒公式",
+    "type": "calc",
+    "difficulty": 4,
+    "stem": "设函数 $f(x)$ 在 $x=0$ 的某邻域内有二阶导数，且 $\\lim\\limits_{x\\to0}\\left(1+x+\\frac{f(x)}{x}\\right)^{\\frac1x}=e^3$，求 $f(0),f'(0),f''(0)$ 及 $\\lim\\limits_{x\\to0}\\left(1+\\frac{f(x)}{x}\\right)^{\\frac1x}$。",
+    "explain": "取对数把幂指型极限化为 $\\lim\\frac{\\ln(1+u)}{x}=3$，其中 $u=x+\\frac{f(x)}{x}$。由 $\\ln(1+u)\\to0$ 得 $u\\to0$，从而 $\\frac{f(x)}{x}\\to0$，结合 $f$ 连续得 $f(0)=f'(0)=0$。再由 $f(x)=\\frac{f''(0)}{2}x^2+o(x^2)$ 得 $f''(0)=4$；最后用 $\\frac{f(x)}{x}=2x+o(x)$ 求第二个极限。",
+    "answerText": "记 $u(x)=x+\\frac{f(x)}{x}$。对已知式取对数并利用 $\\ln$ 的连续性，得 $\\lim\\limits_{x\\to0}\\frac{\\ln(1+u(x))}{x}=3$。由于 $\\ln(1+u(x))\\to0$，故 $u(x)\\to0$，从而 $\\frac{f(x)}{x}\\to0$。$f$ 在 $0$ 的邻域内有二阶导数，故 $f$ 连续，于是 $f(0)=\\lim\\limits_{x\\to0}f(x)=\\lim\\limits_{x\\to0}x\\cdot\\frac{f(x)}{x}=0$；再由导数定义 $f'(0)=\\lim\\limits_{x\\to0}\\frac{f(x)-f(0)}{x}=0$。又 $\\ln(1+u)=u+o(u)$，且 $u=O(x)$，故 $\\frac{\\ln(1+u)}{x}=\\frac{u}{x}+o(1)=1+\\frac{f(x)}{x^2}+o(1)$。由 $f(0)=f'(0)=0$ 及带佩亚诺余项的泰勒公式 $f(x)=\\frac{f''(0)}{2}x^2+o(x^2)$，得 $\\lim\\limits_{x\\to0}\\frac{f(x)}{x^2}=\\frac{f''(0)}{2}$。于是 $1+\\frac{f''(0)}{2}=3$，即 $f''(0)=4$。最后 $\\frac{f(x)}{x}=\\frac{f''(0)}{2}x+o(x)=2x+o(x)$，所以 $\\lim\\limits_{x\\to0}\\ln\\left(1+\\frac{f(x)}{x}\\right)^{\\frac1x}=\\lim\\limits_{x\\to0}\\frac{\\ln(1+2x+o(x))}{x}=2$，从而 $\\lim\\limits_{x\\to0}\\left(1+\\frac{f(x)}{x}\\right)^{\\frac1x}=e^2$。",
+    "points": [
+      {
+        "text": "取对数得 $\\lim\\frac{\\ln(1+u)}{x}=3$，并推出 $u\\to0$，进而 $\\frac{f(x)}{x}\\to0$",
+        "weight": 2
+      },
+      {
+        "text": "得 $f(0)=0$，$f'(0)=0$",
+        "weight": 2
+      },
+      {
+        "text": "用泰勒公式比较得 $f''(0)=4$",
+        "weight": 2
+      },
+      {
+        "text": "由 $\\frac{f(x)}{x}=2x+o(x)$ 求得第二个极限为 $e^2$",
+        "weight": 2
+      }
+    ],
+    "tags": [
+      "幂指函数极限",
+      "泰勒公式",
+      "待定常数"
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第三章 综合例题 例18"
+    }
+  }
+]

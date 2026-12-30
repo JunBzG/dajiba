@@ -1,0 +1,2312 @@
+[
+  {
+    "id": "t4x-001",
+    "dir": "int",
+    "topic": "定积分比较",
+    "type": "short",
+    "difficulty": 2,
+    "stem": "设在区间 $[a,b]$ 上 $f(x)\\gt 0$，$f'(x)\\lt 0$，$f''(x)\\gt 0$，且\n$$S_1=\\int_a^b f(x)\\,\\mathrm{d}x,\\quad S_2=f(b)(b-a),\\quad S_3=\\frac{1}{2}[f(a)+f(b)](b-a).$$\n试比较 $S_1,S_2,S_3$ 的大小。",
+    "answerText": "$S_1$ 是以曲线 $y=f(x)$ 为顶的曲边梯形面积，$S_2$ 是以 $f(b)$ 为高的矩形面积，$S_3$ 是以 $f(a),f(b)$ 为两底的梯形面积。\n\n由 $f'(x)\\lt 0$ 知 $f$ 在 $[a,b]$ 上单调减少，故当 $x\\in[a,b)$ 时 $f(x)\\gt f(b)$，于是\n$$S_1=\\int_a^b f(x)\\,\\mathrm{d}x\\gt f(b)(b-a)=S_2.$$\n由 $f''(x)\\gt 0$ 知曲线 $y=f(x)$ 在 $[a,b]$ 上是凹向上的，其图像位于连接 $(a,f(a))$ 与 $(b,f(b))$ 的弦的下方，即对 $x\\in(a,b)$ 有\n$$f(x)\\lt \\frac{b-x}{b-a}f(a)+\\frac{x-a}{b-a}f(b).$$\n在 $[a,b]$ 上积分得\n$$S_1\\lt \\int_a^b\\left[\\frac{b-x}{b-a}f(a)+\\frac{x-a}{b-a}f(b)\\right]\\mathrm{d}x=\\frac{1}{2}[f(a)+f(b)](b-a)=S_3.$$\n因此 $S_2\\lt S_1\\lt S_3$。",
+    "points": [
+      {
+        "text": "由 $f'\\lt 0$ 得到 $f(x)\\gt f(b)$，从而 $S_1\\gt S_2$",
+        "weight": 2
+      },
+      {
+        "text": "由 $f''\\gt 0$ 说明曲线在弦的下方（凸性/切线弦不等式）",
+        "weight": 2
+      },
+      {
+        "text": "对弦方程积分得 $S_1\\lt S_3$，并写出结论 $S_2\\lt S_1\\lt S_3$",
+        "weight": 2
+      }
+    ],
+    "explain": "把三个量分别看成曲边梯形、矩形和梯形的面积。$f'\\lt 0$ 决定曲边梯形比矩形高；$f''\\gt 0$ 决定曲线在弦下方、曲边梯形比梯形小。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第四章 习题4-9 第1题"
+    },
+    "tags": [
+      "定积分",
+      "面积比较",
+      "凸性"
+    ]
+  },
+  {
+    "id": "t4x-002",
+    "dir": "int",
+    "topic": "定积分的几何意义",
+    "type": "short",
+    "kind": "proof",
+    "difficulty": 3,
+    "stem": "设 $y=f(x)$ 是 $[0,+\\infty)$ 上单调增加的连续函数，$f(0)=0$，$\\lim_{x\\to+\\infty}f(x)=+\\infty$，$x=g(y)$ 是它的反函数。试用定积分的几何意义说明：对任意 $a\\ge 0$，$b\\ge 0$，总有\n$$\\int_0^a f(x)\\,\\mathrm{d}x+\\int_0^b g(y)\\,\\mathrm{d}y\\ge ab,$$\n并指出等号成立的条件。",
+    "answerText": "记 $A=\\{(x,y):0\\le x\\le a,\\ 0\\le y\\le f(x)\\}$，$B=\\{(x,y):0\\le y\\le b,\\ 0\\le x\\le g(y)\\}$，$R=[0,a]\\times[0,b]$。由定积分的几何意义，\n$$\\int_0^a f(x)\\,\\mathrm{d}x=S_A,\\qquad \\int_0^b g(y)\\,\\mathrm{d}y=S_B.$$\n任取 $(x,y)\\in R$。若 $y\\le f(x)$，则 $(x,y)\\in A$；若 $y\\gt f(x)$，由 $f$ 单调增加及 $g$ 为反函数得 $x\\lt g(y)$，即 $(x,y)\\in B$。因此 $R\\subset A\\cup B$，故\n$$S_A+S_B=S_{A\\cup B}\\ge S_R=ab.$$\n这里 $A\\cap B$ 只能是曲线 $y=f(x)$ 上的一段，面积为 $0$，所以面积可直接相加。\n\n等号成立当且仅当 $A\\cup B=R$。若 $b\\gt f(a)$，则 $g(b)\\gt a$，区域 $B$ 中含有 $x\\gt a$ 的部分，故 $S_A+S_B\\gt ab$；若 $b\\lt f(a)$，则区域 $A$ 中含有 $y\\gt b$ 的部分，同样 $S_A+S_B\\gt ab$。当 $b=f(a)$ 时，$A\\subset R$、$B\\subset R$，且上面已证 $R\\subset A\\cup B$，故 $A\\cup B=R$，从而 $S_A+S_B=ab$。故等号成立当且仅当 $b=f(a)$（等价于 $a=g(b)$）。",
+    "points": [
+      {
+        "text": "把两个积分分别解释为曲线下方、左方的区域面积",
+        "weight": 2
+      },
+      {
+        "text": "说明曲线下区域与曲线左区域之并覆盖矩形 $[0,a]\\times[0,b]$",
+        "weight": 2
+      },
+      {
+        "text": "面积相加（重叠部分重复计算）得到不等式",
+        "weight": 1
+      },
+      {
+        "text": "指出等号条件 $b=f(a)$（即曲线过点 $(a,b)$）",
+        "weight": 2
+      }
+    ],
+    "explain": "曲线下区域 $A$ 与曲线左区域 $B$ 只在曲线上相交（面积为零），二者之并覆盖矩形。并集恰好等于矩形当且仅当曲线过矩形的右上角 $(a,b)$，即 $b=f(a)$。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第四章 习题4-9 第2题"
+    },
+    "tags": [
+      "定积分",
+      "几何意义",
+      "反函数",
+      "不等式"
+    ]
+  },
+  {
+    "id": "t4x-003",
+    "dir": "int",
+    "topic": "定积分定义求极限",
+    "type": "calc",
+    "difficulty": 3,
+    "stem": "求极限：\n$$\\lim_{n\\to\\infty}\\frac{1^p+2^p+\\cdots+n^p}{n^{p+1}}\\quad(p\\gt 0).$$",
+    "answerText": "把和式写成 Riemann 和：\n$$\\frac{1^p+2^p+\\cdots+n^p}{n^{p+1}}=\\frac1n\\sum_{k=1}^{n}\\left(\\frac{k}{n}\\right)^p.$$\n函数 $x^p$ 在 $[0,1]$ 上连续，故\n$$\\lim_{n\\to\\infty}\\frac1n\\sum_{k=1}^{n}\\left(\\frac{k}{n}\\right)^p=\\int_0^1 x^p\\,\\mathrm{d}x=\\frac{1}{p+1}.$$\n所以原极限为 $\\dfrac{1}{p+1}$。",
+    "points": [
+      {
+        "text": "将和式提出 $n^{p+1}$，化为 $\\frac1n\\sum (k/n)^p$",
+        "weight": 2
+      },
+      {
+        "text": "指出它是 $x^p$ 在 $[0,1]$ 上的 Riemann 和（$p\\gt 0$ 保证可积）",
+        "weight": 1
+      },
+      {
+        "text": "计算 $\\int_0^1 x^p\\mathrm{d}x=\\frac{1}{p+1}$",
+        "weight": 2
+      }
+    ],
+    "explain": "$p\\gt 0$ 时 $x^p$ 在 $[0,1]$ 连续可积；把 $n^{p+1}$ 拆成 $n^n\\cdot n$ 的因子，凑成 $[0,1]$ 上的 Riemann 和。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第四章 习题4-9 第3(1)题"
+    },
+    "tags": [
+      "定积分",
+      "Riemann和",
+      "极限"
+    ]
+  },
+  {
+    "id": "t4x-004",
+    "dir": "int",
+    "topic": "定积分定义求极限",
+    "type": "calc",
+    "difficulty": 3,
+    "stem": "求极限：\n$$\\lim_{n\\to\\infty}\\ln\\frac{\\sqrt[n]{n!}}{n}.$$",
+    "answerText": "利用对数性质，\n$$\\ln\\frac{\\sqrt[n]{n!}}{n}=\\frac1n\\ln\\frac{n!}{n^n}=\\frac1n\\sum_{k=1}^{n}\\ln\\frac{k}{n}.$$\n右端是 $\\ln x$ 在 $[1/n,1]$ 上的 Riemann 和（$\\ln x$ 在 $(0,1]$ 上可积，且瑕积分 $\\int_0^1\\ln x\\,\\mathrm{d}x$ 收敛），故\n$$\\lim_{n\\to\\infty}\\frac1n\\sum_{k=1}^{n}\\ln\\frac{k}{n}=\\int_0^1\\ln x\\,\\mathrm{d}x=[x\\ln x-x]_0^1=-1.$$\n所以原极限为 $-1$。",
+    "points": [
+      {
+        "text": "化为 $\\frac1n\\sum_{k=1}^n\\ln\\frac{k}{n}$",
+        "weight": 2
+      },
+      {
+        "text": "识别为 $\\int_0^1\\ln x\\,\\mathrm{d}x$（说明广义积分收敛）",
+        "weight": 2
+      },
+      {
+        "text": "计算得 $-1$",
+        "weight": 2
+      }
+    ],
+    "explain": "先取对数，把乘积化求和。$\\ln x$ 在 $x=0$ 处无界但可积，$\\int_0^1\\ln x\\,\\mathrm{d}x=-1$，因此极限为 $-1$。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第四章 习题4-9 第3(2)题"
+    },
+    "tags": [
+      "定积分",
+      "Riemann和",
+      "极限",
+      "对数"
+    ]
+  },
+  {
+    "id": "t4x-005",
+    "dir": "int",
+    "topic": "定积分定义求极限",
+    "type": "calc",
+    "difficulty": 2,
+    "stem": "求极限：\n$$\\lim_{n\\to\\infty}\\frac{1+\\sqrt2+\\sqrt3+\\cdots+\\sqrt n}{n\\sqrt n}.$$",
+    "answerText": "$$\\frac{1+\\sqrt2+\\cdots+\\sqrt n}{n\\sqrt n}=\\frac1n\\sum_{k=1}^{n}\\sqrt{\\frac{k}{n}}.$$\n$\\sqrt{x}$ 在 $[0,1]$ 上连续，故该和式收敛于\n$$\\int_0^1\\sqrt{x}\\,\\mathrm{d}x=\\left[\\frac{2}{3}x^{3/2}\\right]_0^1=\\frac23.$$\n所以原极限为 $\\dfrac23$。",
+    "points": [
+      {
+        "text": "写成 $\\frac1n\\sum_{k=1}^n\\sqrt{k/n}$",
+        "weight": 2
+      },
+      {
+        "text": "识别为 $\\int_0^1\\sqrt x\\,\\mathrm{d}x$ 并计算得 $\\frac23$",
+        "weight": 3
+      }
+    ],
+    "explain": "分母 $n\\sqrt n$ 恰好提供 $n$ 个宽为 $1/n$ 的小矩形，函数为 $\\sqrt x$，积分得 $2/3$。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第四章 习题4-9 第3(3)题"
+    },
+    "tags": [
+      "定积分",
+      "Riemann和",
+      "极限"
+    ]
+  },
+  {
+    "id": "t4x-006",
+    "dir": "int",
+    "topic": "定积分定义求极限",
+    "type": "calc",
+    "difficulty": 3,
+    "stem": "求极限：\n$$\\lim_{n\\to\\infty}n^2\\left[\\frac{1}{(n^2+1)^2}+\\frac{2}{(n^2+4)^2}+\\cdots+\\frac{n}{(2n^2)^2}\\right].$$",
+    "answerText": "第 $k$ 个括号内的一般项为 $\\dfrac{k}{(n^2+k^2)^2}$，于是\n$$n^2\\sum_{k=1}^{n}\\frac{k}{(n^2+k^2)^2}\n=\\sum_{k=1}^{n}\\frac{n^2k}{n^4\\left(1+(k/n)^2\\right)^2}\n=\\frac1n\\sum_{k=1}^{n}\\frac{k/n}{\\left[1+(k/n)^2\\right]^2}.$$\n函数 $f(x)=\\dfrac{x}{(1+x^2)^2}$ 在 $[0,1]$ 上连续，故令 $n\\to\\infty$ 得\n$$\\int_0^1\\frac{x}{(1+x^2)^2}\\,\\mathrm{d}x\n=\\left[-\\frac{1}{2(1+x^2)}\\right]_0^1\n=-\\frac14+\\frac12=\\frac14.$$\n所以原极限为 $\\dfrac14$。",
+    "points": [
+      {
+        "text": "把一般项写成 $k/(n^2+k^2)^2$，并整理成 $\\frac1n\\frac{k/n}{[1+(k/n)^2]^2}$",
+        "weight": 2
+      },
+      {
+        "text": "识别为 $\\int_0^1\\frac{x}{(1+x^2)^2}\\mathrm{d}x$",
+        "weight": 2
+      },
+      {
+        "text": "计算积分得 $\\frac14$",
+        "weight": 2
+      }
+    ],
+    "explain": "分母中 $n^2+k^2=n^2(1+(k/n)^2)$，注意 $(n^2+k^2)^2$ 给出 $n^4$，与分子的 $n^2k$ 相抵后恰为 $1/n$ 乘函数值。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第四章 习题4-9 第3(4)题"
+    },
+    "tags": [
+      "定积分",
+      "Riemann和",
+      "极限"
+    ]
+  },
+  {
+    "id": "t4x-007",
+    "dir": "int",
+    "topic": "定积分计算",
+    "type": "calc",
+    "difficulty": 3,
+    "stem": "计算定积分：\n$$\\int_0^{\\frac{\\pi}{4}}\\ln(1+\\tan x)\\,\\mathrm{d}x.$$",
+    "answerText": "令 $x=\\dfrac{\\pi}{4}-t$，则 $\\tan x=\\dfrac{1-\\tan t}{1+\\tan t}$，从而\n$$1+\\tan x=1+\\frac{1-\\tan t}{1+\\tan t}=\\frac{2}{1+\\tan t}.$$\n于是\n$$I=\\int_0^{\\frac{\\pi}{4}}\\ln\\frac{2}{1+\\tan t}\\,\\mathrm{d}t\n=\\int_0^{\\frac{\\pi}{4}}\\ln2\\,\\mathrm{d}t-\\int_0^{\\frac{\\pi}{4}}\\ln(1+\\tan t)\\,\\mathrm{d}t\n=\\frac{\\pi}{4}\\ln2-I.$$\n解得 $I=\\dfrac{\\pi}{8}\\ln2$。",
+    "points": [
+      {
+        "text": "作替换 $x=\\frac{\\pi}{4}-t$，并化简 $1+\\tan(\\frac{\\pi}{4}-t)=\\frac{2}{1+\\tan t}$",
+        "weight": 2
+      },
+      {
+        "text": "得到 $I=\\frac{\\pi}{4}\\ln 2-I$",
+        "weight": 2
+      },
+      {
+        "text": "解得 $I=\\frac{\\pi}{8}\\ln 2$",
+        "weight": 2
+      }
+    ],
+    "explain": "利用区间关于中点对称的换元 $x\\mapsto\\frac\\pi4-x$。关键恒等式 $\\tan(\\frac\\pi4-t)=\\frac{1-\\tan t}{1+\\tan t}$ 把 $1+\\tan x$ 变成 $\\frac{2}{1+\\tan t}$，出现自身。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第四章 习题4-9 第4(1)题"
+    },
+    "tags": [
+      "定积分",
+      "换元",
+      "对数",
+      "技巧"
+    ]
+  },
+  {
+    "id": "t4x-008",
+    "dir": "int",
+    "topic": "不定积分计算",
+    "type": "calc",
+    "difficulty": 3,
+    "stem": "计算不定积分：\n$$\\int e^{\\sin x}\\frac{x\\cos^3x-\\sin x}{\\cos^2x}\\,\\mathrm{d}x.$$",
+    "answerText": "把被积函数拆开：\n$$\\int e^{\\sin x}\\frac{x\\cos^3x-\\sin x}{\\cos^2x}\\,\\mathrm{d}x\n=\\int x e^{\\sin x}\\cos x\\,\\mathrm{d}x-\\int e^{\\sin x}\\sec x\\tan x\\,\\mathrm{d}x.$$\n注意 $\\mathrm{d}(e^{\\sin x})=e^{\\sin x}\\cos x\\,\\mathrm{d}x$，$\\mathrm{d}(\\sec x)=\\sec x\\tan x\\,\\mathrm{d}x$，分别分部积分：\n$$\\int x\\,\\mathrm{d}(e^{\\sin x})=xe^{\\sin x}-\\int e^{\\sin x}\\,\\mathrm{d}x,$$\n$$\\int e^{\\sin x}\\,\\mathrm{d}(\\sec x)=e^{\\sin x}\\sec x-\\int \\sec x\\cdot e^{\\sin x}\\cos x\\,\\mathrm{d}x\n=e^{\\sin x}\\sec x-\\int e^{\\sin x}\\,\\mathrm{d}x.$$\n两式相减，$\\int e^{\\sin x}\\mathrm{d}x$ 抵消，得\n$$\\int e^{\\sin x}\\frac{x\\cos^3x-\\sin x}{\\cos^2x}\\,\\mathrm{d}x\n=e^{\\sin x}(x-\\sec x)+C.$$",
+    "points": [
+      {
+        "text": "化为 $x e^{\\sin x}\\cos x- e^{\\sin x}\\sec x\\tan x$ 两项",
+        "weight": 2
+      },
+      {
+        "text": "对第一项分部积分并识别 $\\mathrm{d}(e^{\\sin x})$",
+        "weight": 2
+      },
+      {
+        "text": "对第二项分部积分并识别 $\\mathrm{d}(\\sec x)$，说明 $\\int e^{\\sin x}\\mathrm{d}x$ 抵消",
+        "weight": 2
+      },
+      {
+        "text": "给出结果 $e^{\\sin x}(x-\\sec x)+C$",
+        "weight": 2
+      }
+    ],
+    "explain": "观察 $e^{\\sin x}\\cos x$ 是 $e^{\\sin x}$ 的导数，$e^{\\sin x}\\sec x\\tan x$ 与 $e^{\\sin x}\\sec x$ 的导数相关；两项各自分部积分后出现相同的 $\\int e^{\\sin x}\\mathrm{d}x$，相减消去。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第四章 习题4-9 第4(2)题"
+    },
+    "tags": [
+      "不定积分",
+      "分部积分",
+      "三角"
+    ]
+  },
+  {
+    "id": "t4x-009",
+    "dir": "int",
+    "topic": "定积分计算",
+    "type": "calc",
+    "difficulty": 3,
+    "stem": "计算定积分：\n$$\\int_0^{n\\pi}\\sqrt{1-\\sin 2x}\\,\\mathrm{d}x\\quad(n\\text{ 是正整数}).$$",
+    "answerText": "因为 $1-\\sin2x=(\\sin x-\\cos x)^2$，所以被积函数为 $|\\sin x-\\cos x|$，它以 $\\pi$ 为周期，故\n$$\\int_0^{n\\pi}|\\sin x-\\cos x|\\,\\mathrm{d}x=n\\int_0^{\\pi}|\\sin x-\\cos x|\\,\\mathrm{d}x.$$\n令 $u=x-\\frac\\pi4$，则 $|\\sin x-\\cos x|=\\sqrt2|\\sin u|$，当 $x$ 从 $0$ 变到 $\\pi$ 时 $u$ 从 $-\\frac\\pi4$ 变到 $\\frac{3\\pi}4$，因此\n$$\\int_0^\\pi|\\sin x-\\cos x|\\,\\mathrm{d}x\n=\\sqrt2\\int_{-\\pi/4}^{3\\pi/4}|\\sin u|\\,\\mathrm{d}u\n=\\sqrt2\\left[\\int_{-\\pi/4}^{0}(-\\sin u)\\,\\mathrm{d}u+\\int_0^{\\pi}\\sin u\\,\\mathrm{d}u\\right]$$\n$$=\\sqrt2\\left[(\\cos u)_{-\\pi/4}^{0}+2\\right]\n=\\sqrt2\\left(1-\\frac{\\sqrt2}{2}+2\\right)=3\\sqrt2-1.$$\n所以 $\\displaystyle\\int_0^{n\\pi}\\sqrt{1-\\sin2x}\\,\\mathrm{d}x=n(3\\sqrt2-1)$。",
+    "points": [
+      {
+        "text": "化为 $|\\sin x-\\cos x|$ 并指出周期为 $\\pi$",
+        "weight": 2
+      },
+      {
+        "text": "正确计算一个周期上的积分 $3\\sqrt2-1$",
+        "weight": 3
+      },
+      {
+        "text": "乘以 $n$ 得 $n(3\\sqrt2-1)$",
+        "weight": 2
+      }
+    ],
+    "explain": "先把 $1-\\sin2x$ 配成完全平方，开方取绝对值。$|\\sin x-\\cos x|$ 周期为 $\\pi$（相差 $\\pi$ 变号，绝对值不变），故只需算 $[0,\\pi]$ 上积分再乘 $n$。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第四章 习题4-9 第4(3)题"
+    },
+    "tags": [
+      "定积分",
+      "绝对值",
+      "周期"
+    ]
+  },
+  {
+    "id": "t4x-010",
+    "dir": "int",
+    "topic": "定积分计算",
+    "type": "calc",
+    "difficulty": 2,
+    "stem": "计算定积分：\n$$\\int_{-2}^{2}(|x|+x)e^{-|x|}\\,\\mathrm{d}x.$$",
+    "answerText": "当 $x\\lt 0$ 时 $|x|+x=0$；当 $x\\ge 0$ 时 $|x|+x=2x$，$|x|=x$。故\n$$\\int_{-2}^{2}(|x|+x)e^{-|x|}\\,\\mathrm{d}x\n=\\int_0^2 2x e^{-x}\\,\\mathrm{d}x\n=2\\left[-(x+1)e^{-x}\\right]_0^2\n=2\\left(1-3e^{-2}\\right)\n=2-6e^{-2}.$$",
+    "points": [
+      {
+        "text": "分 $x\\lt 0$ 与 $x\\ge 0$ 去掉绝对值，$x\\lt 0$ 部分为 $0$",
+        "weight": 2
+      },
+      {
+        "text": "计算 $2\\int_0^2 x e^{-x}\\mathrm{d}x$，原函数 $-(x+1)e^{-x}$",
+        "weight": 3
+      },
+      {
+        "text": "代入上下限得 $2-6e^{-2}$",
+        "weight": 1
+      }
+    ],
+    "explain": "$|x|+x$ 在负半轴恒为 $0$，积分只剩 $[0,2]$ 上 $2xe^{-x}$ 的积分，分部积分即可。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第四章 习题4-9 第4(4)题"
+    },
+    "tags": [
+      "定积分",
+      "绝对值",
+      "分部积分"
+    ]
+  },
+  {
+    "id": "t4x-011",
+    "dir": "int",
+    "topic": "不定积分计算",
+    "type": "calc",
+    "difficulty": 3,
+    "stem": "计算不定积分：\n$$\\int\\frac{\\arctan e^x}{e^{2x}}\\,\\mathrm{d}x.$$",
+    "answerText": "分部积分，取 $u=\\arctan e^x$，$\\mathrm{d}v=e^{-2x}\\mathrm{d}x$，则 $v=-\\frac12e^{-2x}$，\n$$\\int e^{-2x}\\arctan e^x\\,\\mathrm{d}x\n=-\\frac12e^{-2x}\\arctan e^x+\\frac12\\int e^{-2x}\\cdot\\frac{e^x}{1+e^{2x}}\\,\\mathrm{d}x$$\n$$=-\\frac12e^{-2x}\\arctan e^x+\\frac12\\int\\frac{e^{-x}}{1+e^{2x}}\\,\\mathrm{d}x.$$\n对后者令 $t=e^{-x}$，$\\mathrm{d}t=-e^{-x}\\mathrm{d}x$，\n$$\\int\\frac{e^{-x}}{1+e^{2x}}\\,\\mathrm{d}x=\\int\\frac{-t^2}{t^2+1}\\,\\mathrm{d}t\n=-t+\\arctan t=-e^{-x}+\\arctan e^{-x}.$$\n故原积分\n$$=-\\frac12e^{-2x}\\arctan e^x-\\frac12e^{-x}+\\frac12\\arctan e^{-x}+C.$$\n由于 $\\arctan e^{-x}=\\frac\\pi2-\\arctan e^x$，也可写为\n$$-\\frac12e^{-2x}\\arctan e^x-\\frac12e^{-x}-\\frac12\\arctan e^x+C_1.$$",
+    "points": [
+      {
+        "text": "分部积分取 $v=-\\frac12e^{-2x}$",
+        "weight": 2
+      },
+      {
+        "text": "化简剩余积分为 $\\frac12\\int\\frac{e^{-x}}{1+e^{2x}}\\mathrm{d}x$",
+        "weight": 2
+      },
+      {
+        "text": "换元 $t=e^{-x}$ 得 $-e^{-x}+\\arctan e^{-x}$",
+        "weight": 2
+      },
+      {
+        "text": "合并得到完整结果（含常数 $C$）",
+        "weight": 2
+      }
+    ],
+    "explain": "被积函数是“反三角函数乘指数函数”，适合分部积分；剩余积分用 $t=e^{-x}$ 化为有理函数 $\\frac{-t^2}{1+t^2}$。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第四章 习题4-9 第4(5)题"
+    },
+    "tags": [
+      "不定积分",
+      "分部积分",
+      "换元"
+    ]
+  },
+  {
+    "id": "t4x-012",
+    "dir": "int",
+    "topic": "不定积分计算",
+    "type": "calc",
+    "difficulty": 3,
+    "stem": "计算不定积分：\n$$\\int\\frac{\\mathrm{d}x}{\\sin2x+2\\sin x}.$$",
+    "answerText": "利用 $\\sin2x+2\\sin x=2\\sin x(1+\\cos x)$，令 $t=\\cos x$，则 $\\mathrm{d}t=-\\sin x\\,\\mathrm{d}x$，$\\sin^2x=1-t^2$，\n$$\\int\\frac{\\mathrm{d}x}{2\\sin x(1+\\cos x)}\n=\\int\\frac{-\\mathrm{d}t}{2(1-t^2)(1+t)}\n=-\\frac12\\int\\frac{\\mathrm{d}t}{(1-t)(1+t)^2}.$$\n部分分式：\n$$\\frac{1}{(1-t)(1+t)^2}=\\frac{1}{4(1-t)}+\\frac{1}{4(1+t)}+\\frac{1}{2(1+t)^2}.$$\n于是\n$$-\\frac12\\int\\frac{\\mathrm{d}t}{(1-t)(1+t)^2}\n=\\frac18\\ln|1-t|-\\frac18\\ln|1+t|+\\frac{1}{4(1+t)}+C.$$\n回代 $t=\\cos x$：\n$$\\int\\frac{\\mathrm{d}x}{\\sin2x+2\\sin x}\n=\\frac18\\ln\\frac{1-\\cos x}{1+\\cos x}+\\frac{1}{4(1+\\cos x)}+C\n=\\frac14\\ln\\left|\\tan\\frac{x}{2}\\right|+\\frac{1}{4(1+\\cos x)}+C.$$",
+    "points": [
+      {
+        "text": "化简分母并令 $t=\\cos x$ 化为有理函数积分",
+        "weight": 2
+      },
+      {
+        "text": "写出部分分式分解",
+        "weight": 2
+      },
+      {
+        "text": "积分得 $\\frac18\\ln|1-t|-\\frac18\\ln|1+t|+\\frac1{4(1+t)}$",
+        "weight": 2
+      },
+      {
+        "text": "回代并化简为 $\\frac14\\ln|\\tan\\frac x2|+\\frac1{4(1+\\cos x)}+C$",
+        "weight": 2
+      }
+    ],
+    "explain": "被积函数关于 $\\sin x$ 为奇、关于 $\\cos x$ 为偶，令 $t=\\cos x$ 最方便；分解后用 $\\frac{1-\\cos x}{1+\\cos x}=\\tan^2\\frac x2$ 化简。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第四章 习题4-9 第4(6)题"
+    },
+    "tags": [
+      "不定积分",
+      "换元",
+      "部分分式"
+    ]
+  },
+  {
+    "id": "t4x-013",
+    "dir": "int",
+    "topic": "不定积分计算",
+    "type": "calc",
+    "difficulty": 3,
+    "stem": "计算不定积分：\n$$\\int\\frac{\\arctan x}{x^2(1+x^2)}\\,\\mathrm{d}x.$$",
+    "answerText": "先作分解\n$$\\frac{1}{x^2(1+x^2)}=\\frac1{x^2}-\\frac1{1+x^2},$$\n所以\n$$\\int\\frac{\\arctan x}{x^2(1+x^2)}\\,\\mathrm{d}x\n=\\int\\frac{\\arctan x}{x^2}\\,\\mathrm{d}x-\\int\\frac{\\arctan x}{1+x^2}\\,\\mathrm{d}x.$$\n第一项分部积分：$\\int\\arctan x\\,\\mathrm{d}(-\\frac1x)=-\\frac{\\arctan x}{x}+\\int\\frac{\\mathrm{d}x}{x(1+x^2)}$，而\n$$\\int\\frac{\\mathrm{d}x}{x(1+x^2)}=\\int\\left(\\frac1x-\\frac{x}{1+x^2}\\right)\\mathrm{d}x=\\ln|x|-\\frac12\\ln(1+x^2).$$\n第二项直接凑微分：\n$$\\int\\frac{\\arctan x}{1+x^2}\\,\\mathrm{d}x=\\frac12(\\arctan x)^2.$$\n综上\n$$\\int\\frac{\\arctan x}{x^2(1+x^2)}\\,\\mathrm{d}x\n=-\\frac{\\arctan x}{x}+\\ln|x|-\\frac12\\ln(1+x^2)-\\frac12(\\arctan x)^2+C.$$",
+    "points": [
+      {
+        "text": "用 $\\frac1{x^2(1+x^2)}=\\frac1{x^2}-\\frac1{1+x^2}$ 拆项",
+        "weight": 2
+      },
+      {
+        "text": "对 $\\frac{\\arctan x}{x^2}$ 分部积分，得到 $-\\frac{\\arctan x}{x}+\\int\\frac{\\mathrm{d}x}{x(1+x^2)}$",
+        "weight": 2
+      },
+      {
+        "text": "计算 $\\int\\frac{\\mathrm{d}x}{x(1+x^2)}=\\ln|x|-\\frac12\\ln(1+x^2)$",
+        "weight": 2
+      },
+      {
+        "text": "对 $\\frac{\\arctan x}{1+x^2}$ 凑微分得 $\\frac12(\\arctan x)^2$，合并结果",
+        "weight": 2
+      }
+    ],
+    "explain": "先部分分式拆成两项；第一项把 $\\arctan x$ 与 $\\frac1{x^2}$ 分部积分，第二项直接是 $\\arctan x\\,\\mathrm{d}(\\arctan x)$。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第四章 习题4-9 第4(7)题"
+    },
+    "tags": [
+      "不定积分",
+      "分部积分",
+      "部分分式"
+    ]
+  },
+  {
+    "id": "t4x-014",
+    "dir": "int",
+    "topic": "不定积分计算",
+    "type": "calc",
+    "difficulty": 3,
+    "stem": "计算不定积分：\n$$\\int\\frac{x e^x}{\\sqrt{e^x-2}}\\,\\mathrm{d}x.$$",
+    "answerText": "令 $u=\\sqrt{e^x-2}$，则 $e^x=u^2+2$，$x=\\ln(u^2+2)$，$e^x\\mathrm{d}x=2u\\,\\mathrm{d}u$。于是\n$$\\int\\frac{x e^x}{\\sqrt{e^x-2}}\\,\\mathrm{d}x\n=\\int\\frac{\\ln(u^2+2)\\cdot2u}{u}\\,\\mathrm{d}u\n=2\\int\\ln(u^2+2)\\,\\mathrm{d}u.$$\n分部积分：\n$$2\\int\\ln(u^2+2)\\,\\mathrm{d}u\n=2u\\ln(u^2+2)-4\\int\\frac{u^2}{u^2+2}\\,\\mathrm{d}u\n=2u\\ln(u^2+2)-4\\int\\left(1-\\frac{2}{u^2+2}\\right)\\mathrm{d}u$$\n$$=2u\\ln(u^2+2)-4u+8\\cdot\\frac1{\\sqrt2}\\arctan\\frac{u}{\\sqrt2}+C\n=2u\\ln(u^2+2)-4u+4\\sqrt2\\arctan\\frac{u}{\\sqrt2}+C.$$\n回代 $u=\\sqrt{e^x-2}$，$\\ln(u^2+2)=x$：\n$$\\int\\frac{x e^x}{\\sqrt{e^x-2}}\\,\\mathrm{d}x\n=2(x-2)\\sqrt{e^x-2}+4\\sqrt2\\arctan\\sqrt{\\frac{e^x-2}{2}}+C.$$",
+    "points": [
+      {
+        "text": "令 $u=\\sqrt{e^x-2}$，得到 $\\int 2\\ln(u^2+2)\\mathrm{d}u$",
+        "weight": 2
+      },
+      {
+        "text": "分部积分并计算 $\\int\\frac{u^2}{u^2+2}\\mathrm{d}u$",
+        "weight": 2
+      },
+      {
+        "text": "得到 $2u\\ln(u^2+2)-4u+4\\sqrt2\\arctan\\frac u{\\sqrt2}+C$，回代 $u$",
+        "weight": 2
+      },
+      {
+        "text": "写出最终结果（含常数 $C$）",
+        "weight": 1
+      }
+    ],
+    "explain": "根式 $\\sqrt{e^x-2}$ 是主要障碍，整体令 $u=\\sqrt{e^x-2}$ 可同时消去根式和 $e^x$，剩下 $2\\ln(u^2+2)$ 的积分。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第四章 习题4-9 第4(8)题"
+    },
+    "tags": [
+      "不定积分",
+      "换元",
+      "分部积分"
+    ]
+  },
+  {
+    "id": "t4x-015",
+    "dir": "int",
+    "topic": "定积分计算",
+    "type": "calc",
+    "difficulty": 2,
+    "stem": "计算定积分：\n$$\\int_{\\frac12}^{\\frac{\\sqrt3}{2}}\\frac{x^2}{\\sqrt{1-x^2}}\\,\\mathrm{d}x.$$",
+    "answerText": "令 $x=\\sin\\theta$，则 $\\mathrm{d}x=\\cos\\theta\\,\\mathrm{d}\\theta$，$\\sqrt{1-x^2}=\\cos\\theta$（$\\theta\\in[\\frac\\pi6,\\frac\\pi3]$），\n$$\\int_{\\frac12}^{\\frac{\\sqrt3}{2}}\\frac{x^2}{\\sqrt{1-x^2}}\\,\\mathrm{d}x\n=\\int_{\\frac\\pi6}^{\\frac\\pi3}\\sin^2\\theta\\,\\mathrm{d}\\theta\n=\\int_{\\frac\\pi6}^{\\frac\\pi3}\\frac{1-\\cos2\\theta}{2}\\,\\mathrm{d}\\theta\n=\\left[\\frac{\\theta}{2}-\\frac{\\sin2\\theta}{4}\\right]_{\\frac\\pi6}^{\\frac\\pi3}.$$\n代入：$\\frac\\pi6-\\frac{\\sin(2\\pi/3)}4-\\left(\\frac\\pi{12}-\\frac{\\sin(\\pi/3)}4\\right)=\\frac\\pi{12}$。",
+    "points": [
+      {
+        "text": "三角换元 $x=\\sin\\theta$，确定 $\\theta\\in[\\frac\\pi6,\\frac\\pi3]$",
+        "weight": 2
+      },
+      {
+        "text": "化为 $\\int\\sin^2\\theta\\,\\mathrm{d}\\theta$ 并用降幂公式",
+        "weight": 2
+      },
+      {
+        "text": "代入上下限得 $\\frac\\pi{12}$",
+        "weight": 1
+      }
+    ],
+    "explain": "$\\sqrt{1-x^2}$ 用 $x=\\sin\\theta$ 消去；上下限对应 $\\theta=\\pi/6,\\pi/3$，降幂后计算。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第四章 习题4-9 第4(9)题"
+    },
+    "tags": [
+      "定积分",
+      "三角换元"
+    ]
+  },
+  {
+    "id": "t4x-016",
+    "dir": "int",
+    "topic": "定积分计算",
+    "type": "calc",
+    "difficulty": 3,
+    "stem": "计算定积分：\n$$\\int_0^{\\ln2}\\sqrt{1-e^{-2x}}\\,\\mathrm{d}x.$$",
+    "answerText": "令 $u=\\sqrt{1-e^{-2x}}$，则 $e^{-2x}=1-u^2$，$x=-\\frac12\\ln(1-u^2)$，\n$$\\mathrm{d}x=\\frac{u}{1-u^2}\\,\\mathrm{d}u.$$\n当 $x=0$ 时 $u=0$；当 $x=\\ln2$ 时 $e^{-2x}=\\frac14$，$u=\\frac{\\sqrt3}{2}$。于是\n$$\\int_0^{\\ln2}\\sqrt{1-e^{-2x}}\\,\\mathrm{d}x\n=\\int_0^{\\frac{\\sqrt3}{2}}\\frac{u^2}{1-u^2}\\,\\mathrm{d}u\n=\\int_0^{\\frac{\\sqrt3}{2}}\\left(-1+\\frac1{1-u^2}\\right)\\mathrm{d}u$$\n$$=\\left[-u+\\frac12\\ln\\frac{1+u}{1-u}\\right]_0^{\\frac{\\sqrt3}{2}}\n=-\\frac{\\sqrt3}{2}+\\frac12\\ln\\frac{2+\\sqrt3}{2-\\sqrt3}\n=-\\frac{\\sqrt3}{2}+\\ln(2+\\sqrt3).$$\n所以结果为 $\\ln(2+\\sqrt3)-\\dfrac{\\sqrt3}{2}$。",
+    "points": [
+      {
+        "text": "令 $u=\\sqrt{1-e^{-2x}}$，算出 $\\mathrm{d}x$ 与上下限",
+        "weight": 2
+      },
+      {
+        "text": "化为 $\\int\\frac{u^2}{1-u^2}\\mathrm{d}u$ 并分解为 $-1+\\frac1{1-u^2}$",
+        "weight": 2
+      },
+      {
+        "text": "积分并化简 $\\frac12\\ln\\frac{2+\\sqrt3}{2-\\sqrt3}=\\ln(2+\\sqrt3)$",
+        "weight": 2
+      },
+      {
+        "text": "给出结果 $\\ln(2+\\sqrt3)-\\frac{\\sqrt3}{2}$",
+        "weight": 1
+      }
+    ],
+    "explain": "根号整体换元最直接；$\\frac12\\ln\\frac{2+\\sqrt3}{2-\\sqrt3}=\\ln(2+\\sqrt3)$，因为 $(2+\\sqrt3)(2-\\sqrt3)=1$。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第四章 习题4-9 第4(10)题"
+    },
+    "tags": [
+      "定积分",
+      "换元",
+      "反双曲函数"
+    ]
+  },
+  {
+    "id": "t4x-017",
+    "dir": "int",
+    "topic": "不定积分计算",
+    "type": "calc",
+    "difficulty": 2,
+    "stem": "计算不定积分：\n$$\\int e^{2x}(\\tan x+1)^2\\,\\mathrm{d}x.$$",
+    "answerText": "展开：\n$$e^{2x}(\\tan x+1)^2=e^{2x}(\\tan^2x+2\\tan x+1)=e^{2x}(\\sec^2x+2\\tan x).$$\n而\n$$\\frac{\\mathrm{d}}{\\mathrm{d}x}\\left(e^{2x}\\tan x\\right)=2e^{2x}\\tan x+e^{2x}\\sec^2x,$$\n恰好等于被积函数。因此\n$$\\int e^{2x}(\\tan x+1)^2\\,\\mathrm{d}x=e^{2x}\\tan x+C.$$",
+    "points": [
+      {
+        "text": "利用 $\\tan^2x+1=\\sec^2x$ 展开",
+        "weight": 2
+      },
+      {
+        "text": "识别 $2e^{2x}\\tan x+e^{2x}\\sec^2x=(e^{2x}\\tan x)'$",
+        "weight": 2
+      },
+      {
+        "text": "写出结果 $e^{2x}\\tan x+C$",
+        "weight": 1
+      }
+    ],
+    "explain": "展开后正好是乘积 $e^{2x}\\tan x$ 的导数，属于“逆用乘积求导”的凑微分。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第四章 习题4-9 第4(11)题"
+    },
+    "tags": [
+      "不定积分",
+      "凑微分",
+      "三角"
+    ]
+  },
+  {
+    "id": "t4x-018",
+    "dir": "int",
+    "topic": "反常积分",
+    "type": "calc",
+    "difficulty": 3,
+    "stem": "计算反常积分：\n$$\\int_1^{+\\infty}\\frac{\\arctan x}{x^2}\\,\\mathrm{d}x.$$",
+    "answerText": "分部积分，取 $u=\\arctan x$，$\\mathrm{d}v=x^{-2}\\mathrm{d}x$，$v=-\\frac1x$：\n$$\\int_1^{+\\infty}\\frac{\\arctan x}{x^2}\\,\\mathrm{d}x\n=\\left[-\\frac{\\arctan x}{x}\\right]_1^{+\\infty}+\\int_1^{+\\infty}\\frac{\\mathrm{d}x}{x(1+x^2)}.$$\n边界项为 $0+\\frac{\\pi}{4}=\\frac{\\pi}{4}$。又\n$$\\int_1^{+\\infty}\\frac{\\mathrm{d}x}{x(1+x^2)}\n=\\int_1^{+\\infty}\\left(\\frac1x-\\frac{x}{1+x^2}\\right)\\mathrm{d}x\n=\\left[\\ln x-\\frac12\\ln(1+x^2)\\right]_1^{+\\infty}\n=\\left[\\ln\\frac{x}{\\sqrt{1+x^2}}\\right]_1^{+\\infty}.$$\n当 $x\\to+\\infty$ 时 $\\frac{x}{\\sqrt{1+x^2}}\\to1$，故上式 $=0-\\ln\\frac1{\\sqrt2}=\\frac12\\ln2$。所以\n$$\\int_1^{+\\infty}\\frac{\\arctan x}{x^2}\\,\\mathrm{d}x=\\frac{\\pi}{4}+\\frac12\\ln2.$$",
+    "points": [
+      {
+        "text": "分部积分得 $-\\frac{\\arctan x}{x}\\big|_1^{+\\infty}+\\int_1^{+\\infty}\\frac{\\mathrm{d}x}{x(1+x^2)}$",
+        "weight": 2
+      },
+      {
+        "text": "计算边界项 $\\frac\\pi4$",
+        "weight": 1
+      },
+      {
+        "text": "计算 $\\int_1^{+\\infty}\\frac{\\mathrm{d}x}{x(1+x^2)}=\\frac12\\ln2$",
+        "weight": 2
+      },
+      {
+        "text": "得结果 $\\frac\\pi4+\\frac12\\ln2$",
+        "weight": 1
+      }
+    ],
+    "explain": "先分部积分把 $\\arctan x$ 降为有理函数；$\\int\\frac{\\mathrm{d}x}{x(1+x^2)}$ 拆为 $\\frac1x-\\frac{x}{1+x^2}$，在无穷远处极限为 $0$。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第四章 习题4-9 第4(12)题"
+    },
+    "tags": [
+      "反常积分",
+      "分部积分",
+      "对数"
+    ]
+  },
+  {
+    "id": "t4x-019",
+    "dir": "int",
+    "topic": "反常积分",
+    "type": "calc",
+    "difficulty": 3,
+    "stem": "计算反常积分：\n$$\\int_1^{+\\infty}\\frac{\\mathrm{d}x}{e^{1+x}+e^{3-x}}.$$",
+    "answerText": "令 $t=e^{x-1}$，则 $e^{1+x}=e^2t$，$e^{3-x}=e^2/t$，$\\mathrm{d}x=\\frac{\\mathrm{d}t}{t}$，当 $x=1$ 时 $t=1$，$x\\to+\\infty$ 时 $t\\to+\\infty$。于是\n$$\\int_1^{+\\infty}\\frac{\\mathrm{d}x}{e^{1+x}+e^{3-x}}\n=\\int_1^{+\\infty}\\frac{\\mathrm{d}t/t}{e^2(t+1/t)}\n=\\frac1{e^2}\\int_1^{+\\infty}\\frac{\\mathrm{d}t}{1+t^2}\n=\\frac1{e^2}\\cdot\\frac{\\pi}{4}\n=\\frac{\\pi}{4e^2}.$$",
+    "points": [
+      {
+        "text": "令 $t=e^{x-1}$，化简分母为 $e^2(t+1/t)$",
+        "weight": 2
+      },
+      {
+        "text": "化为 $\\frac1{e^2}\\int_1^{+\\infty}\\frac{\\mathrm{d}t}{1+t^2}$",
+        "weight": 2
+      },
+      {
+        "text": "计算得 $\\frac\\pi{4e^2}$",
+        "weight": 2
+      }
+    ],
+    "explain": "分母两项互为倒数型，提取 $e^2$ 后令 $t=e^{x-1}$，即可化为 $\\int\\frac{\\mathrm{d}t}{1+t^2}$。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第四章 习题4-9 第4(13)题"
+    },
+    "tags": [
+      "反常积分",
+      "换元",
+      "反正切"
+    ]
+  },
+  {
+    "id": "t4x-020",
+    "dir": "int",
+    "topic": "定积分计算",
+    "type": "calc",
+    "difficulty": 3,
+    "stem": "计算定积分：\n$$\\int_0^1\\frac{\\ln(1+x)}{(2-x)^2}\\,\\mathrm{d}x.$$",
+    "answerText": "分部积分，取 $u=\\ln(1+x)$，$\\mathrm{d}v=\\frac{\\mathrm{d}x}{(2-x)^2}$，则 $v=\\frac1{2-x}$：\n$$I=\\left[\\frac{\\ln(1+x)}{2-x}\\right]_0^1-\\int_0^1\\frac{\\mathrm{d}x}{(2-x)(1+x)}.$$\n边界项为 $\\frac{\\ln2}{1}-0=\\ln2$。又\n$$\\frac{1}{(2-x)(1+x)}=\\frac13\\left(\\frac1{1+x}+\\frac1{2-x}\\right),$$\n故\n$$\\int_0^1\\frac{\\mathrm{d}x}{(2-x)(1+x)}\n=\\frac13\\left[\\ln(1+x)-\\ln(2-x)\\right]_0^1\n=\\frac13(\\ln2+\\ln2)=\\frac23\\ln2.$$\n所以 $I=\\ln2-\\frac23\\ln2=\\frac13\\ln2$。",
+    "points": [
+      {
+        "text": "分部积分取 $v=\\frac1{2-x}$，得到 $\\ln2-\\int_0^1\\frac{\\mathrm{d}x}{(2-x)(1+x)}$",
+        "weight": 2
+      },
+      {
+        "text": "部分分式分解 $\\frac1{(2-x)(1+x)}=\\frac13(\\frac1{1+x}+\\frac1{2-x})$",
+        "weight": 2
+      },
+      {
+        "text": "计算积分得 $\\frac23\\ln2$，最终 $\\frac13\\ln2$",
+        "weight": 2
+      }
+    ],
+    "explain": "$\\frac1{(2-x)^2}$ 的原函数是 $\\frac1{2-x}$，分部积分后可约去 $\\ln(1+x)$，剩下有理函数用部分分式。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第四章 习题4-9 第4(14)题"
+    },
+    "tags": [
+      "定积分",
+      "分部积分",
+      "部分分式"
+    ]
+  },
+  {
+    "id": "t4x-021",
+    "dir": "int",
+    "topic": "积分方程",
+    "type": "calc",
+    "difficulty": 3,
+    "stem": "设\n$$f(x^2-1)=\\ln\\frac{x^2}{x^2-2},\\qquad f(\\varphi(x))=\\ln x,$$\n求 $\\displaystyle\\int\\varphi(x)\\,\\mathrm{d}x$.",
+    "answerText": "令 $t=x^2-1$，则 $x^2=t+1$，$x^2-2=t-1$，所以\n$$f(t)=\\ln\\frac{t+1}{t-1}.$$\n由 $f(\\varphi(x))=\\ln x$ 得\n$$\\ln\\frac{\\varphi(x)+1}{\\varphi(x)-1}=\\ln x\n\\quad\\Longrightarrow\\quad\n\\frac{\\varphi(x)+1}{\\varphi(x)-1}=x.$$\n解出 $\\varphi(x)-1=\\frac{2}{x-1}$，即 $\\varphi(x)=\\frac{x+1}{x-1}$（$x\\gt 0$，$x\\ne1$）。于是\n$$\\int\\varphi(x)\\,\\mathrm{d}x=\\int\\left(1+\\frac{2}{x-1}\\right)\\mathrm{d}x\n=x+2\\ln|x-1|+C.$$",
+    "points": [
+      {
+        "text": "求出 $f(t)=\\ln\\frac{t+1}{t-1}$",
+        "weight": 2
+      },
+      {
+        "text": "由 $f(\\varphi(x))=\\ln x$ 解出 $\\varphi(x)=\\frac{x+1}{x-1}$",
+        "weight": 2
+      },
+      {
+        "text": "积分得 $x+2\\ln|x-1|+C$",
+        "weight": 2
+      }
+    ],
+    "explain": "先作代换 $t=x^2-1$ 求出 $f$ 的表达式，再解函数方程得到 $\\varphi$；注意 $\\frac{x+1}{x-1}=1+\\frac2{x-1}$ 便于积分。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第四章 习题4-9 第5题"
+    },
+    "tags": [
+      "定积分",
+      "换元",
+      "积分方程"
+    ]
+  },
+  {
+    "id": "t4x-022",
+    "dir": "int",
+    "topic": "变限积分求导",
+    "type": "short",
+    "kind": "proof",
+    "difficulty": 2,
+    "stem": "设\n$$F(x)=\\int_x^{x+2\\pi}e^{\\sin t}\\sin t\\,\\mathrm{d}t,$$\n证明 $F(x)$ 为正常数。",
+    "answerText": "由变限积分求导公式，\n$$F'(x)=e^{\\sin(x+2\\pi)}\\sin(x+2\\pi)-e^{\\sin x}\\sin x\n=e^{\\sin x}\\sin x-e^{\\sin x}\\sin x=0.$$\n故 $F(x)\\equiv C$ 为常数。为说明 $C\\gt 0$，利用被积函数以 $2\\pi$ 为周期，\n$$C=\\int_0^{2\\pi}e^{\\sin t}\\sin t\\,\\mathrm{d}t\n=\\int_0^{\\pi}\\left[e^{\\sin t}\\sin t+e^{\\sin(t+\\pi)}\\sin(t+\\pi)\\right]\\mathrm{d}t\n=\\int_0^{\\pi}\\left(e^{\\sin t}-e^{-\\sin t}\\right)\\sin t\\,\\mathrm{d}t.$$\n当 $t\\in(0,\\pi)$ 时 $\\sin t\\gt 0$，故 $e^{\\sin t}\\gt 1\\gt e^{-\\sin t}$，被积函数大于 $0$，从而 $C\\gt 0$。因此 $F(x)$ 为正常数。",
+    "points": [
+      {
+        "text": "正确写出 $F'(x)=e^{\\sin(x+2\\pi)}\\sin(x+2\\pi)-e^{\\sin x}\\sin x$",
+        "weight": 2
+      },
+      {
+        "text": "利用周期性化简为 $0$，得出 $F$ 为常数",
+        "weight": 2
+      },
+      {
+        "text": "分 $[0,\\pi]$、$[\\pi,2\\pi]$ 配对说明常数大于 $0$",
+        "weight": 2
+      }
+    ],
+    "explain": "变限积分对上限、下限各求导一次，被积函数周期为 $2\\pi$ 使两项相消。常数符号通过把 $[0,2\\pi]$ 分成两段配对判断。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第四章 习题4-9 第6题"
+    },
+    "tags": [
+      "变限积分",
+      "求导",
+      "周期"
+    ]
+  },
+  {
+    "id": "t4x-023",
+    "dir": "int",
+    "topic": "积分方程",
+    "type": "calc",
+    "difficulty": 3,
+    "stem": "设\n$$f(x)=\\frac{1}{1+x^2}+\\sqrt{1-x^2}\\int_0^1 f(x)\\,\\mathrm{d}x,$$\n求 $f(x)$。",
+    "answerText": "记 $A=\\int_0^1 f(x)\\,\\mathrm{d}x$ 为常数，则\n$$f(x)=\\frac{1}{1+x^2}+A\\sqrt{1-x^2}.$$\n两边在 $[0,1]$ 上积分：\n$$A=\\int_0^1\\frac{\\mathrm{d}x}{1+x^2}+A\\int_0^1\\sqrt{1-x^2}\\,\\mathrm{d}x\n=\\frac{\\pi}{4}+A\\cdot\\frac{\\pi}{4},$$\n解得 $A=\\dfrac{\\pi/4}{1-\\pi/4}=\\dfrac{\\pi}{4-\\pi}$。因此\n$$f(x)=\\frac{1}{1+x^2}+\\frac{\\pi}{4-\\pi}\\sqrt{1-x^2}.$$",
+    "points": [
+      {
+        "text": "设 $A=\\int_0^1 f(x)\\mathrm{d}x$ 为常数，写出 $f(x)$ 的形式",
+        "weight": 2
+      },
+      {
+        "text": "积分得 $A=\\frac\\pi4+A\\cdot\\frac\\pi4$",
+        "weight": 2
+      },
+      {
+        "text": "解得 $A=\\frac\\pi{4-\\pi}$ 并写出 $f(x)$",
+        "weight": 2
+      }
+    ],
+    "explain": "$f$ 中出现定积分常数，先设为 $A$；对等式两边积分得到关于 $A$ 的方程。$\\int_0^1\\sqrt{1-x^2}\\mathrm{d}x$ 是四分之一单位圆面积 $\\frac\\pi4$。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第四章 习题4-9 第7题"
+    },
+    "tags": [
+      "定积分",
+      "积分方程",
+      "变限积分"
+    ]
+  },
+  {
+    "id": "t4x-024",
+    "dir": "int",
+    "topic": "定积分计算",
+    "type": "calc",
+    "difficulty": 3,
+    "stem": "已知 $f(2)=\\frac12$，$f'(2)=0$，$\\int_0^2 f(x)\\,\\mathrm{d}x=1$，求\n$$\\int_0^2 x^2 f''(x)\\,\\mathrm{d}x.$$",
+    "answerText": "分部积分两次：\n$$\\int_0^2 x^2f''(x)\\,\\mathrm{d}x\n=\\left[x^2f'(x)\\right]_0^2-\\int_0^2 2x f'(x)\\,\\mathrm{d}x\n=4f'(2)-2\\left(\\left[x f(x)\\right]_0^2-\\int_0^2 f(x)\\,\\mathrm{d}x\\right).$$\n代入 $f'(2)=0$，$2f(2)=1$，$\\int_0^2 f(x)\\mathrm{d}x=1$：\n$$\\int_0^2 x^2f''(x)\\,\\mathrm{d}x\n=0-2(2f(2)-1)=-2(1-1)=0.$$",
+    "points": [
+      {
+        "text": "第一次分部积分得 $[x^2f']_0^2-2\\int_0^2 x f'\\mathrm{d}x$",
+        "weight": 2
+      },
+      {
+        "text": "第二次分部积分得 $-2([xf]_0^2-\\int_0^2 f\\mathrm{d}x)$",
+        "weight": 2
+      },
+      {
+        "text": "代入 $f(2)=\\frac12$，$f'(2)=0$，$\\int_0^2f=1$ 得 $0$",
+        "weight": 2
+      }
+    ],
+    "explain": "$x^2$ 求导降到常数，$f''$ 积分升到 $f$ 和 $f'$。最后只剩边界值 $f(2),f'(2)$ 与 $\\int_0^2f$，恰好全部已知。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第四章 习题4-9 第8题"
+    },
+    "tags": [
+      "定积分",
+      "分部积分",
+      "变限积分"
+    ]
+  },
+  {
+    "id": "t4x-025",
+    "dir": "int",
+    "topic": "变限积分",
+    "type": "calc",
+    "difficulty": 3,
+    "stem": "设\n$$f(x)=\\int_1^x\\frac{\\ln t}{t+1}\\,\\mathrm{d}t\\quad(x\\gt 0),$$\n计算 $f(x)+f\\left(\\dfrac1x\\right)$。",
+    "answerText": "对 $f\\left(\\frac1x\\right)$ 作代换 $t=\\frac1u$，则 $\\mathrm{d}t=-\\frac{\\mathrm{d}u}{u^2}$，当 $t=1$ 时 $u=1$，当 $t=\\frac1x$ 时 $u=x$，于是\n$$f\\left(\\frac1x\\right)=\\int_1^{1/x}\\frac{\\ln t}{t+1}\\,\\mathrm{d}t\n=-\\int_1^{x}\\frac{\\ln(1/u)\\,\\mathrm{d}u/u^2}{1/u+1}\n=\\int_1^x\\frac{\\ln u}{u(1+u)}\\,\\mathrm{d}u.$$\n因此\n$$f(x)+f\\left(\\frac1x\\right)\n=\\int_1^x\\ln t\\left(\\frac1{t+1}+\\frac1{t(1+t)}\\right)\\mathrm{d}t\n=\\int_1^x\\frac{\\ln t}{t}\\,\\mathrm{d}t\n=\\frac12(\\ln x)^2.$$",
+    "points": [
+      {
+        "text": "对 $f(1/x)$ 作代换 $t=1/u$，并正确转换上下限与符号",
+        "weight": 2
+      },
+      {
+        "text": "得到 $f(1/x)=\\int_1^x\\frac{\\ln u}{u(1+u)}\\mathrm{d}u$",
+        "weight": 2
+      },
+      {
+        "text": "相加合并为 $\\int_1^x\\frac{\\ln t}{t}\\mathrm{d}t$",
+        "weight": 2
+      },
+      {
+        "text": "得出 $\\frac12(\\ln x)^2$",
+        "weight": 2
+      }
+    ],
+    "explain": "对 $f(1/x)$ 作倒代换 $t=1/u$，两次积分区间都化成 $[1,x]$；注意 $\\ln(1/u)=-\\ln u$ 与 $\\mathrm{d}t$ 的负号相消。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第四章 习题4-9 第9题"
+    },
+    "tags": [
+      "变限积分",
+      "换元",
+      "对数"
+    ]
+  },
+  {
+    "id": "t4x-026",
+    "dir": "int",
+    "topic": "变限积分与中值定理",
+    "type": "short",
+    "kind": "proof",
+    "difficulty": 4,
+    "stem": "设函数 $f(x)$ 在区间 $[a,b]$ 上连续，在 $(a,b)$ 内可导，且 $f'(x)\\gt 0$，若\n$$\\lim_{x\\to a^+}\\frac{f(2x-a)}{x-a}$$\n存在，证明：在 $(a,b)$ 内 $f(x)\\gt 0$。",
+    "answerText": "由 $f$ 在 $[a,b]$ 上连续，$\\lim_{x\\to a^+}f(2x-a)=f(a)$，而 $\\lim_{x\\to a^+}(x-a)=0^+$。若 $f(a)\\gt 0$，则该商趋于 $+\\infty$；若 $f(a)\\lt 0$，则该商趋于 $-\\infty$；均不可能存在有限极限。因此必有 $f(a)=0$。\n\n又 $f'(x)\\gt 0$ 在 $(a,b)$ 内成立，所以 $f$ 在 $[a,b]$ 上严格单调增加。对任意 $x\\in(a,b)$，由 $x\\gt a$ 得 $f(x)\\gt f(a)=0$。故在 $(a,b)$ 内 $f(x)\\gt 0$。",
+    "points": [
+      {
+        "text": "由极限存在且分母趋于 $0^+$ 推出 $f(a)=0$",
+        "weight": 2
+      },
+      {
+        "text": "说明 $f(a)\\ne0$ 时商趋于无穷，与极限存在矛盾",
+        "weight": 1
+      },
+      {
+        "text": "由 $f'\\gt 0$ 得 $f$ 严格递增",
+        "weight": 1
+      },
+      {
+        "text": "对 $x\\gt a$ 得 $f(x)\\gt f(a)=0$，结论成立",
+        "weight": 2
+      }
+    ],
+    "explain": "关键是由极限存在“逼出” $f(a)=0$：分母趋于 $0^+$ 时，若分子不趋于 $0$，商必趋于无穷。再由导数恒正得严格递增。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第四章 习题4-9 第10(1)题"
+    },
+    "tags": [
+      "变限积分",
+      "极限",
+      "单调性",
+      "证明"
+    ]
+  },
+  {
+    "id": "t4x-027",
+    "dir": "int",
+    "topic": "柯西中值定理",
+    "type": "short",
+    "kind": "proof",
+    "difficulty": 4,
+    "stem": "设函数 $f(x)$ 在区间 $[a,b]$ 上连续，在 $(a,b)$ 内可导，且 $f'(x)\\gt 0$，若\n$$\\lim_{x\\to a^+}\\frac{f(2x-a)}{x-a}$$\n存在。证明：在 $(a,b)$ 内存在 $\\xi$，使\n$$\\frac{b^2-a^2}{\\int_a^b f(x)\\,\\mathrm{d}x}=\\frac{2\\xi}{f(\\xi)}.$$",
+    "answerText": "由第 (1) 小题（同一条件下）可得 $f(a)=0$，且在 $(a,b)$ 内 $f(x)\\gt 0$。\n\n令\n$$F(x)=\\int_a^x f(t)\\,\\mathrm{d}t,\\qquad G(x)=x^2.$$\n则 $F,G$ 在 $[a,b]$ 上连续、在 $(a,b)$ 内可导，且 $F'(x)=f(x)\\gt 0$，$G'(x)=2x\\gt 0$（$x\\in(a,b)$）。由柯西中值定理，存在 $\\xi\\in(a,b)$ 使\n$$\\frac{F(b)-F(a)}{G(b)-G(a)}=\\frac{F'(\\xi)}{G'(\\xi)},$$\n即\n$$\\frac{\\int_a^b f(x)\\,\\mathrm{d}x}{b^2-a^2}=\\frac{f(\\xi)}{2\\xi}.$$\n因 $f(\\xi)\\gt 0$，$2\\xi\\gt 0$，两边取倒数得\n$$\\frac{b^2-a^2}{\\int_a^b f(x)\\,\\mathrm{d}x}=\\frac{2\\xi}{f(\\xi)}.$$",
+    "points": [
+      {
+        "text": "写出 $F(x)=\\int_a^x f(t)\\mathrm{d}t$，$G(x)=x^2$，并验证柯西中值定理条件",
+        "weight": 2
+      },
+      {
+        "text": "应用柯西中值定理得 $\\frac{\\int_a^b f}{b^2-a^2}=\\frac{f(\\xi)}{2\\xi}$",
+        "weight": 2
+      },
+      {
+        "text": "取倒数得到所证等式（说明分母不为零）",
+        "weight": 2
+      }
+    ],
+    "explain": "把 $\\int_a^b f$ 看成 $F(b)-F(a)$，把 $b^2-a^2$ 看成 $G(b)-G(a)$，对 $F,G$ 用柯西中值定理。$f(a)=0$ 保证 $F(a)=0$，但柯西定理本身不要求 $F(a)=0$。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第四章 习题4-9 第10(2)题"
+    },
+    "tags": [
+      "柯西中值定理",
+      "变限积分",
+      "证明"
+    ]
+  },
+  {
+    "id": "t4x-028",
+    "dir": "int",
+    "topic": "反常积分",
+    "type": "calc",
+    "difficulty": 3,
+    "stem": "试确定常数 $c$ 的值，使反常积分\n$$\\int_0^{+\\infty}\\left(\\frac{1}{\\sqrt{x^2+4}}-\\frac{c}{x+2}\\right)\\mathrm{d}x$$\n收敛，并求出积分的值。",
+    "answerText": "当 $x\\to+\\infty$ 时，\n$$\\frac{1}{\\sqrt{x^2+4}}=\\frac1x\\left(1+\\frac4{x^2}\\right)^{-1/2}=\\frac1x-\\frac2{x^3}+o(x^{-3}),$$\n$$\\frac{c}{x+2}=\\frac{c}{x}\\left(1+\\frac2x\\right)^{-1}=\\frac{c}{x}-\\frac{2c}{x^2}+o(x^{-2}).$$\n故被积函数 $=\\dfrac{1-c}{x}+\\dfrac{2c}{x^2}+O(x^{-3})$。积分收敛当且仅当 $1-c=0$，即 $c=1$。\n\n当 $c=1$ 时，\n$$\\int_0^{+\\infty}\\left(\\frac{1}{\\sqrt{x^2+4}}-\\frac{1}{x+2}\\right)\\mathrm{d}x\n=\\left[\\ln\\left(x+\\sqrt{x^2+4}\\right)-\\ln(x+2)\\right]_0^{+\\infty}\n=\\left[\\ln\\frac{x+\\sqrt{x^2+4}}{x+2}\\right]_0^{+\\infty}.$$\n当 $x\\to+\\infty$ 时 $\\dfrac{x+\\sqrt{x^2+4}}{x+2}\\to\\dfrac{2x}{x}=2$，故对数趋于 $\\ln2$；当 $x=0$ 时该比为 $\\dfrac22=1$，对数为 $0$。因此积分值为\n$$\\ln2-0=\\ln2.$$",
+    "points": [
+      {
+        "text": "作渐近展开，由 $1/x$ 项系数为零得 $c=1$",
+        "weight": 3
+      },
+      {
+        "text": "求出原函数 $\\ln(x+\\sqrt{x^2+4})-\\ln(x+2)$",
+        "weight": 2
+      },
+      {
+        "text": "$x\\to+\\infty$ 时对数趋于 $\\ln2$，下限处为 $0$，积分值为 $\\ln2$",
+        "weight": 2
+      }
+    ],
+    "explain": "收敛性由 $x\\to\\infty$ 处 $1/x$ 项决定，故 $c=1$。此时原函数在 $x\\to+\\infty$ 时趋于 $\\ln2$（因为 $\\sqrt{x^2+4}\\sim x$ 使真数为 $2$），在 $x=0$ 时为 $0$，所以积分为 $\\ln2$。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第四章 习题4-9 第11题"
+    },
+    "tags": [
+      "反常积分",
+      "收敛性",
+      "渐近展开"
+    ]
+  },
+  {
+    "id": "t4x-029",
+    "dir": "int",
+    "topic": "奇偶函数积分",
+    "type": "short",
+    "kind": "proof",
+    "difficulty": 3,
+    "stem": "若 $f(t)$ 是连续函数且为奇函数，证明 $\\int_0^x f(t)\\,\\mathrm{d}t$ 是偶函数；若 $f(t)$ 是连续函数且为偶函数，证明 $\\int_0^x f(t)\\,\\mathrm{d}t$ 是奇函数，并由此证明：奇函数的一切原函数都是偶函数，偶函数的原函数中有一个是奇函数。",
+    "answerText": "记 $F(x)=\\int_0^x f(t)\\,\\mathrm{d}t$。\n\n（1）若 $f$ 为奇函数，即 $f(-u)=-f(u)$，则\n$$F(-x)=\\int_0^{-x}f(t)\\,\\mathrm{d}t.$$\n令 $t=-u$，$\\mathrm{d}t=-\\mathrm{d}u$，上下限由 $0\\to -x$ 变为 $0\\to x$，得\n$$F(-x)=-\\int_0^x f(-u)\\,\\mathrm{d}u=\\int_0^x f(u)\\,\\mathrm{d}u=F(x),$$\n故 $F$ 为偶函数。\n\n（2）若 $f$ 为偶函数，即 $f(-u)=f(u)$，同理\n$$F(-x)=-\\int_0^x f(-u)\\,\\mathrm{d}u=-\\int_0^x f(u)\\,\\mathrm{d}u=-F(x),$$\n故 $F$ 为奇函数。\n\n（3）奇函数 $f$ 的任一原函数为 $F(x)+C$，其中 $F$ 为偶函数，常数 $C$ 也是偶函数，故 $F(x)+C$ 为偶函数，即奇函数的一切原函数都是偶函数。偶函数 $f$ 的原函数为 $F(x)+C$，取 $C=0$ 即得奇函数 $F(x)=\\int_0^x f(t)\\,\\mathrm{d}t$，故偶函数的原函数中有一个是奇函数。",
+    "points": [
+      {
+        "text": "对奇函数作替换 $t=-u$，推出 $F(-x)=F(x)$",
+        "weight": 2
+      },
+      {
+        "text": "对偶函数作替换，推出 $F(-x)=-F(x)$",
+        "weight": 2
+      },
+      {
+        "text": "说明加任意常数后：奇函数的原函数均为偶函数",
+        "weight": 1
+      },
+      {
+        "text": "说明偶函数取 $C=0$ 的原函数为奇函数",
+        "weight": 1
+      }
+    ],
+    "explain": "统一用 $t=-u$ 变上限积分，利用 $f$ 的奇偶性。原函数只差一个常数：奇函数 $f$ 的偶原函数加常数仍是偶函数；偶函数 $f$ 的奇原函数必须常数取 $0$。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第四章 习题4-9 第12题"
+    },
+    "tags": [
+      "定积分",
+      "奇偶性",
+      "原函数",
+      "证明"
+    ]
+  },
+  {
+    "id": "t4x-030",
+    "dir": "int",
+    "topic": "变限积分",
+    "type": "short",
+    "kind": "proof",
+    "difficulty": 3,
+    "stem": "设 $f(x)$ 在 $(-\\infty,+\\infty)$ 上连续，且\n$$F(x)=\\int_0^x(x-2t)f(t)\\,\\mathrm{d}t.$$\n证明：若 $f(x)$ 是偶函数，则 $F(x)$ 也是偶函数。",
+    "answerText": "先写成\n$$F(x)=x\\int_0^x f(t)\\,\\mathrm{d}t-2\\int_0^x tf(t)\\,\\mathrm{d}t.$$\n则\n$$F(-x)=-x\\int_0^{-x}f(t)\\,\\mathrm{d}t-2\\int_0^{-x}tf(t)\\,\\mathrm{d}t.$$\n对两个积分作 $t=-u$ 的代换，并利用 $f$ 为偶函数 $f(-u)=f(u)$：\n$$\\int_0^{-x}f(t)\\,\\mathrm{d}t=-\\int_0^x f(-u)\\,\\mathrm{d}u=-\\int_0^x f(u)\\,\\mathrm{d}u,$$\n$$\\int_0^{-x}tf(t)\\,\\mathrm{d}t=-\\int_0^x(-u)f(-u)\\,\\mathrm{d}u=\\int_0^x uf(u)\\,\\mathrm{d}u.$$\n代回得\n$$F(-x)=-x\\left(-\\int_0^x f(u)\\,\\mathrm{d}u\\right)-2\\int_0^x uf(u)\\,\\mathrm{d}u\n=x\\int_0^x f(u)\\,\\mathrm{d}u-2\\int_0^x uf(u)\\,\\mathrm{d}u=F(x).$$\n故 $F$ 为偶函数。",
+    "points": [
+      {
+        "text": "把 $F(x)$ 展开为 $x\\int_0^xf-2\\int_0^xtf$",
+        "weight": 1
+      },
+      {
+        "text": "写出 $F(-x)$ 并作代换 $t=-u$，正确转换上下限与符号",
+        "weight": 2
+      },
+      {
+        "text": "利用 $f(-u)=f(u)$ 化简两个积分",
+        "weight": 2
+      },
+      {
+        "text": "代回得到 $F(-x)=F(x)$，结论成立",
+        "weight": 2
+      }
+    ],
+    "explain": "$F(x)=x\\int_0^x f-2\\int_0^x tf$；在 $F(-x)$ 中作 $t=-u$，$-x$ 的上下限与负号共同作用。注意 $tf(t)$ 在 $f$ 偶时为奇函数。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第四章 习题4-9 第13(1)题"
+    },
+    "tags": [
+      "变限积分",
+      "偶函数",
+      "换元",
+      "证明"
+    ]
+  },
+  {
+    "id": "t4x-031",
+    "dir": "int",
+    "topic": "变限积分",
+    "type": "short",
+    "kind": "proof",
+    "difficulty": 4,
+    "stem": "设 $f(x)$ 在 $(-\\infty,+\\infty)$ 上连续，且\n$$F(x)=\\int_0^x(x-2t)f(t)\\,\\mathrm{d}t.$$\n证明：若在 $(0,+\\infty)$ 上 $f(x)$ 是单调减少函数，则 $F(x)$ 是单调增加函数。",
+    "answerText": "写成\n$$F(x)=x\\int_0^x f(t)\\,\\mathrm{d}t-2\\int_0^x tf(t)\\,\\mathrm{d}t,$$\n对 $x$ 求导（$f$ 连续，变限积分可导）：\n$$F'(x)=\\int_0^x f(t)\\,\\mathrm{d}t+xf(x)-2xf(x)\n=\\int_0^x f(t)\\,\\mathrm{d}t-xf(x)\n=\\int_0^x\\left[f(t)-f(x)\\right]\\mathrm{d}t.$$\n当 $x\\gt 0$ 时，对 $t\\in(0,x)$ 有 $t\\lt x$，由 $f$ 在 $(0,+\\infty)$ 上单调减少得 $f(t)\\ge f(x)$，故\n$$F'(x)=\\int_0^x[f(t)-f(x)]\\,\\mathrm{d}t\\ge0.$$\n因此 $F(x)$ 在 $(0,+\\infty)$ 上单调增加（若 $f$ 严格单调减少，则 $F'(x)\\gt0$，严格单调增加）。",
+    "points": [
+      {
+        "text": "展开 $F(x)$ 并正确求导得 $F'(x)=\\int_0^x f(t)\\mathrm{d}t-xf(x)$",
+        "weight": 2
+      },
+      {
+        "text": "合并成 $\\int_0^x[f(t)-f(x)]\\mathrm{d}t$",
+        "weight": 2
+      },
+      {
+        "text": "由 $f$ 单调减少得 $f(t)\\ge f(x)$（$0\\lt t\\lt x$）",
+        "weight": 2
+      },
+      {
+        "text": "推出 $F'(x)\\ge0$，从而 $F$ 单调增加",
+        "weight": 1
+      }
+    ],
+    "explain": "展开后求导，$x f(x)$ 与 $-2xf(x)$ 合并。单调性归结为 $\\int_0^x[f(t)-f(x)]dt$ 的符号：$f$ 减少保证被积函数非负。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第四章 习题4-9 第13(2)题"
+    },
+    "tags": [
+      "变限积分",
+      "求导",
+      "单调性",
+      "证明"
+    ]
+  },
+  {
+    "id": "t4x-032",
+    "dir": "int",
+    "topic": "变限积分与连续性",
+    "type": "calc",
+    "difficulty": 3,
+    "stem": "设\n$$F(x)=\\begin{cases}\n\\dfrac{\\displaystyle\\int_0^x xf(x)\\,\\mathrm{d}x}{x^3},&x\\ne0,\\\\[2mm]\nc,&x=0,\n\\end{cases}$$\n其中 $f(x)$ 是可导函数，且 $f(0)=0$，$f'(0)=1$，求 $c$ 的值，使 $F(x)$ 处处连续。",
+    "answerText": "把分子中的积分变量理解为哑变量 $t$，即 $\\int_0^x xf(x)\\,\\mathrm{d}x=\\int_0^x tf(t)\\,\\mathrm{d}t$。设\n$$N(x)=\\int_0^x tf(t)\\,\\mathrm{d}t,$$\n则 $N(0)=0$，$N'(x)=xf(x)$。当 $x\\to0$ 时这是 $\\frac00$ 型，由洛必达法则（或导数的定义）\n$$\\lim_{x\\to0}F(x)=\\lim_{x\\to0}\\frac{\\int_0^x tf(t)\\,\\mathrm{d}t}{x^3}\n=\\lim_{x\\to0}\\frac{xf(x)}{3x^2}\n=\\lim_{x\\to0}\\frac{f(x)}{3x}\n=\\frac{f'(0)}{3}=\\frac13.$$\n因为 $f$ 可导，$N$ 可导且 $N(0)=0$，上述极限存在。故要使 $F$ 在 $x=0$ 连续，需\n$$c=\\lim_{x\\to0}F(x)=\\frac13.$$",
+    "points": [
+      {
+        "text": "把分子理解为 $\\int_0^x tf(t)\\mathrm{d}t$，并说明其导数为 $xf(x)$",
+        "weight": 2
+      },
+      {
+        "text": "对 $\\frac00$ 型用洛必达法则（或导数定义）得 $\\lim F(x)=\\lim\\frac{f(x)}{3x}$",
+        "weight": 2
+      },
+      {
+        "text": "利用 $\\lim\\frac{f(x)}x=f'(0)=1$ 得极限 $\\frac13$",
+        "weight": 2
+      },
+      {
+        "text": "由连续性得 $c=\\frac13$",
+        "weight": 1
+      }
+    ],
+    "explain": "分子是被积函数中的 $x$ 同时作积分变量，按哑变量理解为 $\\int_0^x tf(t)dt$。求 $x\\to0$ 的极限用洛必达，分子求导为 $xf(x)$，再用 $f(0)=0,f'(0)=1$。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第四章 习题4-9 第14题"
+    },
+    "tags": [
+      "变限积分",
+      "连续",
+      "洛必达",
+      "导数定义"
+    ]
+  },
+  {
+    "id": "t4x-033",
+    "dir": "int",
+    "topic": "变限积分",
+    "type": "short",
+    "kind": "proof",
+    "difficulty": 3,
+    "stem": "设 $f(x)$ 在 $[a,b]$ 上连续，且 $f(x)\\gt 0$，\n$$F(x)=\\int_a^x\\frac{1}{f(t)}\\,\\mathrm{d}t+\\int_b^x f(t)\\,\\mathrm{d}t,\\quad x\\in[a,b].$$\n证明：$F'(x)\\ge2$。",
+    "answerText": "因 $f$ 在 $[a,b]$ 上连续且 $f(x)\\gt0$，由变限积分求导公式，\n$$F'(x)=\\frac{1}{f(x)}+f(x),\\qquad x\\in[a,b].$$\n由算术—几何平均不等式，对 $f(x)\\gt0$ 有\n$$\\frac{1}{f(x)}+f(x)\\ge2\\sqrt{\\frac{1}{f(x)}\\cdot f(x)}=2.$$\n所以 $F'(x)\\ge2$。",
+    "points": [
+      {
+        "text": "正确写出 $F'(x)=\\frac{1}{f(x)}+f(x)$",
+        "weight": 3
+      },
+      {
+        "text": "用均值不等式证明其不小于 $2$",
+        "weight": 2
+      }
+    ],
+    "explain": "分别对两个变限积分求导：第一个下限固定、上限 $x$，第二个上限固定、下限 $x$（求导带负号），恰好得到 $\\frac1f+f$。再用 $u+\\frac1u\\ge2$。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第四章 习题4-9 第15(1)题"
+    },
+    "tags": [
+      "变限积分",
+      "求导",
+      "均值不等式",
+      "证明"
+    ]
+  },
+  {
+    "id": "t4x-034",
+    "dir": "int",
+    "topic": "变限积分",
+    "type": "short",
+    "kind": "proof",
+    "difficulty": 3,
+    "stem": "设 $f(x)$ 在 $[a,b]$ 上连续，且 $f(x)\\gt 0$，\n$$F(x)=\\int_a^x\\frac{1}{f(t)}\\,\\mathrm{d}t+\\int_b^x f(t)\\,\\mathrm{d}t,\\quad x\\in[a,b].$$\n证明：方程 $F(x)=0$ 在区间 $(a,b)$ 内有且仅有一个根。",
+    "answerText": "由 $f$ 连续且 $f\\gt0$，\n$$F(a)=\\int_a^a\\frac{\\mathrm{d}t}{f(t)}+\\int_b^a f(t)\\,\\mathrm{d}t\n=-\\int_a^b f(t)\\,\\mathrm{d}t\\lt0,$$\n$$F(b)=\\int_a^b\\frac{\\mathrm{d}t}{f(t)}+\\int_b^b f(t)\\,\\mathrm{d}t\n=\\int_a^b\\frac{\\mathrm{d}t}{f(t)}\\gt0.$$\n$F$ 在 $[a,b]$ 上连续，由零点定理，存在 $\\xi\\in(a,b)$ 使 $F(\\xi)=0$。又由第 (1) 小题 $F'(x)=\\frac1{f(x)}+f(x)\\ge2\\gt0$，故 $F$ 在 $[a,b]$ 上严格单调增加，零点唯一。因此 $F(x)=0$ 在 $(a,b)$ 内有且仅有一个根。",
+    "points": [
+      {
+        "text": "计算 $F(a)=-\\int_a^b f\\lt0$ 与 $F(b)=\\int_a^b\\frac1f\\gt0$",
+        "weight": 2
+      },
+      {
+        "text": "由零点定理得至少一个根",
+        "weight": 1
+      },
+      {
+        "text": "由 $F'\\ge2\\gt0$ 得严格单调，从而根唯一",
+        "weight": 2
+      }
+    ],
+    "explain": "先看端点符号：$F(a)$ 只剩从 $b$ 到 $a$ 的 $f$ 积分（负），$F(b)$ 只剩 $\\frac1f$ 积分（正），因此在 $(a,b)$ 内变号；再用 $F'\\gt0$ 保证唯一。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第四章 习题4-9 第15(2)题"
+    },
+    "tags": [
+      "变限积分",
+      "零点定理",
+      "单调性",
+      "证明"
+    ]
+  },
+  {
+    "id": "t4x-035",
+    "dir": "int",
+    "topic": "定积分计算",
+    "type": "calc",
+    "difficulty": 4,
+    "stem": "设\n$$f(x)=\\frac{(x+1)^2(x-1)}{x^3(x-2)},$$\n求 $\\displaystyle\\int_{-1}^{3}\\frac{f'(x)}{1+f^2(x)}\\,\\mathrm{d}x$.",
+    "answerText": "被积函数为 $\\frac{\\mathrm{d}}{\\mathrm{d}x}\\arctan f(x)$，但 $f$ 在 $x=0$ 与 $x=2$ 处有间断（分别为第一类无穷间断），故需分区间计算并在各区间内取 $\\arctan f$ 的连续分支。\n\n$f(-1)=0$；$x\\to0^-$ 时 $f\\to-\\infty$，$x\\to0^+$ 时 $f\\to+\\infty$；$x\\to2^-$ 时 $f\\to-\\infty$，$x\\to2^+$ 时 $f\\to+\\infty$；$f(3)=\\frac{16\\cdot2}{27\\cdot1}=\\frac{32}{27}$。\n\n在 $(-1,0),(0,2),(2,3)$ 上分别用牛顿—莱布尼茨公式：\n$$\\int_{-1}^{0}\\frac{f'}{1+f^2}\\mathrm{d}x=\\arctan f(0^-)-\\arctan f(-1)\n=-\\frac\\pi2-0=-\\frac\\pi2,$$\n$$\\int_{0}^{2}\\frac{f'}{1+f^2}\\mathrm{d}x=\\arctan f(2^-)-\\arctan f(0^+)\n=-\\frac\\pi2-\\frac\\pi2=-\\pi,$$\n$$\\int_{2}^{3}\\frac{f'}{1+f^2}\\mathrm{d}x=\\arctan f(3)-\\arctan f(2^+)\n=\\arctan\\frac{32}{27}-\\frac\\pi2.$$\n相加得\n$$\\int_{-1}^{3}\\frac{f'(x)}{1+f^2(x)}\\,\\mathrm{d}x\n=\\arctan\\frac{32}{27}-\\frac\\pi2-\\pi-\\frac\\pi2\n=\\arctan\\frac{32}{27}-2\\pi.$$",
+    "points": [
+      {
+        "text": "识别被积函数为 $(\\arctan f(x))'$，并指出 $x=0,2$ 为间断点需分段",
+        "weight": 2
+      },
+      {
+        "text": "求出 $f(-1)=0$、$f(3)=\\frac{32}{27}$ 及各间断点处的单侧极限 $\\pm\\infty$",
+        "weight": 2
+      },
+      {
+        "text": "分三段计算得 $-\\frac\\pi2$、$-\\pi$、$\\arctan\\frac{32}{27}-\\frac\\pi2$",
+        "weight": 2
+      },
+      {
+        "text": "相加得 $\\arctan\\frac{32}{27}-2\\pi$",
+        "weight": 1
+      }
+    ],
+    "explain": "不能直接把上下限代入 $\\arctan f$：$f$ 在 $0$ 和 $2$ 处有竖直渐近线，$\\arctan f$ 在两侧分别趋于 $\\pm\\frac\\pi2$，必须分段积分并累计跳跃。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第四章 习题4-9 第16题"
+    },
+    "tags": [
+      "定积分",
+      "凑微分",
+      "间断点",
+      "反正切"
+    ]
+  },
+  {
+    "id": "t4x-036",
+    "dir": "int",
+    "topic": "积分方程",
+    "type": "calc",
+    "difficulty": 3,
+    "stem": "求函数 $f(x)$ 及常数 $c$，使\n$$\\int_c^x tf(t)\\,\\mathrm{d}t=\\sin x-x\\cos x-\\frac12x^2.$$",
+    "answerText": "两边对 $x$ 求导。左端由变限积分求导得 $xf(x)$；右端\n$$(\\sin x-x\\cos x-\\tfrac12x^2)'=\\cos x-(\\cos x-x\\sin x)-x=x\\sin x-x=x(\\sin x-1).$$\n故 $xf(x)=x(\\sin x-1)$，即\n$$f(x)=\\sin x-1.$$\n在原式中令 $x=c$，左端为 $0$，得\n$$\\sin c-c\\cos c-\\frac12c^2=0.$$\n显然 $c=0$ 满足。令 $g(c)=\\sin c-c\\cos c-\\frac12c^2$，则\n$$g'(c)=\\cos c-(\\cos c-c\\sin c)-c=c(\\sin c-1).$$\n当 $c\\gt0$ 时 $g'(c)\\le0$（仅在孤立点为零），$g$ 在 $[0,+\\infty)$ 上严格减少，故 $g(c)\\lt g(0)=0$；当 $c\\lt0$ 时 $g'(c)\\gt0$（除孤立点外），$g$ 在 $(-\\infty,0]$ 上严格增加，故 $g(c)\\lt g(0)=0$。因此 $g(c)=0$ 只有唯一解 $c=0$。所以\n$$f(x)=\\sin x-1,\\qquad c=0.$$",
+    "points": [
+      {
+        "text": "两边求导得 $xf(x)=x(\\sin x-1)$，从而 $f(x)=\\sin x-1$",
+        "weight": 2
+      },
+      {
+        "text": "令 $x=c$ 得 $\\sin c-c\\cos c-\\frac12c^2=0$",
+        "weight": 2
+      },
+      {
+        "text": "验证 $c=0$，并用 $g'(c)=c(\\sin c-1)$ 的符号说明 $c=0$ 是唯一解",
+        "weight": 2
+      }
+    ],
+    "explain": "变限积分对上限求导给出被积函数；常数 $c$ 由令积分下限等于上限（积分值为 $0$）确定。方程用单调性保证解唯一。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第四章 习题4-9 第17题"
+    },
+    "tags": [
+      "变限积分",
+      "求导",
+      "积分方程"
+    ]
+  },
+  {
+    "id": "t4x-037",
+    "dir": "int",
+    "topic": "定积分计算",
+    "type": "calc",
+    "difficulty": 3,
+    "stem": "已知 $f(\\pi)=2$，且\n$$\\int_0^{\\pi}\\left[f(x)+f''(x)\\right]\\sin x\\,\\mathrm{d}x=5,$$\n求 $f(0)$。",
+    "answerText": "对 $\\int_0^\\pi f''(x)\\sin x\\,\\mathrm{d}x$ 分部积分两次：\n$$\\int_0^\\pi f''(x)\\sin x\\,\\mathrm{d}x\n=\\left[f'(x)\\sin x\\right]_0^\\pi-\\int_0^\\pi f'(x)\\cos x\\,\\mathrm{d}x\n=-\\left(\\left[f(x)\\cos x\\right]_0^\\pi+\\int_0^\\pi f(x)\\sin x\\,\\mathrm{d}x\\right)$$\n$$=-\\left(f(\\pi)\\cos\\pi-f(0)\\right)-\\int_0^\\pi f(x)\\sin x\\,\\mathrm{d}x\n=f(\\pi)+f(0)-\\int_0^\\pi f(x)\\sin x\\,\\mathrm{d}x.$$\n于是\n$$5=\\int_0^\\pi f(x)\\sin x\\,\\mathrm{d}x+\\int_0^\\pi f''(x)\\sin x\\,\\mathrm{d}x\n=f(\\pi)+f(0)=2+f(0),$$\n故 $f(0)=3$。",
+    "points": [
+      {
+        "text": "对 $\\int_0^\\pi f''(x)\\sin x\\mathrm{d}x$ 分部积分两次",
+        "weight": 2
+      },
+      {
+        "text": "得 $\\int_0^\\pi f''\\sin x\\mathrm{d}x=f(\\pi)+f(0)-\\int_0^\\pi f\\sin x\\mathrm{d}x$",
+        "weight": 2
+      },
+      {
+        "text": "相加后 $\\int f\\sin x$ 抵消，得 $f(\\pi)+f(0)=5$",
+        "weight": 2
+      },
+      {
+        "text": "代入 $f(\\pi)=2$ 得 $f(0)=3$",
+        "weight": 1
+      }
+    ],
+    "explain": "$\\sin x$ 在 $0,\\pi$ 处为 $0$，使分部积分的边界项只剩 $f(x)\\cos x$ 项；注意 $\\cos\\pi=-1,\\cos0=1$ 的符号。两积分中的 $\\int f\\sin x$ 正好抵消。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第四章 习题4-9 第18题"
+    },
+    "tags": [
+      "定积分",
+      "分部积分",
+      "边界值"
+    ]
+  },
+  {
+    "id": "t4x-038",
+    "dir": "int",
+    "topic": "变限积分与周期性",
+    "type": "calc",
+    "difficulty": 3,
+    "stem": "试确定常数 $c$，使函数\n$$f(x)=\\int_0^x|\\sin t|\\,\\mathrm{d}t-cx$$\n以 $\\pi$ 为周期。",
+    "answerText": "$f(x)$ 以 $\\pi$ 为周期等价于对一切 $x$ 有 $f(x+\\pi)-f(x)=0$。而\n$$f(x+\\pi)-f(x)=\\int_x^{x+\\pi}|\\sin t|\\,\\mathrm{d}t-c\\pi.$$\n由于 $|\\sin t|$ 以 $\\pi$ 为周期，$\\int_x^{x+\\pi}|\\sin t|\\,\\mathrm{d}t$ 与 $x$ 无关。取 $x=0$：\n$$\\int_0^\\pi\\sin t\\,\\mathrm{d}t=2.$$\n故\n$$f(x+\\pi)-f(x)=2-c\\pi=0\\quad\\Longrightarrow\\quad c=\\frac{2}{\\pi}.$$\n因此 $c=\\dfrac2\\pi$。",
+    "points": [
+      {
+        "text": "写出周期条件 $f(x+\\pi)-f(x)=0$ 并计算差值",
+        "weight": 2
+      },
+      {
+        "text": "利用周期性说明 $\\int_x^{x+\\pi}|\\sin t|\\mathrm{d}t=\\int_0^\\pi\\sin t\\mathrm{d}t=2$",
+        "weight": 2
+      },
+      {
+        "text": "由 $2-c\\pi=0$ 得 $c=\\frac2\\pi$",
+        "weight": 2
+      }
+    ],
+    "explain": "周期为 $\\pi$ 要求平移 $\\pi$ 后函数值不变。第一个变限积分平移后的增量是 $\\pi$ 长区间上 $|\\sin t|$ 的积分，恒为 $2$；$cx$ 的增量是 $c\\pi$。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第四章 习题4-9 第19题"
+    },
+    "tags": [
+      "变限积分",
+      "周期",
+      "绝对值"
+    ]
+  },
+  {
+    "id": "t4x-039",
+    "dir": "int",
+    "topic": "变限积分",
+    "type": "short",
+    "kind": "proof",
+    "difficulty": 3,
+    "stem": "设 $f(x)$ 在 $[a,b]$ 上连续，证明：\n$$\\lim_{h\\to0}\\frac1h\\int_a^x[f(t+h)-f(t)]\\,\\mathrm{d}t=f(x)-f(a).$$",
+    "answerText": "把积分拆开：\n$$\\int_a^x f(t+h)\\,\\mathrm{d}t=\\int_{a+h}^{x+h}f(u)\\,\\mathrm{d}u,$$\n故\n$$\\int_a^x[f(t+h)-f(t)]\\,\\mathrm{d}t\n=\\int_{a+h}^{x+h}f(u)\\,\\mathrm{d}u-\\int_a^x f(u)\\,\\mathrm{d}u\n=\\int_x^{x+h}f(u)\\,\\mathrm{d}u-\\int_a^{a+h}f(u)\\,\\mathrm{d}u.$$\n由积分中值定理（或直接估计）及 $f$ 的连续性，\n$$\\frac1h\\int_x^{x+h}f(u)\\,\\mathrm{d}u\\to f(x),\\qquad\n\\frac1h\\int_a^{a+h}f(u)\\,\\mathrm{d}u\\to f(a)\\qquad(h\\to0).$$\n因此\n$$\\lim_{h\\to0}\\frac1h\\int_a^x[f(t+h)-f(t)]\\,\\mathrm{d}t=f(x)-f(a).$$",
+    "points": [
+      {
+        "text": "把 $\\int_a^x f(t+h)\\mathrm{d}t$ 换元为 $\\int_{a+h}^{x+h}f(u)\\mathrm{d}u$",
+        "weight": 2
+      },
+      {
+        "text": "拆分区间得到 $\\int_x^{x+h}f-\\int_a^{a+h}f$",
+        "weight": 2
+      },
+      {
+        "text": "用积分中值定理/连续性说明两项分别趋于 $f(x)$、$f(a)$",
+        "weight": 2
+      }
+    ],
+    "explain": "平移积分区间后，$[a,x]$ 与 $[a+h,x+h]$ 的差恰好是右端多出的 $[x,x+h]$ 和左端多出的 $[a,a+h]$。除以 $h$ 后用积分中值定理。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第四章 习题4-9 第20题"
+    },
+    "tags": [
+      "定积分",
+      "平移",
+      "积分中值定理",
+      "证明"
+    ]
+  },
+  {
+    "id": "t4x-040",
+    "dir": "int",
+    "topic": "变限积分",
+    "type": "short",
+    "kind": "proof",
+    "difficulty": 4,
+    "stem": "证明当 $x\\in\\left(0,\\dfrac\\pi2\\right)$ 时，\n$$\\int_0^{\\sin^2x}\\arcsin\\sqrt{t}\\,\\mathrm{d}t+\\int_0^{\\cos^2x}\\arccos\\sqrt{t}\\,\\mathrm{d}t=\\frac\\pi4.$$",
+    "answerText": "记\n$$\\Phi(x)=\\int_0^{\\sin^2x}\\arcsin\\sqrt{t}\\,\\mathrm{d}t+\\int_0^{\\cos^2x}\\arccos\\sqrt{t}\\,\\mathrm{d}t.$$\n对 $x$ 求导（$x\\in(0,\\frac\\pi2)$ 时 $\\sin x,\\cos x\\gt0$）：\n$$\\Phi'(x)=\\arcsin(\\sin x)\\cdot2\\sin x\\cos x+\\arccos(\\cos x)\\cdot(-2\\sin x\\cos x).$$\n由 $x\\in(0,\\frac\\pi2)$ 得 $\\arcsin(\\sin x)=x$，$\\arccos(\\cos x)=x$，故 $\\Phi'(x)=0$，$\\Phi$ 为常数。\n\n令 $x\\to0^+$，则 $\\sin^2x\\to0$，$\\cos^2x\\to1$，由连续性\n$$\\Phi(0^+)=0+\\int_0^1\\arccos\\sqrt{t}\\,\\mathrm{d}t.$$\n令 $u=\\sqrt{t}$，则 $t=u^2$，$\\mathrm{d}t=2u\\,\\mathrm{d}u$，\n$$\\int_0^1\\arccos\\sqrt t\\,\\mathrm{d}t=\\int_0^1 2u\\arccos u\\,\\mathrm{d}u\n=\\left[u^2\\arccos u\\right]_0^1+\\int_0^1\\frac{u^2}{\\sqrt{1-u^2}}\\,\\mathrm{d}u\n=\\frac\\pi4.$$\n（最后一步令 $u=\\sin\\theta$ 计算 $\\int_0^{\\pi/2}\\sin^2\\theta\\,\\mathrm{d}\\theta=\\frac\\pi4$。）因此 $\\Phi(x)=\\frac\\pi4$。",
+    "points": [
+      {
+        "text": "对两个变限积分求导，得 $\\Phi'(x)=2\\sin x\\cos x[\\arcsin(\\sin x)-\\arccos(\\cos x)]$",
+        "weight": 2
+      },
+      {
+        "text": "在 $(0,\\frac\\pi2)$ 内 $\\arcsin(\\sin x)=\\arccos(\\cos x)=x$，故 $\\Phi'=0$",
+        "weight": 2
+      },
+      {
+        "text": "取 $x\\to0^+$，化为 $\\int_0^1\\arccos\\sqrt t\\,\\mathrm{d}t$",
+        "weight": 2
+      },
+      {
+        "text": "计算该积分得 $\\frac\\pi4$",
+        "weight": 2
+      }
+    ],
+    "explain": "先求导证明左端为常数，再取特殊值 $x\\to0^+$ 定值。求导时注意 $\\arccos\\sqrt{\\cos^2x}=\\arccos(\\cos x)=x$ 只在 $(0,\\frac\\pi2)$ 成立。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第四章 习题4-9 第21题"
+    },
+    "tags": [
+      "变限积分",
+      "求导",
+      "反正弦",
+      "反余弦",
+      "证明"
+    ]
+  },
+  {
+    "id": "t4x-041",
+    "dir": "app",
+    "topic": "变限积分的极值",
+    "type": "calc",
+    "difficulty": 3,
+    "stem": "设\n$$F(x)=\\int_0^{x^2}e^{-t^2}\\,\\mathrm{d}t,$$\n求 $F(x)$ 的极值。",
+    "answerText": "由变限积分求导公式，\n$$F'(x)=e^{-(x^2)^2}\\cdot2x=2xe^{-x^4}.$$\n令 $F'(x)=0$ 得唯一驻点 $x=0$。当 $x\\lt0$ 时 $F'(x)\\lt0$；当 $x\\gt0$ 时 $F'(x)\\gt0$，故 $x=0$ 为极小值点，\n$$F(0)=\\int_0^0e^{-t^2}\\,\\mathrm{d}t=0.$$\n由于 $F(x)=\\int_0^{x^2}e^{-t^2}\\mathrm{d}t\\ge0$ 且仅当 $x=0$ 为 $0$，$F$ 无极大值。因此 $F$ 只有极小值 $F(0)=0$，无极大值。",
+    "points": [
+      {
+        "text": "正确求导 $F'(x)=2xe^{-x^4}$",
+        "weight": 2
+      },
+      {
+        "text": "判断 $x\\lt0$ 时 $F'\\lt0$、$x\\gt0$ 时 $F'\\gt0$，确定极小值点 $x=0$",
+        "weight": 2
+      },
+      {
+        "text": "算出极小值 $F(0)=0$，并说明无极大值",
+        "weight": 1
+      }
+    ],
+    "explain": "$F$ 是 $x^2$ 的复合变限积分，求导用链式法则得 $e^{-x^4}\\cdot2x$。$e^{-t^2}\\gt0$ 保证 $F\\ge0$，在 $x=0$ 取到最小值。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第四章 习题4-9 第22(1)题"
+    },
+    "tags": [
+      "变限积分",
+      "极值",
+      "求导"
+    ]
+  },
+  {
+    "id": "t4x-042",
+    "dir": "app",
+    "topic": "变限积分的拐点",
+    "type": "calc",
+    "difficulty": 3,
+    "stem": "设\n$$F(x)=\\int_0^{x^2}e^{-t^2}\\,\\mathrm{d}t,$$\n求曲线 $y=F(x)$ 的拐点的横坐标。",
+    "answerText": "由\n$$F'(x)=2xe^{-x^4},$$\n得\n$$F''(x)=2e^{-x^4}+2x\\cdot e^{-x^4}\\cdot(-4x^3)\n=2e^{-x^4}(1-4x^4).$$\n令 $F''(x)=0$，因 $2e^{-x^4}\\gt0$，得 $1-4x^4=0$，即 $x=\\pm\\dfrac{1}{\\sqrt2}$。\n\n在 $(-\\infty,-\\frac1{\\sqrt2})$ 与 $(\\frac1{\\sqrt2},+\\infty)$ 上 $F''(x)\\lt0$，在 $(-\\frac1{\\sqrt2},\\frac1{\\sqrt2})$ 上 $F''(x)\\gt0$，故 $F''$ 在这两点两侧变号，这两点都是拐点。拐点的横坐标为\n$$x=\\pm\\frac{1}{\\sqrt2}=\\pm\\frac{\\sqrt2}{2}.$$",
+    "points": [
+      {
+        "text": "求出 $F'(x)=2xe^{-x^4}$，再求 $F''(x)=2e^{-x^4}(1-4x^4)$",
+        "weight": 2
+      },
+      {
+        "text": "解 $F''=0$ 得 $x=\\pm\\frac1{\\sqrt2}$",
+        "weight": 2
+      },
+      {
+        "text": "说明 $F''$ 在该两点两侧变号，它们是拐点",
+        "weight": 1
+      }
+    ],
+    "explain": "拐点由 $F''=0$ 且两侧变号确定。$F''=2e^{-x^4}(1-4x^4)$，只需解 $4x^4=1$。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第四章 习题4-9 第22(2)题"
+    },
+    "tags": [
+      "变限积分",
+      "拐点",
+      "二阶导数"
+    ]
+  },
+  {
+    "id": "t4x-043",
+    "dir": "int",
+    "topic": "定积分计算",
+    "type": "calc",
+    "difficulty": 3,
+    "stem": "设\n$$F(x)=\\int_0^{x^2}e^{-t^2}\\,\\mathrm{d}t,$$\n求 $\\displaystyle\\int_{-2}^{3}x^2F'(x)\\,\\mathrm{d}x$.",
+    "answerText": "由变限积分求导得\n$$F'(x)=2xe^{-x^4},$$\n故\n$$\\int_{-2}^{3}x^2F'(x)\\,\\mathrm{d}x\n=\\int_{-2}^{3}2x^3e^{-x^4}\\,\\mathrm{d}x.$$\n令 $u=x^4$，则 $\\mathrm{d}u=4x^3\\mathrm{d}x$，$2x^3\\mathrm{d}x=\\frac12\\mathrm{d}u$，于是\n$$\\int_{-2}^{3}2x^3e^{-x^4}\\,\\mathrm{d}x\n=\\frac12\\left[-e^{-x^4}\\right]_{-2}^{3}\n=\\frac12\\left(e^{-16}-e^{-81}\\right).$$",
+    "points": [
+      {
+        "text": "求出 $F'(x)=2xe^{-x^4}$，写出积分 $\\int_{-2}^3 2x^3e^{-x^4}\\mathrm{d}x$",
+        "weight": 2
+      },
+      {
+        "text": "正确作 $u=x^4$ 或识别原函数 $-\\frac12e^{-x^4}$",
+        "weight": 2
+      },
+      {
+        "text": "代入 $-2$ 与 $3$ 得 $\\frac12(e^{-16}-e^{-81})$",
+        "weight": 2
+      }
+    ],
+    "explain": "$x^3\\mathrm{d}x=\\frac14\\mathrm{d}(x^4)$，所以 $2x^3e^{-x^4}$ 的原函数为 $-\\frac12e^{-x^4}$。注意下限 $-2$ 的四次方是 $16$，上限 $3$ 的四次方是 $81$。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第四章 习题4-9 第22(3)题"
+    },
+    "tags": [
+      "定积分",
+      "变限积分",
+      "凑微分"
+    ]
+  },
+  {
+    "id": "t4x-044",
+    "dir": "app",
+    "topic": "隐函数极值",
+    "type": "calc",
+    "difficulty": 4,
+    "stem": "设 $y=y(x)$ 是由方程\n$$\\int_0^ye^{t^2}\\,\\mathrm{d}t+\\int_0^{x^{1/3}}(1-t)^3\\,\\mathrm{d}t=0$$\n所确定的函数，求它的极值点，并判断是极大值点还是极小值点。",
+    "answerText": "对方程两边关于 $x$ 求导：\n$$e^{y^2}y'+(1-x^{1/3})^3\\cdot\\frac13x^{-2/3}=0,$$\n所以（$x\\ne0$）\n$$y'=-\\frac{(1-x^{1/3})^3}{3x^{2/3}}e^{-y^2}.$$\n令 $y'=0$，得 $1-x^{1/3}=0$，即 $x=1$。代入原方程：\n$$\\int_0^{y(1)}e^{t^2}\\,\\mathrm{d}t+0=0\\quad\\Longrightarrow\\quad y(1)=0.$$\n考察 $y'$ 的符号：$e^{-y^2}\\gt0$，$x^{2/3}\\gt0$。当 $x\\lt1$（且 $x\\ne0$）时 $(1-x^{1/3})^3\\gt0$，故 $y'\\lt0$；当 $x\\gt1$ 时 $(1-x^{1/3})^3\\lt0$，故 $y'\\gt0$。因此 $y$ 在 $x=1$ 左减右增，$x=1$ 是极小值点，极小值为 $y(1)=0$。",
+    "points": [
+      {
+        "text": "两边对 $x$ 求导，写出 $y'=-\\frac{(1-x^{1/3})^3}{3x^{2/3}}e^{-y^2}$",
+        "weight": 2
+      },
+      {
+        "text": "由 $y'=0$ 得 $x=1$，代回原方程得 $y(1)=0$",
+        "weight": 2
+      },
+      {
+        "text": "判断 $x\\lt1$ 时 $y'\\lt0$、$x\\gt1$ 时 $y'\\gt0$，从而为极小值点",
+        "weight": 2
+      }
+    ],
+    "explain": "隐函数求导时，两个变限积分分别对 $y$ 和 $x^{1/3}$ 求导。驻点 $x=1$ 处第二个积分为零，从而 $y=0$；导数符号只需看 $(1-x^{1/3})^3$。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第四章 习题4-9 第23题"
+    },
+    "tags": [
+      "隐函数",
+      "变限积分",
+      "极值"
+    ]
+  },
+  {
+    "id": "t4x-045",
+    "dir": "app",
+    "topic": "曲线的凹凸性",
+    "type": "short",
+    "kind": "proof",
+    "difficulty": 3,
+    "stem": "设 $\\varphi(u)$ 为正值连续函数，$u\\in(-\\infty,+\\infty)$，若\n$$f(x)=\\int_{-c}^{c}|x-u|\\varphi(u)\\,\\mathrm{d}u,\\quad -c\\le x\\le c\\ (c\\gt0),$$\n证明在 $[-c,c]$ 上曲线 $y=f(x)$ 是凹弧。",
+    "answerText": "按 $u\\le x$ 与 $u\\ge x$ 去掉绝对值：\n$$f(x)=\\int_{-c}^{x}(x-u)\\varphi(u)\\,\\mathrm{d}u+\\int_{x}^{c}(u-x)\\varphi(u)\\,\\mathrm{d}u.$$\n因为 $\\varphi$ 连续，$f$ 可导，且\n$$f'(x)=\\int_{-c}^{x}\\varphi(u)\\,\\mathrm{d}u+\\int_{x}^{c}(-\\varphi(u))\\,\\mathrm{d}u\n=\\int_{-c}^{x}\\varphi(u)\\,\\mathrm{d}u-\\int_{x}^{c}\\varphi(u)\\,\\mathrm{d}u.$$\n再求导：\n$$f''(x)=\\varphi(x)+\\varphi(x)=2\\varphi(x)\\gt0,\\qquad x\\in(-c,c).$$\n由于 $f''(x)\\gt0$ 在 $(-c,c)$ 内恒成立，曲线 $y=f(x)$ 在 $[-c,c]$ 上是凹弧（凹向上）。",
+    "points": [
+      {
+        "text": "按 $u\\le x$、$u\\ge x$ 分段去掉绝对值",
+        "weight": 2
+      },
+      {
+        "text": "求导得 $f'(x)=\\int_{-c}^x\\varphi-\\int_x^c\\varphi$",
+        "weight": 2
+      },
+      {
+        "text": "再求导得 $f''(x)=2\\varphi(x)\\gt0$，从而曲线为凹弧",
+        "weight": 2
+      }
+    ],
+    "explain": "绝对值函数分段后成为两个变限积分；对 $x$ 求导时，积分项中的 $u=x$ 处两项贡献相同。$\\varphi\\gt0$ 直接给出 $f''\\gt0$。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第四章 习题4-9 第24题"
+    },
+    "tags": [
+      "变限积分",
+      "凹凸性",
+      "二阶导数",
+      "证明"
+    ]
+  },
+  {
+    "id": "t4x-046",
+    "dir": "lim",
+    "topic": "无穷小的阶",
+    "type": "calc",
+    "difficulty": 3,
+    "stem": "当 $x\\to0^+$ 时，\n$$\\alpha=\\int_0^x\\cos t^2\\,\\mathrm{d}t,\\qquad\n\\beta=\\int_0^{x^2}\\tan\\sqrt t\\,\\mathrm{d}t,\\qquad\n\\gamma=\\int_0^{\\sqrt x}\\sin t^3\\,\\mathrm{d}t$$\n分别是几阶无穷小？",
+    "answerText": "（1）$\\alpha$：$\\lim\\limits_{x\\to0^+}\\dfrac{\\alpha}{x}=\\lim\\limits_{x\\to0^+}\\cos x^2=1$，故 $\\alpha\\sim x$，是 $1$ 阶无穷小。\n\n（2）$\\beta$：令 $u=\\sqrt t$，则 $t=u^2$，$\\mathrm{d}t=2u\\,\\mathrm{d}u$，上限 $t=x^2$ 对应 $u=x$，\n$$\\beta=\\int_0^x2u\\tan u\\,\\mathrm{d}u.$$\n由洛必达法则\n$$\\lim_{x\\to0^+}\\frac{\\beta}{x^3}=\\lim_{x\\to0^+}\\frac{2x\\tan x}{3x^2}=\\frac23,$$\n故 $\\beta\\sim\\dfrac23x^3$，是 $3$ 阶无穷小。\n\n（3）$\\gamma$：由洛必达法则（上限 $\\sqrt x$ 的导数为 $\\frac1{2\\sqrt x}$）\n$$\\lim_{x\\to0^+}\\frac{\\gamma}{x^2}\n=\\lim_{x\\to0^+}\\frac{\\sin x^{3/2}\\cdot\\frac1{2\\sqrt x}}{2x}\n=\\lim_{x\\to0^+}\\frac{x^{3/2}\\cdot\\frac1{2\\sqrt x}}{2x}\n=\\frac14,$$\n故 $\\gamma\\sim\\dfrac14x^2$，是 $2$ 阶无穷小。\n\n综上：$\\alpha$ 为 $1$ 阶，$\\beta$ 为 $3$ 阶，$\\gamma$ 为 $2$ 阶无穷小。",
+    "points": [
+      {
+        "text": "对 $\\alpha$ 用洛必达或积分估计得 $\\alpha\\sim x$，为 1 阶",
+        "weight": 1
+      },
+      {
+        "text": "对 $\\beta$ 换元 $u=\\sqrt t$ 得 $\\int_0^x2u\\tan u\\mathrm{d}u\\sim\\frac23x^3$，为 3 阶",
+        "weight": 2
+      },
+      {
+        "text": "对 $\\gamma$ 用洛必达法则得 $\\gamma\\sim\\frac14x^2$，为 2 阶",
+        "weight": 2
+      },
+      {
+        "text": "结论：$\\alpha,\\beta,\\gamma$ 分别为 1、3、2 阶无穷小",
+        "weight": 1
+      }
+    ],
+    "explain": "变限积分无穷小的阶看最低阶被积函数。$\\beta$ 的上限是 $x^2$，换元后变限为 $x$，阶数等于 $2u\\tan u\\sim2u^2$ 的积分阶 $x^3$；$\\gamma$ 上限 $\\sqrt x$，被积函数 $\\sim t^3$，积分 $\\sim x^2$。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第四章 习题4-9 第25题"
+    },
+    "tags": [
+      "变限积分",
+      "无穷小阶",
+      "洛必达"
+    ]
+  },
+  {
+    "id": "t4x-047",
+    "dir": "int",
+    "topic": "变限积分求导",
+    "type": "calc",
+    "difficulty": 3,
+    "stem": "设 $g(x)$ 是连续函数，\n$$f(x)=\\int_0^x tg(x^2-t^2)\\,\\mathrm{d}t,$$\n求 $f'(x)$。",
+    "answerText": "令 $u=x^2-t^2$，固定 $x$ 时 $\\mathrm{d}u=-2t\\,\\mathrm{d}t$，即 $t\\,\\mathrm{d}t=-\\frac12\\mathrm{d}u$。当 $t=0$ 时 $u=x^2$；当 $t=x$ 时 $u=0$。于是\n$$f(x)=\\int_{x^2}^{0}g(u)\\left(-\\frac12\\right)\\mathrm{d}u\n=\\frac12\\int_0^{x^2}g(u)\\,\\mathrm{d}u.$$\n由变限积分求导公式，\n$$f'(x)=\\frac12g(x^2)\\cdot2x=xg(x^2).$$",
+    "points": [
+      {
+        "text": "作代换 $u=x^2-t^2$，将 $f(x)$ 化为 $\\frac12\\int_0^{x^2}g(u)\\mathrm{d}u$",
+        "weight": 3
+      },
+      {
+        "text": "用变限积分求导得 $f'(x)=xg(x^2)$",
+        "weight": 2
+      }
+    ],
+    "explain": "被积函数中含 $x^2-t^2$，作变量代换把 $x$ 从被积函数中移出；注意 $t\\,dt=-\\frac12du$ 和上下限交换产生的符号。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第四章 习题4-9 第26题"
+    },
+    "tags": [
+      "变限积分",
+      "换元",
+      "求导"
+    ]
+  },
+  {
+    "id": "t4x-048",
+    "dir": "int",
+    "topic": "反常积分",
+    "type": "calc",
+    "difficulty": 3,
+    "stem": "设\n$$\\lim_{x\\to\\infty}\\left(\\frac{x+2a}{x-a}\\right)^x=\\int_0^{+\\infty}\\frac{8x}{e^x}\\,\\mathrm{d}x\\quad(a\\ne0),$$\n求 $a$ 的值。",
+    "answerText": "左端：\n$$\\left(\\frac{x+2a}{x-a}\\right)^x\n=\\left(1+\\frac{3a}{x-a}\\right)^x\n=\\exp\\left[x\\ln\\left(1+\\frac{3a}{x-a}\\right)\\right].$$\n当 $x\\to\\infty$ 时 $\\ln\\left(1+\\frac{3a}{x-a}\\right)\\sim\\frac{3a}{x-a}$，故指数 $\\to3a$，左端极限为 $e^{3a}$。\n\n右端：\n$$\\int_0^{+\\infty}\\frac{8x}{e^x}\\,\\mathrm{d}x\n=8\\int_0^{+\\infty}xe^{-x}\\,\\mathrm{d}x\n=8\\left[-(x+1)e^{-x}\\right]_0^{+\\infty}=8.$$\n于是 $e^{3a}=8$，$3a=\\ln8=3\\ln2$，故\n$$a=\\ln2.$$",
+    "points": [
+      {
+        "text": "计算左端极限为 $e^{3a}$",
+        "weight": 2
+      },
+      {
+        "text": "计算右端反常积分 $8\\int_0^{+\\infty}xe^{-x}\\mathrm{d}x=8$",
+        "weight": 2
+      },
+      {
+        "text": "由 $e^{3a}=8$ 得 $a=\\ln2$",
+        "weight": 2
+      }
+    ],
+    "explain": "左端是 $1^\\infty$ 型，写成 $\\exp[x\\ln(1+\\frac{3a}{x-a})]$ 或用重要极限；右端是 $2$ 次分部积分。注意 $\\ln8=3\\ln2$。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第四章 习题4-9 第27题"
+    },
+    "tags": [
+      "反常积分",
+      "极限",
+      "重要极限"
+    ]
+  },
+  {
+    "id": "t4x-049",
+    "dir": "int",
+    "topic": "定积分递推",
+    "type": "short",
+    "kind": "proof",
+    "difficulty": 3,
+    "stem": "设\n$$I_n=\\int_0^{\\frac\\pi4}\\tan^nx\\,\\mathrm{d}x,$$\n其中 $n$ 为大于 $1$ 的整数。证明\n$$I_n=\\frac{1}{n-1}-I_{n-2}\\quad(n\\gt2),$$\n并计算 $\\displaystyle\\int_0^{\\frac\\pi4}\\tan^5x\\,\\mathrm{d}x$.",
+    "answerText": "因为\n$$\\tan^nx=\\tan^{n-2}x\\tan^2x=\\tan^{n-2}x(\\sec^2x-1),$$\n所以\n$$I_n=\\int_0^{\\frac\\pi4}\\tan^{n-2}x\\sec^2x\\,\\mathrm{d}x-I_{n-2}\n=\\left[\\frac{\\tan^{n-1}x}{n-1}\\right]_0^{\\frac\\pi4}-I_{n-2}\n=\\frac{1}{n-1}-I_{n-2}.$$\n又\n$$I_1=\\int_0^{\\frac\\pi4}\\tan x\\,\\mathrm{d}x=\\left[-\\ln\\cos x\\right]_0^{\\frac\\pi4}=\\frac12\\ln2,$$\n故\n$$I_3=\\frac12-I_1=\\frac12-\\frac12\\ln2,$$\n$$I_5=\\frac14-I_3=\\frac14-\\frac12+\\frac12\\ln2=\\frac12\\ln2-\\frac14.$$\n因此\n$$\\int_0^{\\frac\\pi4}\\tan^5x\\,\\mathrm{d}x=\\frac12\\ln2-\\frac14.$$",
+    "points": [
+      {
+        "text": "用 $\\tan^n x=\\tan^{n-2}x(\\sec^2x-1)$ 建立递推式",
+        "weight": 2
+      },
+      {
+        "text": "验证 $I_n=\\frac1{n-1}-I_{n-2}$",
+        "weight": 2
+      },
+      {
+        "text": "算出 $I_1=\\frac12\\ln2$，$I_3=\\frac12-\\frac12\\ln2$",
+        "weight": 2
+      },
+      {
+        "text": "得 $I_5=\\frac12\\ln2-\\frac14$",
+        "weight": 2
+      }
+    ],
+    "explain": "把 $\\tan^n$ 拆成 $\\tan^{n-2}(\\sec^2-1)$，$\\tan^{n-2}\\sec^2$ 可积分，剩下 $I_{n-2}$。递推到底 $I_1=\\int\\tan x\\,\\mathrm{d}x$ 即可。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第四章 习题4-9 第28(1)题"
+    },
+    "tags": [
+      "定积分",
+      "递推",
+      "三角",
+      "证明"
+    ]
+  },
+  {
+    "id": "t4x-050",
+    "dir": "int",
+    "topic": "定积分不等式",
+    "type": "short",
+    "kind": "proof",
+    "difficulty": 4,
+    "stem": "设\n$$I_n=\\int_0^{\\frac\\pi4}\\tan^nx\\,\\mathrm{d}x,$$\n其中 $n$ 为大于 $1$ 的整数。证明：\n$$\\frac{1}{2(n+1)}\\lt I_n\\lt\\frac{1}{2(n-1)}.$$",
+    "answerText": "当 $x\\in(0,\\frac\\pi4)$ 时 $0\\lt\\tan x\\lt1$，故\n$$\\tan^{n+2}x\\lt\\tan^nx\\lt\\tan^{n-2}x.$$\n在 $[0,\\frac\\pi4]$ 上积分得\n$$I_{n+2}\\lt I_n\\lt I_{n-2}.$$\n由第 (1) 小题的递推式\n$$I_n+I_{n-2}=\\frac{1}{n-1},\\qquad I_n+I_{n+2}=\\frac{1}{n+1}.$$\n由 $I_n\\lt I_{n-2}$ 得\n$$2I_n\\lt I_n+I_{n-2}=\\frac{1}{n-1}\n\\quad\\Longrightarrow\\quad\nI_n\\lt\\frac{1}{2(n-1)}.$$\n由 $I_{n+2}\\lt I_n$ 得\n$$2I_n\\gt I_n+I_{n+2}=\\frac{1}{n+1}\n\\quad\\Longrightarrow\\quad\nI_n\\gt\\frac{1}{2(n+1)}.$$\n综上\n$$\\frac{1}{2(n+1)}\\lt I_n\\lt\\frac{1}{2(n-1)}.$$",
+    "points": [
+      {
+        "text": "由 $0\\lt\\tan x\\lt1$ 得 $I_{n+2}\\lt I_n\\lt I_{n-2}$",
+        "weight": 2
+      },
+      {
+        "text": "写出 $I_n+I_{n-2}=\\frac1{n-1}$ 与 $I_n+I_{n+2}=\\frac1{n+1}$",
+        "weight": 2
+      },
+      {
+        "text": "分别利用两个不等式推出上下界",
+        "weight": 2
+      }
+    ],
+    "explain": "利用 $\\tan x\\in(0,1)$ 时幂次越大值越小，得到积分的单调性；再结合递推式中相邻两项之和，把 $I_n$ 与和的一半比较。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第四章 习题4-9 第28(2)题"
+    },
+    "tags": [
+      "定积分",
+      "递推",
+      "不等式",
+      "证明"
+    ]
+  },
+  {
+    "id": "t4x-051",
+    "dir": "int",
+    "topic": "数列收敛",
+    "type": "short",
+    "kind": "proof",
+    "difficulty": 4,
+    "stem": "设 $f(x)$ 是 $(0,+\\infty)$ 上单调减少的连续函数，且 $f(x)\\gt0$，证明数列 $\\{a_n\\}$ 收敛，其中\n$$a_n=\\sum_{k=1}^{n}f(k)-\\int_1^nf(x)\\,\\mathrm{d}x.$$",
+    "answerText": "先证 $\\{a_n\\}$ 单调减少。由 $f$ 在 $[n,n+1]$ 上单调减少，\n$$a_{n+1}-a_n=f(n+1)-\\int_n^{n+1}f(x)\\,\\mathrm{d}x\\le f(n+1)-f(n+1)=0,$$\n故 $\\{a_n\\}$ 单调减少。\n\n再证有下界。对 $k=1,2,\\cdots,n$，在 $[k,k+1]$ 上 $f(x)\\le f(k)$，故\n$$\\int_k^{k+1}f(x)\\,\\mathrm{d}x\\le f(k).$$\n求和得 $\\int_1^{n+1}f(x)\\mathrm{d}x\\le\\sum_{k=1}^nf(k)$，于是\n$$a_n=\\sum_{k=1}^nf(k)-\\int_1^nf(x)\\,\\mathrm{d}x\n\\ge\\int_1^{n+1}f(x)\\,\\mathrm{d}x-\\int_1^nf(x)\\,\\mathrm{d}x\n=\\int_n^{n+1}f(x)\\,\\mathrm{d}x\\gt0.$$\n所以 $\\{a_n\\}$ 单调减少且有下界 $0$，由单调有界准则知 $\\{a_n\\}$ 收敛。",
+    "points": [
+      {
+        "text": "证明 $a_{n+1}-a_n=f(n+1)-\\int_n^{n+1}f\\le0$，得单调减少",
+        "weight": 2
+      },
+      {
+        "text": "利用 $f(x)\\le f(k)$（$x\\in[k,k+1]$）证明 $\\sum_{k=1}^nf(k)\\ge\\int_1^{n+1}f$",
+        "weight": 2
+      },
+      {
+        "text": "推出 $a_n\\ge\\int_n^{n+1}f\\gt0$，有下界",
+        "weight": 1
+      },
+      {
+        "text": "由单调有界准则得出收敛",
+        "weight": 1
+      }
+    ],
+    "explain": "单调性来自“ decreasing 函数的右端点值不大于区间积分”；有界性来自用积分从上方估计和式。单调减少 + 有下界 → 收敛。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第四章 习题4-9 第29题"
+    },
+    "tags": [
+      "定积分",
+      "数列",
+      "单调有界",
+      "证明"
+    ]
+  },
+  {
+    "id": "t4x-052",
+    "dir": "int",
+    "topic": "定积分不等式",
+    "type": "short",
+    "kind": "proof",
+    "difficulty": 3,
+    "stem": "设 $f'(x)$ 在 $[0,a]$ 上连续，$f(a)=0$，证明：\n$$\\left|\\int_0^af(x)\\,\\mathrm{d}x\\right|\\le\\frac{Ma^2}{2},$$\n其中 $M=\\max\\limits_{0\\le x\\le a}|f'(x)|$.",
+    "answerText": "由牛顿—莱布尼茨公式及 $f(a)=0$，对 $x\\in[0,a]$ 有\n$$f(x)=f(x)-f(a)=-\\int_x^af'(t)\\,\\mathrm{d}t.$$\n于是\n$$|f(x)|\\le\\int_x^a|f'(t)|\\,\\mathrm{d}t\\le M(a-x).$$\n从而\n$$\\left|\\int_0^af(x)\\,\\mathrm{d}x\\right|\n\\le\\int_0^a|f(x)|\\,\\mathrm{d}x\n\\le M\\int_0^a(a-x)\\,\\mathrm{d}x\n=\\frac{Ma^2}{2}.$$",
+    "points": [
+      {
+        "text": "由 $f(a)=0$ 写出 $f(x)=-\\int_x^af'(t)\\mathrm{d}t$",
+        "weight": 2
+      },
+      {
+        "text": "估计 $|f(x)|\\le M(a-x)$",
+        "weight": 2
+      },
+      {
+        "text": "积分得 $|\\int_0^af\\mathrm{d}x|\\le M\\int_0^a(a-x)\\mathrm{d}x=\\frac{Ma^2}{2}$",
+        "weight": 2
+      }
+    ],
+    "explain": "从右端点 $a$ 向左积分表示 $f(x)$，得到 $|f(x)|\\le M(a-x)$；再对 $x$ 从 $0$ 到 $a$ 积分即得。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第四章 习题4-9 第30题"
+    },
+    "tags": [
+      "定积分",
+      "不等式",
+      "导数界",
+      "证明"
+    ]
+  },
+  {
+    "id": "t4x-053",
+    "dir": "int",
+    "topic": "定积分不等式",
+    "type": "short",
+    "kind": "proof",
+    "difficulty": 3,
+    "stem": "设 $f(x)$ 在区间 $[a,b]$ 上连续，且 $f(x)\\gt0$，证明：\n$$\\int_a^bf(x)\\,\\mathrm{d}x\\cdot\\int_a^b\\frac{\\mathrm{d}x}{f(x)}\\ge(b-a)^2.$$",
+    "answerText": "因为 $f(x)\\gt0$ 且连续，$\\sqrt{f(x)}$ 与 $\\dfrac1{\\sqrt{f(x)}}$ 在 $[a,b]$ 上连续。由柯西—施瓦茨不等式，\n$$\\left(\\int_a^b\\sqrt{f(x)}\\cdot\\frac1{\\sqrt{f(x)}}\\,\\mathrm{d}x\\right)^2\n\\le\\int_a^bf(x)\\,\\mathrm{d}x\\cdot\\int_a^b\\frac{1}{f(x)}\\,\\mathrm{d}x.$$\n左端等于\n$$\\left(\\int_a^b1\\,\\mathrm{d}x\\right)^2=(b-a)^2.$$\n因此\n$$\\int_a^bf(x)\\,\\mathrm{d}x\\cdot\\int_a^b\\frac{\\mathrm{d}x}{f(x)}\\ge(b-a)^2.$$\n等号成立当且仅当 $\\sqrt{f(x)}$ 与 $\\frac1{\\sqrt{f(x)}}$ 线性相关，即 $f$ 为正常数。",
+    "points": [
+      {
+        "text": "把 $(b-a)^2$ 写成 $(\\int_a^b\\sqrt f\\cdot\\frac1{\\sqrt f}\\mathrm{d}x)^2$",
+        "weight": 2
+      },
+      {
+        "text": "应用柯西—施瓦茨不等式",
+        "weight": 2
+      },
+      {
+        "text": "得到所证不等式，并可指出等号条件",
+        "weight": 1
+      }
+    ],
+    "explain": "将 $b-a=\\int_a^b1\\,\\mathrm{d}x$ 拆成 $\\sqrt f\\cdot\\frac1{\\sqrt f}$，再用积分形式的柯西—施瓦茨不等式。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第四章 习题4-9 第31题"
+    },
+    "tags": [
+      "定积分",
+      "柯西不等式",
+      "证明"
+    ]
+  },
+  {
+    "id": "t4x-054",
+    "dir": "int",
+    "topic": "变限积分求导",
+    "type": "calc",
+    "difficulty": 3,
+    "stem": "设\n$$f(x)=\\int_0^x\\left[\\int_1^{\\sin t}\\sqrt{1+u^4}\\,\\mathrm{d}u\\right]\\mathrm{d}t,$$\n求 $f''(x)$。",
+    "answerText": "由变限积分求导公式，\n$$f'(x)=\\int_1^{\\sin x}\\sqrt{1+u^4}\\,\\mathrm{d}u.$$\n再对上限 $\\sin x$ 求导：\n$$f''(x)=\\sqrt{1+\\sin^4x}\\cdot\\cos x.$$",
+    "points": [
+      {
+        "text": "第一次求导得 $f'(x)=\\int_1^{\\sin x}\\sqrt{1+u^4}\\mathrm{d}u$",
+        "weight": 3
+      },
+      {
+        "text": "第二次求导注意复合，得 $f''(x)=\\cos x\\sqrt{1+\\sin^4x}$",
+        "weight": 2
+      }
+    ],
+    "explain": "外层积分上限是 $x$，直接得内层积分；再对内层积分上限 $\\sin x$ 用链式法则乘 $\\cos x$。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第四章 习题4-9 第32题"
+    },
+    "tags": [
+      "变限积分",
+      "求导",
+      "链式法则"
+    ]
+  },
+  {
+    "id": "t4x-055",
+    "dir": "int",
+    "topic": "弧长",
+    "type": "calc",
+    "difficulty": 3,
+    "stem": "求曲线\n$$y=\\int_{-\\sqrt3}^{x}\\sqrt{3-t^2}\\,\\mathrm{d}t$$\n的全长。",
+    "answerText": "被积函数要求 $|t|\\le\\sqrt3$，故曲线定义域为 $x\\in[-\\sqrt3,\\sqrt3]$。由变限积分求导，\n$$y'=\\sqrt{3-x^2}.$$\n于是弧长\n$$s=\\int_{-\\sqrt3}^{\\sqrt3}\\sqrt{1+(y')^2}\\,\\mathrm{d}x\n=\\int_{-\\sqrt3}^{\\sqrt3}\\sqrt{1+3-x^2}\\,\\mathrm{d}x\n=\\int_{-\\sqrt3}^{\\sqrt3}\\sqrt{4-x^2}\\,\\mathrm{d}x.$$\n令 $x=2\\sin\\theta$，则 $\\theta\\in[-\\frac\\pi3,\\frac\\pi3]$，$\\sqrt{4-x^2}=2\\cos\\theta$，$\\mathrm{d}x=2\\cos\\theta\\,\\mathrm{d}\\theta$，\n$$s=\\int_{-\\pi/3}^{\\pi/3}4\\cos^2\\theta\\,\\mathrm{d}\\theta\n=2\\int_{-\\pi/3}^{\\pi/3}(1+\\cos2\\theta)\\,\\mathrm{d}\\theta\n=2\\left[\\theta+\\frac12\\sin2\\theta\\right]_{-\\pi/3}^{\\pi/3}\n=\\frac{4\\pi}{3}+\\sqrt3.$$",
+    "points": [
+      {
+        "text": "确定定义域 $[-\\sqrt3,\\sqrt3]$，求 $y'=\\sqrt{3-x^2}$，写出弧长公式",
+        "weight": 2
+      },
+      {
+        "text": "化为 $\\int_{-\\sqrt3}^{\\sqrt3}\\sqrt{4-x^2}\\mathrm{d}x$",
+        "weight": 1
+      },
+      {
+        "text": "三角换元计算得 $\\frac{4\\pi}{3}+\\sqrt3$",
+        "weight": 2
+      }
+    ],
+    "explain": "弧长公式 $s=\\int\\sqrt{1+y'^2}\\mathrm{d}x$，本题 $1+y'^2=4-x^2$，恰好是圆的上半部分；也可用半径为 $2$ 的圆弓形面积/角度公式得到 $\\sqrt3+\\frac{4\\pi}3$。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第四章 习题4-9 第33题"
+    },
+    "tags": [
+      "定积分",
+      "弧长",
+      "三角换元"
+    ]
+  },
+  {
+    "id": "t4x-056",
+    "dir": "int",
+    "topic": "旋转体体积",
+    "type": "calc",
+    "difficulty": 4,
+    "stem": "在椭圆 $x^2+\\dfrac{y^2}{4}=1$ 绕其长轴旋转所成的椭球体上沿其长轴方向穿心打一圆孔，使剩下部分的体积恰好等于椭球体体积的一半，求该圆孔的直径。",
+    "answerText": "椭圆绕长轴（$y$ 轴）旋转，所得椭球体在高度 $y$ 处的截面是圆，半径满足\n$$R^2(y)=1-\\frac{y^2}{4},\\quad -2\\le y\\le2.$$\n椭球体体积\n$$V_0=\\int_{-2}^{2}\\pi\\left(1-\\frac{y^2}{4}\\right)\\mathrm{d}y\n=2\\pi\\left[y-\\frac{y^3}{12}\\right]_0^2\n=2\\pi\\left(2-\\frac23\\right)=\\frac{8\\pi}{3}.$$\n\n设圆孔半径为 $r$，沿长轴圆柱形，则 $0\\le r\\le1$。剩下部分在满足 $R^2(y)\\ge r^2$ 的截面才有面积，即\n$$1-\\frac{y^2}{4}\\ge r^2\n\\iff |y|\\le 2\\sqrt{1-r^2}.$$\n记 $a=\\sqrt{1-r^2}$，则剩下体积\n$$V=2\\int_0^{2a}\\pi\\left(1-r^2-\\frac{y^2}{4}\\right)\\mathrm{d}y\n=2\\pi\\left[a^2y-\\frac{y^3}{12}\\right]_0^{2a}\n=2\\pi\\left(2a^3-\\frac{2a^3}{3}\\right)=\\frac{8\\pi}{3}a^3.$$\n由题意 $V=\\frac12V_0=\\frac{4\\pi}{3}$，故\n$$\\frac{8\\pi}{3}a^3=\\frac{4\\pi}{3}\\Rightarrow a^3=\\frac12\\Rightarrow a=2^{-1/3}.$$\n于是\n$$r=\\sqrt{1-a^2}=\\sqrt{1-2^{-2/3}},$$\n圆孔直径\n$$d=2r=2\\sqrt{1-2^{-2/3}}.$$",
+    "points": [
+      {
+        "text": "写出椭球体体积 $V_0=\\frac{8\\pi}{3}$",
+        "weight": 2
+      },
+      {
+        "text": "设孔半径 $r$，求出剩余体积 $V=\\frac{8\\pi}{3}(1-r^2)^{3/2}$",
+        "weight": 3
+      },
+      {
+        "text": "由 $V=\\frac{V_0}{2}$ 解得 $a=2^{-1/3}$",
+        "weight": 2
+      },
+      {
+        "text": "写出直径 $d=2\\sqrt{1-2^{-2/3}}$",
+        "weight": 1
+      }
+    ],
+    "explain": "沿长轴（$y$ 轴）钻孔，截面是椭球截面圆去掉半径 $r$ 的同心圆；注意只有 $1-\\frac{y^2}{4}\\ge r^2$ 的部分存在。圆柱孔体积也可用“椭球体积减剩余体积”计算。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第四章 习题4-9 第34题"
+    },
+    "tags": [
+      "定积分",
+      "旋转体体积",
+      "椭球",
+      "几何应用"
+    ]
+  },
+  {
+    "id": "t4x-057",
+    "dir": "int",
+    "topic": "定积分应用最值",
+    "type": "calc",
+    "difficulty": 4,
+    "stem": "设抛物线 $y=ax^2+bx+c$ 通过点 $(0,0)$，且当 $x\\in[0,1]$ 时 $y\\ge0$。试确定 $a,b,c$ 的值，使得该抛物线与直线 $x=1$，$y=0$ 所围图形的面积为 $\\frac49$，且使该图形绕 $x$ 轴旋转而成的旋转体的体积最小。",
+    "answerText": "由抛物线过 $(0,0)$ 得 $c=0$，即 $y=ax^2+bx$。在 $[0,1]$ 上 $y\\ge0$，等价于 $ax+b\\ge0$（$x\\in(0,1]$），即 $b\\ge0$ 且 $a+b\\ge0$。\n\n面积为\n$$\\int_0^1(ax^2+bx)\\,\\mathrm{d}x=\\frac a3+\\frac b2=\\frac49.$$\n由此 $b=\\frac89-\\frac{2a}3$，并且约束变为\n$$b\\ge0\\iff a\\le\\frac43,\\qquad a+b=\\frac89+\\frac a3\\ge0\\iff a\\ge-\\frac83.$$\n旋转体体积\n$$V=\\pi\\int_0^1(ax^2+bx)^2\\,\\mathrm{d}x\n=\\pi\\left(\\frac{a^2}{5}+\\frac{ab}{2}+\\frac{b^2}{3}\\right).$$\n代入 $b=\\frac89-\\frac{2a}3$，化简得\n$$\\frac V\\pi=\\frac{2}{135}a^2+\\frac{4}{81}a+\\frac{64}{243},$$\n这是关于 $a$ 的二次函数，开口向上，在 $a\\ge-\\frac83$ 范围内对称轴 $a=-\\frac{4/81}{4/135}=-\\frac53$ 满足要求，且在 $[-\\frac83,-\\frac53]$ 上递减、在 $[-\\frac53,\\frac43]$ 上递增，故最小值在 $a=-\\frac53$ 处取得，而不是端点。此时\n$$b=\\frac89-\\frac{2}{3}\\left(-\\frac53\\right)=\\frac89+\\frac{10}{9}=2.$$\n检验 $a+b=\\frac13\\gt0$，$b=2\\gt0$，符合 $y\\ge0$。\n\n因此\n$$a=-\\frac53,\\qquad b=2,\\qquad c=0.$$\n此时 $\\frac V\\pi=\\frac{2}{135}\\cdot\\frac{25}{9}+\\frac{4}{81}\\cdot\\left(-\\frac53\\right)+\\frac{64}{243}\n=\\frac{10}{243}-\\frac{20}{243}+\\frac{64}{243}=\\frac{54}{243}=\\frac29$，即 $V_{\\min}=\\frac{2\\pi}{9}$。",
+    "points": [
+      {
+        "text": "由过原点得 $c=0$，并写出 $y\\ge0$ 的约束 $b\\ge0$、$a+b\\ge0$",
+        "weight": 2
+      },
+      {
+        "text": "由面积条件得 $b=\\frac89-\\frac{2a}3$ 及 $a\\in[-\\frac83,\\frac43]$",
+        "weight": 2
+      },
+      {
+        "text": "写出 $V=\\pi(\\frac{a^2}5+\\frac{ab}2+\\frac{b^2}3)$ 并化为 $\\frac V\\pi=\\frac2{135}a^2+\\frac4{81}a+\\frac{64}{243}$",
+        "weight": 2
+      },
+      {
+        "text": "求顶点 $a=-\\frac53$，得 $b=2$，并验证 $y\\ge0$",
+        "weight": 2
+      }
+    ],
+    "explain": "先由面积条件消去 $b$，把体积写成 $a$ 的二次函数。$y\\ge0$ 给出 $a$ 的区间约束；本题最优点在二次函数顶点 $a=-\\frac53$ 而非端点，务必验证它落在 $[-\\frac83,\\frac43]$ 内。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第四章 习题4-9 第35题"
+    },
+    "tags": [
+      "定积分",
+      "旋转体体积",
+      "最值",
+      "面积"
+    ]
+  },
+  {
+    "id": "t4x-058",
+    "dir": "int",
+    "topic": "旋转体体积",
+    "type": "calc",
+    "difficulty": 4,
+    "stem": "求曲线 $y=3-|x^2-1|$ 与 $x$ 轴围成的封闭图形绕直线 $y=3$ 旋转所得旋转体的体积。",
+    "answerText": "曲线\n$$y=\\begin{cases}2+x^2,&|x|\\le1,\\\\4-x^2,&1\\le|x|\\le2,\\end{cases}$$\n与 $x$ 轴围成的封闭图形位于 $-2\\le x\\le2$，$0\\le y\\le y(x)$，且 $y(x)\\le3$（在 $x=\\pm1$ 处取 $3$）。\n\n绕水平直线 $y=3$ 旋转，用圆环法：在横坐标 $x$ 处，图形旋转后是外半径 $3$、内半径 $3-y(x)=|x^2-1|$ 的圆环，面积\n$$\\pi\\left[3^2-(3-y)^2\\right]=\\pi\\left[9-(x^2-1)^2\\right].$$\n于是\n$$V=\\pi\\int_{-2}^{2}\\left[9-(x^2-1)^2\\right]\\mathrm{d}x\n=2\\pi\\int_0^2\\left(8+2x^2-x^4\\right)\\mathrm{d}x$$\n$$=2\\pi\\left[8x+\\frac{2x^3}{3}-\\frac{x^5}{5}\\right]_0^2\n=2\\pi\\left(16+\\frac{16}{3}-\\frac{32}{5}\\right)\n=2\\pi\\cdot\\frac{224}{15}\n=\\frac{448\\pi}{15}.$$",
+    "points": [
+      {
+        "text": "分段写出 $y=2+x^2$（$|x|\\le1$）与 $y=4-x^2$（$1\\le|x|\\le2$），确定范围 $-2\\le x\\le2$",
+        "weight": 2
+      },
+      {
+        "text": "写出绕 $y=3$ 的内外半径 $3$ 与 $|x^2-1|$，截面面积 $\\pi[9-(x^2-1)^2]$",
+        "weight": 3
+      },
+      {
+        "text": "计算 $2\\pi\\int_0^2(8+2x^2-x^4)\\mathrm{d}x$ 得 $\\frac{448\\pi}{15}$",
+        "weight": 2
+      }
+    ],
+    "explain": "关键是把 $y=3-|x^2-1|$ 分段，并注意 $3-y=|x^2-1|\\le1$，旋转轴 $y=3$ 在图形上方。圆环法减去的内半径就是 $3-y$。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第四章 习题4-9 第36题"
+    },
+    "tags": [
+      "定积分",
+      "旋转体体积",
+      "圆环法",
+      "绝对值"
+    ]
+  },
+  {
+    "id": "t4x-059",
+    "dir": "int",
+    "topic": "定积分应用",
+    "type": "calc",
+    "difficulty": 3,
+    "stem": "设有抛物线 $\\Gamma:y=a-bx^2\\ (a\\gt0,\\ b\\gt0)$。试确定常数 $a,b$ 应满足的条件，使得 $\\Gamma$ 与直线 $y=x+1$ 相切。",
+    "answerText": "设切点为 $(x_0,y_0)$。抛物线在 $x_0$ 处切线斜率为\n$$y'|_{x=x_0}=-2bx_0.$$\n与直线 $y=x+1$ 相切，需斜率相等：\n$$-2bx_0=1\\quad\\Longrightarrow\\quad x_0=-\\frac{1}{2b}.$$\n此时抛物线上点的纵坐标为\n$$y_0=a-bx_0^2=a-\\frac{1}{4b}.$$\n切线方程为 $y-y_0=1\\cdot(x-x_0)$，即 $y=x-x_0+y_0$。与 $y=x+1$ 比较得\n$$-x_0+y_0=1\\quad\\Longrightarrow\\quad \\frac{1}{2b}+a-\\frac{1}{4b}=1\n\\quad\\Longrightarrow\\quad a=1-\\frac{1}{4b}.$$\n又 $a\\gt0$，故 $b\\gt\\frac14$。因此所求条件为\n$$a=1-\\frac{1}{4b},\\qquad b\\gt\\frac14,$$\n切点为 $\\left(-\\frac{1}{2b},\\,1-\\frac{1}{2b}\\right)$。",
+    "points": [
+      {
+        "text": "由斜率相等得切点横坐标 $x_0=-\\frac1{2b}$",
+        "weight": 2
+      },
+      {
+        "text": "写出切点纵坐标 $a-\\frac1{4b}$，由切线截距/过点条件得 $a=1-\\frac1{4b}$",
+        "weight": 2
+      },
+      {
+        "text": "由 $a\\gt0$ 得 $b\\gt\\frac14$",
+        "weight": 1
+      }
+    ],
+    "explain": "相切有两个条件：斜率相等与切点在直线上。先由 $-2bx_0=1$ 定切点横坐标，再代入 $y_0=x_0+1$ 得到 $a,b$ 的关系；$a\\gt0$ 给出 $b$ 的范围。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第四章 习题4-9 第37(1)题"
+    },
+    "tags": [
+      "导数",
+      "切线",
+      "抛物线"
+    ]
+  },
+  {
+    "id": "t4x-060",
+    "dir": "int",
+    "topic": "旋转体体积最值",
+    "type": "calc",
+    "difficulty": 4,
+    "stem": "设有抛物线 $\\Gamma:y=a-bx^2\\ (a\\gt0,\\ b\\gt0)$，且 $\\Gamma$ 与直线 $y=x+1$ 相切。试确定常数 $a,b$ 的值，使得 $\\Gamma$ 与 $x$ 轴所围图形绕 $y$ 轴旋转所得旋转体的体积为最大。",
+    "answerText": "由 $\\Gamma$ 与直线 $y=x+1$ 相切（见第 (1) 小题）得\n$$a=1-\\frac{1}{4b},\\qquad b\\gt\\frac14.$$\n$\\Gamma$ 与 $x$ 轴交于 $x=\\pm\\sqrt{a/b}$，所围图形在 $0\\le y\\le a$ 内，截面半径 $x=\\sqrt{(a-y)/b}$。绕 $y$ 轴旋转的体积为\n$$V=\\pi\\int_0^a\\frac{a-y}{b}\\,\\mathrm{d}y=\\frac{\\pi a^2}{2b}.$$\n把 $a=1-\\frac1{4b}$ 代入，令 $t=\\frac1b\\ (0\\lt t\\lt4)$，则\n$$V=\\frac\\pi2\\,t\\left(1-\\frac t4\\right)^2.$$\n对 $t$ 求导：\n$$\\frac{\\mathrm{d}}{\\mathrm{d}t}\\left[t\\left(1-\\frac t4\\right)^2\\right]\n=\\left(1-\\frac t4\\right)^2+2t\\left(1-\\frac t4\\right)\\left(-\\frac14\\right)\n=\\left(1-\\frac t4\\right)\\left(1-\\frac{3t}{4}\\right).$$\n令导数为零得 $t=\\frac43$（另一根 $t=4$ 使 $a=0$，舍去）。在 $t\\in(0,\\frac43)$ 上导数大于 $0$，在 $(\\frac43,4)$ 上导数小于 $0$，故 $t=\\frac43$ 时体积最大。于是\n$$b=\\frac34,\\qquad a=1-\\frac{1}{4\\cdot\\frac34}=\\frac23,$$\n最大体积\n$$V_{\\max}=\\frac{\\pi}{2}\\cdot\\frac43\\left(1-\\frac13\\right)^2=\\frac{8\\pi}{27}.$$",
+    "points": [
+      {
+        "text": "利用相切条件 $a=1-\\frac1{4b}$",
+        "weight": 1
+      },
+      {
+        "text": "写出体积 $V=\\frac{\\pi a^2}{2b}$",
+        "weight": 2
+      },
+      {
+        "text": "令 $t=\\frac1b$，化 $V=\\frac\\pi2 t(1-\\frac t4)^2$ 并求导得 $t=\\frac43$",
+        "weight": 2
+      },
+      {
+        "text": "得 $a=\\frac23,b=\\frac34$，最大体积 $\\frac{8\\pi}{27}$",
+        "weight": 2
+      }
+    ],
+    "explain": "在相切条件约束下，体积只依赖 $b$；写 $V=\\frac{\\pi a^2}{2b}$ 后用 $t=1/b$ 化为多项式求最值。注意 $t=4$ 对应 $a=0$，不合题意。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第四章 习题4-9 第37(2)题"
+    },
+    "tags": [
+      "定积分",
+      "旋转体体积",
+      "最值",
+      "抛物线"
+    ]
+  },
+  {
+    "id": "t4x-061",
+    "dir": "int",
+    "topic": "定积分物理应用",
+    "type": "calc",
+    "difficulty": 4,
+    "stem": "一个瓷质容器，内壁和外壁的形状分别为抛物线 $y=\\dfrac{x^2}{10}+1$ 和 $y=\\dfrac{x^2}{10}$ 绕 $y$ 轴的旋转面，容器的外高为 $10$，密度为 $\\dfrac{25}{19}$，把它铅直地浮在水中，再注入密度为 $3$ 的重溶液，问要保持容器不沉没，注入溶液的最大深度为多少？（长度单位为 cm）",
+    "answerText": "记竖直向上的坐标轴为 $y$ 轴，外表面 $y=\\frac{x^2}{10}$（顶点在原点），内表面 $y=\\frac{x^2}{10}+1$（底厚 $1$），容器口在 $y=10$ 处。\n\n外壁旋转体体积\n$$V_{\\text{外}}=\\pi\\int_0^{10}10y\\,\\mathrm{d}y=500\\pi.$$\n内腔体积（$y$ 从 $1$ 到 $10$，半径平方 $x^2=10(y-1)$）\n$$V_{\\text{内}}=\\pi\\int_1^{10}10(y-1)\\,\\mathrm{d}y=405\\pi.$$\n瓷质体积 $V=V_{\\text{外}}-V_{\\text{内}}=95\\pi$，质量（水密度取 $1\\mathrm{g/cm^3}$）\n$$m=95\\pi\\cdot\\frac{25}{19}=125\\pi\\ (\\mathrm g).$$\n\n初始浮于水中时，排开水的体积等于 $125\\pi$。设浸入深度 $h_0$，则\n$$5\\pi h_0^2=125\\pi\\Rightarrow h_0=5,$$\n即水面在 $y=5$ 处。\n\n设注入重溶液深度为 $h$（从内底 $y=1$ 向上量），其体积\n$$V_{\\text{液}}=\\pi\\int_1^{1+h}10(y-1)\\,\\mathrm{d}y=5\\pi h^2,$$\n质量 $m_{\\text{液}}=3\\cdot5\\pi h^2=15\\pi h^2$。容器总重\n$$G=(125\\pi+15\\pi h^2)g.$$\n容器全部浸没时最大浮力为水的密度乘整个外体积：\n$$F_{\\max}=500\\pi g.$$\n不沉没的条件为总重不超过最大浮力：\n$$125\\pi+15\\pi h^2\\le500\\pi\n\\Rightarrow15h^2\\le375\n\\Rightarrow h^2\\le25\n\\Rightarrow h\\le5.$$\n又 $h=5\\lt9$（内腔高）可行，故注入溶液的最大深度为 $5\\mathrm{cm}$。",
+    "points": [
+      {
+        "text": "计算外体积 $500\\pi$、内体积 $405\\pi$，得瓷质质量 $125\\pi\\,\\mathrm g$",
+        "weight": 2
+      },
+      {
+        "text": "由初始漂浮求出浸入深度（或直接检验水中排水体积）",
+        "weight": 1
+      },
+      {
+        "text": "注入深度 $h$ 时溶液体积 $5\\pi h^2$、质量 $15\\pi h^2$",
+        "weight": 2
+      },
+      {
+        "text": "由重力不超过最大浮力 $500\\pi g$ 得 $h\\le5\\mathrm{cm}$",
+        "weight": 2
+      }
+    ],
+    "explain": "浮力等于排开水的重量。设内底为 $y=1$，内腔截面半径平方 $10(y-1)$，所以深度 $h$ 的液体体积为 $5\\pi h^2$。不沉没的临界状态是容器口刚好与水面相齐，此时浮力等于整个外体积排开的水重。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第四章 习题4-9 第38题"
+    },
+    "tags": [
+      "定积分",
+      "物理应用",
+      "浮力",
+      "体积"
+    ]
+  },
+  {
+    "id": "t4x-062",
+    "dir": "int",
+    "topic": "定积分物理应用",
+    "type": "calc",
+    "difficulty": 3,
+    "stem": "水管的一端与贮水器相连，另一端是节门，已知水管直径为 $6\\mathrm{cm}$，贮水器的水面高出水管上部边缘 $100\\mathrm{cm}$，求节门所受侧压力。",
+    "answerText": "取水的密度 $\\rho=1000\\mathrm{kg/m^3}$，$g=9.8\\mathrm{m/s^2}$。水管水平，节门为竖直圆盘，直径 $d=0.06\\mathrm m$，半径 $R=0.03\\mathrm m$。水管上部边缘距水面 $1.00\\mathrm m$，故节门圆心处的深度为\n$$h_c=1.00+R=1.03\\mathrm m.$$\n在节门上取深度为 $h$ 的面积微元，其受力 $\\mathrm{d}F=\\rho gh\\,\\mathrm{d}A$。由对称性（圆盘关于圆心上下对称），\n$$F=\\rho g\\int_A h\\,\\mathrm{d}A=\\rho g h_c A,$$\n其中\n$$A=\\pi R^2=\\pi(0.03)^2=9\\pi\\times10^{-4}\\mathrm{m^2}.$$\n因此\n$$F=1000\\times9.8\\times1.03\\times9\\pi\\times10^{-4}\n\\approx28.5\\mathrm N.$$\n节门所受侧压力约为 $28.5\\mathrm N$（若取 $g\\approx10$，约 $29.1\\mathrm N$）。",
+    "points": [
+      {
+        "text": "确定节门圆心深度 $h_c=1.03\\mathrm m$ 与面积 $A=9\\pi\\times10^{-4}\\mathrm{m^2}$",
+        "weight": 2
+      },
+      {
+        "text": "写出侧压力公式 $F=\\rho g\\int h\\mathrm{d}A=\\rho g h_cA$（或积分计算）",
+        "weight": 2
+      },
+      {
+        "text": "代入数值得 $F\\approx28.5\\mathrm N$",
+        "weight": 2
+      }
+    ],
+    "explain": "竖直圆盘上的静水压强随深度线性变化，圆盘对称，压力等于形心（圆心）处压强乘面积。注意深度从水面量起：$100\\mathrm{cm}$ 加半径 $3\\mathrm{cm}$。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第四章 习题4-9 第39题"
+    },
+    "tags": [
+      "定积分",
+      "物理应用",
+      "静压力"
+    ]
+  },
+  {
+    "id": "t4x-063",
+    "dir": "int",
+    "topic": "定积分物理应用",
+    "type": "calc",
+    "difficulty": 4,
+    "stem": "一容器上部为圆柱形，高 $4\\mathrm m$，下部为半球形，半径为 $2\\mathrm m$，容器盛水到圆柱的一半，该容器埋于地下，容器口离地面 $3\\mathrm m$，求将其中水全部吸上地面所做的功。",
+    "answerText": "取竖直向下为 $y$ 轴，地面为 $y=0$，单位 $\\mathrm m$，水的密度 $\\rho=1000\\mathrm{kg/m^3}$，$g=9.8\\mathrm{m/s^2}$。\n\n容器口（圆柱上端）在 $y=3$，圆柱高 $4$，故圆柱占 $3\\le y\\le7$；半球在其下，占 $7\\le y\\le9$。水盛到圆柱的一半，故水面在圆柱中点 $y=3+2=5$，水占 $5\\le y\\le9$。\n\n- $5\\le y\\le7$：圆柱部分，截面面积 $A(y)=\\pi\\cdot2^2=4\\pi$；\n- $7\\le y\\le9$：半球部分，球心在 $y=7$，半径 $2$，截面半径平方 $4-(y-7)^2$，故 $A(y)=\\pi[4-(y-7)^2]$。\n\n把深度 $y$ 处厚 $\\mathrm dy$ 的水吸到地面需做功 $\\rho g\\,yA(y)\\mathrm dy$，故\n$$W=\\rho g\\left[\\int_5^7 4\\pi y\\,\\mathrm dy+\\int_7^9\\pi(4-(y-7)^2)y\\,\\mathrm dy\\right].$$\n第一项：\n$$\\int_5^7 4\\pi y\\,\\mathrm dy=4\\pi\\cdot\\frac{49-25}{2}=48\\pi.$$\n第二项令 $u=y-7\\in[0,2]$：\n$$\\int_0^2\\pi(4-u^2)(7+u)\\,\\mathrm du\n=\\pi\\int_0^2(28+4u-7u^2-u^3)\\,\\mathrm du\n=\\pi\\left[28\\cdot2+4\\cdot\\frac{4}{2}-7\\cdot\\frac83-\\frac{16}{4}\\right]\n=\\frac{124\\pi}{3}.$$\n所以\n$$W=\\rho g\\left(48\\pi+\\frac{124\\pi}{3}\\right)\n=\\rho g\\cdot\\frac{268\\pi}{3}\n=1000\\times9.8\\times\\frac{268\\pi}{3}\n\\approx2.75\\times10^6\\mathrm J.$$",
+    "points": [
+      {
+        "text": "建立坐标系，确定水所占区间 $5\\le y\\le9$ 及各段截面面积",
+        "weight": 2
+      },
+      {
+        "text": "圆柱段积分得 $48\\pi$",
+        "weight": 2
+      },
+      {
+        "text": "半球段积分得 $\\frac{124\\pi}{3}$",
+        "weight": 2
+      },
+      {
+        "text": "总功 $W=\\rho g\\cdot\\frac{268\\pi}{3}\\approx2.75\\times10^6\\mathrm J$",
+        "weight": 2
+      }
+    ],
+    "explain": "吸水做功 $W=\\rho g\\int yA(y)\\mathrm dy$，$y$ 是水微元到地面的深度。容器口在地下 $3\\mathrm m$，圆柱占 $3$ 到 $7$，半球占 $7$ 到 $9$，水从圆柱一半（$y=5$）到容器底（$y=9$）。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第四章 习题4-9 第40题"
+    },
+    "tags": [
+      "定积分",
+      "物理应用",
+      "做功",
+      "旋转体"
+    ]
+  },
+  {
+    "id": "t4x-064",
+    "dir": "int",
+    "topic": "定积分物理应用",
+    "type": "calc",
+    "difficulty": 3,
+    "stem": "一圆柱形物体，底半径为 $R\\,\\mathrm m$，高为 $H\\,\\mathrm m$，该物体铅直立于水中，且上底与水面相齐，现将它铅直打捞上来，试计算使该物体刚刚脱离水面时所做的功：该物体的密度 $\\mu=1000\\mathrm{kg/m^3}$。",
+    "answerText": "设水的密度 $\\rho=1000\\mathrm{kg/m^3}$，取 $g$ 为重力加速度。物体高 $H$，当它被向上提升 $s$（$0\\le s\\le H$）时，浸在水中的高度为 $H-s$，所受浮力\n$$F_{\\text{浮}}=\\rho g\\pi R^2(H-s),$$\n重力 $G=\\mu g\\pi R^2H$。外力需克服二者之差：\n$$F(s)=G-F_{\\text{浮}}=\\pi R^2g\\left[\\mu H-\\rho(H-s)\\right]\n=\\pi R^2g\\left[(\\mu-\\rho)H+\\rho s\\right].$$\n当 $\\mu=\\rho=1000$ 时，\n$$F(s)=\\rho g\\pi R^2 s,$$\n做功\n$$W=\\int_0^H F(s)\\,\\mathrm ds=\\rho g\\pi R^2\\int_0^H s\\,\\mathrm ds\n=\\frac12\\rho g\\pi R^2H^2.$$\n代入 $\\rho=1000$ 得\n$$W=\\frac12\\times1000\\pi gR^2H^2=500\\pi gR^2H^2\\ (\\mathrm J).$$",
+    "points": [
+      {
+        "text": "写出提升 $s$ 时的浮力 $\\rho g\\pi R^2(H-s)$ 与外力 $F(s)$",
+        "weight": 2
+      },
+      {
+        "text": "当 $\\mu=\\rho$ 时 $F(s)=\\rho g\\pi R^2s$",
+        "weight": 1
+      },
+      {
+        "text": "积分得 $W=\\frac12\\rho g\\pi R^2H^2=500\\pi gR^2H^2$",
+        "weight": 2
+      }
+    ],
+    "explain": "提升过程中物体逐渐出水，浮力线性减小。外力 $=$ 重力 $-$ 浮力，对提升距离积分。$\\mu=\\rho$ 时浮力与重力在初始时抵消，外力从 $0$ 线性增至 $\\rho g\\pi R^2H$。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第四章 习题4-9 第41(1)题"
+    },
+    "tags": [
+      "定积分",
+      "物理应用",
+      "做功",
+      "浮力"
+    ]
+  },
+  {
+    "id": "t4x-065",
+    "dir": "int",
+    "topic": "定积分物理应用",
+    "type": "calc",
+    "difficulty": 3,
+    "stem": "一圆柱形物体，底半径为 $R\\,\\mathrm m$，高为 $H\\,\\mathrm m$，该物体铅直立于水中，且上底与水面相齐，现将它铅直打捞上来，试计算使该物体刚刚脱离水面时所做的功：该物体的密度 $\\mu\\gt1000\\mathrm{kg/m^3}$。",
+    "answerText": "设水的密度 $\\rho=1000\\mathrm{kg/m^3}$。物体提升 $s$（$0\\le s\\le H$）时，浸水高度 $H-s$，浮力\n$$F_{\\text{浮}}=\\rho g\\pi R^2(H-s),$$\n重力 $G=\\mu g\\pi R^2H$，所需向上外力\n$$F(s)=G-F_{\\text{浮}}\n=\\pi R^2g\\left[\\mu H-\\rho(H-s)\\right]\n=\\pi R^2g\\left[(\\mu-\\rho)H+\\rho s\\right].$$\n做功\n$$W=\\int_0^H F(s)\\,\\mathrm ds\n=\\pi R^2g\\left[(\\mu-\\rho)H^2+\\frac12\\rho H^2\\right]\n=\\pi R^2gH^2\\left(\\mu-\\frac{\\rho}{2}\\right).$$\n由于 $\\rho=1000$，即\n$$W=\\pi R^2gH^2(\\mu-500)\\ (\\mathrm J).$$",
+    "points": [
+      {
+        "text": "写出提升 $s$ 时的外力 $F(s)=\\pi R^2g[(\\mu-\\rho)H+\\rho s]$",
+        "weight": 3
+      },
+      {
+        "text": "积分得 $W=\\pi R^2gH^2(\\mu-\\frac\\rho2)$",
+        "weight": 2
+      },
+      {
+        "text": "代入 $\\rho=1000$ 得 $W=\\pi R^2gH^2(\\mu-500)$",
+        "weight": 1
+      }
+    ],
+    "explain": "与第 (1) 小题相同，只是 $\\mu\\gt\\rho$ 时初末外力均不为零；平均外力为初始 $\\pi R^2g(\\mu-\\rho)H$ 与末态 $\\pi R^2g\\mu H$ 的算术平均。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第四章 习题4-9 第41(2)题"
+    },
+    "tags": [
+      "定积分",
+      "物理应用",
+      "做功",
+      "浮力"
+    ]
+  },
+  {
+    "id": "t4x-066",
+    "dir": "int",
+    "topic": "定积分物理应用",
+    "type": "calc",
+    "difficulty": 4,
+    "stem": "设星形线 $x=a\\cos^3t,\\ y=a\\sin^3t$ 上每一点处的线密度的大小等于该点到原点距离的三次方，求星形线在第一象限的弧段对位于原点处的单位质点的引力。",
+    "answerText": "在第一象限 $t\\in[0,\\frac\\pi2]$，弧长微元\n$$\\mathrm ds=\\sqrt{(x'(t))^2+(y'(t))^2}\\,\\mathrm dt\n=\\sqrt{(-3a\\cos^2t\\sin t)^2+(3a\\sin^2t\\cos t)^2}\\,\\mathrm dt\n=3a\\sin t\\cos t\\,\\mathrm dt.$$\n记 $r=\\sqrt{x^2+y^2}$ 为点到原点的距离。线密度 $\\lambda=r^3$，弧段上任取弧长微元 $\\mathrm ds$，其质量 $\\mathrm dm=\\lambda\\,\\mathrm ds=r^3\\mathrm ds$。它对原点的单位质点的引力大小为\n$$\\mathrm dF=\\frac{G\\,\\mathrm dm}{r^2}=\\frac{G r^3\\,\\mathrm ds}{r^2}=G r\\,\\mathrm ds,$$\n方向沿从原点到该点的向径，即单位向量 $\\left(\\frac xr,\\frac yr\\right)$。因此\n$$\\mathrm dF_x=G r\\,\\mathrm ds\\cdot\\frac xr=Gx\\,\\mathrm ds,\\qquad\n\\mathrm dF_y=Gy\\,\\mathrm ds.$$\n于是\n$$F_x=G\\int_Lx\\,\\mathrm ds\n=G\\int_0^{\\frac\\pi2}a\\cos^3t\\cdot3a\\sin t\\cos t\\,\\mathrm dt\n=3Ga^2\\int_0^{\\frac\\pi2}\\cos^4t\\sin t\\,\\mathrm dt\n=3Ga^2\\left[-\\frac{\\cos^5t}{5}\\right]_0^{\\frac\\pi2}\n=\\frac{3}{5}Ga^2.$$\n由对称性（$x,y$ 互换），\n$$F_y=\\frac35Ga^2.$$\n故引力为\n$$\\mathbf F=\\left(\\frac35Ga^2,\\ \\frac35Ga^2\\right),$$\n大小为\n$$|\\mathbf F|=\\frac{3\\sqrt2}{5}Ga^2,$$\n方向沿第一象限角平分线（与 $x$ 轴成 $45^\\circ$ 指向右上）。其中 $G$ 为万有引力常数。",
+    "points": [
+      {
+        "text": "求出弧长微元 $\\mathrm ds=3a\\sin t\\cos t\\,\\mathrm dt$",
+        "weight": 2
+      },
+      {
+        "text": "写出 $\\mathrm dF=G\\lambda\\mathrm ds/r^2=Gr\\mathrm ds$ 及 $\\mathrm dF_x=Gx\\mathrm ds$、$\\mathrm dF_y=Gy\\mathrm ds$",
+        "weight": 3
+      },
+      {
+        "text": "计算 $F_x=3Ga^2\\int_0^{\\pi/2}\\cos^4t\\sin t\\,\\mathrm dt=\\frac35Ga^2$",
+        "weight": 2
+      },
+      {
+        "text": "由对称性得 $F_y=\\frac35Ga^2$，写出大小 $\\frac{3\\sqrt2}{5}Ga^2$ 与方向",
+        "weight": 1
+      }
+    ],
+    "explain": "线密度取 $r^3$ 正好使引力大小化为 $Gr\\,\\mathrm ds$，与单位向量 $(x/r,y/r)$ 相乘后分量变成 $Gx\\,\\mathrm ds$、$Gy\\,\\mathrm ds$，积分极简。方向由对称性沿 $y=x$。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第四章 习题4-9 第42题"
+    },
+    "tags": [
+      "定积分",
+      "物理应用",
+      "引力",
+      "星形线"
+    ]
+  }
+]

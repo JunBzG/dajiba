@@ -1,0 +1,509 @@
+[
+  {
+    "id": "t2e-001",
+    "dir": "der",
+    "topic": "含绝对值的二阶导数",
+    "type": "calc",
+    "difficulty": 4,
+    "stem": "设 $f(x)=3x^2+x|\\tan x|$（$-\\frac{\\pi}{2}\\lt x\\lt\\frac{\\pi}{2}$），求 $f''(x)$。",
+    "explain": "含绝对值的函数先去绝对值分段，在分段点处必须用导数定义单独讨论。注意 $f''(0)$ 要由 $f'(x)$ 在 $0$ 处的左右导数（再对 $f'$ 用定义）判断，不能对分段表达式直接套求导公式。本例 $f'(0)=0$，但左右二阶导数分别为 $4$ 与 $8$，故 $f''(0)$ 不存在。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第二章 综合例题 例1"
+    },
+    "tags": [
+      "导数",
+      "绝对值",
+      "二阶导数",
+      "分段函数"
+    ],
+    "answerText": "当 $0\\lt x\\lt\\frac{\\pi}{2}$ 时，$f(x)=3x^2+x\\tan x$，\n$f'(x)=6x+\\tan x+x\\sec^2x$，\n$f''(x)=6+2\\sec^2x+2x\\sec^2x\\tan x=6+2\\sec^2x(1+x\\tan x)$。\n当 $-\\frac{\\pi}{2}\\lt x\\lt0$ 时，$f(x)=3x^2-x\\tan x$，\n$f'(x)=6x-\\tan x-x\\sec^2x$，\n$f''(x)=6-2\\sec^2x-2x\\sec^2x\\tan x=6-2\\sec^2x(1+x\\tan x)$。\n在 $x=0$ 处，$f(0)=0$。由\n$f'_\\pm(0)=\\lim_{x\\to0^\\pm}\\frac{f(x)-f(0)}{x}=\\lim_{x\\to0^\\pm}(3x\\pm\\tan x)=0$\n得 $f'(0)=0$。再由定义，\n$f''_-(0)=\\lim_{x\\to0^-}\\frac{f'(x)-f'(0)}{x}=\\lim_{x\\to0^-}\\left(6-\\frac{\\tan x}{x}-\\sec^2x\\right)=6-1-1=4$，\n$f''_+(0)=\\lim_{x\\to0^+}\\frac{f'(x)-f'(0)}{x}=\\lim_{x\\to0^+}\\left(6+\\frac{\\tan x}{x}+\\sec^2x\\right)=6+1+1=8$。\n左右二阶导数不相等，故 $f''(0)$ 不存在。\n综上\n$$f''(x)=\\begin{cases}6+2\\sec^2x(1+x\\tan x), & 0\\lt x\\lt\\frac{\\pi}{2},\\\\ \\text{不存在}, & x=0,\\\\ 6-2\\sec^2x(1+x\\tan x), & -\\frac{\\pi}{2}\\lt x\\lt 0.\\end{cases}$$",
+    "points": [
+      {
+        "text": "$0\\lt x\\lt\\frac{\\pi}{2}$ 时正确去绝对值并求出 $f'(x),f''(x)$",
+        "weight": 2
+      },
+      {
+        "text": "$-\\frac{\\pi}{2}\\lt x\\lt0$ 时正确去绝对值并求出 $f'(x),f''(x)$",
+        "weight": 2
+      },
+      {
+        "text": "由定义求左右导数得 $f'(0)=0$",
+        "weight": 1
+      },
+      {
+        "text": "由定义求 $f''_-(0)=4$、$f''_+(0)=8$，指出 $f''(0)$ 不存在",
+        "weight": 2
+      },
+      {
+        "text": "分三段写出 $f''(x)$ 的完整结论",
+        "weight": 1
+      }
+    ]
+  },
+  {
+    "id": "t2e-002",
+    "dir": "der",
+    "topic": "幂指函数的微分",
+    "type": "calc",
+    "difficulty": 4,
+    "stem": "设 $y=f(x^2)^{f(\\frac{1}{x})}$，其中 $f$ 为可导函数，求 $\\mathrm{d}y$。",
+    "explain": "幂指函数 $f(x^2)^{f(1/x)}$ 先取对数化为 $f(1/x)\\ln f(x^2)$ 再求微分，避免直接对变底变指数求导。注意 $\\mathrm{d}f(1/x)=f'(1/x)(-1/x^2)\\,\\mathrm{d}x$，以及 $\\mathrm{d}\\ln f(x^2)=\\frac{f'(x^2)}{f(x^2)}2x\\,\\mathrm{d}x$ 两个复合步骤。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第二章 综合例题 例2"
+    },
+    "tags": [
+      "微分",
+      "幂指函数",
+      "对数求导",
+      "复合函数"
+    ],
+    "answerText": "在 $f(x^2)\\gt0$ 的定义域内，两边取对数：\n$$\\ln y=f\\left(\\frac1x\\right)\\ln f(x^2).$$\n两边求微分：\n$$\\frac{\\mathrm{d}y}{y}=\\ln f(x^2)\\,\\mathrm{d}f\\left(\\frac1x\\right)+f\\left(\\frac1x\\right)\\,\\mathrm{d}\\ln f(x^2)$$\n$$=\\ln f(x^2)f'\\left(\\frac1x\\right)\\left(-\\frac{1}{x^2}\\right)\\mathrm{d}x+f\\left(\\frac1x\\right)\\frac{f'(x^2)}{f(x^2)}\\cdot 2x\\,\\mathrm{d}x.$$\n所以\n$$\\mathrm{d}y=f(x^2)^{f(1/x)}\\left[-\\frac{1}{x^2}f'\\left(\\frac1x\\right)\\ln f(x^2)+\\frac{2xf\\left(\\frac1x\\right)f'(x^2)}{f(x^2)}\\right]\\mathrm{d}x.$$",
+    "points": [
+      {
+        "text": "两边取对数，把幂指函数化为 $f(1/x)\\ln f(x^2)$",
+        "weight": 1
+      },
+      {
+        "text": "正确求 $\\mathrm{d}f(1/x)=-\\frac{1}{x^2}f'(1/x)\\,\\mathrm{d}x$",
+        "weight": 2
+      },
+      {
+        "text": "正确求 $\\mathrm{d}\\ln f(x^2)=\\frac{f'(x^2)}{f(x^2)}\\cdot2x\\,\\mathrm{d}x$",
+        "weight": 2
+      },
+      {
+        "text": "乘回 $y$ 并写出完整的 $\\mathrm{d}y$ 表达式",
+        "weight": 1
+      }
+    ]
+  },
+  {
+    "id": "t2e-003",
+    "dir": "der",
+    "topic": "分段点连续条件",
+    "type": "short",
+    "difficulty": 2,
+    "stem": "设 $f(x)=\\begin{cases}x^{\\alpha}\\sin\\frac{1}{x}, & x\\neq0,\\\\ 0, & x=0,\\end{cases}$（$\\alpha$ 为整数）。问 $\\alpha$ 为何值时，$f(x)$ 在 $x=0$ 处连续？",
+    "explain": "连续性归结为 $\\lim_{x\\to0}x^\\alpha\\sin\\frac1x=0$。因为 $\\sin\\frac1x$ 有界，只需 $x^\\alpha\\to0$，即 $\\alpha\\gt0$（$\\alpha$ 为整数时即 $\\alpha\\ge1$）。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第二章 综合例题 例3"
+    },
+    "tags": [
+      "连续",
+      "分段函数",
+      "无穷小",
+      "参数讨论"
+    ],
+    "answerText": "$f(x)$ 在 $x=0$ 处连续当且仅当 $\\lim_{x\\to0}f(x)=f(0)=0$，即 $\\lim_{x\\to0}x^\\alpha\\sin\\frac1x=0$。\n由于 $\\sin\\frac1x$ 有界，故当 $\\lim_{x\\to0}x^\\alpha=0$（即 $\\alpha\\gt0$）时极限为 $0$，函数在 $x=0$ 处连续。\n若 $\\alpha=0$，$f(x)=\\sin\\frac1x$（$x\\neq0$）在 $x\\to0$ 时极限不存在；若 $\\alpha\\lt0$，$x^\\alpha\\to\\infty$，函数无界，均不连续。\n所以当 $\\alpha$ 为正整数（$\\alpha\\gt0$）时 $f(x)$ 在 $x=0$ 处连续。",
+    "points": [
+      {
+        "text": "写出连续条件 $\\lim_{x\\to0}x^\\alpha\\sin\\frac1x=0$",
+        "weight": 2
+      },
+      {
+        "text": "用“有界量乘无穷小仍为无穷小”得 $\\alpha\\gt0$",
+        "weight": 2
+      },
+      {
+        "text": "结论：$\\alpha$ 为正整数（$\\alpha\\gt0$）",
+        "weight": 1
+      }
+    ]
+  },
+  {
+    "id": "t2e-004",
+    "dir": "der",
+    "topic": "分段点可导条件",
+    "type": "short",
+    "difficulty": 3,
+    "stem": "设 $f(x)=\\begin{cases}x^{\\alpha}\\sin\\frac{1}{x}, & x\\neq0,\\\\ 0, & x=0,\\end{cases}$（$\\alpha$ 为整数）。问 $\\alpha$ 为何值时，$f(x)$ 在 $x=0$ 处可导？",
+    "explain": "分段点可导性只能用定义。$\\lim_{x\\to0}x^{\\alpha-1}\\sin\\frac1x$ 存在的充要条件是 $\\alpha-1\\gt0$，此时为无穷小乘有界量，$f'(0)=0$。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第二章 综合例题 例3"
+    },
+    "tags": [
+      "可导",
+      "导数定义",
+      "分段函数",
+      "参数讨论"
+    ],
+    "answerText": "由导数定义，\n$$f'(0)=\\lim_{x\\to0}\\frac{f(x)-f(0)}{x}=\\lim_{x\\to0}\\frac{x^\\alpha\\sin\\frac1x}{x}=\\lim_{x\\to0}x^{\\alpha-1}\\sin\\frac1x.$$\n因为 $\\sin\\frac1x$ 有界，所以当 $\\alpha-1\\gt0$ 时 $x^{\\alpha-1}\\to0$，极限存在且等于 $0$；当 $\\alpha-1=0$ 时极限为 $\\lim_{x\\to0}\\sin\\frac1x$，不存在；当 $\\alpha-1\\lt0$ 时 $|x^{\\alpha-1}|\\to\\infty$，极限不存在。\n故当整数 $\\alpha\\gt1$ 时 $f(x)$ 在 $x=0$ 处可导，且 $f'(0)=0$。",
+    "points": [
+      {
+        "text": "写出导数定义式 $f'(0)=\\lim_{x\\to0}x^{\\alpha-1}\\sin\\frac1x$",
+        "weight": 2
+      },
+      {
+        "text": "判断极限存在当且仅当 $\\alpha-1\\gt0$",
+        "weight": 2
+      },
+      {
+        "text": "结论：整数 $\\alpha\\gt1$，且 $f'(0)=0$",
+        "weight": 1
+      }
+    ]
+  },
+  {
+    "id": "t2e-005",
+    "dir": "der",
+    "topic": "导函数的连续性",
+    "type": "short",
+    "difficulty": 4,
+    "stem": "设 $f(x)=\\begin{cases}x^{\\alpha}\\sin\\frac{1}{x}, & x\\neq0,\\\\ 0, & x=0,\\end{cases}$（$\\alpha$ 为整数）。问 $\\alpha$ 为何值时，$f(x)$ 的导函数 $f'(x)$ 连续？",
+    "explain": "先求 $x\\neq0$ 时的 $f'(x)=x^{\\alpha-2}(\\alpha x\\sin\\frac1x-\\cos\\frac1x)$，再要求 $\\lim_{x\\to0}f'(x)=f'(0)=0$。括号中 $\\alpha x\\sin\\frac1x\\to0$ 而 $\\cos\\frac1x$ 不收敛，故必须 $x^{\\alpha-2}\\to0$，即 $\\alpha\\gt2$。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第二章 综合例题 例3"
+    },
+    "tags": [
+      "导函数",
+      "连续性",
+      "分段函数",
+      "参数讨论"
+    ],
+    "answerText": "当 $x\\neq0$ 时，\n$$f'(x)=\\alpha x^{\\alpha-1}\\sin\\frac1x+x^\\alpha\\cos\\frac1x\\cdot\\left(-\\frac{1}{x^2}\\right)=x^{\\alpha-2}\\left(\\alpha x\\sin\\frac1x-\\cos\\frac1x\\right),$$\n它在 $x\\neq0$ 处连续。要使导函数在 $x=0$ 处连续，首先 $f'(0)$ 须存在（由 $f'(0)=\\lim_{x\\to0}x^{\\alpha-1}\\sin\\frac1x$ 知需 $\\alpha\\gt1$，此时 $f'(0)=0$），其次需 $\\lim_{x\\to0}f'(x)=f'(0)=0$。\n当 $\\alpha\\gt1$ 时 $\\alpha x\\sin\\frac1x\\to0$，而 $\\cos\\frac1x$ 当 $x\\to0$ 时极限不存在，因此只能靠因子 $x^{\\alpha-2}\\to0$ 使乘积趋于 $0$，这要求 $\\alpha-2\\gt0$，即 $\\alpha\\gt2$。\n故当整数 $\\alpha\\gt2$ 时，$f'(x)$ 是连续函数。",
+    "points": [
+      {
+        "text": "求出 $x\\neq0$ 时 $f'(x)=x^{\\alpha-2}(\\alpha x\\sin\\frac1x-\\cos\\frac1x)$",
+        "weight": 2
+      },
+      {
+        "text": "明确连续条件 $\\lim_{x\\to0}f'(x)=f'(0)=0$（需 $\\alpha\\gt1$）",
+        "weight": 2
+      },
+      {
+        "text": "分析括号内极限不存在，必须 $x^{\\alpha-2}\\to0$",
+        "weight": 1
+      },
+      {
+        "text": "结论：整数 $\\alpha\\gt2$",
+        "weight": 1
+      }
+    ]
+  },
+  {
+    "id": "t2e-006",
+    "dir": "der",
+    "topic": "导数定义求极限",
+    "type": "calc",
+    "difficulty": 3,
+    "stem": "已知 $f(1)=0$，$f'(1)=3$，求 $\\lim_{x\\to0}\\frac{f(\\sin^2x+\\cos x)}{x\\tan x}$。",
+    "explain": "把 $\\sin^2x+\\cos x$ 写成 $1+u$（$u\\to0$），并注意 $u=\\sin^2x-(1-\\cos x)\\sim\\frac12x^2$。由导数定义 $\\frac{f(1+u)-f(1)}{u}\\to f'(1)$，再乘 $\\frac{u}{x\\tan x}\\to\\frac12$。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第二章 综合例题 例4"
+    },
+    "tags": [
+      "导数定义",
+      "极限计算",
+      "等价无穷小"
+    ],
+    "answerText": "当 $x\\to0$ 时，\n$\\sin^2x+\\cos x-1=\\sin^2x-(1-\\cos x)=x^2-\\frac{x^2}{2}+o(x^2)=\\frac{x^2}{2}+o(x^2)$，\n且 $x\\tan x\\sim x^2$。\n令 $u=\\sin^2x+\\cos x-1\\to0$，则\n$$\\lim_{x\\to0}\\frac{f(\\sin^2x+\\cos x)}{x\\tan x}=\\lim_{x\\to0}\\frac{f(1+u)-f(1)}{u}\\cdot\\frac{u}{x\\tan x}$$\n$$=f'(1)\\cdot\\lim_{x\\to0}\\frac{\\sin^2x+\\cos x-1}{x\\tan x}=3\\left(1-\\frac12\\right)=\\frac32.$$",
+    "points": [
+      {
+        "text": "把 $\\sin^2x+\\cos x$ 写成 $1+u$ 并利用 $f(1)=0$ 配出差商",
+        "weight": 2
+      },
+      {
+        "text": "由导数定义得 $\\frac{f(1+u)-f(1)}{u}\\to f'(1)$",
+        "weight": 2
+      },
+      {
+        "text": "计算 $\\lim_{x\\to0}\\frac{\\sin^2x+\\cos x-1}{x\\tan x}=\\frac12$",
+        "weight": 2
+      },
+      {
+        "text": "得结果 $\\frac32$",
+        "weight": 1
+      }
+    ]
+  },
+  {
+    "id": "t2e-007",
+    "dir": "der",
+    "topic": "幂指型极限与导数定义",
+    "type": "calc",
+    "difficulty": 3,
+    "stem": "设函数 $f$ 在 $x=a$ 处可导，且 $f(a)\\neq0$，求 $\\lim_{n\\to\\infty}\\left[\\frac{f(a+\\frac1n)}{f(a)}\\right]^n$。",
+    "explain": "$1^\\infty$ 型极限化指数：$n\\ln\\frac{f(a+1/n)}{f(a)}$，利用 $\\ln(1+u)\\sim u$ 和导数定义 $\\frac{f(a+1/n)-f(a)}{1/n}\\to f'(a)$。$f(a)\\neq0$ 保证变形合法。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第二章 综合例题 例5"
+    },
+    "tags": [
+      "导数定义",
+      "极限计算",
+      "重要极限"
+    ],
+    "answerText": "这是 $1^\\infty$ 型极限。写成指数形式：\n$$\\left[\\frac{f(a+\\frac1n)}{f(a)}\\right]^n=\\exp\\left\\{n\\ln\\left(1+\\frac{f(a+\\frac1n)-f(a)}{f(a)}\\right)\\right\\}.$$\n因 $f$ 在 $a$ 处可导，故\n$$\\lim_{n\\to\\infty}\\frac{f(a+\\frac1n)-f(a)}{\\frac1n}=f'(a),$$\n从而 $\\frac{f(a+\\frac1n)-f(a)}{f(a)}\\to0$，且 $\\ln(1+u)\\sim u$（$u\\to0$）。于是指数部分的极限为\n$$\\lim_{n\\to\\infty}n\\cdot\\frac{f(a+\\frac1n)-f(a)}{f(a)}=\\lim_{n\\to\\infty}\\frac{f(a+\\frac1n)-f(a)}{\\frac1n}\\cdot\\frac1{f(a)}=\\frac{f'(a)}{f(a)}.$$\n由指数函数的连续性，原极限为\n$$\\mathrm{e}^{\\frac{f'(a)}{f(a)}}.$$",
+    "points": [
+      {
+        "text": "识别 $1^\\infty$ 型并化为指数形式 $\\exp\\{n\\ln(1+u)\\}$",
+        "weight": 1
+      },
+      {
+        "text": "用 $\\ln(1+u)\\sim u$（$u\\to0$）化简指数",
+        "weight": 2
+      },
+      {
+        "text": "用导数定义求指数极限 $\\frac{f'(a)}{f(a)}$",
+        "weight": 2
+      },
+      {
+        "text": "得结果 $\\mathrm{e}^{f'(a)/f(a)}$",
+        "weight": 1
+      }
+    ]
+  },
+  {
+    "id": "t2e-008",
+    "dir": "der",
+    "topic": "导数定义与不等式证明",
+    "type": "short",
+    "kind": "proof",
+    "difficulty": 4,
+    "stem": "设 $f(x)=a_1\\sin x+a_2\\sin2x+\\cdots+a_n\\sin nx$，其中 $a_1,a_2,\\cdots,a_n$ 为实数，且 $|f(x)|\\le|\\sin x|$。求证：$|a_1+2a_2+\\cdots+na_n|\\le1$。",
+    "explain": "关键是把线性组合 $a_1+2a_2+\\cdots+na_n$ 识别为 $f'(0)$，再由 $f(0)=0$ 写成 $f'(0)=\\lim_{x\\to0}f(x)/x$。由 $|f(x)|\\le|\\sin x|$ 夹逼得 $|f'(0)|\\le1$。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第二章 综合例题 例6"
+    },
+    "tags": [
+      "导数定义",
+      "不等式",
+      "证明",
+      "三角多项式"
+    ],
+    "answerText": "由求导公式，\n$$f'(x)=a_1\\cos x+2a_2\\cos2x+\\cdots+na_n\\cos nx,$$\n令 $x=0$ 得\n$$f'(0)=a_1+2a_2+\\cdots+na_n.$$\n另一方面 $f(0)=0$，由导数定义\n$$f'(0)=\\lim_{x\\to0}\\frac{f(x)-f(0)}{x}=\\lim_{x\\to0}\\frac{f(x)}{x}.$$\n由已知 $|f(x)|\\le|\\sin x|$，得\n$$\\left|\\frac{f(x)}{x}\\right|\\le\\left|\\frac{\\sin x}{x}\\right|,$$\n而 $\\lim_{x\\to0}\\left|\\frac{\\sin x}{x}\\right|=1$，故\n$$\\left|f'(0)\\right|=\\left|\\lim_{x\\to0}\\frac{f(x)}{x}\\right|=\\lim_{x\\to0}\\left|\\frac{f(x)}{x}\\right|\\le 1.$$\n即 $|a_1+2a_2+\\cdots+na_n|\\le1$。",
+    "points": [
+      {
+        "text": "求出 $f'(x)$ 并得 $f'(0)=a_1+2a_2+\\cdots+na_n$",
+        "weight": 2
+      },
+      {
+        "text": "用导数定义写出 $f'(0)=\\lim_{x\\to0}\\frac{f(x)}{x}$",
+        "weight": 2
+      },
+      {
+        "text": "由 $|f(x)|\\le|\\sin x|$ 取绝对值并令 $x\\to0$ 得 $|f'(0)|\\le1$",
+        "weight": 2
+      },
+      {
+        "text": "得出所证结论",
+        "weight": 1
+      }
+    ]
+  },
+  {
+    "id": "t2e-009",
+    "dir": "der",
+    "topic": "周期函数与切线方程",
+    "type": "calc",
+    "difficulty": 4,
+    "stem": "已知 $f(x)$ 是周期为 $5$ 的连续函数，它在 $x=0$ 的某邻域内满足关系式 $f(1+\\sin x)-3f(1-\\sin x)=8x+\\alpha(x)$，其中 $\\alpha(x)$ 是当 $x\\to0$ 时比 $x$ 高阶的无穷小，且 $f(x)$ 在 $x=1$ 处可导。求曲线 $y=f(x)$ 在点 $(6,f(6))$ 处的切线方程。",
+    "explain": "先用周期性把 $x=6$ 处的值与导数化到 $x=1$。令 $x\\to0$ 由连续性得 $f(1)=0$；关系式同除 $\\sin x$ 后两项分别凑成 $1\\pm\\sin x$ 处的差商，注意 $f(1-\\sin x)$ 一项的符号，得 $4f'(1)=8$。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第二章 综合例题 例7"
+    },
+    "tags": [
+      "周期函数",
+      "导数定义",
+      "切线方程",
+      "高阶无穷小"
+    ],
+    "answerText": "由 $f$ 以 $5$ 为周期，$f(6)=f(1)$；对 $f(x+5)=f(x)$ 求导得 $f'(x+5)=f'(x)$，故 $f'(6)=f'(1)$。\n在所给关系式中令 $x\\to0$，由 $f$ 的连续性得\n$$f(1)-3f(1)=0,$$\n故 $f(1)=0$，从而 $f(6)=0$。\n当 $x\\neq0$ 时 $\\sin x\\neq0$，将关系式两边同除以 $\\sin x$：\n$$\\frac{f(1+\\sin x)-f(1)}{\\sin x}-3\\frac{f(1-\\sin x)-f(1)}{\\sin x}=\\frac{8x+\\alpha(x)}{\\sin x}.$$\n令 $x\\to0$，其中第二项\n$$\\frac{f(1-\\sin x)-f(1)}{\\sin x}=-\\frac{f(1-\\sin x)-f(1)}{-\\sin x}\\to-f'(1),$$\n所以左端极限为 $f'(1)+3f'(1)=4f'(1)$。右端由 $\\sin x\\sim x$、$\\alpha(x)=o(x)$ 得极限为 $8$。\n因此 $4f'(1)=8$，即 $f'(1)=2$，从而 $f'(6)=2$。\n所求切线方程为 $y-f(6)=f'(6)(x-6)$，即\n$$y=2(x-6).$$",
+    "points": [
+      {
+        "text": "由周期性得 $f(6)=f(1)$、$f'(6)=f'(1)$",
+        "weight": 1
+      },
+      {
+        "text": "令 $x\\to0$ 由连续性得 $f(1)=0$，从而 $f(6)=0$",
+        "weight": 1
+      },
+      {
+        "text": "同除 $\\sin x$ 并对两项用导数定义得 $4f'(1)=8$（注意第二项符号）",
+        "weight": 2
+      },
+      {
+        "text": "得 $f'(1)=2$，从而 $f'(6)=2$",
+        "weight": 1
+      },
+      {
+        "text": "写出切线方程 $y=2(x-6)$",
+        "weight": 1
+      }
+    ]
+  },
+  {
+    "id": "t2e-010",
+    "dir": "der",
+    "topic": "函数方程与可导性判断",
+    "type": "short",
+    "difficulty": 3,
+    "stem": "设函数 $f(x)$ 在 $(-\\infty,+\\infty)$ 内有定义，对任意 $x$ 都有 $f(x+1)=2f(x)$，且当 $0\\le x\\le1$ 时，$f(x)=x(1-x^2)$。试判断在 $x=0$ 处 $f(x)$ 是否可导。",
+    "explain": "根据 $f(x+1)=2f(x)$ 把 $(-1,0)$ 上的函数值用 $[0,1]$ 上的表达式写出，再在 $0$ 处分别由定义求左右导数。左右导数分别为 $-1$ 与 $1$，故不可导（注意 $f$ 在 $0$ 处连续但连续不等于可导）。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第二章 综合例题 例8"
+    },
+    "tags": [
+      "可导",
+      "函数方程",
+      "左右导数",
+      "分段函数"
+    ],
+    "answerText": "当 $-1\\le x\\lt0$ 时，$0\\le x+1\\lt1$，于是\n$$f(x)=\\frac12f(x+1)=\\frac12(x+1)\\big[1-(x+1)^2\\big]=\\frac12(x+1)(-2x-x^2).$$\n又 $f(0)=0\\cdot(1-0)=0$。由左右导数定义：\n$$f'_-(0)=\\lim_{x\\to0^-}\\frac{f(x)-f(0)}{x}=\\lim_{x\\to0^-}\\frac{(x+1)(-2x-x^2)}{2x}=\\lim_{x\\to0^-}\\frac12(x+1)(-2-x)=-1,$$\n$$f'_+(0)=\\lim_{x\\to0^+}\\frac{f(x)-f(0)}{x}=\\lim_{x\\to0^+}\\frac{x(1-x^2)}{x}=\\lim_{x\\to0^+}(1-x^2)=1.$$\n左右导数不相等，故 $f(x)$ 在 $x=0$ 处不可导。",
+    "points": [
+      {
+        "text": "由 $f(x+1)=2f(x)$ 推出 $-1\\le x\\lt0$ 时 $f(x)=\\frac12(x+1)(-2x-x^2)$",
+        "weight": 2
+      },
+      {
+        "text": "得 $f(0)=0$",
+        "weight": 1
+      },
+      {
+        "text": "求左导数 $f'_-(0)=-1$",
+        "weight": 2
+      },
+      {
+        "text": "求右导数 $f'_+(0)=1$",
+        "weight": 1
+      },
+      {
+        "text": "指出左右导数不等，结论不可导",
+        "weight": 1
+      }
+    ]
+  },
+  {
+    "id": "t2e-011",
+    "dir": "der",
+    "topic": "绝对值的可导性充要条件",
+    "type": "short",
+    "kind": "proof",
+    "difficulty": 4,
+    "stem": "设 $f(x)$ 在点 $x=0$ 处可导，且 $F(x)=f(x)(1+|\\sin x|)$。证明：$f(0)=0$ 是 $F(x)$ 在 $x=0$ 点可导的充分必要条件。",
+    "explain": "分段写出 $|\\sin x|$ 在 $0$ 左右两侧的符号是核心：$x\\gt0$ 时为 $\\sin x$，$x\\lt0$ 时为 $-\\sin x$。分别按定义得 $F'_\\pm(0)=f'(0)\\pm f(0)$，可导的充要条件是左右导数相等。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第二章 综合例题 例9"
+    },
+    "tags": [
+      "可导",
+      "绝对值",
+      "充要条件",
+      "证明"
+    ],
+    "answerText": "由 $|\\sin0|=0$ 得 $F(0)=f(0)$，且 $f$ 在 $0$ 处可导从而连续。\n当 $x\\to0^+$ 时 $|\\sin x|=\\sin x$，由导数定义\n$$F'_+(0)=\\lim_{x\\to0^+}\\frac{f(x)(1+\\sin x)-f(0)}{x}=\\lim_{x\\to0^+}\\frac{f(x)-f(0)}{x}+\\lim_{x\\to0^+}f(x)\\frac{\\sin x}{x}=f'(0)+f(0);$$\n当 $x\\to0^-$ 时 $|\\sin x|=-\\sin x$，同理\n$$F'_-(0)=\\lim_{x\\to0^-}\\frac{f(x)(1-\\sin x)-f(0)}{x}=f'(0)-f(0).$$\n因此 $F'_+(0)$ 与 $F'_-(0)$ 都存在，且\n$$F'(0)\\ \\text{存在}\\iff F'_+(0)=F'_-(0)\\iff f'(0)+f(0)=f'(0)-f(0)\\iff f(0)=0.$$\n故 $f(0)=0$ 是 $F(x)$ 在 $x=0$ 点可导的充分必要条件。",
+    "points": [
+      {
+        "text": "得 $F(0)=f(0)$，并说明 $f$ 在 $x=0$ 连续",
+        "weight": 1
+      },
+      {
+        "text": "求右导数 $F'_+(0)=f'(0)+f(0)$",
+        "weight": 2
+      },
+      {
+        "text": "求左导数 $F'_-(0)=f'(0)-f(0)$",
+        "weight": 2
+      },
+      {
+        "text": "由左右导数相等的充要条件推出 $f(0)=0$",
+        "weight": 2
+      }
+    ]
+  },
+  {
+    "id": "t2e-012",
+    "dir": "der",
+    "topic": "高阶导数",
+    "type": "calc",
+    "difficulty": 4,
+    "stem": "设 $f(x)=\\frac{x^n}{x^2-1}$（$n=1,2,\\cdots$），求 $f^{(n)}(x)$。",
+    "explain": "先按 $n$ 的奇偶做多项式除法，把 $f$ 拆成多项式加最简分式，多项式次数为 $n-2$，求 $n$ 阶导后为零。分式拆成 $\\frac1{x-1},\\frac1{x+1}$ 的组合后套用 $\\left(\\frac1{x-a}\\right)^{(n)}=\\frac{(-1)^nn!}{(x-a)^{n+1}}$；奇偶情形中 $x/(x^2-1)$ 与 $1/(x^2-1)$ 的拆分符号不同，要分别讨论。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第二章 综合例题 例10"
+    },
+    "tags": [
+      "高阶导数",
+      "部分分式",
+      "莱布尼茨公式",
+      "分类讨论"
+    ],
+    "answerText": "当 $n=2k+1$（$k\\ge1$）为奇数时，做多项式除法：\n$$f(x)=\\frac{x^{2k+1}}{x^2-1}=x^{2k-1}+x^{2k-3}+\\cdots+x+\\frac{x}{x^2-1},$$\n其中 $x^{2k-1}+x^{2k-3}+\\cdots+x$ 是 $n-2$ 次多项式，其 $n$ 阶导数为 $0$。又\n$$\\frac{x}{x^2-1}=\\frac12\\left(\\frac1{x-1}+\\frac1{x+1}\\right),$$\n而 $\\left(\\frac1{x-a}\\right)^{(n)}=\\frac{(-1)^nn!}{(x-a)^{n+1}}$，故\n$$f^{(n)}(x)=\\frac{(-1)^nn!}{2}\\left[\\frac1{(x-1)^{n+1}}+\\frac1{(x+1)^{n+1}}\\right]=-\\frac{n!}{2}\\left[\\frac1{(x-1)^{n+1}}+\\frac1{(x+1)^{n+1}}\\right].$$\n当 $n=2k$（$k\\ge1$）为偶数时，\n$$f(x)=\\frac{x^{2k}}{x^2-1}=x^{2k-2}+x^{2k-4}+\\cdots+x^2+1+\\frac{1}{x^2-1},$$\n多项式部分次数为 $n-2$，其 $n$ 阶导数为 $0$。又\n$$\\frac{1}{x^2-1}=\\frac12\\left(\\frac1{x-1}-\\frac1{x+1}\\right),$$\n故\n$$f^{(n)}(x)=\\frac{(-1)^nn!}{2}\\left[\\frac1{(x-1)^{n+1}}-\\frac1{(x+1)^{n+1}}\\right]=\\frac{n!}{2}\\left[\\frac1{(x-1)^{n+1}}-\\frac1{(x+1)^{n+1}}\\right].$$\n综上：当 $n$ 为奇数时 $f^{(n)}(x)=-\\frac{n!}{2}\\left[\\frac1{(x-1)^{n+1}}+\\frac1{(x+1)^{n+1}}\\right]$；当 $n$ 为偶数时 $f^{(n)}(x)=\\frac{n!}{2}\\left[\\frac1{(x-1)^{n+1}}-\\frac1{(x+1)^{n+1}}\\right]$。",
+    "points": [
+      {
+        "text": "$n$ 为奇数时正确多项式除法并拆分 $\\frac{x}{x^2-1}=\\frac12\\left(\\frac1{x-1}+\\frac1{x+1}\\right)$",
+        "weight": 2
+      },
+      {
+        "text": "$n$ 为奇数时利用 $(\\frac1{x-a})^{(n)}=\\frac{(-1)^nn!}{(x-a)^{n+1}}$ 得结论",
+        "weight": 2
+      },
+      {
+        "text": "$n$ 为偶数时正确多项式除法并拆分 $\\frac1{x^2-1}=\\frac12\\left(\\frac1{x-1}-\\frac1{x+1}\\right)$",
+        "weight": 2
+      },
+      {
+        "text": "$n$ 为偶数时求导得结论",
+        "weight": 2
+      },
+      {
+        "text": "两种奇偶情形结论齐全",
+        "weight": 1
+      }
+    ]
+  },
+  {
+    "id": "t2e-013",
+    "dir": "der",
+    "topic": "反函数的高阶导数",
+    "type": "short",
+    "kind": "proof",
+    "difficulty": 5,
+    "stem": "设函数 $y=y(x)$ 满足方程\n$$3\\left(\\frac{\\mathrm{d}^2y}{\\mathrm{d}x^2}\\right)^2-\\frac{\\mathrm{d}y}{\\mathrm{d}x}\\cdot\\frac{\\mathrm{d}^3y}{\\mathrm{d}x^3}-\\frac{\\mathrm{d}^2y}{\\mathrm{d}x^2}\\left(\\frac{\\mathrm{d}y}{\\mathrm{d}x}\\right)^2=0,$$\n且 $y=y(x)$ 有反函数 $x=x(y)$。证明 $x=x(y)$ 满足方程\n$$\\frac{\\mathrm{d}^3x}{\\mathrm{d}y^3}+\\frac{\\mathrm{d}^2x}{\\mathrm{d}y^2}=0.$$",
+    "explain": "把 $y$ 对 $x$ 的各阶导数用反函数 $x(y)$ 的导数表示，关键是每次求导要乘 $\\frac{\\mathrm{d}y}{\\mathrm{d}x}=\\frac1{x'}$。得 $y''=-\\frac{x''}{(x')^3}$、$y'''=\\frac{3(x'')^2-x'x'''}{(x')^5}$ 后代入原方程，恰好消去 $(x'')^2$ 项得到 $x'''+x''=0$。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第二章 综合例题 例11"
+    },
+    "tags": [
+      "反函数",
+      "高阶导数",
+      "证明",
+      "导数计算"
+    ],
+    "answerText": "记 $x'=\\frac{\\mathrm{d}x}{\\mathrm{d}y}$，$x''=\\frac{\\mathrm{d}^2x}{\\mathrm{d}y^2}$，$x'''=\\frac{\\mathrm{d}^3x}{\\mathrm{d}y^3}$。由反函数求导法则\n$$\\frac{\\mathrm{d}y}{\\mathrm{d}x}=\\frac1{\\frac{\\mathrm{d}x}{\\mathrm{d}y}}=\\frac1{x'}.$$\n于是\n$$\\frac{\\mathrm{d}^2y}{\\mathrm{d}x^2}=\\frac{\\mathrm{d}}{\\mathrm{d}x}\\left(\\frac1{x'}\\right)=\\frac{\\mathrm{d}}{\\mathrm{d}y}\\left(\\frac1{x'}\\right)\\cdot\\frac{\\mathrm{d}y}{\\mathrm{d}x}=-\\frac{x''}{(x')^2}\\cdot\\frac1{x'}=-\\frac{x''}{(x')^3}.$$\n再求一次：\n$$\\frac{\\mathrm{d}^3y}{\\mathrm{d}x^3}=\\frac{\\mathrm{d}}{\\mathrm{d}x}\\left(-\\frac{x''}{(x')^3}\\right)=\\frac{\\mathrm{d}}{\\mathrm{d}y}\\left(-\\frac{x''}{(x')^3}\\right)\\cdot\\frac1{x'}$$\n$$=-\\frac{x'''(x')^3-x''\\cdot3(x')^2x''}{(x')^6}\\cdot\\frac1{x'}=\\frac{3(x'')^2-x'x'''}{(x')^5}.$$\n将它们代入已知方程的左端：\n$$3\\left(-\\frac{x''}{(x')^3}\\right)^2-\\frac1{x'}\\cdot\\frac{3(x'')^2-x'x'''}{(x')^5}-\\left(-\\frac{x''}{(x')^3}\\right)\\frac1{(x')^2}=0.$$\n即\n$$\\frac{3(x'')^2}{(x')^6}-\\frac{3(x'')^2-x'x'''}{(x')^6}+\\frac{x''}{(x')^5}=0,$$\n整理得\n$$\\frac{x'x'''}{(x')^6}+\\frac{x''}{(x')^5}=\\frac{x'''+x''}{(x')^5}=0.$$\n因为 $x'\\neq0$，故 $x'''+x''=0$，即\n$$\\frac{\\mathrm{d}^3x}{\\mathrm{d}y^3}+\\frac{\\mathrm{d}^2x}{\\mathrm{d}y^2}=0.$$",
+    "points": [
+      {
+        "text": "写出反函数求导法则 $\\frac{\\mathrm{d}y}{\\mathrm{d}x}=\\frac1{x'(y)}$",
+        "weight": 1
+      },
+      {
+        "text": "求出 $\\frac{\\mathrm{d}^2y}{\\mathrm{d}x^2}=-\\frac{x''}{(x')^3}$",
+        "weight": 2
+      },
+      {
+        "text": "求出 $\\frac{\\mathrm{d}^3y}{\\mathrm{d}x^3}=\\frac{3(x'')^2-x'x'''}{(x')^5}$",
+        "weight": 3
+      },
+      {
+        "text": "代入原方程并化简",
+        "weight": 2
+      },
+      {
+        "text": "得出 $x'''+x''=0$，即所证方程",
+        "weight": 1
+      }
+    ]
+  }
+]
