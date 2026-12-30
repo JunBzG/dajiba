@@ -30,6 +30,9 @@ jobs:
         with:
           node-version: "24"
 
+      - name: Install browser test runtime
+        run: bash tests/browser/setup-browser.sh
+
       - name: Build and sanity-check
         run: |
           set -euo pipefail
