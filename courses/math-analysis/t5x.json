@@ -1,0 +1,1237 @@
+[
+  {
+    "id": "t5x-001",
+    "dir": "ode",
+    "topic": "可分离变量方程求通解",
+    "type": "calc",
+    "difficulty": 2,
+    "stem": "求微分方程的通解：$y\\,dx+(x^2-4x)\\,dy=0$。",
+    "explain": "方程可分离变量，化为 $\\frac{dy}{y}=-\\frac{dx}{x(x-4)}$，右端用部分分式 $\\frac{1}{x(x-4)}=\\frac14\\left(\\frac{1}{x-4}-\\frac{1}{x}\\right)$ 积分。整理成对数形式后取指数即得通解；$y\\equiv0$ 也是解，须说明。",
+    "answerText": "分离变量得\n$$\\frac{dy}{y}=-\\frac{dx}{x(x-4)}=\\frac14\\left(\\frac1x-\\frac{1}{x-4}\\right)dx,$$\n两边积分：\n$$\\ln|y|=\\frac14\\ln|x|-\\frac14\\ln|x-4|+C_1=\\frac14\\ln\\left|\\frac{x}{x-4}\\right|+C_1.$$\n取指数得 $|y|^4=C_2\\left|\\frac{x}{x-4}\\right|$，故通解为\n$$y^4=\\frac{Cx}{x-4}\\quad(C\\ \\text{为任意常数}),$$\n也可写成 $y=C_1\\sqrt[4]{\\frac{x}{x-4}}$；此外 $y\\equiv0$ 也是解（对应 $C=0$）。",
+    "points": [
+      {
+        "text": "分离变量写成 $\\frac{dy}{y}=-\\frac{dx}{x(x-4)}$",
+        "weight": 2
+      },
+      {
+        "text": "部分分式分解并积分得 $\\ln|y|=\\frac14\\ln\\left|\\frac{x}{x-4}\\right|+C_1$",
+        "weight": 2
+      },
+      {
+        "text": "去对数整理出通解 $y^4=\\frac{Cx}{x-4}$ 并说明 $y\\equiv0$",
+        "weight": 1
+      }
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第五章 习题5-7 第1题(1)"
+    },
+    "tags": [
+      "可分离变量方程",
+      "通解",
+      "常微分方程"
+    ]
+  },
+  {
+    "id": "t5x-002",
+    "dir": "ode",
+    "topic": "一阶线性方程（x 为未知函数）",
+    "type": "calc",
+    "difficulty": 3,
+    "stem": "求微分方程的通解：$2(\\ln y-x)y'=y$。",
+    "explain": "把 $x$ 看成未知函数、$y$ 看成自变量，得 $\\frac{dx}{dy}+\\frac2y x=\\frac{2\\ln y}{y}$，是标准一阶线性方程。积分因子 $e^{\\int\\frac2y dy}=y^2$，右端变成 $2y\\ln y$，分部积分即可。",
+    "answerText": "当 $y\\gt0$ 时把 $x$ 视为 $y$ 的函数，原方程化为\n$$\\frac{dx}{dy}=\\frac{2(\\ln y-x)}{y},\\qquad \\frac{dx}{dy}+\\frac2y\\,x=\\frac{2\\ln y}{y}.$$\n积分因子 $\\mu(y)=e^{\\int\\frac{2}{y}dy}=y^2$，方程两边乘 $y^2$ 得\n$$\\frac{d}{dy}(xy^2)=2y\\ln y.$$\n由 $\\int2y\\ln y\\,dy=y^2\\ln y-\\int y\\,dy=y^2\\ln y-\\frac{y^2}{2}+C$，得\n$$xy^2=y^2\\ln y-\\frac{y^2}{2}+C,$$\n即通解为\n$$x=\\ln y-\\frac12+\\frac{C}{y^2}\\quad(C\\ \\text{为任意常数}).$$",
+    "points": [
+      {
+        "text": "把 $x$ 看作 $y$ 的函数，化为 $\\frac{dx}{dy}+\\frac2y x=\\frac{2\\ln y}{y}$",
+        "weight": 2
+      },
+      {
+        "text": "求积分因子 $y^2$，化为 $\\frac{d}{dy}(xy^2)=2y\\ln y$",
+        "weight": 2
+      },
+      {
+        "text": "正确积分得 $xy^2=y^2\\ln y-\\frac{y^2}{2}+C$ 并解出 $x$",
+        "weight": 2
+      }
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第五章 习题5-7 第1题(2)"
+    },
+    "tags": [
+      "一阶线性方程",
+      "积分因子",
+      "通解"
+    ]
+  },
+  {
+    "id": "t5x-003",
+    "dir": "ode",
+    "topic": "可降阶方程（不显含 x）",
+    "type": "calc",
+    "difficulty": 4,
+    "stem": "求微分方程的通解：$yy''-y'^2-1=0$。",
+    "explain": "方程不显含 $x$，令 $p=y'$、$y''=p\\frac{dp}{dy}$ 降阶得一阶可分离方程。第一次积分给出 $1+p^2=C_1y^2$，再分离变量积分得反双曲余弦，最终通解写成双曲余弦形式；结果可代回原方程用 $\\mathrm{ch}^2-\\mathrm{sh}^2=1$ 验证。",
+    "answerText": "方程不显含 $x$，令 $p=y'$，则 $y''=p\\frac{dp}{dy}$，代入得\n$$yp\\frac{dp}{dy}=p^2+1,$$\n分离变量 $\\frac{p\\,dp}{p^2+1}=\\frac{dy}{y}$，积分得\n$$\\frac12\\ln(1+p^2)=\\ln|y|+C\\ \\Rightarrow\\ 1+p^2=C_1y^2\\quad(C_1\\gt0),$$\n即 $p=\\pm\\sqrt{C_1y^2-1}$。再由 $\\frac{dy}{\\sqrt{C_1y^2-1}}=\\pm dx$ 积分得\n$$\\frac{1}{\\sqrt{C_1}}\\operatorname{arcosh}(\\sqrt{C_1}\\,y)=\\pm x+C,$$\n故 $\\sqrt{C_1}\\,y=\\mathrm{ch}(\\pm\\sqrt{C_1}x+C_2)=\\mathrm{ch}(\\sqrt{C_1}x+C_2)$。记 $a=\\sqrt{C_1}\\gt0$，通解为\n$$y=\\frac1a\\,\\mathrm{ch}(ax+C_2)\\quad(a\\gt0,\\ C_2\\ \\text{为任意常数}),$$\n等价地写成 $y=C_1\\,\\mathrm{ch}\\frac{x+C_2}{C_1}$（$C_1\\neq0$）。验证：$y'=\\mathrm{sh}\\frac{x+C_2}{C_1}$，$y''=\\frac1{C_1}\\mathrm{ch}\\frac{x+C_2}{C_1}$，代入得 $yy''-y'^2-1=\\mathrm{ch}^2-\\mathrm{sh}^2-1=0$。",
+    "points": [
+      {
+        "text": "令 $p=y'$、$y''=p\\frac{dp}{dy}$ 降阶为 $yp\\frac{dp}{dy}=p^2+1$",
+        "weight": 2
+      },
+      {
+        "text": "分离变量积分得 $1+p^2=C_1y^2$",
+        "weight": 2
+      },
+      {
+        "text": "再分离积分得 $\\frac1{\\sqrt{C_1}}\\operatorname{arcosh}(\\sqrt{C_1}y)=\\pm x+C$",
+        "weight": 2
+      },
+      {
+        "text": "整理为通解 $y=C_1\\mathrm{ch}\\frac{x+C_2}{C_1}$",
+        "weight": 1
+      }
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第五章 习题5-7 第1题(3)"
+    },
+    "tags": [
+      "可降阶方程",
+      "二阶微分方程",
+      "双曲函数"
+    ]
+  },
+  {
+    "id": "t5x-004",
+    "dir": "ode",
+    "topic": "二阶常系数非齐次方程（共振讨论）",
+    "type": "calc",
+    "difficulty": 3,
+    "stem": "求微分方程的通解：$y''+a^2y=\\sin x\\ (a\\gt0)$。",
+    "explain": "特征根为 $\\pm ai$，齐次通解 $C_1\\cos ax+C_2\\sin ax$。非齐次项 $\\sin x$ 是否与特征根“撞车”取决于 $a$ 是否为 1：$a\\neq1$ 设 $A\\sin x$；$a=1$ 时共振，必须设 $x(B\\cos x+D\\sin x)$。两种情况要分开给出。",
+    "answerText": "特征方程 $r^2+a^2=0$ 的根为 $r=\\pm ai$，齐次通解为 $C_1\\cos ax+C_2\\sin ax$。\n\n设 $y_*=A\\sin x$，则 $y_*''+a^2y_*=(a^2-1)A\\sin x$。\n\n(1) 当 $a\\neq1$ 时取 $A=\\frac{1}{a^2-1}$，通解为\n$$y=C_1\\cos ax+C_2\\sin ax+\\frac{\\sin x}{a^2-1}.$$\n\n(2) 当 $a=1$ 时 $\\pm i$ 是特征根，设 $y_*=x(B\\cos x+D\\sin x)$，代入 $y''+y=\\sin x$ 得 $y_*''+y_*=-2B\\sin x+2D\\cos x$，比较系数得 $B=-\\frac12,\\ D=0$，即 $y_*=-\\frac x2\\cos x$，通解为\n$$y=C_1\\cos x+C_2\\sin x-\\frac x2\\cos x.$$\n\n以上 $C_1,C_2$ 均为任意常数。",
+    "points": [
+      {
+        "text": "特征根 $\\pm ai$ 与齐次通解 $C_1\\cos ax+C_2\\sin ax$",
+        "weight": 2
+      },
+      {
+        "text": "$a\\neq1$ 时设 $A\\sin x$，得 $A=\\frac{1}{a^2-1}$",
+        "weight": 2
+      },
+      {
+        "text": "$a=1$ 时识别共振，设 $x(B\\cos x+D\\sin x)$ 并得 $y_*=-\\frac x2\\cos x$",
+        "weight": 2
+      },
+      {
+        "text": "分两种情形写出通解",
+        "weight": 1
+      }
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第五章 习题5-7 第1题(4)"
+    },
+    "tags": [
+      "二阶常系数",
+      "待定系数法",
+      "共振"
+    ]
+  },
+  {
+    "id": "t5x-005",
+    "dir": "ode",
+    "topic": "二阶常系数非齐次方程（两项非齐次项）",
+    "type": "calc",
+    "difficulty": 4,
+    "stem": "求微分方程的通解：$y''-3y'+2y=2e^{-x}\\cos x+e^{2x}(4x+5)$。",
+    "explain": "特征根为 1、2。第一项是 $e^{\\alpha x}\\cos\\beta x$ 型，$\\alpha\\pm i\\beta=-1\\pm i$ 不是特征根，设 $e^{-x}(A\\cos x+B\\sin x)$；第二项中 $r=2$ 恰为单根，必须设 $e^{2x}x(Cx+D)$，否则求不出。两类非齐次项分别用待定系数法求特解后叠加。",
+    "answerText": "特征方程 $r^2-3r+2=0$，得 $r_1=1,\\ r_2=2$，齐次通解 $y_h=C_1e^x+C_2e^{2x}$。\n\n① 设 $y_1^*=e^{-x}(A\\cos x+B\\sin x)$，记 $P(r)=r^2-3r+2$，$P(-1+i)=5-5i$。由复指数法，对应 $2e^{(-1+i)x}$ 的特解系数为 $\\frac{2}{P(-1+i)}=\\frac{2}{5-5i}=\\frac{1+i}{5}$，取实部得\n$$y_1^*=\\frac15e^{-x}(\\cos x-\\sin x).$$\n\n② 设 $y_2^*=e^{2x}u$，$u=Cx^2+Dx$。因 $y''-3y'+2y=e^{2x}(u''+u')$，故需\n$$u''+u'=4x+5,\\quad \\text{即}\\ 2Cx+2C+D=4x+5,$$\n比较得 $C=2,\\ D=1$，于是 $y_2^*=e^{2x}(2x^2+x)$。\n\n所以通解为\n$$y=C_1e^x+C_2e^{2x}+\\frac15e^{-x}(\\cos x-\\sin x)+e^{2x}(2x^2+x),$$\n其中 $C_1,C_2$ 为任意常数。",
+    "points": [
+      {
+        "text": "特征根 $1,2$，写出齐次通解",
+        "weight": 1
+      },
+      {
+        "text": "对 $2e^{-x}\\cos x$ 设 $e^{-x}(A\\cos x+B\\sin x)$，求得 $A=\\frac15,B=-\\frac15$",
+        "weight": 2
+      },
+      {
+        "text": "对 $e^{2x}(4x+5)$ 识别单根共振，设 $e^{2x}(Cx^2+Dx)$，求得 $C=2,D=1$",
+        "weight": 2
+      },
+      {
+        "text": "合并两项特解与齐次通解",
+        "weight": 1
+      }
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第五章 习题5-7 第1题(5)"
+    },
+    "tags": [
+      "二阶常系数",
+      "待定系数法",
+      "共振"
+    ]
+  },
+  {
+    "id": "t5x-006",
+    "dir": "ode",
+    "topic": "欧拉方程",
+    "type": "calc",
+    "difficulty": 2,
+    "stem": "求微分方程的通解：$x^2\\frac{d^2y}{dx^2}+4x\\frac{dy}{dx}+2y=0$。",
+    "explain": "这是欧拉方程，按 $y=x^r$ 代入得特征方程 $r(r-1)+4r+2=0$，根为 $-1,-2$。两个根都是实的单根，通解是 $x^{-1}$ 与 $x^{-2}$ 的线性组合。",
+    "answerText": "令 $y=x^r$（$x\\neq0$），则 $y'=rx^{r-1}$，$y''=r(r-1)x^{r-2}$，代入得\n$$r(r-1)+4r+2=0,\\quad\\text{即}\\quad r^2+3r+2=0,$$\n解得 $r_1=-1,\\ r_2=-2$。故通解为\n$$y=C_1x^{-1}+C_2x^{-2}=\\frac{C_1}{x}+\\frac{C_2}{x^2};$$\n当 $x\\lt0$ 时用 $y=|x|^r$ 同样得到上述形式。其中 $C_1,C_2$ 为任意常数。",
+    "points": [
+      {
+        "text": "令 $y=x^r$ 代入，得到特征方程 $r^2+3r+2=0$",
+        "weight": 2
+      },
+      {
+        "text": "解出 $r=-1,-2$",
+        "weight": 1
+      },
+      {
+        "text": "写出通解 $y=\\frac{C_1}{x}+\\frac{C_2}{x^2}$",
+        "weight": 2
+      }
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第五章 习题5-7 第1题(6)"
+    },
+    "tags": [
+      "欧拉方程",
+      "通解",
+      "常微分方程"
+    ]
+  },
+  {
+    "id": "t5x-007",
+    "dir": "ode",
+    "topic": "一阶线性方程初值问题",
+    "type": "calc",
+    "difficulty": 2,
+    "stem": "求初值问题的解：$(x^2-1)\\,dy+(2xy-\\cos x)\\,dx=0,\\quad y|_{x=0}=1$。",
+    "explain": "把 $(x^2-1)y$ 看作整体：原方程除以 $dx$ 后正是 $[(x^2-1)y]'=\\cos x$，直接积分得 $(x^2-1)y=\\sin x+C$。由 $y(0)=1$ 定出 $C=-1$，注意分母 $x^2-1$ 在求常数时不为零（$x=0$）。",
+    "answerText": "将方程写成 $(x^2-1)y'+2xy=\\cos x$，左端恰为 $\\big[(x^2-1)y\\big]'$，故\n$$\\big[(x^2-1)y\\big]'=\\cos x\\ \\Rightarrow\\ (x^2-1)y=\\sin x+C.$$\n代入 $y(0)=1$：$-1=\\sin0+C$，得 $C=-1$。因此\n$$y=\\frac{\\sin x-1}{x^2-1}=\\frac{1-\\sin x}{1-x^2}\\qquad(|x|\\lt1),$$\n其中已取了 $x=0$ 邻域内 $x^2-1\\neq0$ 的积分曲线。",
+    "points": [
+      {
+        "text": "识别左端为 $[(x^2-1)y]'$，积分得 $(x^2-1)y=\\sin x+C$",
+        "weight": 2
+      },
+      {
+        "text": "代入 $y(0)=1$ 得 $C=-1$",
+        "weight": 1
+      },
+      {
+        "text": "写出解 $y=\\frac{1-\\sin x}{1-x^2}$",
+        "weight": 2
+      }
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第五章 习题5-7 第2题(1)"
+    },
+    "tags": [
+      "一阶线性方程",
+      "初值问题",
+      "积分因子"
+    ]
+  },
+  {
+    "id": "t5x-008",
+    "dir": "ode",
+    "topic": "一阶线性方程初值问题",
+    "type": "calc",
+    "difficulty": 2,
+    "stem": "求初值问题的解：$y'\\arcsin x+\\frac{y}{\\sqrt{1-x^2}}=1,\\quad y|_{x=\\frac12}=0$。",
+    "explain": "左边正是 $(y\\arcsin x)'$，因为 $\\arcsin x$ 的导数是 $\\frac{1}{\\sqrt{1-x^2}}$。于是 $y\\arcsin x=x+C$，用 $y(1/2)=0$ 定出 $C=-\\frac12$，再除以 $\\arcsin x$（在 $x=\\frac12$ 附近非零）。",
+    "answerText": "注意 $\\left(\\arcsin x\\right)'=\\frac{1}{\\sqrt{1-x^2}}$，故方程左端等于 $(y\\arcsin x)'$，于是\n$$(y\\arcsin x)'=1\\ \\Rightarrow\\ y\\arcsin x=x+C.$$\n由 $y\\big|_{x=\\frac12}=0$ 得 $0=\\frac12+C$，即 $C=-\\frac12$。所以\n$$y=\\frac{x-\\frac12}{\\arcsin x}.$$",
+    "points": [
+      {
+        "text": "识别左端为 $(y\\arcsin x)'$，积分得 $y\\arcsin x=x+C$",
+        "weight": 2
+      },
+      {
+        "text": "代入 $y\\big|_{x=\\frac12}=0$ 得 $C=-\\frac12$",
+        "weight": 2
+      },
+      {
+        "text": "写出解 $y=\\frac{x-\\frac12}{\\arcsin x}$",
+        "weight": 1
+      }
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第五章 习题5-7 第2题(2)"
+    },
+    "tags": [
+      "一阶线性方程",
+      "初值问题",
+      "凑微分"
+    ]
+  },
+  {
+    "id": "t5x-009",
+    "dir": "ode",
+    "topic": "齐次方程初值问题",
+    "type": "calc",
+    "difficulty": 3,
+    "stem": "求初值问题的解：$(y+\\sqrt{x^2+y^2})\\,dx-x\\,dy=0\\ (x\\gt0),\\quad y|_{x=1}=0$。",
+    "explain": "方程是齐次的，除以 $x$ 得 $y'=\\frac yx+\\sqrt{1+(y/x)^2}$，令 $u=y/x$ 化为 $\\frac{du}{\\sqrt{1+u^2}}=\\frac{dx}{x}$。积分得 $\\operatorname{arsh}u=\\ln x+C$，再用初值定 $C=0$，最后用 $\\mathrm{sh}\\ln x=\\frac{x-1/x}2$ 化简。",
+    "answerText": "因 $x\\gt0$，方程可化为\n$$\\frac{dy}{dx}=\\frac{y+\\sqrt{x^2+y^2}}{x}=\\frac yx+\\sqrt{1+\\left(\\frac yx\\right)^2}.$$\n令 $u=\\frac yx$，即 $y=ux$，则 $y'=u+xu'$，代入得\n$$x\\frac{du}{dx}=\\sqrt{1+u^2}\\ \\Rightarrow\\ \\frac{du}{\\sqrt{1+u^2}}=\\frac{dx}{x},$$\n积分得 $\\operatorname{arsh}u=\\ln x+C$。由 $y(1)=0$ 得 $u(1)=0$，故 $C=0$，于是\n$$u=\\mathrm{sh}(\\ln x)=\\frac{x-\\frac1x}{2},$$\n即\n$$y=xu=\\frac{x^2-1}{2}.$$\n代回验证：$y'=x$，且 $y+\\sqrt{x^2+y^2}=\\frac{x^2-1}{2}+\\frac{x^2+1}{2}=x^2=xy'$，成立。",
+    "points": [
+      {
+        "text": "化为齐次方程并令 $u=y/x$，得 $x\\frac{du}{dx}=\\sqrt{1+u^2}$",
+        "weight": 2
+      },
+      {
+        "text": "积分得 $\\operatorname{arsh}u=\\ln x+C$",
+        "weight": 2
+      },
+      {
+        "text": "由 $y(1)=0$ 定 $C=0$，用 $\\mathrm{sh}\\ln x=\\frac{x-1/x}{2}$ 得 $y=\\frac{x^2-1}{2}$",
+        "weight": 2
+      }
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第五章 习题5-7 第2题(3)"
+    },
+    "tags": [
+      "齐次方程",
+      "初值问题",
+      "变量代换"
+    ]
+  },
+  {
+    "id": "t5x-010",
+    "dir": "ode",
+    "topic": "伯努利方程初值问题",
+    "type": "calc",
+    "difficulty": 4,
+    "stem": "求初值问题的解：$y^3\\,dx+2(x^2-xy^2)\\,dy=0,\\quad y|_{x=1}=1$。",
+    "explain": "解出 $y'$ 很困难，应把 $x$ 看作 $y$ 的函数：得到以 $x$ 为未知函数的伯努利方程 $\\frac{dx}{dy}-\\frac2y x=-\\frac{2}{y^3}x^2$。令 $v=x^{-1}$ 化为线性方程 $v'+\\frac2y v=\\frac{2}{y^3}$，乘积分因子 $y^2$ 积分。最后注意初值 $y(1)=1$ 邻域内 $y\\gt0$，对数不取绝对值。",
+    "answerText": "由 $dy\\neq0$ 把 $x$ 视为 $y$ 的函数：\n$$\\frac{dx}{dy}=\\frac{2(xy^2-x^2)}{y^3}=\\frac2y x-\\frac{2}{y^3}x^2,\\quad\\text{即}\\quad \\frac{dx}{dy}-\\frac2y x=-\\frac{2}{y^3}x^2,$$\n这是 $n=2$ 的伯努利方程。令 $v=x^{-1}$，则 $v'=-x^{-2}x'$，方程化为\n$$v'+\\frac2y v=\\frac{2}{y^3}.$$\n积分因子 $e^{\\int\\frac2y dy}=y^2$，得 $(vy^2)'=\\frac2y$，故 $vy^2=2\\ln|y|+C$，即\n$$x=\\frac{y^2}{2\\ln|y|+C}.$$\n代入 $x=1,y=1$ 得 $1=\\frac{1}{0+C}$，$C=1$。在 $y=1$ 附近 $y\\gt0$，故\n$$x=\\frac{y^2}{2\\ln y+1},\\quad\\text{即}\\quad y^2=x(2\\ln y+1).$$",
+    "points": [
+      {
+        "text": "把 $x$ 当作 $y$ 的函数，化为伯努利方程 $\\frac{dx}{dy}-\\frac2y x=-\\frac{2}{y^3}x^2$",
+        "weight": 2
+      },
+      {
+        "text": "令 $v=x^{-1}$ 化为线性方程 $v'+\\frac2y v=\\frac{2}{y^3}$ 并用积分因子 $y^2$ 得 $vy^2=2\\ln|y|+C$",
+        "weight": 2
+      },
+      {
+        "text": "由 $y(1)=1$ 定出 $C=1$",
+        "weight": 1
+      },
+      {
+        "text": "写出解 $x=\\frac{y^2}{2\\ln y+1}$",
+        "weight": 1
+      }
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第五章 习题5-7 第2题(4)"
+    },
+    "tags": [
+      "伯努利方程",
+      "初值问题",
+      "变量代换"
+    ]
+  },
+  {
+    "id": "t5x-011",
+    "dir": "ode",
+    "topic": "可降阶方程初值问题",
+    "type": "calc",
+    "difficulty": 3,
+    "stem": "求初值问题的解：$2y''-\\sin 2y=0,\\quad y(0)=\\frac{\\pi}{2},\\ y'(0)=1$。",
+    "explain": "方程不显含 $x$，乘 $y'$ 后左端成为 $(y'^2)'$，积分得 $y'^2=-\\frac12\\cos2y+C$。由初值定 $C=\\frac12$，得 $y'^2=\\sin^2y$；因 $y'(0)=1\\gt0$，在 $y=\\frac\\pi2$ 附近取 $y'=\\sin y$ 这一支，再分离变量积分得 $\\ln|\\tan\\frac y2|=x$。",
+    "answerText": "方程两边乘 $y'$：$2y'y''=y'\\sin 2y$，即 $(y'^2)'=y'\\sin 2y$，积分得\n$$y'^2=-\\frac12\\cos 2y+C.$$\n由 $y(0)=\\frac{\\pi}{2},\\ y'(0)=1$ 得 $1=-\\frac12\\cos\\pi+C=\\frac12+C$，故 $C=\\frac12$，于是\n$$y'^2=\\frac{1-\\cos 2y}{2}=\\sin^2y.$$\n因为 $y'(0)=1\\gt0$，在所求解上取 $y'=\\sin y$（$y$ 在 $\\frac\\pi2$ 附近）。分离变量：\n$$\\frac{dy}{\\sin y}=dx\\ \\Rightarrow\\ \\ln\\left|\\tan\\frac y2\\right|=x+C_1.$$\n由 $y(0)=\\frac\\pi2$ 得 $\\tan\\frac\\pi4=1$，$C_1=0$，所以 $\\tan\\frac y2=e^x$，即\n$$y=2\\arctan e^x.$$\n验证：$y'=\\frac{2e^x}{1+e^{2x}}=\\operatorname{sech}x$，$y''=-\\operatorname{sech}x\\tanh x$，满足 $2y''=\\sin 2y$。",
+    "points": [
+      {
+        "text": "乘 $y'$ 得 $(y'^2)'=y'\\sin 2y$，积分得 $y'^2=-\\frac12\\cos2y+C$",
+        "weight": 2
+      },
+      {
+        "text": "用初值定 $C=\\frac12$，得 $y'^2=\\sin^2y$",
+        "weight": 2
+      },
+      {
+        "text": "按 $y'(0)\\gt0$ 取 $y'=\\sin y$，分离积分得 $\\ln|\\tan\\frac y2|=x+C_1$",
+        "weight": 2
+      },
+      {
+        "text": "定常数并得 $y=2\\arctan e^x$",
+        "weight": 1
+      }
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第五章 习题5-7 第2题(5)"
+    },
+    "tags": [
+      "可降阶方程",
+      "初值问题",
+      "分离变量"
+    ]
+  },
+  {
+    "id": "t5x-012",
+    "dir": "ode",
+    "topic": "可降阶方程初值问题",
+    "type": "calc",
+    "difficulty": 2,
+    "stem": "求初值问题的解：$yy''+y'^2=0,\\quad y|_{x=0}=1,\\ y'|_{x=0}=\\frac12$。",
+    "explain": "关键在于认出 $yy''+y'^2=(yy')'$，一次积分得 $yy'=\\frac12$，再积分得 $y^2=x+C$。用 $y(0)=1$ 定 $C=1$，由初值为正取 $y=\\sqrt{1+x}$。",
+    "answerText": "注意到 $yy''+y'^2=(yy')'$，故 $yy'=C_1$。由 $y(0)=1,\\ y'(0)=\\frac12$ 得 $C_1=\\frac12$，于是\n$$yy'=\\frac12\\ \\Rightarrow\\ \\frac12(y^2)'=\\frac12\\ \\Rightarrow\\ y^2=x+C_2.$$\n由 $y(0)=1$ 得 $C_2=1$。因 $y(0)=1\\gt0$，取正号，得\n$$y=\\sqrt{1+x}\\quad(x\\ge-1).$$",
+    "points": [
+      {
+        "text": "认出 $yy''+y'^2=(yy')'$，积分得 $yy'=C_1$",
+        "weight": 2
+      },
+      {
+        "text": "由初值定 $C_1=\\frac12$，再积分得 $y^2=x+C_2$",
+        "weight": 2
+      },
+      {
+        "text": "由 $y(0)=1$ 定 $C_2=1$ 并取正号得 $y=\\sqrt{1+x}$",
+        "weight": 1
+      }
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第五章 习题5-7 第2题(6)"
+    },
+    "tags": [
+      "可降阶方程",
+      "初值问题",
+      "凑微分"
+    ]
+  },
+  {
+    "id": "t5x-013",
+    "dir": "ode",
+    "topic": "二阶常系数非齐次初值问题",
+    "type": "calc",
+    "difficulty": 3,
+    "stem": "求初值问题的解：$y''+2y'+y=\\cos x,\\quad y|_{x=0}=0,\\ y'|_{x=0}=\\frac32$。",
+    "explain": "特征方程 $(r+1)^2=0$ 有二重根 $r=-1$，齐次通解 $(C_1+C_2x)e^{-x}$。因 $\\pm i$ 不是特征根，设 $y_*=A\\cos x+B\\sin x$，得 $A=0,B=\\frac12$。再用两个初值解出 $C_1,C_2$。",
+    "answerText": "特征方程 $r^2+2r+1=0$，得二重根 $r=-1$，齐次通解 $y_h=(C_1+C_2x)e^{-x}$。\n\n设 $y_*=A\\cos x+B\\sin x$，则\n$$y_*''+2y_*'+y_*=2B\\cos x-2A\\sin x,$$\n比较得 $2B=1$，$-2A=0$，即 $A=0,\\ B=\\frac12$，$y_*=\\frac12\\sin x$。故通解\n$$y=(C_1+C_2x)e^{-x}+\\frac12\\sin x.$$\n由 $y(0)=0$ 得 $C_1=0$；又 $y'=e^{-x}(C_2-C_1-C_2x)+\\frac12\\cos x$，由 $y'(0)=\\frac32$ 得 $C_2+\\frac12=\\frac32$，$C_2=1$。所以\n$$y=xe^{-x}+\\frac12\\sin x.$$",
+    "points": [
+      {
+        "text": "特征根 $r=-1$ 二重，齐次通解 $(C_1+C_2x)e^{-x}$",
+        "weight": 2
+      },
+      {
+        "text": "待定系数求 $y_*=\\frac12\\sin x$",
+        "weight": 2
+      },
+      {
+        "text": "由 $y(0)=0$ 得 $C_1=0$，由 $y'(0)=\\frac32$ 得 $C_2=1$",
+        "weight": 2
+      },
+      {
+        "text": "写出特解 $y=xe^{-x}+\\frac12\\sin x$",
+        "weight": 1
+      }
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第五章 习题5-7 第2题(7)"
+    },
+    "tags": [
+      "二阶常系数",
+      "初值问题",
+      "待定系数法"
+    ]
+  },
+  {
+    "id": "t5x-014",
+    "dir": "ode",
+    "topic": "分段右端的一阶线性方程（连续拼接）",
+    "type": "calc",
+    "difficulty": 4,
+    "stem": "设微分方程 $y'-2y=\\varphi(x)$，其中 $\\varphi(x)=\\begin{cases}2,&x\\lt1,\\\\0,&x\\gt1,\\end{cases}$ 试求在 $(-\\infty,+\\infty)$ 内连续的函数 $y=y(x)$，使它在 $(-\\infty,1)$ 和 $(1,+\\infty)$ 内都满足所给方程，并满足 $y(0)=0$。",
+    "explain": "两段分别解：$x\\lt1$ 时解 $y'-2y=2$ 并用 $y(0)=0$；$x\\gt1$ 时解 $y'-2y=0$。关键是两段在 $x=1$ 处要连续（题目只要求连续，不要求可导），据此确定第二段的常数，得到分段表达式。",
+    "answerText": "当 $x\\lt1$ 时方程为 $y'-2y=2$，通解 $y=Ce^{2x}-1$。由 $y(0)=0$ 得 $C=1$，故\n$$y=e^{2x}-1\\qquad(x\\lt1),$$\n且 $\\lim_{x\\to1^-}y=e^2-1$。\n\n当 $x\\gt1$ 时方程为 $y'-2y=0$，通解 $y=De^{2x}$。由 $y$ 在 $x=1$ 处连续，$De^2=e^2-1$，得 $D=1-e^{-2}$，故\n$$y=(1-e^{-2})e^{2x}=e^{2x}-e^{2(x-1)}\\qquad(x\\gt1),$$\n且 $x\\to1^+$ 时极限也是 $e^2-1$。\n\n所以\n$$y(x)=\\begin{cases}e^{2x}-1,&x\\le1,\\\\ e^{2x}-e^{2(x-1)},&x\\gt1.\\end{cases}$$",
+    "points": [
+      {
+        "text": "$x\\lt1$ 段由 $y'-2y=2$ 及 $y(0)=0$ 得 $y=e^{2x}-1$",
+        "weight": 2
+      },
+      {
+        "text": "$x\\gt1$ 段解 $y'-2y=0$ 得 $y=De^{2x}$",
+        "weight": 1
+      },
+      {
+        "text": "用 $x=1$ 处连续定出 $D=1-e^{-2}$",
+        "weight": 2
+      },
+      {
+        "text": "写成分段函数",
+        "weight": 1
+      }
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第五章 习题5-7 第3题"
+    },
+    "tags": [
+      "一阶线性方程",
+      "分段函数",
+      "连续性"
+    ]
+  },
+  {
+    "id": "t5x-015",
+    "dir": "ode",
+    "topic": "一阶线性微分方程组（消元法）",
+    "type": "calc",
+    "difficulty": 4,
+    "stem": "求微分方程组的通解：$\\begin{cases}\\frac{dx}{dt}+2\\frac{dy}{dt}+y=0,\\\\ 3\\frac{dx}{dt}+2x+4\\frac{dy}{dt}+3y=t.\\end{cases}$",
+    "explain": "由第一式解出 $x'=-2y'-y$ 代入第二式，会意外地消去 $y'$ 得 $x=\\frac t2+y'$。再对 $t$ 求导代入第一式得二阶方程 $y''+2y'+y=-\\frac12$。解出 $y$ 后回代求 $x$，两个任意常数出现于其中。",
+    "answerText": "记 $x'=\\frac{dx}{dt}$，$y'=\\frac{dy}{dt}$。由第一式 $x'=-2y'-y$，代入第二式：\n$$3(-2y'-y)+2x+4y'+3y=t\\ \\Rightarrow\\ -2y'+2x=t\\ \\Rightarrow\\ x=\\frac t2+y'.$$\n对 $t$ 求导得 $x'=\\frac12+y''$，与 $x'=-2y'-y$ 比较：\n$$y''+2y'+y=-\\frac12.$$\n特征方程 $(r+1)^2=0$，$r=-1$（二重），特解 $y^*=-\\frac12$，故\n$$y=(C_1+C_2t)e^{-t}-\\frac12.$$\n再由 $x=\\frac t2+y'$，且 $y'=e^{-t}(C_2-C_1-C_2t)$，得\n$$x=\\frac t2+(C_2-C_1-C_2t)e^{-t}.$$\n即通解为\n$$\\begin{cases}x=\\frac t2+(C_2-C_1-C_2t)e^{-t},\\\\ y=(C_1+C_2t)e^{-t}-\\frac12,\\end{cases}\\quad C_1,C_2\\ \\text{为任意常数}.$$\n验证：$x'+2y'+y=\\left(\\frac12+y''\\right)+2y'+y=\\frac12+\\left(-\\frac12\\right)=0$。",
+    "points": [
+      {
+        "text": "由第一式消去 $x'$ 得 $x=\\frac t2+y'$",
+        "weight": 2
+      },
+      {
+        "text": "求导代回得 $y''+2y'+y=-\\frac12$",
+        "weight": 2
+      },
+      {
+        "text": "解得 $y=(C_1+C_2t)e^{-t}-\\frac12$",
+        "weight": 2
+      },
+      {
+        "text": "回代求出 $x=\\frac t2+(C_2-C_1-C_2t)e^{-t}$",
+        "weight": 2
+      }
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第五章 习题5-7 第4题"
+    },
+    "tags": [
+      "微分方程组",
+      "消元法",
+      "二阶常系数"
+    ]
+  },
+  {
+    "id": "t5x-016",
+    "dir": "ode",
+    "topic": "由特解反求常系数线性方程",
+    "type": "calc",
+    "difficulty": 2,
+    "stem": "求具有特解 $y_1=e^{-x}$，$y_2=2xe^{-x}$，$y_3=3e^{x}$ 的三阶常系数线性齐次方程。",
+    "explain": "三阶常系数齐次方程的解由特征根决定：$e^{-x}$ 与 $xe^{-x}$ 同时出现说明 $r=-1$ 是二重根；$e^x$ 说明 $r=1$ 是单根。于是特征多项式为 $(r+1)^2(r-1)$，展开即得方程。常数倍 $2$、$3$ 不影响根的信息。",
+    "answerText": "设方程为 $y'''+a_1y''+a_2y'+a_3y=0$，其特征方程有三根 $r_1,r_2,r_3$。\n\n特解 $e^{-x}$ 与 $xe^{-x}$ 同时出现，说明 $r=-1$ 为二重特征根；特解 $e^{x}$ 说明 $r=1$ 为单根（$y_2=2xe^{-x}$、$y_3=3e^x$ 只是常数倍，不提供新的根信息）。故特征多项式为\n$$(r+1)^2(r-1)=(r^2+2r+1)(r-1)=r^3+r^2-r-1.$$\n所求方程为\n$$y'''+y''-y'-y=0.$$",
+    "points": [
+      {
+        "text": "由 $e^{-x},xe^{-x}$ 判定 $r=-1$ 为二重根",
+        "weight": 2
+      },
+      {
+        "text": "由 $e^{x}$ 判定 $r=1$ 为单根",
+        "weight": 1
+      },
+      {
+        "text": "写出特征多项式并展开为 $r^3+r^2-r-1$",
+        "weight": 2
+      },
+      {
+        "text": "给出方程 $y'''+y''-y'-y=0$",
+        "weight": 1
+      }
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第五章 习题5-7 第5题"
+    },
+    "tags": [
+      "常系数线性方程",
+      "特征方程",
+      "反问题"
+    ]
+  },
+  {
+    "id": "t5x-017",
+    "dir": "ode",
+    "topic": "变量代换化简方程并求特解",
+    "type": "calc",
+    "difficulty": 3,
+    "stem": "用变量代换 $x=\\cos t\\ (0\\lt t\\lt\\pi)$ 化简微分方程 $(1-x^2)y''-xy'+y=0$，并求其满足 $y|_{t=\\frac{\\pi}{2}}=1,\\ y'|_{t=\\frac{\\pi}{2}}=2$ 的特解（其中 $y'=\\frac{dy}{dx}$）。",
+    "explain": "令 $Y(t)=y(\\cos t)$，则 $Y'=-\\sin t\\,y'$，$Y''=-\\cos t\\,y'+\\sin^2t\\,y''$，利用 $\\sin^2t=1-x^2$ 与方程把 $Y''$ 化为 $-Y$，得 $Y''+Y=0$。解出 $Y=C_1\\cos t+C_2\\sin t$ 即 $y=C_1x+C_2\\sqrt{1-x^2}$。条件在 $t=\\frac\\pi2$（即 $x=0$）处给出：$y=1$ 定 $C_2$，$y'=2$ 定 $C_1$。",
+    "answerText": "令 $Y(t)=y(\\cos t)$，则\n$$\\frac{dY}{dt}=-\\sin t\\cdot y',\\qquad \\frac{d^2Y}{dt^2}=-\\cos t\\cdot y'+\\sin^2t\\cdot y''.$$\n由原方程 $(1-x^2)y''=xy'-y$，且 $x=\\cos t$，$1-x^2=\\sin^2t$，得\n$$\\frac{d^2Y}{dt^2}=-xy'+(1-x^2)y''=-xy'+(xy'-y)=-y=-Y,$$\n所以方程化简为\n$$\\frac{d^2Y}{dt^2}+Y=0,$$\n通解 $Y=C_1\\cos t+C_2\\sin t$。由 $x=\\cos t$，$\\sin t=\\sqrt{1-x^2}$，原方程通解为\n$$y=C_1x+C_2\\sqrt{1-x^2}.$$\n$t=\\frac\\pi2$ 对应 $x=0$。由 $y=1$ 得 $C_2=1$；又 $y'=C_1-\\frac{C_2x}{\\sqrt{1-x^2}}$，由 $y'=2$ 得 $C_1=2$。故特解为\n$$y=2x+\\sqrt{1-x^2}.$$\n（教材此处条件下标印作 $x=\\frac{\\pi}{2}$，但 $x=\\cos t\\in(-1,1)$，应理解为 $t=\\frac{\\pi}{2}$ 即 $x=0$ 处的条件。）",
+    "points": [
+      {
+        "text": "令 $Y(t)=y(\\cos t)$，算出 $Y''=-xy'+(1-x^2)y''$",
+        "weight": 2
+      },
+      {
+        "text": "利用原方程化为 $Y''+Y=0$",
+        "weight": 2
+      },
+      {
+        "text": "得通解 $y=C_1x+C_2\\sqrt{1-x^2}$",
+        "weight": 1
+      },
+      {
+        "text": "由 $x=0$ 处条件定 $C_1=2,\\ C_2=1$，得 $y=2x+\\sqrt{1-x^2}$",
+        "weight": 2
+      }
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第五章 习题5-7 第6题"
+    },
+    "tags": [
+      "变量代换",
+      "二阶线性方程",
+      "特解"
+    ]
+  },
+  {
+    "id": "t5x-018",
+    "dir": "ode",
+    "topic": "由初值定二阶导数求极限",
+    "type": "calc",
+    "difficulty": 2,
+    "stem": "设 $y=y(x)$ 是二阶常系数微分方程 $y''+py'+qy=e^{3x}$ 满足初值条件 $y(0)=y'(0)=0$ 的特解，求 $\\lim_{x\\to0}\\frac{\\ln(1+x^2)}{y(x)}$。",
+    "explain": "不必解出 $y$。把 $x=0$ 代入方程，由 $y(0)=y'(0)=0$ 得 $y''(0)=1$，于是 $y(x)=\\frac12x^2+o(x^2)$。又 $\\ln(1+x^2)\\sim x^2$，或用两次洛必达，极限为 $\\frac{2}{y''(0)}=2$。",
+    "answerText": "在方程中令 $x=0$：由 $y(0)=y'(0)=0$ 得\n$$y''(0)=e^{0}-p\\,y'(0)-q\\,y(0)=1.$$\n又 $y''=e^{3x}-py'-qy$ 连续，故 $y$ 二阶可导且 $y''(0)=1$。由泰勒公式\n$$y(x)=y(0)+y'(0)x+\\frac{y''(0)}{2!}x^2+o(x^2)=\\frac{x^2}{2}+o(x^2).$$\n而 $\\ln(1+x^2)\\sim x^2\\ (x\\to0)$，所以\n$$\\lim_{x\\to0}\\frac{\\ln(1+x^2)}{y(x)}=\\lim_{x\\to0}\\frac{x^2}{\\frac{x^2}{2}+o(x^2)}=2.$$\n也可用两次洛必达：$\\lim\\frac{x^2}{y(x)}=\\lim\\frac{2x}{y'(x)}=\\lim\\frac{2}{y''(x)}=\\frac{2}{1}=2$。",
+    "points": [
+      {
+        "text": "代入 $x=0$ 得 $y''(0)=1$",
+        "weight": 2
+      },
+      {
+        "text": "写出 $y(x)=\\frac12x^2+o(x^2)$（或 $\\ln(1+x^2)\\sim x^2$）",
+        "weight": 2
+      },
+      {
+        "text": "用两次洛必达或等价无穷小得极限 $2$",
+        "weight": 1
+      }
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第五章 习题5-7 第7题"
+    },
+    "tags": [
+      "初值问题",
+      "极限",
+      "泰勒公式"
+    ]
+  },
+  {
+    "id": "t5x-019",
+    "dir": "ode",
+    "topic": "二阶方程积分曲线（相切条件）",
+    "type": "calc",
+    "difficulty": 2,
+    "stem": "求方程 $y''=x+\\sin x$ 的一条积分曲线，使其与直线 $y=x$ 在原点相切。",
+    "explain": "连续积分两次得含两个任意常数的通解，再用两个条件定常数：过原点 $y(0)=0$；在原点与 $y=x$ 相切 $y'(0)=1$。注意 $(-\\cos x)'=\\sin x$ 是反过来的积分。",
+    "answerText": "积分一次：$y'=\\frac{x^2}{2}-\\cos x+C_1$；再积分：\n$$y=\\frac{x^3}{6}-\\sin x+C_1x+C_2.$$\n与 $y=x$ 在原点相切，要求 $y(0)=0,\\ y'(0)=1$。\n\n由 $y(0)=0$ 得 $C_2=0$；由 $y'(0)=-1+C_1=1$ 得 $C_1=2$。因此所求积分曲线为\n$$y=\\frac{x^3}{6}-\\sin x+2x.$$",
+    "points": [
+      {
+        "text": "积分两次得 $y=\\frac{x^3}{6}-\\sin x+C_1x+C_2$",
+        "weight": 2
+      },
+      {
+        "text": "由相切条件写出 $y(0)=0,\\ y'(0)=1$",
+        "weight": 2
+      },
+      {
+        "text": "定出 $C_1=2,\\ C_2=0$ 并写出曲线",
+        "weight": 1
+      }
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第五章 习题5-7 第8题"
+    },
+    "tags": [
+      "积分曲线",
+      "初值问题",
+      "二阶方程"
+    ]
+  },
+  {
+    "id": "t5x-020",
+    "dir": "ode",
+    "topic": "拐点与切线条件定积分曲线",
+    "type": "calc",
+    "difficulty": 3,
+    "stem": "微分方程 $y'''-y'=0$ 的哪一条积分曲线在原点处有拐点，且以 $y=2x$ 为它的切线？",
+    "explain": "特征方程 $r^3-r=0$ 的根为 $0,\\pm1$，通解 $C_1+C_2e^x+C_3e^{-x}$。条件翻译为 $y(0)=0$（过原点）、$y'(0)=2$（切线 $y=2x$）、$y''(0)=0$（原点为拐点），三个条件定三个常数。",
+    "answerText": "特征方程 $r^3-r=0$，即 $r(r-1)(r+1)=0$，得 $r=0,1,-1$，通解\n$$y=C_1+C_2e^x+C_3e^{-x},$$\n$$y'=C_2e^x-C_3e^{-x},\\qquad y''=C_2e^x+C_3e^{-x}.$$\n曲线在原点有拐点且以 $y=2x$ 为切线，即\n$$y(0)=0,\\qquad y'(0)=2,\\qquad y''(0)=0.$$\n于是\n$$\\begin{cases}C_1+C_2+C_3=0,\\\\ C_2-C_3=2,\\\\ C_2+C_3=0,\\end{cases}$$\n解得 $C_2=1,\\ C_3=-1,\\ C_1=0$。所求积分曲线为\n$$y=e^x-e^{-x}=2\\,\\mathrm{sh}x.$$",
+    "points": [
+      {
+        "text": "特征根 $0,1,-1$，写出通解",
+        "weight": 2
+      },
+      {
+        "text": "把条件翻译为 $y(0)=0,\\ y'(0)=2,\\ y''(0)=0$",
+        "weight": 2
+      },
+      {
+        "text": "解出 $C_1=0,\\ C_2=1,\\ C_3=-1$",
+        "weight": 2
+      },
+      {
+        "text": "得曲线 $y=e^x-e^{-x}$",
+        "weight": 1
+      }
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第五章 习题5-7 第9题"
+    },
+    "tags": [
+      "积分曲线",
+      "拐点",
+      "特征方程"
+    ]
+  },
+  {
+    "id": "t5x-021",
+    "dir": "ode",
+    "topic": "几何应用（斜率关系）",
+    "type": "calc",
+    "difficulty": 1,
+    "stem": "曲线上任一点的切线斜率等于自原点到该切点连线斜率的 2 倍，且曲线过点 $\\left(1,\\frac13\\right)$，求该曲线的方程。",
+    "explain": "切点 $(x,y)$ 处切线斜率为 $y'$，原点到该点连线斜率为 $\\frac yx$，条件即 $y'=2\\frac yx$，是可分离方程。分离积分得 $y=Cx^2$，再由过点 $\\left(1,\\frac13\\right)$ 定 $C$。",
+    "answerText": "设切点为 $(x,y)$，则切线斜率为 $y'$，原点与该点连线斜率为 $\\frac yx$，由题意\n$$y'=2\\frac yx\\ \\Rightarrow\\ \\frac{dy}{y}=2\\frac{dx}{x},$$\n积分得 $\\ln|y|=2\\ln|x|+C_1$，即 $y=Cx^2$。代入 $\\left(1,\\frac13\\right)$ 得 $C=\\frac13$。故曲线为\n$$y=\\frac{x^2}{3}.$$",
+    "points": [
+      {
+        "text": "列出方程 $y'=2\\frac yx$",
+        "weight": 2
+      },
+      {
+        "text": "分离变量积分得 $y=Cx^2$",
+        "weight": 2
+      },
+      {
+        "text": "代入点 $\\left(1,\\frac13\\right)$ 得 $y=\\frac{x^2}{3}$",
+        "weight": 1
+      }
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第五章 习题5-7 第10题"
+    },
+    "tags": [
+      "几何应用",
+      "可分离变量方程",
+      "曲线方程"
+    ]
+  },
+  {
+    "id": "t5x-022",
+    "dir": "ode",
+    "topic": "几何应用（切线截段平分）",
+    "type": "calc",
+    "difficulty": 2,
+    "stem": "一曲线通过点 $(2,3)$，它在两坐标轴间的任一切线段都被切点平分，求这曲线方程。",
+    "explain": "设切点 $(x,y)$、斜率 $y'$，切线 $Y-y=y'(X-x)$ 与两轴的交点为 $(0,\\,y-xy')$ 与 $\\left(x-\\frac{y}{y'},\\,0\\right)$。切点是该线段中点，比较横坐标得 $y'=-\\frac yx$，积分得 $xy=C$，再代点 $(2,3)$。",
+    "answerText": "设切点为 $(x,y)$，切线方程为 $Y-y=y'(X-x)$。令 $X=0$ 得与 $y$ 轴交点 $(0,\\,y-xy')$；令 $Y=0$ 得与 $x$ 轴交点 $\\left(x-\\frac{y}{y'},\\,0\\right)$。\n\n切点平分该线段，故横坐标满足\n$$\\frac{0+\\left(x-\\frac{y}{y'}\\right)}{2}=x\\ \\Rightarrow\\ -\\frac{y}{y'}=x\\ \\Rightarrow\\ y'=-\\frac yx.$$\n（纵坐标条件 $\\frac{(y-xy')+0}{2}=y$ 给出同一方程。）分离变量得 $\\frac{dy}{y}=-\\frac{dx}{x}$，积分得\n$$xy=C.$$\n由曲线过 $(2,3)$ 得 $C=6$，故曲线为\n$$xy=6\\quad\\left(\\text{即 }y=\\frac6x\\right).$$",
+    "points": [
+      {
+        "text": "写出切线方程及它与两坐标轴的交点",
+        "weight": 2
+      },
+      {
+        "text": "用中点条件得 $y'=-\\frac yx$",
+        "weight": 2
+      },
+      {
+        "text": "积分得 $xy=C$，代入 $(2,3)$ 得 $xy=6$",
+        "weight": 2
+      }
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第五章 习题5-7 第11题"
+    },
+    "tags": [
+      "几何应用",
+      "切线",
+      "可分离变量方程"
+    ]
+  },
+  {
+    "id": "t5x-023",
+    "dir": "ode",
+    "topic": "几何应用（切线截距）",
+    "type": "calc",
+    "difficulty": 2,
+    "stem": "求通过点 $(2,2)$ 的曲线方程，使曲线上任意点处的切线在 $y$ 轴上的截距等于该点横坐标的平方。",
+    "explain": "切点 $(x,y)$ 处切线 $Y-y=y'(X-x)$ 在 $y$ 轴上的截距为 $y-xy'$，条件是 $y-xy'=x^2$，整理为线性方程 $y'-\\frac yx=-x$。乘 $\\frac1x$ 得 $(y/x)'=-1$，积分后由 $(2,2)$ 定常数。",
+    "answerText": "设切点为 $(x,y)$，切线方程为 $Y-y=y'(X-x)$，令 $X=0$ 得其 $y$ 轴截距为 $y-xy'$。由题意\n$$y-xy'=x^2\\ \\Rightarrow\\ y'-\\frac yx=-x.$$\n两边乘 $\\frac1x$：$\\frac{y'x-y}{x^2}=-1$，即\n$$\\left(\\frac yx\\right)'=-1\\ \\Rightarrow\\ \\frac yx=-x+C\\ \\Rightarrow\\ y=Cx-x^2.$$\n代入 $(2,2)$：$2=2C-4$，得 $C=3$。故曲线为\n$$y=3x-x^2.$$",
+    "points": [
+      {
+        "text": "写出截距条件 $y-xy'=x^2$",
+        "weight": 2
+      },
+      {
+        "text": "化为线性方程并积分得 $y=Cx-x^2$",
+        "weight": 2
+      },
+      {
+        "text": "代入 $(2,2)$ 得 $C=3$，写出 $y=3x-x^2$",
+        "weight": 2
+      }
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第五章 习题5-7 第12题"
+    },
+    "tags": [
+      "几何应用",
+      "一阶线性方程",
+      "切线"
+    ]
+  },
+  {
+    "id": "t5x-024",
+    "dir": "ode",
+    "topic": "几何应用（切线被直线与坐标轴截段平分）",
+    "type": "calc",
+    "difficulty": 3,
+    "stem": "曲线上任一点处的切线介于 $x$ 轴和直线 $y=x$ 之间的线段都被切点平分，且此曲线过点 $(0,1)$，求此曲线的方程。",
+    "explain": "切线与 $x$ 轴交于 $\\left(x-\\frac{y}{p},0\\right)$，与 $y=x$ 交于 $(b,b)$，其中 $b=\\frac{y-px}{1-p}$（$p=y'$）。中点条件给出 $b=2y$，化简得 $p=\\frac{y}{2y-x}$。把 $x$ 看成 $y$ 的函数得线性方程 $\\frac{dx}{dy}+\\frac xy=2$，乘积分因子 $y$ 得 $(xy)'=2y$，再由 $(0,1)$ 定常数。",
+    "answerText": "设切点 $M(x,y)$，$p=y'$，切线 $Y-y=p(X-x)$。\n\n与 $x$ 轴交点：$A\\left(x-\\frac yp,\\,0\\right)$；与 $y=x$ 交点：令 $X=Y$，得 $b=\\frac{y-px}{1-p}$，即 $B(b,b)$。\n\n$M$ 为 $AB$ 中点，由纵坐标 $\\frac{0+b}{2}=y$ 得 $b=2y$；代入 $b=\\frac{y-px}{1-p}$：\n$$2y(1-p)=y-px\\ \\Rightarrow\\ y-2py+px=0\\ \\Rightarrow\\ p=\\frac{y}{2y-x}.$$\n（横坐标条件 $\\frac{x-y/p+b}{2}=x$ 与上式等价。）\n\n改以 $x$ 为未知函数：$\\frac{dx}{dy}=\\frac{2y-x}{y}$，即\n$$\\frac{dx}{dy}+\\frac xy=2.$$\n积分因子 $e^{\\int\\frac{dy}{y}}=y$，得 $(xy)'=2y$，故 $xy=y^2+C$。由过点 $(0,1)$ 得 $0=1+C$，$C=-1$。\n\n于是 $y^2-xy-1=0$，因 $y(0)=1\\gt0$，取正支：\n$$y=\\frac{x+\\sqrt{x^2+4}}{2}.$$",
+    "points": [
+      {
+        "text": "写出切线与 $x$ 轴、直线 $y=x$ 的交点 $A,B$",
+        "weight": 2
+      },
+      {
+        "text": "用中点条件化简出 $y'=\\frac{y}{2y-x}$",
+        "weight": 2
+      },
+      {
+        "text": "化为线性方程 $\\frac{dx}{dy}+\\frac xy=2$ 并积分得 $xy=y^2+C$",
+        "weight": 2
+      },
+      {
+        "text": "由 $(0,1)$ 得 $C=-1$，写出 $y=\\frac{x+\\sqrt{x^2+4}}{2}$",
+        "weight": 1
+      }
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第五章 习题5-7 第13题"
+    },
+    "tags": [
+      "几何应用",
+      "切线",
+      "一阶线性方程"
+    ]
+  },
+  {
+    "id": "t5x-025",
+    "dir": "ode",
+    "topic": "几何应用（|MA|=|OA| 的曲线）",
+    "type": "calc",
+    "difficulty": 3,
+    "stem": "设曲线 $L$ 位于 $xOy$ 平面的第一象限，$L$ 上任一点 $M$ 处的切线与 $y$ 轴总相交，交点记为 $A$，已知 $|MA|=|OA|$，且 $L$ 过点 $\\left(\\frac32,\\frac32\\right)$，求 $L$ 的方程。",
+    "explain": "切点 $M(x,y)$、斜率 $p=y'$，切线 $Y-y=p(X-x)$ 与 $y$ 轴交于 $A(0,\\,y-px)$。$|OA|=|y-px|$，$|MA|=x\\sqrt{1+p^2}$，平方整理得 $p=\\frac{y^2-x^2}{2xy}$，是齐次方程。令 $y=ux$ 积分得 $x^2+y^2=Cx$，再代点 $\\left(\\frac32,\\frac32\\right)$。",
+    "answerText": "设 $M(x,y)$（$x\\gt0,y\\gt0$），$p=y'$，切线 $Y-y=p(X-x)$ 与 $y$ 轴交于 $A(0,\\,y-px)$，则\n$$|OA|=|y-px|,\\qquad |MA|=\\sqrt{x^2+(px)^2}=x\\sqrt{1+p^2}.$$\n由 $|MA|=|OA|$ 并平方：\n$$x^2(1+p^2)=y^2-2pxy+p^2x^2\\ \\Rightarrow\\ x^2=y^2-2xy\\,p\\ \\Rightarrow\\ p=\\frac{y^2-x^2}{2xy},$$\n这是齐次方程。令 $y=ux$，则 $u+xu'=\\frac{u^2-1}{2u}$，即\n$$x\\frac{du}{dx}=-\\frac{u^2+1}{2u}\\ \\Rightarrow\\ -\\frac{2u\\,du}{1+u^2}=\\frac{dx}{x}.$$\n积分得 $-\\ln(1+u^2)=\\ln x+C_1$，即 $(1+u^2)x=C$，还原为\n$$x^2+y^2=Cx.$$\n代入点 $\\left(\\frac32,\\frac32\\right)$：$\\frac94+\\frac94=\\frac32C$，得 $C=3$。故 $L$ 的方程为\n$$x^2+y^2=3x,$$\n即 $\\left(x-\\frac32\\right)^2+y^2=\\frac94$（第一象限内的一段弧）。",
+    "points": [
+      {
+        "text": "写出交点 $A(0,\\,y-px)$，并用 $|MA|=|OA|$ 得 $p=\\frac{y^2-x^2}{2xy}$",
+        "weight": 2
+      },
+      {
+        "text": "令 $y=ux$ 化为 $x\\frac{du}{dx}=-\\frac{u^2+1}{2u}$ 并积分得 $(1+u^2)x=C$",
+        "weight": 2
+      },
+      {
+        "text": "还原为 $x^2+y^2=Cx$，代入 $\\left(\\frac32,\\frac32\\right)$ 得 $C=3$",
+        "weight": 2
+      }
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第五章 习题5-7 第14题"
+    },
+    "tags": [
+      "几何应用",
+      "齐次方程",
+      "切线"
+    ]
+  },
+  {
+    "id": "t5x-026",
+    "dir": "ode",
+    "topic": "含积分条件的函数方程",
+    "type": "calc",
+    "difficulty": 4,
+    "stem": "设对任意 $x\\gt0$，曲线 $y=f(x)$ 上点 $(x,f(x))$ 处的切线在 $y$ 轴上的截距等于 $\\frac1x\\int_0^x f(t)\\,dt$，求 $f(x)$ 的表达式。",
+    "explain": "切线在 $y$ 轴上的截距是 $f(x)-xf'(x)$，与 $\\frac1x\\int_0^x f(t)dt$ 相等。两边求导，并把积分项用条件本身回代成 $f-xf'$，化简得 $xf''+f'=0$，即 $(xf')'=0$。于是 $f'=C_1/x$；由于 $\\int_0^x f(t)dt$ 存在（$f$ 在 $0$ 附近连续），$C_1=0$，$f$ 为常数；再回代检验。",
+    "answerText": "切线在 $y$ 轴上的截距为 $f(x)-xf'(x)$，故条件为\n$$f(x)-xf'(x)=\\frac1x\\int_0^x f(t)\\,dt.$$\n两边对 $x$ 求导：\n$$f'-f'-xf''=-\\frac{1}{x^2}\\int_0^x f(t)\\,dt+\\frac{f(x)}{x}.$$\n由条件 $\\int_0^x f(t)\\,dt=x\\big(f-xf'\\big)$，代入上式右端：\n$$-xf''=-\\frac{x(f-xf')}{x^2}+\\frac fx=-\\frac fx+f'+\\frac fx=f',$$\n即\n$$xf''+f'=0\\ \\Rightarrow\\ (xf')'=0\\ \\Rightarrow\\ xf'(x)=C_1\\ \\Rightarrow\\ f'(x)=\\frac{C_1}{x},$$\n积分得 $f(x)=C_1\\ln x+C_2$。因 $\\int_0^x f(t)\\,dt$ 要为有限值（$f$ 在 $0$ 附近应有界可积），必须 $C_1=0$，于是 $f(x)=C_2$。\n\n回代检验：$f\\equiv C$ 时切线截距为 $C$，而 $\\frac1x\\int_0^x C\\,dt=C$，满足条件。故\n$$f(x)=C\\quad(C\\ \\text{为任意常数}).$$",
+    "points": [
+      {
+        "text": "写出截距条件 $f-xf'=\\frac1x\\int_0^x f(t)dt$",
+        "weight": 2
+      },
+      {
+        "text": "求导并用条件回代化简得 $xf''+f'=0$",
+        "weight": 2
+      },
+      {
+        "text": "解得 $f'=\\frac{C_1}{x}$，$f=C_1\\ln x+C_2$",
+        "weight": 2
+      },
+      {
+        "text": "由 $\\int_0^x f$ 存在得 $C_1=0$，$f(x)=C$ 并回代检验",
+        "weight": 2
+      }
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第五章 习题5-7 第15题"
+    },
+    "tags": [
+      "积分条件",
+      "可降阶方程",
+      "函数方程"
+    ]
+  },
+  {
+    "id": "t5x-027",
+    "dir": "ode",
+    "topic": "几何应用（曲边梯形面积条件）",
+    "type": "calc",
+    "difficulty": 2,
+    "stem": "求通过点 $(1,2)$ 的曲线方程，使此曲线在 $[1,x]$ 上所形成曲边梯形面积的值等于此曲线段终点的横坐标 $x$ 与纵坐标 $y$ 乘积的 2 倍减 4。",
+    "explain": "面积条件为 $\\int_1^x y(t)dt=2xy-4$。两边求导得 $y=2y+2xy'$，即 $y+2xy'=0$，分离变量得 $y=Cx^{-1/2}$，再由 $y(1)=2$ 定 $C=2$，也可把结果代回面积等式检验。",
+    "answerText": "设曲线为 $y=y(x)$，由题意\n$$\\int_1^x y(t)\\,dt=2xy-4.$$\n两边对 $x$ 求导：\n$$y=2y+2xy'\\ \\Rightarrow\\ y+2xy'=0\\ \\Rightarrow\\ \\frac{dy}{y}=-\\frac{dx}{2x}.$$\n积分得 $y=Cx^{-\\frac12}$。由 $y(1)=2$ 得 $C=2$，故\n$$y=\\frac{2}{\\sqrt x}.$$\n检验：$\\int_1^x\\frac{2}{\\sqrt t}dt=4(\\sqrt x-1)$，而 $2xy-4=2x\\cdot\\frac2{\\sqrt x}-4=4\\sqrt x-4$，相等。",
+    "points": [
+      {
+        "text": "列出面积条件 $\\int_1^x y\\,dt=2xy-4$",
+        "weight": 2
+      },
+      {
+        "text": "求导得 $y+2xy'=0$，分离变量得 $y=Cx^{-\\frac12}$",
+        "weight": 2
+      },
+      {
+        "text": "由 $y(1)=2$ 得 $C=2$，写出 $y=\\frac{2}{\\sqrt x}$",
+        "weight": 1
+      }
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第五章 习题5-7 第16题"
+    },
+    "tags": [
+      "几何应用",
+      "面积条件",
+      "可分离变量方程"
+    ]
+  },
+  {
+    "id": "t5x-028",
+    "dir": "ode",
+    "topic": "曲率条件与可降阶方程",
+    "type": "calc",
+    "difficulty": 4,
+    "stem": "设 $y=y(x)$ 是一条连续的凸曲线，其上任一点 $(x,y)$ 处的曲率为 $\\frac{1}{\\sqrt{1+y'^2}}$，且此曲线上点 $(0,1)$ 处的切线方程为 $y=x+1$，求该曲线的方程。",
+    "explain": "曲率 $K=\\frac{|y''|}{(1+y'^2)^{3/2}}=\\frac1{\\sqrt{1+y'^2}}$ 给出 $|y''|=1+y'^2$；凸曲线（$y''\\lt0$）取 $y''=-(1+y'^2)$，否则取正号。令 $p=y'$ 分离变量得 $\\arctan p=C-x$，由 $p(0)=1$ 定 $C=\\frac\\pi4$，再积分并用 $y(0)=1$。",
+    "answerText": "曲率 $K=\\frac{|y''|}{(1+y'^2)^{3/2}}$，由 $K=\\frac{1}{\\sqrt{1+y'^2}}$ 得\n$$|y''|=1+y'^2.$$\n按“凸曲线”指 $y''\\lt0$（凸弧）的约定，取\n$$y''=-(1+y'^2).$$\n令 $p=y'$：$\\frac{dp}{1+p^2}=-dx$，积分得 $\\arctan p=C-x$。由在 $(0,1)$ 处切线为 $y=x+1$ 知 $y(0)=1,\\ p(0)=y'(0)=1$，故 $C=\\frac\\pi4$，即\n$$p=y'=\\tan\\left(\\frac\\pi4-x\\right).$$\n再积分：\n$$y=\\ln\\left|\\cos\\left(\\frac\\pi4-x\\right)\\right|+C_1.$$\n由 $y(0)=1$ 得 $\\ln\\frac{\\sqrt2}{2}+C_1=1$，$C_1=1+\\frac12\\ln2$，故\n$$y=1+\\ln\\left(\\sqrt2\\cos\\left(\\frac\\pi4-x\\right)\\right)=1+\\ln(\\sin x+\\cos x),$$\n定义域为 $\\sin x+\\cos x\\gt0$，即 $x\\in\\left(-\\frac\\pi4,\\frac{3\\pi}4\\right)$。\n\n若按另一种约定把“凸”理解为 $y''\\gt0$，则取 $y''=1+y'^2$，同理可得 $y=1-\\ln(\\cos x-\\sin x)$，$x\\in\\left(-\\frac{3\\pi}4,\\frac\\pi4\\right)$。",
+    "points": [
+      {
+        "text": "由曲率公式得 $|y''|=1+y'^2$ 并按凸性确定 $y''=-(1+y'^2)$",
+        "weight": 2
+      },
+      {
+        "text": "令 $p=y'$ 解得 $\\arctan p=C-x$，由 $p(0)=1$ 得 $C=\\frac\\pi4$",
+        "weight": 2
+      },
+      {
+        "text": "积分得 $y=\\ln\\left|\\cos(\\frac\\pi4-x)\\right|+C_1$，由 $y(0)=1$ 定 $C_1$",
+        "weight": 2
+      },
+      {
+        "text": "化简为 $y=1+\\ln(\\sin x+\\cos x)$ 并说明定义域",
+        "weight": 1
+      }
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第五章 习题5-7 第17题"
+    },
+    "tags": [
+      "几何应用",
+      "曲率",
+      "可降阶方程"
+    ]
+  },
+  {
+    "id": "t5x-029",
+    "dir": "ode",
+    "topic": "面积条件列方程求曲线",
+    "type": "calc",
+    "difficulty": 4,
+    "stem": "设函数 $y(x)\\ (x\\ge0)$ 二阶可导，且 $y'(x)\\gt0$，$y(0)=1$；过曲线 $y=y(x)$ 上任意一点 $P(x,y)$ 作该曲线的切线及 $x$ 轴的垂线，上述两直线与 $x$ 轴所围成的三角形面积记为 $S_1$，区间 $[0,x]$ 上以 $y=y(x)$ 为曲边的曲边梯形面积记为 $S_2$，并设 $2S_1-S_2$ 恒为 1，求此曲线的方程。",
+    "explain": "$P$ 处切线交 $x$ 轴于 $\\left(x-\\frac{y}{y'},0\\right)$，与垂线围成的直角三角形面积为 $S_1=\\frac{y^2}{2y'}$，$S_2=\\int_0^x y\\,dt$。由 $2S_1-S_2\\equiv1$ 对 $x$ 求导，化简得 $yy''=y'^2$，解出 $y=C_2e^{C_1x}$；再回代面积等式（并注意 $y'(x)\\gt0$）定出 $C_1=1$。",
+    "answerText": "设 $P(x,y)$，切线为 $Y-y=y'(X-x)$，令 $Y=0$ 得 $X=x-\\frac{y}{y'}$。于是切线段、垂线 $X=x$ 与 $x$ 轴围成的直角三角形两直角边分别为 $y$ 与 $\\frac{y}{y'}$：\n$$S_1=\\frac12\\cdot y\\cdot\\frac{y}{y'}=\\frac{y^2}{2y'},\\qquad S_2=\\int_0^x y(t)\\,dt.$$\n由 $2S_1-S_2=1$：\n$$\\frac{y^2}{y'}-\\int_0^x y\\,dt=1.$$\n两边对 $x$ 求导：\n$$\\frac{2yy'\\cdot y'-y^2y''}{y'^2}-y=0\\ \\Rightarrow\\ 2y-\\frac{y^2y''}{y'^2}-y=0\\ \\Rightarrow\\ yy''=y'^2.$$\n令 $p=y'$，则 $yp\\frac{dp}{dy}=p^2$，分离变量得 $p=C_1y$，即 $y'=C_1y$，解出 $y=C_2e^{C_1x}$。由 $y(0)=1$ 得 $C_2=1$，$y=e^{C_1x}$；由 $y'(x)\\gt0$ 知 $C_1\\gt0$。\n\n代入面积等式：$S_1=\\frac{y^2}{2y'}=\\frac{e^{C_1x}}{2C_1}$，$S_2=\\frac{e^{C_1x}-1}{C_1}$，于是\n$$2S_1-S_2=\\frac{e^{C_1x}}{C_1}-\\frac{e^{C_1x}-1}{C_1}=\\frac1{C_1}\\equiv1,$$\n得 $C_1=1$。故所求曲线为\n$$y=e^x.$$",
+    "points": [
+      {
+        "text": "求出 $S_1=\\frac{y^2}{2y'}$ 与 $S_2=\\int_0^x y\\,dt$",
+        "weight": 2
+      },
+      {
+        "text": "对 $2S_1-S_2=1$ 求导并化简得 $yy''=y'^2$",
+        "weight": 2
+      },
+      {
+        "text": "解得 $y'=C_1y$，$y=e^{C_1x}$（由 $y(0)=1$）",
+        "weight": 2
+      },
+      {
+        "text": "代入面积等式得 $C_1=1$，$y=e^x$",
+        "weight": 2
+      }
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第五章 习题5-7 第18题"
+    },
+    "tags": [
+      "几何应用",
+      "面积条件",
+      "可降阶方程"
+    ]
+  },
+  {
+    "id": "t5x-030",
+    "dir": "ode",
+    "topic": "旋转体体积列方程",
+    "type": "calc",
+    "difficulty": 4,
+    "stem": "设函数 $f(x)$ 在 $[1,+\\infty)$ 上连续，若由曲线 $y=f(x)$、直线 $x=1$、$x=t\\ (t\\gt1)$ 与 $x$ 轴所围成的平面图形绕 $x$ 轴旋转一周所成旋转体的体积为 $V(t)=\\frac{\\pi}{3}\\big[t^2f(t)-f(1)\\big]$，试求 $y=f(x)$ 所满足的微分方程，并求该微分方程满足条件 $y\\big|_{x=2}=\\frac29$ 的解。",
+    "explain": "由旋转体体积公式 $V(t)=\\pi\\int_1^t f(x)^2dx$，与已知 $V(t)$ 一起对 $t$ 求导，得 $3f^2=2tf+t^2f'$，即齐次方程 $x^2y'=3y^2-2xy$。令 $y=ux$ 化为 $xu'=3u(u-1)$，积分得 $\\frac{u-1}{u}=Cx^3$，再由 $y(2)=\\frac29$ 定 $C=-1$。",
+    "answerText": "绕 $x$ 轴旋转的体积为\n$$V(t)=\\pi\\int_1^t f(x)^2\\,dx=\\frac\\pi3\\big[t^2f(t)-f(1)\\big].$$\n两边对 $t$ 求导：\n$$\\pi f(t)^2=\\frac\\pi3\\big[2tf(t)+t^2f'(t)\\big]\\ \\Rightarrow\\ 3f^2=2tf+t^2f'.$$\n所以 $y=f(x)$ 满足的微分方程为\n$$x^2y'=3y^2-2xy\\quad(\\text{即 }y'=\\frac{3y^2}{x^2}-\\frac{2y}{x}),$$\n这是齐次方程。令 $y=ux$，则 $u+xu'=3u^2-2u$，即\n$$x\\frac{du}{dx}=3u(u-1)\\ \\Rightarrow\\ \\frac{du}{u(u-1)}=3\\frac{dx}{x},$$\n积分得 $\\ln\\left|\\frac{u-1}{u}\\right|=3\\ln x+C_1$，即\n$$\\frac{u-1}{u}=Cx^3.$$\n由 $y\\big|_{x=2}=\\frac29$ 得 $u(2)=\\frac{y(2)}{2}=\\frac19$，代入得 $\\frac{\\frac19-1}{\\frac19}=-8=C\\cdot8$，故 $C=-1$。于是 $\\frac{u-1}{u}=-x^3$，解得 $u=\\frac1{1+x^3}$，\n$$y=\\frac{x}{1+x^3}.$$",
+    "points": [
+      {
+        "text": "写出 $V(t)=\\pi\\int_1^t f^2dx$ 并对 $t$ 求导得 $3f^2=2tf+t^2f'$",
+        "weight": 2
+      },
+      {
+        "text": "给出微分方程 $x^2y'=3y^2-2xy$",
+        "weight": 1
+      },
+      {
+        "text": "令 $y=ux$ 化为 $x\\frac{du}{dx}=3u(u-1)$，积分得 $\\frac{u-1}{u}=Cx^3$",
+        "weight": 2
+      },
+      {
+        "text": "由 $y\\big|_{x=2}=\\frac29$ 得 $C=-1$，解出 $y=\\frac{x}{1+x^3}$",
+        "weight": 2
+      }
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第五章 习题5-7 第19题"
+    },
+    "tags": [
+      "几何应用",
+      "旋转体体积",
+      "齐次方程"
+    ]
+  },
+  {
+    "id": "t5x-031",
+    "dir": "ode",
+    "topic": "含变限积分的函数方程",
+    "type": "calc",
+    "difficulty": 3,
+    "stem": "已知连续函数 $f(x)$ 满足条件 $f(x)=\\int_0^{3x}f\\left(\\frac t3\\right)dt+e^{2x}$，求 $f(x)$。",
+    "explain": "先作代换 $u=\\frac t3$ 把 $\\int_0^{3x}f\\left(\\frac t3\\right)dt$ 化为 $3\\int_0^x f(u)du$，得 $f(x)=3\\int_0^x f(t)dt+e^{2x}$。由 $f$ 连续知右端可导，求导得一阶线性方程 $f'-3f=2e^{2x}$，再取 $x=0$ 得初始条件 $f(0)=1$。",
+    "answerText": "令 $u=\\frac t3$，则 $dt=3du$，$t:0\\to3x$ 对应 $u:0\\to x$，故\n$$\\int_0^{3x}f\\left(\\frac t3\\right)dt=3\\int_0^x f(u)\\,du,$$\n原式化为\n$$f(x)=3\\int_0^x f(t)\\,dt+e^{2x}.$$\n$f$ 连续，右端可导，两边求导得\n$$f'(x)=3f(x)+2e^{2x}\\ \\Rightarrow\\ f'(x)-3f(x)=2e^{2x}.$$\n乘积分因子 $e^{-3x}$：$(fe^{-3x})'=2e^{-x}$，故\n$$fe^{-3x}=-2e^{-x}+C\\ \\Rightarrow\\ f(x)=Ce^{3x}-2e^{2x}.$$\n在原式中令 $x=0$：$f(0)=0+e^{0}=1$，代入得 $C-2=1$，$C=3$。所以\n$$f(x)=3e^{3x}-2e^{2x}.$$",
+    "points": [
+      {
+        "text": "作代换得 $f(x)=3\\int_0^x f(t)dt+e^{2x}$",
+        "weight": 2
+      },
+      {
+        "text": "求导得 $f'-3f=2e^{2x}$ 并解得 $f=Ce^{3x}-2e^{2x}$",
+        "weight": 2
+      },
+      {
+        "text": "取 $x=0$ 得 $f(0)=1$，定出 $C=3$",
+        "weight": 2
+      }
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第五章 习题5-7 第20题"
+    },
+    "tags": [
+      "变限积分",
+      "一阶线性方程",
+      "函数方程"
+    ]
+  },
+  {
+    "id": "t5x-032",
+    "dir": "ode",
+    "topic": "含变限积分的函数方程",
+    "type": "calc",
+    "difficulty": 3,
+    "stem": "设函数 $\\varphi(x)$ 可导，且满足 $\\varphi(x)\\cos x+2\\int_0^x\\varphi(t)\\sin t\\,dt=x+1$，求 $\\varphi(x)$。",
+    "explain": "先令 $x=0$ 得 $\\varphi(0)=1$。两边求导：$\\varphi'\\cos x-\\varphi\\sin x+2\\varphi\\sin x=1$，即 $\\varphi'+\\varphi\\tan x=\\sec x$，积分因子 $\\sec x$，化为 $(\\varphi\\sec x)'=\\sec^2x$，积分后用 $\\varphi(0)=1$ 定常数。",
+    "answerText": "令 $x=0$：$\\varphi(0)\\cdot1+0=1$，得 $\\varphi(0)=1$。\n\n两边对 $x$ 求导：\n$$\\varphi'\\cos x-\\varphi\\sin x+2\\varphi(x)\\sin x=1,$$\n即\n$$\\varphi'\\cos x+\\varphi\\sin x=1\\ \\Rightarrow\\ \\varphi'+\\varphi\\tan x=\\sec x.$$\n积分因子 $e^{\\int\\tan x\\,dx}=e^{-\\ln|\\cos x|}=\\sec x$（在 $x=0$ 附近 $\\cos x\\gt0$），于是\n$$(\\varphi\\sec x)'=\\sec^2x\\ \\Rightarrow\\ \\varphi\\sec x=\\tan x+C\\ \\Rightarrow\\ \\varphi=\\sin x+C\\cos x.$$\n由 $\\varphi(0)=1$ 得 $C=1$。故\n$$\\varphi(x)=\\sin x+\\cos x.$$",
+    "points": [
+      {
+        "text": "令 $x=0$ 得 $\\varphi(0)=1$",
+        "weight": 1
+      },
+      {
+        "text": "求导化为 $\\varphi'+\\varphi\\tan x=\\sec x$",
+        "weight": 2
+      },
+      {
+        "text": "用积分因子 $\\sec x$ 得 $\\varphi\\sec x=\\tan x+C$，即 $\\varphi=\\sin x+C\\cos x$",
+        "weight": 2
+      },
+      {
+        "text": "由 $\\varphi(0)=1$ 得 $C=1$，$\\varphi=\\sin x+\\cos x$",
+        "weight": 1
+      }
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第五章 习题5-7 第21题"
+    },
+    "tags": [
+      "变限积分",
+      "一阶线性方程",
+      "函数方程"
+    ]
+  },
+  {
+    "id": "t5x-033",
+    "dir": "ode",
+    "topic": "含变限积分的函数方程",
+    "type": "calc",
+    "difficulty": 3,
+    "stem": "设函数 $\\varphi(x)$ 连续，且满足 $\\varphi(x)=e^x+\\int_0^x t\\varphi(t)\\,dt-x\\int_0^x\\varphi(t)\\,dt$，求 $\\varphi(x)$。",
+    "explain": "求导一次得 $\\varphi'=e^x+\\int_0^x t\\varphi(t)dt+x\\varphi-x\\varphi-\\int_0^x\\varphi$，即 $\\varphi'=e^x-\\int_0^x\\varphi$；再求导得 $\\varphi''+\\varphi=e^x$。初值由原式与一阶导式在 $x=0$ 处取：$\\varphi(0)=1$，$\\varphi'(0)=1$，解二阶常系数方程。",
+    "answerText": "原式两边对 $x$ 求导：\n$$\\varphi'(x)=e^x+\\int_0^x t\\varphi(t)\\,dt+x\\varphi(x)-\\int_0^x\\varphi(t)\\,dt-x\\varphi(x)=e^x-\\int_0^x\\varphi(t)\\,dt.$$\n再求导：\n$$\\varphi''(x)=e^x-\\varphi(x)\\ \\Rightarrow\\ \\varphi''+\\varphi=e^x.$$\n由原式令 $x=0$：$\\varphi(0)=1$；由一阶导式令 $x=0$：$\\varphi'(0)=1$。\n\n特征根 $r=\\pm i$，齐次通解 $A\\cos x+B\\sin x$；设特解 $Ce^x$ 得 $2C=1$，$C=\\frac12$，通解\n$$\\varphi=A\\cos x+B\\sin x+\\frac12e^x.$$\n由 $\\varphi(0)=1$ 得 $A=\\frac12$；$\\varphi'=-A\\sin x+B\\cos x+\\frac12e^x$，由 $\\varphi'(0)=1$ 得 $B=\\frac12$。所以\n$$\\varphi(x)=\\frac12\\big(\\cos x+\\sin x+e^x\\big).$$",
+    "points": [
+      {
+        "text": "求导得 $\\varphi'=e^x-\\int_0^x\\varphi$，再求导得 $\\varphi''+\\varphi=e^x$",
+        "weight": 2
+      },
+      {
+        "text": "取 $x=0$ 得初值 $\\varphi(0)=1,\\ \\varphi'(0)=1$",
+        "weight": 2
+      },
+      {
+        "text": "解得 $\\varphi=A\\cos x+B\\sin x+\\frac12e^x$",
+        "weight": 2
+      },
+      {
+        "text": "定出 $A=B=\\frac12$，写出 $\\varphi=\\frac12(\\cos x+\\sin x+e^x)$",
+        "weight": 1
+      }
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第五章 习题5-7 第22题"
+    },
+    "tags": [
+      "变限积分",
+      "二阶常系数",
+      "函数方程"
+    ]
+  },
+  {
+    "id": "t5x-034",
+    "dir": "ode",
+    "topic": "含变限积分的函数方程",
+    "type": "calc",
+    "difficulty": 4,
+    "stem": "设函数 $f(x)$ 具有二阶连续导数，且满足 $f'(x)+3\\int_0^x f'(t)\\,dt+2x\\int_0^1 f(xt)\\,dt+e^{-x}=0$ 及 $f(0)=1$，求 $f(x)$。",
+    "explain": "作代换 $u=xt$ 把 $2x\\int_0^1 f(xt)dt$ 化为 $2\\int_0^x f(u)du$，再用 $\\int_0^x f'(t)dt=f(x)-f(0)$，得 $f'+3f+2\\int_0^x f+e^{-x}-3=0$。由此得 $f'(0)=-1$，再求导得 $f''+3f'+2f=e^{-x}$，解之并用两个初值定常数。",
+    "answerText": "令 $u=xt$，则 $dt=\\frac{du}{x}$（$x\\ne0$），$t:0\\to1$ 对应 $u:0\\to x$，故\n$$2x\\int_0^1 f(xt)\\,dt=2\\int_0^x f(u)\\,du.$$\n又 $\\int_0^x f'(t)dt=f(x)-f(0)=f(x)-1$，原方程化为\n$$f'(x)+3f(x)-3+2\\int_0^x f(u)\\,du+e^{-x}=0.$$\n令 $x=0$：$f'(0)+3-3+1=0$，得 $f'(0)=-1$。\n\n两边求导（$f$ 有二阶连续导数）：\n$$f''+3f'+2f-e^{-x}=0\\ \\Rightarrow\\ f''+3f'+2f=e^{-x}.$$\n特征根 $r=-1,-2$；因 $-1$ 为单根，设特解 $Axe^{-x}$，代入得 $A=1$。故\n$$f(x)=(C_1+x)e^{-x}+C_2e^{-2x}.$$\n由 $f(0)=1$ 得 $C_1+C_2=1$；$f'=e^{-x}(1-x-C_1)-2C_2e^{-2x}$，由 $f'(0)=-1$ 得 $1-C_1-2C_2=-1$，即 $C_1+2C_2=2$。解得 $C_2=1,\\ C_1=0$。所以\n$$f(x)=xe^{-x}+e^{-2x}.$$",
+    "points": [
+      {
+        "text": "作代换得 $2x\\int_0^1 f(xt)dt=2\\int_0^x f(u)du$，并把方程化为 $f'+3f+2\\int_0^x f+e^{-x}-3=0$",
+        "weight": 3
+      },
+      {
+        "text": "令 $x=0$ 得 $f'(0)=-1$；求导得 $f''+3f'+2f=e^{-x}$",
+        "weight": 2
+      },
+      {
+        "text": "解出 $f=(C_1+x)e^{-x}+C_2e^{-2x}$（特解 $xe^{-x}$，注意共振）",
+        "weight": 2
+      },
+      {
+        "text": "由 $f(0)=1,\\ f'(0)=-1$ 得 $C_1=0,\\ C_2=1$，$f=xe^{-x}+e^{-2x}$",
+        "weight": 2
+      }
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第五章 习题5-7 第23题"
+    },
+    "tags": [
+      "变限积分",
+      "二阶常系数",
+      "共振"
+    ]
+  },
+  {
+    "id": "t5x-035",
+    "dir": "ode",
+    "topic": "积分方程化为微分方程",
+    "type": "calc",
+    "difficulty": 4,
+    "stem": "设函数 $y=y(x)$ 有连续的二阶导数，且 $y'(0)=0$，求由方程 $y(x)=1+\\frac13\\int_0^x\\big[6te^{-t}-2y(t)-y''(t)\\big]dt$ 确定的函数 $y(x)$。",
+    "explain": "先取 $x=0$ 得 $y(0)=1$。两边求导得 $3y'=6xe^{-x}-2y-y''$，即 $y''+3y'+2y=6xe^{-x}$，与 $y(0)=1,\\ y'(0)=0$ 构成初值问题。因 $r=-1$ 是单根，特解须设为 $e^{-x}(ax^2+bx)$，求出后由初值定常数。",
+    "answerText": "令 $x=0$ 得 $y(0)=1$。两边对 $x$ 求导：\n$$y'=\\frac13\\big(6xe^{-x}-2y-y''\\big)\\ \\Rightarrow\\ y''+3y'+2y=6xe^{-x}.$$\n特征方程 $r^2+3r+2=0$ 得 $r=-1,-2$，齐次通解 $C_1e^{-x}+C_2e^{-2x}$。\n\n因 $r=-1$ 为单根，设 $y^*=e^{-x}u$，$u=ax^2+bx$。注意 $y^{*\\prime\\prime}+3y^{*\\prime}+2y^*=e^{-x}(u''+u')$，故需\n$$u''+u'=6x,\\quad\\text{即}\\ 2ax+2a+b=6x,$$\n得 $a=3,\\ b=-6$，$y^*=(3x^2-6x)e^{-x}$。于是\n$$y=C_1e^{-x}+C_2e^{-2x}+(3x^2-6x)e^{-x}.$$\n由 $y(0)=1$ 得 $C_1+C_2=1$；$y'=-C_1e^{-x}-2C_2e^{-2x}+(6x-6-3x^2+6x)e^{-x}$，由 $y'(0)=0$ 得 $-C_1-2C_2-6=0$，即 $C_1+2C_2=-6$。解得 $C_2=-7,\\ C_1=8$。\n\n所以\n$$y=(3x^2-6x+8)e^{-x}-7e^{-2x}.$$",
+    "points": [
+      {
+        "text": "取 $x=0$ 得 $y(0)=1$，求导得 $y''+3y'+2y=6xe^{-x}$",
+        "weight": 2
+      },
+      {
+        "text": "齐次通解 $C_1e^{-x}+C_2e^{-2x}$",
+        "weight": 1
+      },
+      {
+        "text": "识别 $r=-1$ 为单根，设 $e^{-x}(ax^2+bx)$ 求得 $y^*=(3x^2-6x)e^{-x}$",
+        "weight": 2
+      },
+      {
+        "text": "由 $y(0)=1,\\ y'(0)=0$ 得 $C_1=8,\\ C_2=-7$",
+        "weight": 2
+      }
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第五章 习题5-7 第24题"
+    },
+    "tags": [
+      "积分方程",
+      "二阶常系数",
+      "初值问题"
+    ]
+  }
+]

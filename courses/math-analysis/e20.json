@@ -1,0 +1,654 @@
+[
+  {
+    "id": "e20-001",
+    "dir": "lim",
+    "topic": "重要极限（1^∞ 型）",
+    "type": "calc",
+    "difficulty": 2,
+    "stem": "填空：$$\\lim_{x\\to\\infty}\\left(1-\\frac{2}{x}\\right)^x=$$ ______。",
+    "answerText": "这是 $1^\\infty$ 型极限。令原式 $=e^{L}$，则 $$L=\\lim_{x\\to\\infty}x\\ln\\left(1-\\frac2x\\right)=\\lim_{x\\to\\infty}x\\cdot\\left(-\\frac2x\\right)=-2,$$ 故原极限 $=e^{-2}$。",
+    "points": [
+      {
+        "text": "把幂指函数写成 $e^{x\\ln(1-2/x)}$ 的形式",
+        "weight": 1
+      },
+      {
+        "text": "利用 $\\ln(1+u)\\sim u$（$u=-2/x\\to0$）求出指数部分极限为 $-2$",
+        "weight": 2
+      },
+      {
+        "text": "得出结果 $e^{-2}$",
+        "weight": 1
+      }
+    ],
+    "explain": "$1^\\infty$ 型幂指函数先取指数；$x\\to\\infty$ 时 $\\ln(1-2/x)\\sim -2/x$，指数极限为常数 $-2$。注意这里是 $x\\to\\infty$ 而不是 $x\\to2$。",
+    "source": {
+      "type": "exam",
+      "ref": "2019-2020学年第一学期 工科数学分析（上）期末试题A卷 一、1"
+    },
+    "tags": [
+      "极限",
+      "重要极限",
+      "幂指函数",
+      "填空"
+    ]
+  },
+  {
+    "id": "e20-002",
+    "dir": "der",
+    "topic": "参数方程求二阶导数",
+    "type": "calc",
+    "difficulty": 2,
+    "stem": "设 $y=y(x)$ 由参数方程 $x=t^2+2t,\\ y=\\ln(1+t)$ 确定，则 $\\frac{d^2y}{dx^2}=$ ______。",
+    "answerText": "$\\frac{dx}{dt}=2t+2=2(t+1)$，$\\frac{dy}{dt}=\\frac{1}{1+t}$，故 $\\frac{dy}{dx}=\\frac{dy/dt}{dx/dt}=\\frac{1}{2(1+t)^2}$。再对 $t$ 求导：$$\\frac{d^2y}{dx^2}=\\frac{\\frac{d}{dt}\\left[\\frac{1}{2(1+t)^2}\\right]}{dx/dt}=\\frac{-\\frac{1}{(1+t)^3}}{2(1+t)}=-\\frac{1}{2(1+t)^4}.$$",
+    "points": [
+      {
+        "text": "分别求出 $\\frac{dx}{dt}=2(t+1)$、$\\frac{dy}{dt}=\\frac{1}{1+t}$",
+        "weight": 1
+      },
+      {
+        "text": "得 $\\frac{dy}{dx}=\\frac{1}{2(1+t)^2}$",
+        "weight": 1
+      },
+      {
+        "text": "二阶导按 $\\frac{d}{dt}\\left(\\frac{dy}{dx}\\right)\\Big/\\frac{dx}{dt}$ 计算",
+        "weight": 1
+      },
+      {
+        "text": "结果 $-\\frac{1}{2(1+t)^4}$",
+        "weight": 1
+      }
+    ],
+    "explain": "参数方程二阶导不能把 $dy/dx$ 直接对 $t$ 求导就完事，还要除以 $dx/dt$。",
+    "source": {
+      "type": "exam",
+      "ref": "2019-2020学年第一学期 工科数学分析（上）期末试题A卷 一、2"
+    },
+    "tags": [
+      "导数",
+      "参数方程求导",
+      "二阶导数",
+      "填空"
+    ]
+  },
+  {
+    "id": "e20-003",
+    "dir": "app",
+    "topic": "由极值条件求参数",
+    "type": "calc",
+    "difficulty": 2,
+    "stem": "已知函数 $f(x)=e^{-x}\\ln(ax)$ 在 $x=\\frac12$ 处取得极值，则 $a=$ ______。",
+    "answerText": "由 $ax\\gt0$ 且 $x=\\frac12$，需 $a\\gt0$。求导得 $$f'(x)=-e^{-x}\\ln(ax)+e^{-x}\\cdot\\frac1x=e^{-x}\\left(\\frac1x-\\ln(ax)\\right).$$ 由 $f'\\left(\\frac12\\right)=0$ 得 $2-\\ln\\frac a2=0$，即 $\\ln\\frac a2=2$，所以 $a=2e^2$。又 $\\frac1x-\\ln(ax)$ 在 $x\\gt0$ 上严格递减，在 $x=\\frac12$ 左侧为正、右侧为负，确为极大值点。",
+    "points": [
+      {
+        "text": "正确求导 $f'(x)=e^{-x}(\\frac1x-\\ln(ax))$",
+        "weight": 2
+      },
+      {
+        "text": "由 $f'(\\frac12)=0$ 得 $\\ln\\frac a2=2$",
+        "weight": 1
+      },
+      {
+        "text": "解得 $a=2e^2$ 并说明 $a\\gt0$ 或验证确为极值点",
+        "weight": 1
+      }
+    ],
+    "explain": "极值点处导数为零；注意定义域要求 $ax\\gt0$，故 $a\\gt0$。",
+    "source": {
+      "type": "exam",
+      "ref": "2019-2020学年第一学期 工科数学分析（上）期末试题A卷 一、3"
+    },
+    "tags": [
+      "导数应用",
+      "极值",
+      "参数求值",
+      "填空"
+    ]
+  },
+  {
+    "id": "e20-004",
+    "dir": "int",
+    "topic": "定积分计算（根式换元）",
+    "type": "calc",
+    "difficulty": 2,
+    "stem": "$\\int_0^1\\frac{\\sqrt{x}}{1+\\sqrt{x}}\\,dx=$ ______。",
+    "answerText": "令 $t=\\sqrt x$，则 $x=t^2$，$dx=2t\\,dt$，$t\\in[0,1]$。于是 $$\\int_0^1\\frac{\\sqrt x}{1+\\sqrt x}\\,dx=\\int_0^1\\frac{t}{1+t}\\cdot2t\\,dt=2\\int_0^1\\left(t-1+\\frac1{1+t}\\right)dt=2\\left[\\frac{t^2}{2}-t+\\ln(1+t)\\right]_0^1=2\\ln2-1.$$",
+    "points": [
+      {
+        "text": "作代换 $t=\\sqrt x$，正确写出 $dx=2t\\,dt$ 与上下限",
+        "weight": 2
+      },
+      {
+        "text": "将 $\\frac{t^2}{1+t}$ 拆为 $t-1+\\frac1{1+t}$",
+        "weight": 1
+      },
+      {
+        "text": "积分得 $2\\ln2-1$",
+        "weight": 1
+      }
+    ],
+    "explain": "含 $\\sqrt x$ 的积分令 $t=\\sqrt x$ 去根号；假分式先作多项式除法。",
+    "source": {
+      "type": "exam",
+      "ref": "2019-2020学年第一学期 工科数学分析（上）期末试题A卷 一、4"
+    },
+    "tags": [
+      "定积分",
+      "换元积分",
+      "根式",
+      "填空"
+    ]
+  },
+  {
+    "id": "e20-005",
+    "dir": "ode",
+    "topic": "一阶线性微分方程（反函数视角）",
+    "type": "calc",
+    "difficulty": 3,
+    "stem": "设 $\\frac{dy}{dx}=\\frac{1}{x+y}$，则微分方程的通解为 ______。",
+    "answerText": "方程关于 $y$ 不是线性的，但把 $x$ 看作 $y$ 的函数，有 $$\\frac{dx}{dy}=x+y,\\quad 即\\quad \\frac{dx}{dy}-x=y.$$ 这是关于 $x$ 的一阶线性方程，积分因子为 $e^{-y}$。两边乘 $e^{-y}$ 得 $(xe^{-y})'=ye^{-y}$，积分得 $$xe^{-y}=-(y+1)e^{-y}+C,$$ 故 $x=Ce^y-y-1$，也可写成 $x+y+1=Ce^y$，即 $y=\\ln|x+y+1|+C_1$（$C,C_1$ 为任意常数）。",
+    "points": [
+      {
+        "text": "交换自变量与因变量，得 $\\frac{dx}{dy}-x=y$",
+        "weight": 1
+      },
+      {
+        "text": "用积分因子 $e^{-y}$ 求解一阶线性方程",
+        "weight": 2
+      },
+      {
+        "text": "给出通解 $x=Ce^y-y-1$（或等价形式）",
+        "weight": 1
+      }
+    ],
+    "explain": "方程对 $y$ 非线性、对 $x$ 是一阶线性；也可把 $x+y$ 看作新变量换元。通解常数不要漏。",
+    "source": {
+      "type": "exam",
+      "ref": "2019-2020学年第一学期 工科数学分析（上）期末试题A卷 一、5"
+    },
+    "tags": [
+      "常微分方程",
+      "一阶线性方程",
+      "反函数",
+      "填空"
+    ]
+  },
+  {
+    "id": "e20-006",
+    "dir": "lim",
+    "topic": "已知极限求参数",
+    "type": "calc",
+    "difficulty": 2,
+    "stem": "已知 $\\lim_{x\\to2}\\frac{x^2+ax+b}{x^2-3x+2}=6$，求实数 $a$ 和 $b$ 的值。",
+    "answerText": "当 $x\\to2$ 时分母 $x^2-3x+2=(x-2)(x-1)\\to0$，而极限存在，故分子也必趋于 $0$：$4+2a+b=0$。于是 $x=2$ 是分子的根，设 $x^2+ax+b=(x-2)(x+k)$，则原极限 $=\\lim_{x\\to2}\\frac{(x-2)(x+k)}{(x-2)(x-1)}=\\frac{2+k}{1}=2+k=6$，所以 $k=4$。比较系数得 $a=k-2=2$，$b=-2k=-8$。",
+    "points": [
+      {
+        "text": "由分母趋于 $0$ 且极限存在，推出分子在 $x=2$ 处为 $0$",
+        "weight": 2
+      },
+      {
+        "text": "设分子为 $(x-2)(x+k)$ 并约去 $(x-2)$",
+        "weight": 1
+      },
+      {
+        "text": "由 $2+k=6$ 得 $k=4$",
+        "weight": 1
+      },
+      {
+        "text": "得 $a=2,\\ b=-8$",
+        "weight": 1
+      }
+    ],
+    "explain": "商式极限存在而分母趋于零，分子必须同时趋于零；这是 $0/0$ 型，约去公因子后代入求极限。",
+    "source": {
+      "type": "exam",
+      "ref": "2019-2020学年第一学期 工科数学分析（上）期末试题A卷 二、1"
+    },
+    "tags": [
+      "极限",
+      "因式分解",
+      "待定参数"
+    ]
+  },
+  {
+    "id": "e20-007",
+    "dir": "der",
+    "topic": "复合函数求导",
+    "type": "calc",
+    "difficulty": 2,
+    "stem": "设 $y=\\sqrt{x}\\arctan\\sqrt{x-1}$，其中 $x\\gt1$，求 $\\frac{dy}{dx}$。",
+    "answerText": "由乘积法则与复合函数求导，$$\\frac{dy}{dx}=\\frac{1}{2\\sqrt x}\\arctan\\sqrt{x-1}+\\sqrt x\\cdot\\frac{1}{1+(x-1)}\\cdot\\frac{1}{2\\sqrt{x-1}}=\\frac{1}{2\\sqrt x}\\left(\\arctan\\sqrt{x-1}+\\frac{1}{\\sqrt{x-1}}\\right).$$",
+    "points": [
+      {
+        "text": "第一项 $\\frac{1}{2\\sqrt x}\\arctan\\sqrt{x-1}$",
+        "weight": 1
+      },
+      {
+        "text": "对 $\\arctan\\sqrt{x-1}$ 复合求导得 $\\frac{1}{2x\\sqrt{x-1}}$",
+        "weight": 2
+      },
+      {
+        "text": "化简得 $\\frac{1}{2\\sqrt x}\\left(\\arctan\\sqrt{x-1}+\\frac{1}{\\sqrt{x-1}}\\right)$",
+        "weight": 1
+      },
+      {
+        "text": "写清 $x\\gt1$ 时各分母非零",
+        "weight": 1
+      }
+    ],
+    "explain": "外层 $\\sqrt x$ 与内层 $\\arctan\\sqrt{x-1}$ 用乘积法则；$\\arctan u$ 的导数为 $\\frac{u'}{1+u^2}$，这里 $1+u^2=x$。",
+    "source": {
+      "type": "exam",
+      "ref": "2019-2020学年第一学期 工科数学分析（上）期末试题A卷 二、2"
+    },
+    "tags": [
+      "导数",
+      "复合函数求导",
+      "乘积法则"
+    ]
+  },
+  {
+    "id": "e20-008",
+    "dir": "int",
+    "topic": "不定积分（分部积分）",
+    "type": "calc",
+    "difficulty": 2,
+    "stem": "计算不定积分 $\\int\\ln(1+x^2)\\,dx$。",
+    "answerText": "取 $u=\\ln(1+x^2)$，$dv=dx$，则 $$\\int\\ln(1+x^2)\\,dx=x\\ln(1+x^2)-\\int x\\cdot\\frac{2x}{1+x^2}\\,dx=x\\ln(1+x^2)-2\\int\\frac{x^2}{1+x^2}\\,dx.$$ 又 $\\frac{x^2}{1+x^2}=1-\\frac1{1+x^2}$，所以 $$\\int\\ln(1+x^2)\\,dx=x\\ln(1+x^2)-2x+2\\arctan x+C.$$",
+    "points": [
+      {
+        "text": "分部积分：$x\\ln(1+x^2)-\\int\\frac{2x^2}{1+x^2}dx$",
+        "weight": 2
+      },
+      {
+        "text": "拆项 $\\frac{x^2}{1+x^2}=1-\\frac1{1+x^2}$ 并积分",
+        "weight": 2
+      },
+      {
+        "text": "得 $x\\ln(1+x^2)-2x+2\\arctan x+C$，含 $+C$",
+        "weight": 1
+      }
+    ],
+    "explain": "对数函数用分部积分；化简后的分式拆成 $1-\\frac1{1+x^2}$ 再积分。",
+    "source": {
+      "type": "exam",
+      "ref": "2019-2020学年第一学期 工科数学分析（上）期末试题A卷 二、3"
+    },
+    "tags": [
+      "不定积分",
+      "分部积分",
+      "拆项"
+    ]
+  },
+  {
+    "id": "e20-009",
+    "dir": "ode",
+    "topic": "可降阶微分方程（缺 $y$ 型）",
+    "type": "calc",
+    "difficulty": 3,
+    "stem": "求微分方程 $y''-\\frac{2}{x}y'=x^2$ 的通解。",
+    "answerText": "方程不显含 $y$，令 $p=y'$，则 $p'-\\frac{2}{x}p=x^2$，这是一阶线性方程，积分因子为 $e^{\\int(-\\frac2x)dx}=x^{-2}$。于是 $(x^{-2}p)'=1$，积分得 $x^{-2}p=x+C_1$，即 $p=x^3+C_1x^2$。再积分得 $$y=\\frac{x^4}{4}+\\frac{C_1}{3}x^3+C_2,$$ 即 $y=\\frac{x^4}{4}+\\tilde C_1x^3+C_2$（$\\tilde C_1=C_1/3$，$C_1,C_2$ 为任意常数）。",
+    "points": [
+      {
+        "text": "令 $p=y'$ 降阶，写出 $p'-\\frac2xp=x^2$",
+        "weight": 1
+      },
+      {
+        "text": "用积分因子 $x^{-2}$ 求出一阶线性方程的解 $p=x^3+C_1x^2$",
+        "weight": 2
+      },
+      {
+        "text": "再积分并合并常数，得 $y=\\frac{x^4}{4}+\\tilde C_1x^3+C_2$",
+        "weight": 1
+      },
+      {
+        "text": "写明两个任意常数",
+        "weight": 1
+      }
+    ],
+    "explain": "缺 $y$ 型令 $p=y'$ 降阶；积分因子 $x^{-2}$ 来自 $e^{\\int -2/x\\,dx}$，第二次积分后任意常数重新命名。",
+    "source": {
+      "type": "exam",
+      "ref": "2019-2020学年第一学期 工科数学分析（上）期末试题A卷 二、4"
+    },
+    "tags": [
+      "常微分方程",
+      "降阶",
+      "一阶线性方程"
+    ]
+  },
+  {
+    "id": "e20-010",
+    "dir": "app",
+    "topic": "凹凸性、拐点与渐近线",
+    "type": "calc",
+    "difficulty": 3,
+    "stem": "求曲线 $y=x+\\frac{\\ln x}{x}$ 的凹凸区间、拐点及渐近线。",
+    "answerText": "定义域 $x\\gt0$。$y'=1+\\frac{1-\\ln x}{x^2}$，$y''=\\frac{2\\ln x-3}{x^3}$。由 $y''=0$ 得 $x=e^{3/2}$。当 $0\\lt x\\lt e^{3/2}$ 时 $y''\\lt0$，曲线 $\\left(0,e^{3/2}\\right)$ 上为上凸；当 $x\\gt e^{3/2}$ 时 $y''\\gt0$，曲线 $\\left(e^{3/2},+\\infty\\right)$ 上为下凸。拐点为 $\\left(e^{3/2},\\ e^{3/2}+\\frac{3}{2}e^{-3/2}\\right)$。又 $\\lim_{x\\to0^+}y=-\\infty$，故 $x=0$ 是垂直渐近线；$\\lim_{x\\to+\\infty}\\frac yx=\\lim_{x\\to+\\infty}\\left(1+\\frac{\\ln x}{x^2}\\right)=1$，$\\lim_{x\\to+\\infty}(y-x)=\\lim_{x\\to+\\infty}\\frac{\\ln x}{x}=0$，故还有斜渐近线 $y=x$。",
+    "points": [
+      {
+        "text": "求出一阶、二阶导数 $y''=\\frac{2\\ln x-3}{x^3}$",
+        "weight": 2
+      },
+      {
+        "text": "得出上凸区间 $(0,e^{3/2})$ 与下凸区间 $(e^{3/2},+\\infty)$",
+        "weight": 2
+      },
+      {
+        "text": "求出拐点 $\\left(e^{3/2},e^{3/2}+\\frac32e^{-3/2}\\right)$",
+        "weight": 2
+      },
+      {
+        "text": "求出垂直渐近线 $x=0$ 与斜渐近线 $y=x$",
+        "weight": 2
+      }
+    ],
+    "explain": "先看定义域 $x\\gt0$；二阶导符号定凹凸，符号改变的点是拐点；渐近线分垂直与斜两类，斜渐近线需分别求 $k=\\lim y/x$ 和 $b=\\lim(y-kx)$。",
+    "source": {
+      "type": "exam",
+      "ref": "2019-2020学年第一学期 工科数学分析（上）期末试题A卷 三"
+    },
+    "tags": [
+      "导数应用",
+      "凹凸性",
+      "拐点",
+      "渐近线"
+    ]
+  },
+  {
+    "id": "e20-011",
+    "dir": "lim",
+    "topic": "分段函数的间断点分类",
+    "type": "calc",
+    "difficulty": 4,
+    "stem": "求函数 $F(x)$ 的间断点并判定它们的类型，其中当 $x\\le 0$ 时 $F(x)=\\frac{x(\\pi+2x)}{2\\cos x}$，当 $x\\gt0$ 时 $F(x)=\\sin\\frac{1}{x^2-1}$。",
+    "answerText": "(1) $x=0$：$\\lim_{x\\to0^-}F(x)=0$，$\\lim_{x\\to0^+}F(x)=\\sin(-1)=-\\sin1$，左右极限存在但不相等，故 $x=0$ 是第一类跳跃间断点（跳跃度 $\\sin1$）。\n(2) 在 $x\\gt0$ 上，$x=1$ 处无定义；当 $x\\to1$ 时 $\\frac{1}{x^2-1}\\to\\pm\\infty$，$\\sin\\frac1{x^2-1}$ 在 $[-1,1]$ 间振荡，极限不存在，故 $x=1$ 是第二类震荡间断点。\n(3) 在 $x\\le0$ 上，函数无定义点为 $\\cos x=0$ 且 $x\\le0$ 的点 $x_k=-k\\pi-\\frac{\\pi}{2}$（$k=0,1,2,\\cdots$）。当 $k=0$，即 $x=-\\frac{\\pi}{2}$ 时，分子 $x(\\pi+2x)=0$，为 $0/0$ 型：$$\\lim_{x\\to-\\frac\\pi2}\\frac{x(\\pi+2x)}{2\\cos x}=\\lim_{x\\to-\\frac\\pi2}\\frac{\\pi+4x}{-2\\sin x}=\\frac{\\pi-2\\pi}{2}=-\\frac{\\pi}{2},$$ 极限存在，故 $x=-\\frac{\\pi}{2}$ 是第一类可去间断点。当 $k\\ge1$ 时分子不为零而分母趋于零，$\\lim_{x\\to x_k}F(x)=\\infty$，故 $x_k=-k\\pi-\\frac{\\pi}{2}\\ (k=1,2,\\cdots)$ 都是第二类无穷间断点。",
+    "points": [
+      {
+        "text": "求出 $\\lim_{x\\to0^-}F(x)=0$ 与 $\\lim_{x\\to0^+}F(x)=-\\sin1$，判定 $x=0$ 为跳跃间断点",
+        "weight": 2
+      },
+      {
+        "text": "判定 $x=1$ 为第二类震荡间断点",
+        "weight": 2
+      },
+      {
+        "text": "找出 $x=-\\frac{\\pi}{2}$ 为 $0/0$ 型，算出极限 $-\\frac{\\pi}{2}$，判定为可去间断点",
+        "weight": 2
+      },
+      {
+        "text": "判定 $x_k=-k\\pi-\\frac{\\pi}{2}(k\\ge1)$ 为第二类无穷间断点",
+        "weight": 2
+      }
+    ],
+    "explain": "分段点看左右极限；$x\\lt0$ 时还要找分母 $2\\cos x$ 的零点，其中 $x=-\\frac{\\pi}{2}$ 分子也恰为零（可去），其余为无穷间断点，这是最容易漏掉的一支。",
+    "source": {
+      "type": "exam",
+      "ref": "2019-2020学年第一学期 工科数学分析（上）期末试题A卷 四"
+    },
+    "tags": [
+      "连续与间断",
+      "间断点分类",
+      "分段函数",
+      "等价无穷小"
+    ]
+  },
+  {
+    "id": "e20-012",
+    "dir": "lim",
+    "topic": "单调有界准则与递推数列",
+    "type": "short",
+    "kind": "proof",
+    "difficulty": 3,
+    "stem": "设数列 $\\{x_n\\}$ 满足 $-1\\lt x_0\\lt0$，$x_{n+1}=x_n^2+2x_n\\ (n=0,1,2,\\cdots)$，证明 $\\{x_n\\}$ 收敛，并求 $\\lim_{n\\to\\infty}x_n$。",
+    "answerText": "先证有界：$x_{n+1}=(x_n+1)^2-1$。若 $x_n\\in(-1,0)$，则 $x_n+1\\in(0,1)$，从而 $(x_n+1)^2-1\\in(-1,0)$，即 $x_{n+1}\\in(-1,0)$。由 $x_0\\in(-1,0)$ 及归纳法，对一切 $n$ 有 $-1\\lt x_n\\lt0$。\n再证单调：$x_{n+1}-x_n=x_n^2+x_n=x_n(x_n+1)$，因 $x_n\\lt0$、$x_n+1\\gt0$，故 $x_{n+1}\\lt x_n$，$\\{x_n\\}$ 单调递减。\n由单调有界准则，$\\{x_n\\}$ 收敛。设 $\\lim_{n\\to\\infty}x_n=A$，在递推式两边取极限得 $A=A^2+2A$，即 $A(A+1)=0$，$A=0$ 或 $A=-1$。由于 $\\{x_n\\}$ 递减且 $x_n\\le x_0\\lt0$，故 $A\\le x_0\\lt0$，舍去 $A=0$，所以 $\\lim_{n\\to\\infty}x_n=-1$。",
+    "points": [
+      {
+        "text": "用 $(x_n+1)^2-1$ 归纳证明 $-1\\lt x_n\\lt0$",
+        "weight": 2
+      },
+      {
+        "text": "由 $x_{n+1}-x_n=x_n(x_n+1)\\lt0$ 证明单调递减",
+        "weight": 2
+      },
+      {
+        "text": "由单调有界准则断言收敛",
+        "weight": 1
+      },
+      {
+        "text": "解极限方程 $A=A^2+2A$，由 $A\\lt0$ 得 $A=-1$",
+        "weight": 1
+      }
+    ],
+    "explain": "单调有界准则的标准套路：先归纳证有界，再作差证单调；求出极限候选后，要依据 $x_n\\le x_0\\lt0$ 舍去 $A=0$。",
+    "source": {
+      "type": "exam",
+      "ref": "2019-2020学年第一学期 工科数学分析（上）期末试题A卷 五"
+    },
+    "tags": [
+      "极限",
+      "单调有界准则",
+      "递推数列",
+      "证明"
+    ]
+  },
+  {
+    "id": "e20-013",
+    "dir": "int",
+    "topic": "旋转体体积（柱壳法）",
+    "type": "calc",
+    "difficulty": 3,
+    "stem": "求曲线 $y=2x^2$，直线 $x=1$ 及 $x$ 轴所围平面图形绕直线 $x=3$ 旋转所得的旋转体的体积。",
+    "answerText": "该平面图形为 $0\\le x\\le1$，$0\\le y\\le2x^2$，绕竖直直线 $x=3$ 旋转，用柱壳法：柱壳半径为 $3-x$，高为 $2x^2$，故 $$V=\\int_0^1 2\\pi(3-x)\\cdot2x^2\\,dx=4\\pi\\int_0^1(3x^2-x^3)\\,dx=4\\pi\\left[x^3-\\frac{x^4}{4}\\right]_0^1=4\\pi\\cdot\\frac34=3\\pi.$$",
+    "points": [
+      {
+        "text": "确定积分区域 $0\\le x\\le1,\\ 0\\le y\\le2x^2$ 及柱壳半径 $3-x$、高 $2x^2$",
+        "weight": 2
+      },
+      {
+        "text": "写出柱壳法体积积分 $V=\\int_0^1 2\\pi(3-x)\\cdot2x^2\\,dx$",
+        "weight": 2
+      },
+      {
+        "text": "展开并求原函数 $4\\pi\\int_0^1(3x^2-x^3)\\,dx=4\\pi\\left[x^3-\\frac{x^4}{4}\\right]_0^1$",
+        "weight": 2
+      },
+      {
+        "text": "代入上下限得 $V=3\\pi$",
+        "weight": 2
+      }
+    ],
+    "explain": "绕 $x=3$ 旋转、区域在轴左侧，用柱壳法最方便：半径 $3-x$，高 $f(x)=2x^2$；也可用垫圈法对 $y$ 积分 $\\int_0^2\\pi[(3-\\sqrt{y/2})^2-(3-1)^2]dy$，结果同为 $3\\pi$。",
+    "source": {
+      "type": "exam",
+      "ref": "2019-2020学年第一学期 工科数学分析（上）期末试题A卷 六"
+    },
+    "tags": [
+      "定积分应用",
+      "旋转体体积",
+      "柱壳法"
+    ]
+  },
+  {
+    "id": "e20-014",
+    "dir": "int",
+    "topic": "定积分的物理应用（静水压力）",
+    "type": "calc",
+    "difficulty": 3,
+    "stem": "设有边长为 $a$ 的等边三角形平板，将其竖直放入水中，使三角形的一边与水面重合，设水的密度为 $\\rho$（重力加速度记为 $g$），求平板所受到的水压力。",
+    "answerText": "以水面为 $x=0$，$x$ 轴竖直向下。三角形高 $H=\\frac{\\sqrt3}{2}a$。深度为 $x$ 处（$0\\le x\\le H$）水平截线的宽度由相似三角形得 $$w(x)=a\\left(1-\\frac{x}{H}\\right)=a-\\frac{2}{\\sqrt3}x.$$ 深度 $x$ 处的压强为 $\\rho gx$，取微元 $[x,x+dx]$，压力微元 $dP=\\rho gx\\cdot w(x)\\,dx$。故 $$P=\\int_0^{\\frac{\\sqrt3a}{2}}\\rho gx\\left(a-\\frac{2x}{\\sqrt3}\\right)dx=\\rho g\\left[\\frac{ax^2}{2}-\\frac{2x^3}{3\\sqrt3}\\right]_0^{\\frac{\\sqrt3a}{2}}=\\rho g\\left(\\frac{3a^3}{8}-\\frac{a^3}{4}\\right)=\\frac{\\rho ga^3}{8}.$$",
+    "points": [
+      {
+        "text": "建立坐标系并确定深度范围 $0\\le x\\le\\frac{\\sqrt3}{2}a$",
+        "weight": 2
+      },
+      {
+        "text": "用相似三角形写出宽度函数 $w(x)=a-\\frac{2}{\\sqrt3}x$",
+        "weight": 2
+      },
+      {
+        "text": "写出压力微元 $dP=\\rho gx\\,w(x)dx$",
+        "weight": 2
+      },
+      {
+        "text": "积分得 $P=\\frac{\\rho ga^3}{8}$",
+        "weight": 2
+      }
+    ],
+    "explain": "静水压力用微元法 $dP=\\rho gx\\,w(x)dx$；宽度随深度线性减小，顶点处为零；注意压力是密度乘重力加速度再乘深度。",
+    "source": {
+      "type": "exam",
+      "ref": "2019-2020学年第一学期 工科数学分析（上）期末试题A卷 七"
+    },
+    "tags": [
+      "定积分应用",
+      "静水压力",
+      "物理应用",
+      "微元法"
+    ]
+  },
+  {
+    "id": "e20-015",
+    "dir": "app",
+    "topic": "泰勒公式与高阶导数",
+    "type": "calc",
+    "difficulty": 2,
+    "stem": "设 $f(x)=x^2\\ln(1+x^2)$，利用 Taylor 公式求 $f^{(8)}(0)$。",
+    "answerText": "由 $\\ln(1+t)=t-\\frac{t^2}{2}+\\frac{t^3}{3}+o(t^3)$（$t\\to0$），令 $t=x^2$ 得 $$\\ln(1+x^2)=x^2-\\frac{x^4}{2}+\\frac{x^6}{3}+o(x^6),$$ 从而 $$f(x)=x^2\\ln(1+x^2)=x^4-\\frac{x^6}{2}+\\frac{x^8}{3}+o(x^8).$$ 由 Taylor 系数唯一性，$x^8$ 的系数 $\\frac{1}{3}=\\frac{f^{(8)}(0)}{8!}$，故 $$f^{(8)}(0)=\\frac{8!}{3}=\\frac{40320}{3}=13440.$$",
+    "points": [
+      {
+        "text": "写出 $\\ln(1+x)$ 的麦克劳林展开式",
+        "weight": 2
+      },
+      {
+        "text": "代入 $x^2$ 得 $\\ln(1+x^2)$ 到 $x^6$ 项",
+        "weight": 2
+      },
+      {
+        "text": "乘 $x^2$ 得 $x^8$ 项系数为 $\\frac13$",
+        "weight": 2
+      },
+      {
+        "text": "由系数唯一性得 $f^{(8)}(0)=8!/3=13440$",
+        "weight": 2
+      }
+    ],
+    "explain": "间接展开比直接求 8 阶导数简单；关键是 $x^8$ 项来自 $\\ln(1+x^2)$ 展开中的 $x^6/3$，不要与 $x^4$ 项混淆。",
+    "source": {
+      "type": "exam",
+      "ref": "2019-2020学年第一学期 工科数学分析（上）期末试题A卷 八"
+    },
+    "tags": [
+      "泰勒公式",
+      "麦克劳林展开",
+      "高阶导数"
+    ]
+  },
+  {
+    "id": "e20-016",
+    "dir": "ode",
+    "topic": "积分方程化为二阶常系数线性微分方程",
+    "type": "calc",
+    "difficulty": 3,
+    "stem": "设函数 $f(x)$ 连续，且满足方程 $$\\int_0^x(x-t)f(t)\\,dt=xe^x-f(x),$$ 求 $f(x)$。",
+    "answerText": "将左边拆开：$x\\int_0^xf(t)\\,dt-\\int_0^x t f(t)\\,dt=xe^x-f(x)$。两边对 $x$ 求导得 $$\\int_0^xf(t)\\,dt=e^x+xe^x-f'(x).$$ 再对 $x$ 求导得 $$f(x)=e^x+e^x+xe^x-f''(x),$$ 即 $$f''(x)+f(x)=(2+x)e^x.$$ 初始条件：在原方程中令 $x=0$ 得 $-f(0)=0$，故 $f(0)=0$；在第一次求导后的式子中令 $x=0$ 得 $0=1-f'(0)$，故 $f'(0)=1$。\n齐次方程 $f''+f=0$ 的通解为 $C_1\\cos x+C_2\\sin x$。设特解 $f^*=(Ax+B)e^x$，代入得 $f^{*''}+f^*=(Ax+B+2A)e^x+(Ax+B)e^x=(2Ax+2B+2A)e^x$，比较系数得 $2A=1$，$2B+2A=2$，故 $A=\\frac12$，$B=\\frac12$，$f^*=\\frac12(x+1)e^x$。于是 $$f(x)=C_1\\cos x+C_2\\sin x+\\frac12(x+1)e^x.$$ 由 $f(0)=C_1+\\frac12=0$ 得 $C_1=-\\frac12$；$f'(x)=-C_1\\sin x+C_2\\cos x+\\frac12(x+2)e^x$，由 $f'(0)=C_2+1=1$ 得 $C_2=0$。所以 $$f(x)=-\\frac12\\cos x+\\frac12(x+1)e^x.$$",
+    "points": [
+      {
+        "text": "拆开积分并两次求导，得 $f''+f=(2+x)e^x$",
+        "weight": 2
+      },
+      {
+        "text": "由原方程与求导后式子得 $f(0)=0,\\ f'(0)=1$",
+        "weight": 2
+      },
+      {
+        "text": "求齐次通解与特解，得通解 $C_1\\cos x+C_2\\sin x+\\frac12(x+1)e^x$",
+        "weight": 2
+      },
+      {
+        "text": "代入初始条件得 $C_1=-\\frac12,\\ C_2=0$，写出 $f(x)=-\\frac12\\cos x+\\frac12(x+1)e^x$",
+        "weight": 2
+      }
+    ],
+    "explain": "含变限积分的方程先拆开再求导；初始条件要从原方程和一次求导后的式子分别取 $x=0$ 得到；特解设为 $(Ax+B)e^x$ 不会与齐次解重复。",
+    "source": {
+      "type": "exam",
+      "ref": "2019-2020学年第一学期 工科数学分析（上）期末试题A卷 九"
+    },
+    "tags": [
+      "常微分方程",
+      "积分方程",
+      "二阶线性方程",
+      "待定系数法"
+    ]
+  },
+  {
+    "id": "e20-017",
+    "dir": "app",
+    "topic": "极限与导数定义",
+    "type": "calc",
+    "difficulty": 2,
+    "stem": "设 $f(x)$ 在 $[0,2]$ 上连续，在 $(0,2)$ 内有二阶导数，且 $$\\lim_{x\\to0^+}\\frac{\\ln\\left(1+\\frac{f(x)}{x}\\right)}{\\sin x}=3,\\qquad \\int_1^2f(x)\\,dx=0.$$ (1) 求 $f'(0)$。",
+    "answerText": "当 $x\\to0^+$ 时 $\\sin x\\to0$，而极限为有限值 $3$，故分子 $\\ln\\left(1+\\frac{f(x)}{x}\\right)\\to0$，从而 $\\frac{f(x)}{x}\\to0$（$x\\to0^+$）。于是 $f(x)=x\\cdot\\frac{f(x)}{x}\\to0$，由 $f$ 在 $0$ 处连续得 $f(0)=0$。再由导数定义 $$f'(0)=\\lim_{x\\to0^+}\\frac{f(x)-f(0)}{x}=\\lim_{x\\to0^+}\\frac{f(x)}{x}=0.$$",
+    "points": [
+      {
+        "text": "由极限有限且 $\\sin x\\to0$ 推出 $\\ln(1+\\frac{f(x)}{x})\\to0$，从而 $\\frac{f(x)}{x}\\to0$",
+        "weight": 1
+      },
+      {
+        "text": "由连续性与 $f(0)=0$，结合导数定义得 $f'(0)=0$",
+        "weight": 1
+      }
+    ],
+    "explain": "商的极限存在、分母趋于零 ⇒ 分子趋于零；类比对 $f(x)$ 得 $f(0)=0$，再用 $f'(0)=\\lim_{x\\to0^+}f(x)/x$。",
+    "source": {
+      "type": "exam",
+      "ref": "2019-2020学年第一学期 工科数学分析（上）期末试题A卷 十、(1)"
+    },
+    "tags": [
+      "极限",
+      "导数定义",
+      "连续"
+    ]
+  },
+  {
+    "id": "e20-018",
+    "dir": "app",
+    "topic": "积分中值定理与罗尔定理",
+    "type": "short",
+    "kind": "proof",
+    "difficulty": 3,
+    "stem": "设 $f(x)$ 在 $[0,2]$ 上连续，在 $(0,2)$ 内有二阶导数，且 $$\\lim_{x\\to0^+}\\frac{\\ln\\left(1+\\frac{f(x)}{x}\\right)}{\\sin x}=3,\\qquad \\int_1^2f(x)\\,dx=0.$$ (2) 证明：存在 $\\xi\\in(0,2)$，使 $f'(\\xi)+f''(\\xi)=0$。",
+    "answerText": "由第 (1) 问，$f(0)=0$，$f'(0)=0$。由积分中值定理，存在 $c\\in[1,2]$ 使 $$f(c)=\\int_1^2f(x)\\,dx=0.$$ 于是 $f$ 在 $[0,c]$ 上连续、在 $(0,c)$ 内可导，且 $f(0)=f(c)=0$，由罗尔定理，存在 $c_1\\in(0,c)$ 使 $f'(c_1)=0$。\n令 $F(x)=f'(x)e^x$，则 $F(0)=f'(0)=0$，$F(c_1)=f'(c_1)e^{c_1}=0$，且 $F$ 在 $[0,c_1]$ 上连续、在 $(0,c_1)$ 内可导。由罗尔定理，存在 $\\xi\\in(0,c_1)\\subset(0,2)$ 使 $F'(\\xi)=0$，即 $$e^{\\xi}\\left(f'(\\xi)+f''(\\xi)\\right)=0,$$ 由于 $e^{\\xi}\\neq0$，故 $f'(\\xi)+f''(\\xi)=0$。",
+    "points": [
+      {
+        "text": "由积分中值定理得某 $c\\in[1,2]$ 使 $f(c)=0$",
+        "weight": 1
+      },
+      {
+        "text": "对 $f$ 在 $[0,c]$ 上用罗尔定理得 $c_1\\in(0,c)$ 使 $f'(c_1)=0$",
+        "weight": 1
+      },
+      {
+        "text": "构造辅助函数 $F(x)=f'(x)e^x$ 并验证 $F(0)=F(c_1)=0$",
+        "weight": 1
+      },
+      {
+        "text": "对 $F$ 用罗尔定理得 $F'(\\xi)=0$，推出 $f'(\\xi)+f''(\\xi)=0$",
+        "weight": 1
+      }
+    ],
+    "explain": "要证 $f'+f''=0$，考虑辅助函数 $F=f'e^x$，因为 $F'=e^x(f'+f'')$；先用积分中值定理和罗尔定理找到 $f'$ 的零点，再对 $F$ 用罗尔定理。",
+    "source": {
+      "type": "exam",
+      "ref": "2019-2020学年第一学期 工科数学分析（上）期末试题A卷 十、(2)"
+    },
+    "tags": [
+      "中值定理",
+      "罗尔定理",
+      "积分中值定理",
+      "辅助函数",
+      "证明"
+    ]
+  }
+]

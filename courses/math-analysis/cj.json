@@ -1,0 +1,1124 @@
+[
+  {
+    "id": "cj-001",
+    "dir": "lim",
+    "topic": "数列极限存在性（柯西准则）",
+    "type": "judge",
+    "difficulty": 3,
+    "stem": "判断命题真伪：数列 $\\{a_n\\}$ 的极限存在且等于 $a$ 的充要条件是：对任意固定的正整数 $p$，都有 $$\\lim_{n\\to\\infty}|a_{n+p}-a_n|=0.$$",
+    "answer": [
+      "F"
+    ],
+    "answerText": "命题为假。必要性成立：若 $a_n\\to a$，则对固定的 $p$ 有 $|a_{n+p}-a_n|\\le|a_{n+p}-a|+|a_n-a|\\to0$。充分性不成立。反例：取 $a_n=\\sin\\sqrt n$。对固定的正整数 $p$，$\\sqrt{n+p}-\\sqrt n=\\dfrac{p}{\\sqrt{n+p}+\\sqrt n}\\to0$，而 $|\\sin u-\\sin v|\\le|u-v|$，故 $|a_{n+p}-a_n|\\to0$。但 $a_n=\\sin\\sqrt n$ 不收敛：取 $n_k=\\lfloor(2k\\pi)^2\\rfloor$ 时 $\\sin\\sqrt{n_k}\\to0$；取 $m_k=\\lfloor(2k\\pi+\\frac{\\pi}{2})^2\\rfloor$ 时 $\\sin\\sqrt{m_k}\\to1$（因为 $\\sqrt{n_k}$ 与 $2k\\pi$ 之差、$\\sqrt{m_k}$ 与 $2k\\pi+\\frac{\\pi}{2}$ 之差都趋于 $0$）。故极限不存在，条件不能保证极限存在，命题为假。（另：$a_n=\\ln n$ 也满足该条件但发散到 $+\\infty$。）",
+    "points": [
+      {
+        "text": "指出必要性成立（由 $a_n\to a$ 推出 $|a_{n+p}-a_n|\to0$）",
+        "weight": 1
+      },
+      {
+        "text": "给出反例，如 $a_n=sinsqrt n$ 或 $a_n=ln n$，并验证对固定 $p$ 有 $|a_{n+p}-a_n|\to0$",
+        "weight": 2
+      },
+      {
+        "text": "说明该反例的极限不存在，从而充分性不成立、命题为假",
+        "weight": 2
+      }
+    ],
+    "explain": "条件是柯西准则的弱化：只要求\"固定步长 $p$\"的相邻项之差趋于 $0$，而柯西准则要求 $p$ 与 $n$ 同时任意大。经典反例是 $\\sin\\sqrt n$（有界但振荡）。",
+    "source": {
+      "type": "reference",
+      "ref": "2023年工科数学分析（上）期末串讲（戴睿）Eg1（第6页）"
+    },
+    "tags": [
+      "极限",
+      "柯西准则",
+      "反例",
+      "判断"
+    ]
+  },
+  {
+    "id": "cj-002",
+    "dir": "lim",
+    "topic": "数列发散证明（三角恒等变换）",
+    "type": "short",
+    "kind": "proof",
+    "difficulty": 5,
+    "stem": "证明数列 $\\{\\sin n^2\\}$ 发散。",
+    "answerText": "反设 $\\sin n^2\\to A$。先记一个恒等式：对任意 $\\theta$，\n$$\\cos4\\theta=1-2\\sin^22\\theta=1-8\\sin^2\\theta\\cos^2\\theta.$$\n由于 $\\sin(m^2)\\to A$ 对一切正整数 $m$ 成立，而 $4m^2=(2m)^2$ 仍是平方数，故\n$$\\sin(4m^2)\\to A,\\qquad \\cos(4m^2)=1-8\\sin^2(m^2)\\cos^2(m^2)\\to1-8A^2(1-A^2).$$\n记 $B=1-8A^2(1-A^2)=2(1-2A^2)^2-1$。\n分别取 $m=3n,4n,5n$，得 $36n^2=4(3n)^2$、$64n^2=4(4n)^2$、$100n^2=4(5n)^2$ 对应的正弦都趋于 $A$，余弦都趋于 $B$。\n由 $100n^2=36n^2+64n^2$ 及和角公式\n$$\\sin100n^2=\\sin36n^2\\cos64n^2+\\cos36n^2\\sin64n^2$$\n令 $n\\to\\infty$ 得 $A=AB+BA=2AB$；同理由 $\\cos100n^2=\\cos36n^2\\cos64n^2-\\sin36n^2\\sin64n^2$ 得 $B=B^2-A^2$。\n若 $A\\ne0$，则由 $A=2AB$ 得 $B=\\frac12$，代入 $B=B^2-A^2$ 得 $A^2=B^2-B=-\\frac14$，矛盾。所以 $A=0$，此时 $B=1$。\n再考虑\n$$\\sin4(n+1)^2=\\sin(4n^2+8n+4)=\\sin4n^2\\cos(8n+4)+\\cos4n^2\\sin(8n+4).$$\n左边是平方数子列 $4(n+1)^2$，故趋于 $A=0$；$\\sin4n^2\\to A=0$；$\\cos4n^2\\to B=1$。于是 $\\sin(8n+4)\\to0$，从而 $\\cos^2(8n+4)=1-\\sin^2(8n+4)\\to1$。但\n$$\\sin(8n+12)=\\sin(8n+4)\\cos8+\\cos(8n+4)\\sin8,$$\n而 $8n+12=8(n+1)+4$ 是同一数列的下一项，也应趋于 $0$；取使 $\\cos(8n+4)$ 收敛的子列，其极限只能是 $\\pm1$，故上式右边趋于 $\\pm\\sin8\\ne0$，矛盾。因此 $\\{\\sin n^2\\}$ 发散。",
+    "points": [
+      {
+        "text": "证明 $\\cos(4m^2)\\to B=1-8A^2(1-A^2)$，并得到 $36n^2,64n^2,100n^2$ 的正弦趋于 $A$、余弦趋于 $B$",
+        "weight": 3
+      },
+      {
+        "text": "利用 $100n^2=36n^2+64n^2$ 的和角公式得 $A=2AB$ 与 $B=B^2-A^2$",
+        "weight": 2
+      },
+      {
+        "text": "解出 $A=0$、$B=1$（排除 $A\\ne0$）",
+        "weight": 2
+      },
+      {
+        "text": "利用 $\\sin4(n+1)^2$ 的展开推出 $\\sin(8n+4)\\to0$，再用 $\\sin(8n+12)$ 的递推得到矛盾",
+        "weight": 3
+      }
+    ],
+    "explain": "关键是先把 $\\cos(4m^2)$ 用 $\\sin(m^2)$ 表示：$\\cos4\\theta=1-8\\sin^2\\theta\\cos^2\\theta$，于是 $36n^2,64n^2,100n^2$（都是 $4m^2$ 型平方数）的余弦都趋于同一个 $B$，而正弦趋于 $A$；再用 $100n^2=36n^2+64n^2$ 建方程。最后用 $\\sin(8n+4)$ 出现矛盾。",
+    "source": {
+      "type": "reference",
+      "ref": "2023年工科数学分析（上）期末串讲（戴睿）Eg2（第7页）"
+    },
+    "tags": [
+      "极限",
+      "发散",
+      "三角恒等变换",
+      "证明"
+    ]
+  },
+  {
+    "id": "cj-003",
+    "dir": "lim",
+    "topic": "无穷大阶的估计（积分比较）",
+    "type": "calc",
+    "difficulty": 4,
+    "stem": "求 $\\sum_{n=0}^{\\infty}x^{n^2}$ 在 $x\\to1^{-}$ 时的等价无穷大。",
+    "answerText": "令 $a=\\ln\\frac1x\\to0^{+}$，则 $x^{n^2}=e^{-an^2}$。设 $g(t)=e^{-at^2}$，它在 $[0,+\\infty)$ 上单调递减，故对任意正整数 $N$，由\n$$\\int_0^Ng(t)\\,dt\\le\\sum_{n=0}^{N}g(n)\\le g(0)+\\int_0^Ng(t)\\,dt$$\n令 $N\\to\\infty$ 得\n$$\\int_0^{\\infty}e^{-at^2}\\,dt\\le\\sum_{n=0}^{\\infty}e^{-an^2}\\le1+\\int_0^{\\infty}e^{-at^2}\\,dt.$$\n而 $\\int_0^{\\infty}e^{-at^2}\\,dt=\\dfrac12\\sqrt{\\dfrac{\\pi}{a}}$，该项随 $a\\to0^+$ 趋于 $+\\infty$，常数 $1$ 可忽略，故\n$$\\sum_{n=0}^{\\infty}x^{n^2}\\sim\\frac12\\sqrt{\\frac{\\pi}{\\ln(1/x)}}=\\frac{\\sqrt\\pi}{2\\sqrt{\\ln(1/x)}}\\qquad(x\\to1^{-}).$$\n即等价无穷大为 $\\dfrac{\\sqrt\\pi}{2\\sqrt{\\ln(1/x)}}$（也写作 $\\sqrt{\\dfrac{\\pi}{4\\ln(1/x)}}$）。",
+    "points": [
+      {
+        "text": "令 $a=ln(1/x)$，把求和项写成 $e^{-an^2}$，并识别其为递减函数",
+        "weight": 2
+      },
+      {
+        "text": "用积分比较建立 $int_0^infty glesum_{n=0}^infty g(n)le1+int_0^infty g$，说明常数项可忽略",
+        "weight": 2
+      },
+      {
+        "text": "算出 $int_0^infty e^{-at^2}dt=\frac12sqrt{pi/a}$，得到 $\frac{sqrtpi}{2sqrt{ln(1/x)}}$",
+        "weight": 2
+      }
+    ],
+    "explain": "和式与积分的比值趋于 $1$（$g$ 单调递减），因此只需算高斯型积分 $\\int_0^\\infty e^{-at^2}dt=\\frac12\\sqrt{\\pi/a}$。注意结果中系数是 $\\frac12$（幻灯片写成了 $\\sqrt{\\pi/(2\\ln(1/x))}$，多乘了 $\\sqrt2$）。",
+    "source": {
+      "type": "reference",
+      "ref": "2023年工科数学分析（上）期末串讲（戴睿）Eg3（第10页）"
+    },
+    "tags": [
+      "极限",
+      "无穷大阶",
+      "积分比较",
+      "等价无穷大"
+    ]
+  },
+  {
+    "id": "cj-004",
+    "dir": "lim",
+    "topic": "数列求和（倒数代换与裂项）",
+    "type": "calc",
+    "difficulty": 4,
+    "stem": "设数列 $\\{x_n\\}$ 满足 $x_0=\\frac13$，$x_{n+1}=\\dfrac{x_n^2}{1-x_n+x_n^2}$，求 $\\sum_{n=0}^{\\infty}x_n$。",
+    "answerText": "记 $a_n=\\frac1{x_n}$。由 $x_0=\\frac13\\gt 0$ 及分母 $1-x_n+x_n^2=(x_n-\\frac12)^2+\\frac34\\gt 0$ 可知各 $x_n\\gt 0$，$a_n$ 有意义。取倒数：\n$$\\frac1{x_{n+1}}=\\frac{1-x_n+x_n^2}{x_n^2}=\\frac1{x_n^2}-\\frac1{x_n}+1,\\qquad\\text{即}\\quad a_{n+1}=a_n^2-a_n+1.$$\n于是 $a_{n+1}-1=a_n(a_n-1)$。由 $a_0=3$ 得 $a_1=7$，$a_1-1=6$；且 $a_n\\ge2$ 时 $a_{n+1}-1=a_n(a_n-1)\\ge2(a_n-1)$，故 $a_n-1\\ge6\\cdot2^{n-1}\\to+\\infty$，从而 $\\frac1{a_n-1}\\to0$。\n又\n$$\\frac1{a_{n+1}-1}=\\frac1{a_n(a_n-1)}=\\frac1{a_n-1}-\\frac1{a_n},$$\n即 $x_n=\\frac1{a_n}=\\frac1{a_n-1}-\\frac1{a_{n+1}-1}$。部分和裂项相消：\n$$\\sum_{n=0}^{N}x_n=\\frac1{a_0-1}-\\frac1{a_{N+1}-1}=\\frac12-\\frac1{a_{N+1}-1}\\to\\frac12\\quad(N\\to\\infty).$$\n所以 $\\sum_{n=0}^{\\infty}x_n=\\frac12$。",
+    "points": [
+      {
+        "text": "取倒数 $a_n=1/x_n$，得到 $a_{n+1}=a_n^2-a_n+1$ 及 $a_{n+1}-1=a_n(a_n-1)$",
+        "weight": 2
+      },
+      {
+        "text": "证明 $a_n-1\to+infty$，从而 $1/(a_n-1)\to0$",
+        "weight": 1
+      },
+      {
+        "text": "导出 $x_n=\frac1{a_n-1}-\frac1{a_{n+1}-1}$ 并裂项求和",
+        "weight": 2
+      },
+      {
+        "text": "得出 $sum_{n=0}^infty x_n=\frac12$",
+        "weight": 1
+      }
+    ],
+    "explain": "倒数是把递推式线性化的钥匙；$a_{n+1}-1=a_n(a_n-1)$ 又给出 $\\frac1{a_{n+1}-1}=\\frac1{a_n-1}-\\frac1{a_n}$ 的裂项结构。首项 $a_0-1=2$，故和为 $\\frac12$。",
+    "source": {
+      "type": "reference",
+      "ref": "2023年工科数学分析（上）期末串讲（戴睿）Eg4（第12页）"
+    },
+    "tags": [
+      "极限",
+      "数列求和",
+      "裂项",
+      "倒数代换"
+    ]
+  },
+  {
+    "id": "cj-005",
+    "dir": "lim",
+    "topic": "极限计算（根式展开）",
+    "type": "calc",
+    "difficulty": 2,
+    "stem": "求极限 $$\\lim_{x\\to+\\infty}\\left(\\sqrt[3]{x^3+3x^2}-\\sqrt[4]{x^4-2x^3}\\right).$$",
+    "answerText": "提出 $x$ 后用二项式展开：\n$$\\sqrt[3]{x^3+3x^2}=x\\left(1+\\frac3x\\right)^{1/3}=x\\left(1+\\frac1x-\\frac1{x^2}+O(x^{-3})\\right)=x+1-\\frac1x+O(x^{-2}),$$\n$$\\sqrt[4]{x^4-2x^3}=x\\left(1-\\frac2x\\right)^{1/4}=x\\left(1-\\frac1{2x}-\\frac{3}{8x^2}+O(x^{-3})\\right)=x-\\frac12-\\frac{3}{8x}+O(x^{-2}).$$\n两式相减得\n$$\\left(\\sqrt[3]{x^3+3x^2}-\\sqrt[4]{x^4-2x^3}\\right)=\\frac32+\\frac{5}{8x}+O(x^{-2})\\to\\frac32.$$\n故所求极限为 $\\frac32$。",
+    "points": [
+      {
+        "text": "对 $sqrt[3]{x^3+3x^2}=x(1+3/x)^{1/3}$ 展开到常数项，得 $x+1-\frac1x+O(x^{-2})$",
+        "weight": 2
+      },
+      {
+        "text": "对 $sqrt[4]{x^4-2x^3}=x(1-2/x)^{1/4}$ 展开到常数项，得 $x-\frac12-\frac{3}{8x}+O(x^{-2})$",
+        "weight": 2
+      },
+      {
+        "text": "相减得极限 $\frac32$",
+        "weight": 1
+      }
+    ],
+    "explain": "$\\infty-\\infty$ 型：提取 $x$ 后用 $(1+u)^\\alpha=1+\\alpha u+\\frac{\\alpha(\\alpha-1)}2u^2+\\cdots$，只需保留到 $1/x$ 项；两个根式一次项相消，常数项给出答案 $\\frac32$。",
+    "source": {
+      "type": "reference",
+      "ref": "2023年工科数学分析（上）期末串讲（戴睿）Eg（第14页）第1个极限"
+    },
+    "tags": [
+      "极限",
+      "二项式展开",
+      "无穷大"
+    ]
+  },
+  {
+    "id": "cj-006",
+    "dir": "lim",
+    "topic": "极限计算（幂指函数）",
+    "type": "calc",
+    "difficulty": 2,
+    "stem": "设 $a,b,c$ 为正常数，求极限 $$\\lim_{x\\to0}\\left(\\frac{a^x+b^x+c^x}{3}\\right)^{\\frac1x}.$$",
+    "answerText": "记 $L$ 为所求极限（先说明极限存在）。取对数：\n$$\\ln L=\\lim_{x\\to0}\\frac1x\\ln\\frac{a^x+b^x+c^x}{3}=\\lim_{x\\to0}\\frac1x\\ln\\left(1+\\frac{a^x+b^x+c^x-3}{3}\\right).$$\n由 $a^x-1\\sim x\\ln a$ 得 $a^x+b^x+c^x-3\\sim x\\ln(abc)\\to0$，故 $\\ln\\left(1+u\\right)\\sim u$ 可用：\n$$\\ln L=\\lim_{x\\to0}\\frac{a^x+b^x+c^x-3}{3x}=\\frac{\\ln a+\\ln b+\\ln c}{3}=\\ln\\sqrt[3]{abc}.$$\n所以 $L=\\sqrt[3]{abc}$，即 $\\lim_{x\\to0}\\left(\\frac{a^x+b^x+c^x}{3}\\right)^{1/x}=(abc)^{1/3}$。",
+    "points": [
+      {
+        "text": "取对数化为 $\frac1xln\frac{a^x+b^x+c^x}{3}$",
+        "weight": 1
+      },
+      {
+        "text": "用 $a^x-1sim xln a$ 及 $ln(1+u)sim u$ 求出对数极限为 $\frac13ln(abc)$",
+        "weight": 2
+      },
+      {
+        "text": "还原得 $L=(abc)^{1/3}$",
+        "weight": 1
+      }
+    ],
+    "explain": "幂指函数先取对数；指数函数在 $x\\to0$ 时 $a^x=1+x\\ln a+o(x)$。注意等价替换要在乘积/商的意义下使用，这里先提成 $\\ln(1+u)$ 再看 $\\frac{u}{x}$。",
+    "source": {
+      "type": "reference",
+      "ref": "2023年工科数学分析（上）期末串讲（戴睿）Eg（第14页）第2个极限"
+    },
+    "tags": [
+      "极限",
+      "幂指函数",
+      "等价无穷小"
+    ]
+  },
+  {
+    "id": "cj-007",
+    "dir": "lim",
+    "topic": "分段函数的连续性",
+    "type": "calc",
+    "difficulty": 3,
+    "stem": "讨论函数 $$f(x)=\\begin{cases}\\left(\\dfrac{(1+x)^{1/x}}{e}\\right)^{1/x},&x\\gt 0,\\\\[2mm] e^{-1/2},&x\\le0\\end{cases}$$ 的连续性。",
+    "answerText": "在 $x\\lt 0$ 时 $f(x)\\equiv e^{-1/2}$ 连续；在 $x\\gt 0$ 时 $f$ 为连续函数的复合，也连续；只需考察 $x=0$。\n当 $x\\to0^+$ 时\n$$f(x)=\\exp\\left[\\frac1x\\left(\\frac1x\\ln(1+x)-1\\right)\\right]=\\exp\\left(\\frac{\\ln(1+x)-x}{x^2}\\right).$$\n由 $\\ln(1+x)=x-\\frac{x^2}2+\\frac{x^3}{3}+o(x^3)$ 得\n$$\\frac{\\ln(1+x)-x}{x^2}=-\\frac12+\\frac x3+o(x)\\to-\\frac12,$$\n故 $\\lim_{x\\to0^+}f(x)=e^{-1/2}=f(0)$。于是 $f$ 在 $x=0$ 处右连续，结合左连续知 $f$ 在 $x=0$ 连续。综上 $f$ 在 $(-\\infty,+\\infty)$ 上处处连续。",
+    "points": [
+      {
+        "text": "把 $x>0$ 部分改写成 $exp(\frac{ln(1+x)-x}{x^2})$",
+        "weight": 2
+      },
+      {
+        "text": "用泰勒式 $ln(1+x)=x-\frac{x^2}2+o(x^2)$ 求得 $lim_{x\to0^+}f(x)=e^{-1/2}$",
+        "weight": 2
+      },
+      {
+        "text": "指出左段恒等于 $e^{-1/2}$，与 $f(0)$ 及右极限都相等，故函数在 $mathbb{R}$ 上连续",
+        "weight": 1
+      }
+    ],
+    "explain": "连续性只差交界点：$\\frac{\\ln(1+x)-x}{x^2}\\to-\\frac12$ 本身是极限 $\\lim_{x\\to0}\\frac{(1+x)^{1/x}-e}{x}$ 的标准结果。注意负号方向与 $f(0)$ 的取值正好吻合。",
+    "source": {
+      "type": "reference",
+      "ref": "2023年工科数学分析（上）期末串讲（戴睿）Eg（第19页）"
+    },
+    "tags": [
+      "连续",
+      "分段函数",
+      "泰勒公式"
+    ]
+  },
+  {
+    "id": "cj-008",
+    "dir": "der",
+    "topic": "高阶导数（部分分式）",
+    "type": "calc",
+    "difficulty": 2,
+    "stem": "求 $f(x)=\\dfrac{1}{x^2-3x+2}$ 在 $x=0$ 处的 $n$ 阶导数 $f^{(n)}(0)$（$n$ 为正整数）。",
+    "answerText": "先部分分式：\n$$\\frac1{x^2-3x+2}=\\frac1{(x-1)(x-2)}=\\frac1{x-2}-\\frac1{x-1}.$$\n对 $a\\ne0$，有 $\\left(\\dfrac1{x-a}\\right)^{(n)}=(-1)^nn!(x-a)^{-(n+1)}$。于是\n$$f^{(n)}(x)=(-1)^nn!\\left[\\frac1{(x-2)^{n+1}}-\\frac1{(x-1)^{n+1}}\\right].$$\n令 $x=0$：\n$$f^{(n)}(0)=(-1)^nn!\\left[\\frac1{(-2)^{n+1}}-\\frac1{(-1)^{n+1}}\\right]=(-1)^nn!\\,(-1)^{n+1}\\left(\\frac1{2^{n+1}}-1\\right)=n!\\left(1-\\frac1{2^{n+1}}\\right).$$\n故 $f^{(n)}(0)=n!\\left(1-2^{-(n+1)}\\right)$（例如 $f'(0)=\\frac34$，$f''(0)=\\frac74$，与直接求导一致）。",
+    "points": [
+      {
+        "text": "部分分式分解为 $\\frac1{x-2}-\\frac1{x-1}$",
+        "weight": 1
+      },
+      {
+        "text": "用 $((x-a)^{-1})^{(n)}=(-1)^nn!(x-a)^{-(n+1)}$ 写出 $f^{(n)}(x)$",
+        "weight": 2
+      },
+      {
+        "text": "代入 $x=0$ 化简得 $n!(1-2^{-(n+1)})$",
+        "weight": 2
+      }
+    ],
+    "explain": "有理分式求高阶导数的标准路线：先拆成 $\\frac1{x-a}$ 的一次项之和，再用 $(x-a)^{-1}$ 的 $n$ 阶导数公式。代入 $x=0$ 时注意 $(-1)^n(-1)^{n+1}=-1$ 的符号。",
+    "source": {
+      "type": "reference",
+      "ref": "2023年工科数学分析（上）期末串讲（戴睿）Eg6（第24页）"
+    },
+    "tags": [
+      "导数",
+      "高阶导数",
+      "部分分式"
+    ]
+  },
+  {
+    "id": "cj-009",
+    "dir": "der",
+    "topic": "隐函数求导（指数形式）",
+    "type": "calc",
+    "difficulty": 2,
+    "stem": "设函数 $y=y(x)$ 由方程 $2^{xy}=x+y$ 确定，求 $y'(0)$。",
+    "answerText": "令 $x=0$，由 $2^{0}=0+y$ 得 $y(0)=1$。方程两边对 $x$ 求导（$y$ 视为 $x$ 的函数）：\n$$2^{xy}\\ln2\\cdot\\left(y+xy'\\right)=1+y'.$$\n代入 $x=0$、$y=1$：$2^0\\ln2\\cdot(1+0)=1+y'(0)$，即\n$$y'(0)=\\ln2-1.$$",
+    "points": [
+      {
+        "text": "求出 $y(0)=1$",
+        "weight": 1
+      },
+      {
+        "text": "两边求导得 $2^{xy}\\ln2\\cdot(y+xy')=1+y'$",
+        "weight": 2
+      },
+      {
+        "text": "代入 $x=0,y=1$ 得 $y'(0)=\\ln2-1$",
+        "weight": 1
+      }
+    ],
+    "explain": "隐函数求导先求对应函数值，再对等式两边求导；底数为 2 的指数函数导数要乘 $\\ln2$，这是常见遗漏点。",
+    "source": {
+      "type": "reference",
+      "ref": "2023年工科数学分析（上）期末串讲（戴睿）Eg7（第25页）"
+    },
+    "tags": [
+      "导数",
+      "隐函数求导",
+      "指数"
+    ]
+  },
+  {
+    "id": "cj-010",
+    "dir": "der",
+    "topic": "隐函数求导",
+    "type": "calc",
+    "difficulty": 2,
+    "stem": "设 $y$ 由方程 $xe^y+ye^x=6$ 确定，求 $y'$。",
+    "answerText": "方程两边对 $x$ 求导，注意 $y=y(x)$：\n$$e^y+xe^yy'+y'e^x+ye^x=0.$$\n整理得 $y'(xe^y+e^x)=-(e^y+ye^x)$，故\n$$y'=-\\frac{e^y+ye^x}{xe^y+e^x}.$$",
+    "points": [
+      {
+        "text": "正确对 $xe^y$ 求导得 $e^y+xe^yy'$，对 $ye^x$ 求导得 $y'e^x+ye^x$",
+        "weight": 2
+      },
+      {
+        "text": "解出 $y'$ 得到 $-\\frac{e^y+ye^x}{xe^y+e^x}$",
+        "weight": 2
+      }
+    ],
+    "explain": "$y$ 是 $x$ 的隐函数，四项求导中带 $y'$ 的两项来自链式法则；结果一般同时含 $x,y$。",
+    "source": {
+      "type": "reference",
+      "ref": "2023年工科数学分析（上）期末串讲（戴睿）Eg8（第26页）"
+    },
+    "tags": [
+      "导数",
+      "隐函数求导"
+    ]
+  },
+  {
+    "id": "cj-011",
+    "dir": "der",
+    "topic": "对数求导法（幂指函数）",
+    "type": "calc",
+    "difficulty": 3,
+    "stem": "求函数 $y=x^{\\,x^{114514}}$（$x\\gt0$）的导数。",
+    "answerText": "两边取对数：$\\ln y=x^{114514}\\ln x$。再对 $x$ 求导，右边用乘积法则：\n$$\\frac{y'}{y}=114514\\,x^{114513}\\ln x+x^{114514}\\cdot\\frac1x=x^{114513}\\left(114514\\ln x+1\\right).$$\n因此\n$$y'=x^{x^{114514}}\\cdot x^{114513}\\left(114514\\ln x+1\\right).$$",
+    "points": [
+      {
+        "text": "取对数得 $\\ln y=x^{114514}\\ln x$",
+        "weight": 1
+      },
+      {
+        "text": "正确求导得 $\\frac{y'}{y}=114514x^{114513}\\ln x+x^{114513}$",
+        "weight": 2
+      },
+      {
+        "text": "乘回 $y$，写出 $y'=x^{x^{114514}}x^{114513}(114514\\ln x+1)$",
+        "weight": 1
+      }
+    ],
+    "explain": "幂指函数 $x^{g(x)}$ 先取对数再求导，避免直接套 $x^n$ 或 $a^x$ 的公式；$x\\gt0$ 才能取对数。",
+    "source": {
+      "type": "reference",
+      "ref": "2023年工科数学分析（上）期末串讲（戴睿）Eg9（第27页）"
+    },
+    "tags": [
+      "导数",
+      "对数求导法",
+      "幂指函数"
+    ]
+  },
+  {
+    "id": "cj-012",
+    "dir": "der",
+    "topic": "参数方程求导",
+    "type": "calc",
+    "difficulty": 1,
+    "stem": "设 $x=a(t-\\sin t)$，$y=a(1-\\cos t)$（$a\\ne0$），求 $\\left.\\dfrac{dy}{dx}\\right|_{t=\\pi}$。",
+    "answerText": "由参数方程求导公式\n$$\\frac{dx}{dt}=a(1-\\cos t),\\qquad \\frac{dy}{dt}=a\\sin t,$$\n$$\\frac{dy}{dx}=\\frac{dy/dt}{dx/dt}=\\frac{a\\sin t}{a(1-\\cos t)}=\\frac{\\sin t}{1-\\cos t}=\\cot\\frac t2.$$\n故 $\\left.\\dfrac{dy}{dx}\\right|_{t=\\pi}=\\cot\\dfrac\\pi2=0$。",
+    "points": [
+      {
+        "text": "求出 $\\frac{dx}{dt}=a(1-\\cos t)$，$\\frac{dy}{dt}=a\\sin t$",
+        "weight": 1
+      },
+      {
+        "text": "由 $\\frac{dy}{dx}=\\frac{\\sin t}{1-\\cos t}$ 得 $\\cot\\frac t2$",
+        "weight": 2
+      },
+      {
+        "text": "代入 $t=\\pi$ 得 $0$",
+        "weight": 1
+      }
+    ],
+    "explain": "参数方程一阶导数 $\\frac{dy}{dx}=\\frac{y'(t)}{x'(t)}$；此处恰为 $\\cot\\frac t2$，$t=\\pi$ 时切线水平。",
+    "source": {
+      "type": "reference",
+      "ref": "2023年工科数学分析（上）期末串讲（戴睿）Eg（第29页）第1问"
+    },
+    "tags": [
+      "导数",
+      "参数方程",
+      "摆线"
+    ]
+  },
+  {
+    "id": "cj-013",
+    "dir": "der",
+    "topic": "参数方程二阶导数",
+    "type": "calc",
+    "difficulty": 2,
+    "stem": "设 $x=a(t-\\sin t)$，$y=a(1-\\cos t)$（$a\\ne0$），求 $\\left.\\dfrac{d^2y}{dx^2}\\right|_{t=\\frac\\pi2}$。",
+    "answerText": "先求一阶导数：$\\dfrac{dy}{dx}=\\dfrac{\\sin t}{1-\\cos t}=\\cot\\dfrac t2$，且 $\\dfrac{dx}{dt}=a(1-\\cos t)$。\n二阶导数为\n$$\\frac{d^2y}{dx^2}=\\frac{\\frac{d}{dt}\\left(\\cot\\frac t2\\right)}{\\frac{dx}{dt}}=\\frac{-\\frac12\\csc^2\\frac t2}{a(1-\\cos t)}.$$\n代入 $t=\\frac\\pi2$：$\\csc^2\\frac\\pi4=2$，$1-\\cos\\frac\\pi2=1$，故\n$$\\left.\\frac{d^2y}{dx^2}\\right|_{t=\\frac\\pi2}=\\frac{-\\frac12\\cdot2}{a}=-\\frac1{2a}.$$",
+    "points": [
+      {
+        "text": "求出 $\\frac{dy}{dx}=\\cot\\frac t2$",
+        "weight": 1
+      },
+      {
+        "text": "用 $\\frac{d^2y}{dx^2}=\\frac{(dy/dx)_t'}{x_t'}$ 得 $\\frac{-\\frac12\\csc^2(t/2)}{a(1-\\cos t)}$",
+        "weight": 2
+      },
+      {
+        "text": "代入 $t=\\frac\\pi2$ 得 $-\\frac1{2a}$",
+        "weight": 1
+      }
+    ],
+    "explain": "参数方程二阶导数不能直接把 $\\frac{d}{dt}$ 再除一次：须对 $\\frac{dy}{dx}$ 关于 $t$ 求导后再除以 $x'(t)$。",
+    "source": {
+      "type": "reference",
+      "ref": "2023年工科数学分析（上）期末串讲（戴睿）Eg（第29页）第2问"
+    },
+    "tags": [
+      "导数",
+      "参数方程",
+      "二阶导数"
+    ]
+  },
+  {
+    "id": "cj-014",
+    "dir": "int",
+    "topic": "不定积分（双元法/三角代换）",
+    "type": "calc",
+    "difficulty": 2,
+    "stem": "计算不定积分 $$\\int\\frac{dx}{\\sqrt{1+x^2}}.$$",
+    "answerText": "令 $y=\\sqrt{1+x^2}\\gt0$，则 $y^2=1+x^2$，两边微分得 $x\\,dx=y\\,dy$，即 $\\dfrac{dy}{y}=\\dfrac{dx}{x}$。又\n$$d(x+y)=dx+dy=dx+\\frac{x\\,dx}{y}=\\frac{dx}{y}(x+y),$$\n所以\n$$\\int\\frac{dx}{\\sqrt{1+x^2}}=\\int\\frac{dx}{y}=\\int\\frac{d(x+y)}{x+y}=\\ln|x+y|+C=\\ln\\left(x+\\sqrt{1+x^2}\\right)+C.$$\n（最后一式因 $x+\\sqrt{1+x^2}\\gt0$ 而去掉绝对值。）",
+    "points": [
+      {
+        "text": "令 $y=\\sqrt{1+x^2}$，由 $x\\,dx=y\\,dy$ 得 $\\frac{dy}{y}=\\frac{dx}{x}$",
+        "weight": 2
+      },
+      {
+        "text": "构造 $d(x+y)=\\frac{dx}{y}(x+y)$，从而 $\\frac{dx}{y}=\\frac{d(x+y)}{x+y}$",
+        "weight": 2
+      },
+      {
+        "text": "积分得 $\\ln(x+\\sqrt{1+x^2})+C$",
+        "weight": 1
+      }
+    ],
+    "explain": "这是幻灯片所介绍的“双元法”：把 $\\sqrt{1+x^2}$ 记作 $y$，用 $x\\,dx=y\\,dy$ 凑出 $d(x+y)/(x+y)$。等价于三角代换 $x=\\tan t$ 或双曲代换 $x=\\operatorname{sh}t$。",
+    "source": {
+      "type": "reference",
+      "ref": "2023年工科数学分析（上）期末串讲（戴睿）Eg10（第32页）双元法"
+    },
+    "tags": [
+      "不定积分",
+      "换元积分",
+      "双元法"
+    ]
+  },
+  {
+    "id": "cj-015",
+    "dir": "der",
+    "topic": "求微分",
+    "type": "calc",
+    "difficulty": 2,
+    "stem": "已知 $y=\\dfrac14\\ln\\dfrac{1+x}{1-x}-\\dfrac12\\arctan x$，求 $dy$。",
+    "answerText": "定义域为 $|x|\\lt1$。先求导：\n$$\\left(\\frac14\\ln\\frac{1+x}{1-x}\\right)'=\\frac14\\left(\\frac1{1+x}+\\frac1{1-x}\\right)=\\frac1{2(1-x^2)},$$\n$$\\left(-\\frac12\\arctan x\\right)'=-\\frac1{2(1+x^2)}.$$\n相加得\n$$y'=\\frac12\\left(\\frac1{1-x^2}-\\frac1{1+x^2}\\right)=\\frac12\\cdot\\frac{2x^2}{1-x^4}=\\frac{x^2}{1-x^4}.$$\n故\n$$dy=\\frac{x^2}{1-x^4}\\,dx.$$",
+    "points": [
+      {
+        "text": "对对数项求导得 $\\frac1{2(1-x^2)}$",
+        "weight": 2
+      },
+      {
+        "text": "对反正切项求导得 $-\\frac1{2(1+x^2)}$",
+        "weight": 1
+      },
+      {
+        "text": "合并得 $y'=\\frac{x^2}{1-x^4}$，写出 $dy=\\frac{x^2}{1-x^4}dx$",
+        "weight": 2
+      }
+    ],
+    "explain": "先把 $\\ln\\frac{1+x}{1-x}$ 拆成 $\\ln(1+x)-\\ln(1-x)$ 再求导；合并时利用 $\\frac1{1-x^2}-\\frac1{1+x^2}=\\frac{2x^2}{1-x^4}$。",
+    "source": {
+      "type": "reference",
+      "ref": "2023年工科数学分析（上）期末串讲（戴睿）Eg11（第33页）"
+    },
+    "tags": [
+      "微分",
+      "导数",
+      "对数与反正切"
+    ]
+  },
+  {
+    "id": "cj-016",
+    "dir": "app",
+    "topic": "凸函数的詹森不等式",
+    "type": "short",
+    "kind": "proof",
+    "difficulty": 4,
+    "stem": "设 $f(x)$ 在 $[a,b]$ 上二阶可导且 $f''(x)\\gt0$。对任意 $n$ 个实数 $x_1,\\ldots,x_n\\in[a,b]$，以及任意 $k_i\\ge0$ 满足 $\\sum_{i=1}^nk_i=1$，证明 $$f\\left(\\sum_{i=1}^nk_ix_i\\right)\\le\\sum_{i=1}^nk_if(x_i).$$",
+    "answerText": "令 $x_0=\\sum_{i=1}^nk_ix_i$。由 $x_i\\in[a,b]$ 及 $k_i\\ge0$、$\\sum k_i=1$ 知 $x_0\\in[a,b]$。在 $x_0$ 处用带拉格朗日余项的泰勒公式：存在 $\\xi_i$ 介于 $x_0$ 与 $x_i$ 之间，使\n$$f(x_i)=f(x_0)+f'(x_0)(x_i-x_0)+\\frac12f''(\\xi_i)(x_i-x_0)^2,\\qquad i=1,\\ldots,n.$$\n两边乘以 $k_i$ 后对 $i$ 求和：\n$$\\sum_{i=1}^nk_if(x_i)=\\left(\\sum_{i=1}^nk_i\\right)f(x_0)+f'(x_0)\\left(\\sum_{i=1}^nk_ix_i-x_0\\sum_{i=1}^nk_i\\right)+\\frac12\\sum_{i=1}^nk_if''(\\xi_i)(x_i-x_0)^2.$$\n由 $\\sum k_i=1$ 与 $x_0=\\sum k_ix_i$，一次项括号内为 $0$；又 $k_i\\ge0$、$f''\\gt0$，余项非负，故\n$$\\sum_{i=1}^nk_if(x_i)\\ge f(x_0)=f\\left(\\sum_{i=1}^nk_ix_i\\right).$$\n即所证不等式成立。",
+    "points": [
+      {
+        "text": "令 $x_0=\\sum k_ix_i$，说明 $x_0\\in[a,b]$",
+        "weight": 1
+      },
+      {
+        "text": "对每个 $x_i$ 写出 $f(x_i)=f(x_0)+f'(x_0)(x_i-x_0)+\\frac12f''(\\xi_i)(x_i-x_0)^2$",
+        "weight": 2
+      },
+      {
+        "text": "乘 $k_i$ 求和并用 $\\sum k_i=1$、$\\sum k_ix_i=x_0$ 消去一次项",
+        "weight": 2
+      },
+      {
+        "text": "由 $k_i\\ge0$、$f''\\gt0$ 得余项非负，完成证明",
+        "weight": 1
+      }
+    ],
+    "explain": "这是凸函数的 Jensen 不等式：$f''\\gt0$ 时函数在任意点的一阶泰勒近似是下界。幻灯片原题未写出 $k_i\\ge0$ 与 $f''\\gt0$，且不等式方向排版有误；这两个条件由证明可知是必需的。",
+    "source": {
+      "type": "reference",
+      "ref": "2023年工科数学分析（上）期末串讲（戴睿）Eg12（第37页）"
+    },
+    "tags": [
+      "中值定理",
+      "泰勒公式",
+      "不等式",
+      "证明"
+    ]
+  },
+  {
+    "id": "cj-017",
+    "dir": "app",
+    "topic": "泰勒公式证明积分等式",
+    "type": "short",
+    "kind": "proof",
+    "difficulty": 4,
+    "stem": "设 $f(x)$ 在 $[a,b]$ 上有二阶导数，证明存在 $c\\in(a,b)$，使 $$\\int_a^bf(x)\\,dx=(b-a)f\\left(\\frac{a+b}{2}\\right)+\\frac1{24}f''(c)(b-a)^3.$$",
+    "answerText": "令 $F(x)=\\int_a^xf(t)\\,dt$，则 $F'=f$，$F''=f'$，$F'''=f''$，且 $F(a)=0$，$F(b)=\\int_a^bf$。记\n$$x_0=\\frac{a+b}{2},\\qquad h=\\frac{b-a}{2}.$$\n把 $F(a)$、$F(b)$ 在 $x_0$ 处用带拉格朗日余项的二阶泰勒公式展开：存在 $\\xi_1\\in(x_0,b)$、$\\xi_2\\in(a,x_0)$，使\n$$F(b)=F(x_0)+F'(x_0)h+\\frac12F''(x_0)h^2+\\frac16F'''(\\xi_1)h^3,$$\n$$F(a)=F(x_0)-F'(x_0)h+\\frac12F''(x_0)h^2-\\frac16F'''(\\xi_2)h^3.$$\n两式相减得\n$$F(b)-F(a)=2hF'(x_0)+\\frac16\\left(f''(\\xi_1)+f''(\\xi_2)\\right)h^3=(b-a)f\\left(\\frac{a+b}{2}\\right)+\\frac{(b-a)^3}{48}\\left(f''(\\xi_1)+f''(\\xi_2)\\right).$$\n由于 $f''$ 是导函数，具有介值性（达布定理），存在 $c$ 介于 $\\xi_2$ 与 $\\xi_1$ 之间（从而 $c\\in(a,b)$），使\n$$f''(c)=\\frac{f''(\\xi_1)+f''(\\xi_2)}{2}.$$\n代回上式即得\n$$\\int_a^bf(x)\\,dx=F(b)-F(a)=(b-a)f\\left(\\frac{a+b}{2}\\right)+\\frac1{24}f''(c)(b-a)^3.$$",
+    "points": [
+      {
+        "text": "令 $F(x)=\\int_a^xf(t)dt$，把积分化为 $F(b)-F(a)$，并取 $x_0=\\frac{a+b}{2}$",
+        "weight": 2
+      },
+      {
+        "text": "在 $x_0$ 处分别展开 $F(b)$ 与 $F(a)$ 到带三阶余项的形式",
+        "weight": 2
+      },
+      {
+        "text": "相减得 $(b-a)f(x_0)+\\frac{(b-a)^3}{48}(f''(\\xi_1)+f''(\\xi_2))$",
+        "weight": 2
+      },
+      {
+        "text": "用导函数介值性取 $c$ 使 $f''(c)=\\frac{f''(\\xi_1)+f''(\\xi_2)}2$，得 $\\frac1{24}f''(c)(b-a)^3$",
+        "weight": 2
+      }
+    ],
+    "explain": "积分等式化归为变上限积分 $F$ 的泰勒展开；余项中两个点分别来自 $b$ 与 $a$ 两侧。最后一步用 $f''$ 的介值性把两点的平均合并为一点。",
+    "source": {
+      "type": "reference",
+      "ref": "2023年工科数学分析（上）期末串讲（戴睿）Eg（第39页）"
+    },
+    "tags": [
+      "泰勒公式",
+      "中值定理",
+      "积分等式",
+      "证明"
+    ]
+  },
+  {
+    "id": "cj-018",
+    "dir": "app",
+    "topic": "罗尔定理（构造辅助函数）",
+    "type": "short",
+    "kind": "proof",
+    "difficulty": 3,
+    "stem": "已知 $f(x)$ 在 $[0,1]$ 上连续、在 $(0,1)$ 内可导，且 $f(0)=-f(1)=1$。证明：存在 $\\varepsilon\\in(0,1)$，使 $$\\varepsilon f'(\\varepsilon)+3f(\\varepsilon)=0.$$",
+    "answerText": "由 $f(0)=-f(1)=1$ 得 $f(0)=1\\gt0$，$f(1)=-1\\lt0$。由零点定理（介值定理），存在 $a\\in(0,1)$，使 $f(a)=0$。\n令 $F(x)=x^3f(x)$，则 $F$ 在 $[0,a]$ 上连续、在 $(0,a)$ 内可导，且\n$$F(0)=0,\\qquad F(a)=a^3f(a)=0.$$\n由罗尔定理，存在 $\\varepsilon\\in(0,a)\\subset(0,1)$，使 $F'(\\varepsilon)=0$。而\n$$F'(x)=3x^2f(x)+x^3f'(x)=x^2\\left(3f(x)+xf'(x)\\right),$$\n在 $x=\\varepsilon\\ne0$ 处除以 $\\varepsilon^2$ 得 $3f(\\varepsilon)+\\varepsilon f'(\\varepsilon)=0$，即 $\\varepsilon f'(\\varepsilon)+3f(\\varepsilon)=0$。",
+    "points": [
+      {
+        "text": "由零点定理取 $a\\in(0,1)$ 使 $f(a)=0$",
+        "weight": 1
+      },
+      {
+        "text": "构造 $F(x)=x^3f(x)$，验证 $F(0)=F(a)=0$ 及可导性",
+        "weight": 2
+      },
+      {
+        "text": "用罗尔定理得 $F'(\\varepsilon)=0$，即 $\\varepsilon^2(3f(\\varepsilon)+\\varepsilon f'(\\varepsilon))=0$",
+        "weight": 2
+      },
+      {
+        "text": "因 $\\varepsilon\\ne0$ 约去 $\\varepsilon^2$，得结论",
+        "weight": 1
+      }
+    ],
+    "explain": "目标式 $xf'+3f$ 是 $(x^3f)'/x^2$ 的分子，故构造 $F=x^3f$；由 $f(0)\\gt0$、$f(1)\\lt0$ 先找到 $f$ 的零点 $a$，使 $F(0)=F(a)=0$ 满足罗尔条件。",
+    "source": {
+      "type": "reference",
+      "ref": "2023年工科数学分析（上）期末串讲（戴睿）Eg13（第41页）"
+    },
+    "tags": [
+      "罗尔定理",
+      "零点定理",
+      "构造辅助函数",
+      "证明"
+    ]
+  },
+  {
+    "id": "cj-019",
+    "dir": "app",
+    "topic": "罗尔定理（对称构造）",
+    "type": "short",
+    "kind": "proof",
+    "difficulty": 4,
+    "stem": "设 $f(x)$ 在 $[0,1]$ 上连续、在 $(0,1)$ 内可导，且 $f(0)=0$，$f(x)\\ne0$（$x\\in(0,1]$）。证明：存在 $c\\in(0,1)$，使 $$\\frac{3f'(c)}{f(c)}=\\frac{f'(1-c)}{f(1-c)}.$$",
+    "answerText": "令\n$$h(x)=f(x)^3f(1-x),\\qquad x\\in[0,1].$$\n由 $f$ 在 $[0,1]$ 上连续、在 $(0,1)$ 内可导，$h$ 在 $[0,1]$ 上连续、在 $(0,1)$ 内可导，且\n$$h(0)=f(0)^3f(1)=0,\\qquad h(1)=f(1)^3f(0)=0.$$\n由罗尔定理，存在 $c\\in(0,1)$，使 $h'(c)=0$。而\n$$h'(x)=3f(x)^2f'(x)f(1-x)-f(x)^3f'(1-x)=f(x)^2f(1-x)\\left(\\frac{3f'(x)}{f(x)}-\\frac{f'(1-x)}{f(1-x)}\\right).$$\n因为 $c\\in(0,1)$，故 $f(c)\\ne0$；又 $1-c\\in(0,1)$，故 $f(1-c)\\ne0$。于是由 $h'(c)=0$ 得\n$$\\frac{3f'(c)}{f(c)}=\\frac{f'(1-c)}{f(1-c)}.$$",
+    "points": [
+      {
+        "text": "构造 $h(x)=f(x)^3f(1-x)$，并说明 $h(0)=h(1)=0$ 及连续性、可导性",
+        "weight": 2
+      },
+      {
+        "text": "正确求导 $h'(x)=f(x)^2f(1-x)\\left(\\frac{3f'(x)}{f(x)}-\\frac{f'(1-x)}{f(1-x)}\\right)$（或等价形式）",
+        "weight": 2
+      },
+      {
+        "text": "由罗尔定理取 $c$，并用 $f(c)\\ne0$、$f(1-c)\\ne0$ 约去因子",
+        "weight": 2
+      }
+    ],
+    "explain": "把结论移项成 $\\frac{d}{dx}\\left[f(x)^3f(1-x)\\right]=0$ 的结构：指数 3 来自系数 3，$f(1-x)$ 来自对 $1-c$ 的对称。端点 $h(0)=h(1)=0$ 恰好由 $f(0)=0$ 保证。",
+    "source": {
+      "type": "reference",
+      "ref": "2023年工科数学分析（上）期末串讲（戴睿）Eg（第43页，22期中）"
+    },
+    "tags": [
+      "罗尔定理",
+      "构造辅助函数",
+      "证明",
+      "中值定理"
+    ]
+  },
+  {
+    "id": "cj-020",
+    "dir": "app",
+    "topic": "积分不等式（分部积分与柯西不等式）",
+    "type": "short",
+    "kind": "proof",
+    "difficulty": 4,
+    "stem": "设 $f(x)$ 在 $[0,1]$ 上有连续导数且 $f(0)=0$，求证 $$\\int_0^1f^2(x)\\,dx\\le4\\int_0^1(1-x)^2\\left|f'(x)\\right|^2\\,dx.$$",
+    "answerText": "记 $A=\\int_0^1f^2(x)\\,dx$，$B=\\int_0^1(1-x)^2f'^2(x)\\,dx$（被积函数连续，$f'$ 可带绝对值，平方后相同）。用分部积分：\n$$\\int_0^1f^2(x)\\,dx=\\int_0^1f^2(x)\\,d(x-1)=\\Big[(x-1)f^2(x)\\Big]_0^1-\\int_0^1(x-1)\\cdot2f(x)f'(x)\\,dx.$$\n边界项：$x=1$ 处为 $0$；$x=0$ 处为 $-f^2(0)=0$（因 $f(0)=0$）。故\n$$A=2\\int_0^1(1-x)f(x)f'(x)\\,dx.$$\n由柯西不等式，\n$$A\\le2\\sqrt{\\int_0^1f^2(x)\\,dx}\\cdot\\sqrt{\\int_0^1(1-x)^2f'^2(x)\\,dx}=2\\sqrt{AB}.$$\n若 $A=0$ 结论显然；若 $A\\gt0$，两边除以 $\\sqrt A$ 得 $\\sqrt A\\le2\\sqrt B$，即 $A\\le4B$，也就是所证不等式。",
+    "points": [
+      {
+        "text": "用分部积分把 $\\int_0^1f^2dx$ 写成 $2\\int_0^1(1-x)ff'dx$",
+        "weight": 2
+      },
+      {
+        "text": "说明边界项为零（用到 $f(0)=0$）",
+        "weight": 1
+      },
+      {
+        "text": "对 $2\\int_0^1(1-x)ff'dx$ 用柯西不等式得 $A\\le2\\sqrt{AB}$",
+        "weight": 2
+      },
+      {
+        "text": "由 $A\\le2\\sqrt{AB}$ 推出 $A\\le4B$",
+        "weight": 1
+      }
+    ],
+    "explain": "要点是把 $\\int f^2$ 分部积分成 $2\\int(1-x)ff'$：$(x-1)$ 在 $x=1$ 处为零、乘上 $f(0)=0$ 又消掉 $x=0$ 的边界项；再用柯西不等式得到 $A\\le2\\sqrt{AB}$，解出 $A\\le4B$。",
+    "source": {
+      "type": "reference",
+      "ref": "2023年工科数学分析（上）期末串讲（戴睿）Eg14（第45页）"
+    },
+    "tags": [
+      "积分不等式",
+      "分部积分",
+      "柯西不等式",
+      "证明"
+    ]
+  },
+  {
+    "id": "cj-021",
+    "dir": "app",
+    "topic": "函数性态分析（单调、极值、凹凸、渐近线）",
+    "type": "calc",
+    "difficulty": 3,
+    "stem": "求函数 $y=\\dfrac{4(x+1)}{x^2}-2$ 的单调区间、极值、凹凸区间、拐点和渐近线。",
+    "answerText": "定义域为 $x\\ne0$。\n$$y'=\\frac{4x^2-8x(x+1)}{x^4}=-\\frac{4(x+2)}{x^3},\\qquad y''=-4\\left[x^{-3}-3(x+2)x^{-4}\\right]=\\frac{8(x+3)}{x^4}.$$\n单调性：$y'\\gt0\\iff\\frac{x+2}{x^3}\\lt0\\iff x\\in(-2,0)$；$y'\\lt0\\iff x\\in(-\\infty,-2)\\cup(0,+\\infty)$。故 $y$ 在 $(-\\infty,-2)$ 与 $(0,+\\infty)$ 单调递减，在 $(-2,0)$ 单调递增。\n极值：$x=-2$ 为极小值点，$y(-2)=\\frac{4(-1)}{4}-2=-3$；无极大值。\n凹凸性：$y''\\gt0\\iff x\\gt-3$（$x\\ne0$），$y''\\lt0\\iff x\\lt-3$。故凹（下凸）区间为 $(-3,0)$、$(0,+\\infty)$，凸（上凸）区间为 $(-\\infty,-3)$。拐点为 $\\left(-3,-\\frac{26}{9}\\right)$。\n渐近线：$\\lim_{x\\to0}y=+\\infty$，故 $x=0$ 是垂直渐近线；$\\lim_{x\\to\\pm\\infty}y=-2$，故 $y=-2$ 是水平渐近线。",
+    "points": [
+      {
+        "text": "求导得 $y'=-\\frac{4(x+2)}{x^3}$，列出单调区间",
+        "weight": 2
+      },
+      {
+        "text": "得极小值 $y(-2)=-3$，无极大值",
+        "weight": 1
+      },
+      {
+        "text": "求二阶导 $y''=\\frac{8(x+3)}{x^4}$，得凹凸区间与拐点 $(-3,-\\frac{26}{9})$",
+        "weight": 2
+      },
+      {
+        "text": "得垂直渐近线 $x=0$ 与水平渐近线 $y=-2$",
+        "weight": 1
+      }
+    ],
+    "explain": "通分求导是最稳的路线；$x=0$ 处函数无定义，凹凸区间要把它剔除且 $x=0$ 本身不是拐点。水平渐近线来自 $x\\to\\pm\\infty$ 时 $\\frac{4(x+1)}{x^2}\\to0$。",
+    "source": {
+      "type": "reference",
+      "ref": "2023年工科数学分析（上）期末串讲（戴睿）Eg15（第49页）"
+    },
+    "tags": [
+      "导数应用",
+      "单调性",
+      "极值",
+      "渐近线"
+    ]
+  },
+  {
+    "id": "cj-022",
+    "dir": "int",
+    "topic": "不定积分（正切代换与分部积分）",
+    "type": "calc",
+    "difficulty": 4,
+    "stem": "计算不定积分 $$\\int\\frac{x+\\sin x\\cos x}{(\\cos x-\\sin x)^2}\\,dx.$$",
+    "answerText": "分子分母同除以 $\\cos^2x$，令 $t=\\tan x$，则 $\\cos x-\\sin x=\\cos x(1-t)$，$dx=\\frac{dt}{1+t^2}$：\n$$I=\\int\\frac{x\\sec^2x+\\tan x}{(1-\\tan x)^2}\\,dx=\\int\\frac{x\\sec^2x+t}{(1-t)^2}\\cdot\\frac{dt}{1+t^2}=\\int\\frac{\\arctan t}{(1-t)^2}\\,dt+\\int\\frac{t}{(1-t)^2(1+t^2)}\\,dt.$$\n第一项用分部积分（取 $u=\\arctan t$，$dv=\\frac{dt}{(1-t)^2}$），并用\n$$\\frac1{(1-t)(1+t^2)}=\\frac{1/2}{1-t}+\\frac{t/2+1/2}{1+t^2},$$\n得\n$$\\int\\frac{\\arctan t}{(1-t)^2}\\,dt=\\frac{\\arctan t}{1-t}+\\frac12\\ln|1-t|-\\frac14\\ln(1+t^2)-\\frac12\\arctan t.$$\n第二项部分分式 $\\frac{t}{(1-t)^2(1+t^2)}=\\frac{1/2}{(1-t)^2}-\\frac{1/2}{1+t^2}$，故\n$$\\int\\frac{t}{(1-t)^2(1+t^2)}\\,dt=\\frac1{2(1-t)}-\\frac12\\arctan t.$$\n两式相加并回代 $t=\\tan x$、$\\arctan t=x$：\n$$I=\\frac{x+\\frac12}{1-\\tan x}+\\frac12\\ln|1-\\tan x|-\\frac14\\ln(1+\\tan^2x)-x+C.$$\n由 $1-\\tan x=\\frac{\\cos x-\\sin x}{\\cos x}$ 及 $1+\\tan^2x=\\frac1{\\cos^2x}$ 化简得\n$$I=\\frac{x+\\frac12}{1-\\tan x}+\\frac12\\ln|\\cos x-\\sin x|-x+C\n=\\frac{(2x+1)\\cos x}{2(\\cos x-\\sin x)}+\\frac12\\ln|\\cos x-\\sin x|-x+C.$$",
+    "points": [
+      {
+        "text": "分子分母除以 $\\cos^2x$，令 $t=\\tan x$，化为 $\\int\\frac{\\arctan t}{(1-t)^2}dt+\\int\\frac{t}{(1-t)^2(1+t^2)}dt$",
+        "weight": 2
+      },
+      {
+        "text": "第一项分部积分并拆分 $\\frac1{(1-t)(1+t^2)}$ 求出",
+        "weight": 2
+      },
+      {
+        "text": "第二项部分分式求出 $\\frac1{2(1-t)}-\\frac12\\arctan t$",
+        "weight": 2
+      },
+      {
+        "text": "合并回代，化简为 $\\frac{x+\\frac12}{1-\\tan x}+\\frac12\\ln|\\cos x-\\sin x|-x+C$",
+        "weight": 2
+      }
+    ],
+    "explain": "切代换把分母变成 $(1-t)^2$ 后需要两次部分分式；最后用 $1-\\tan x=\\frac{\\cos x-\\sin x}{\\cos x}$、$1+\\tan^2x=\\sec^2x$ 把结果整理成只含 $\\sin x,\\cos x$ 的形式。",
+    "source": {
+      "type": "reference",
+      "ref": "2023年工科数学分析（上）期末串讲（戴睿）Eg（第54页）"
+    },
+    "tags": [
+      "不定积分",
+      "正切代换",
+      "分部积分"
+    ]
+  },
+  {
+    "id": "cj-023",
+    "dir": "int",
+    "topic": "不定积分（双变量代换）",
+    "type": "calc",
+    "difficulty": 3,
+    "stem": "计算不定积分 $$\\int\\frac{dx}{\\sqrt{\\left(x+\\frac1x\\right)^2-12}}.$$",
+    "answerText": "注意\n$$1=\\frac12\\left[\\left(1-\\frac1{x^2}\\right)+\\left(1+\\frac1{x^2}\\right)\\right],$$\n且 $\\left(x+\\frac1x\\right)^2-12=\\left(x-\\frac1x\\right)^2-8$。分别令 $u=x+\\frac1x$、$v=x-\\frac1x$，则 $du=\\left(1-\\frac1{x^2}\\right)dx$，$dv=\\left(1+\\frac1{x^2}\\right)dx$，于是\n$$\\int\\frac{dx}{\\sqrt{\\left(x+\\frac1x\\right)^2-12}}=\\frac12\\int\\frac{du}{\\sqrt{u^2-12}}+\\frac12\\int\\frac{dv}{\\sqrt{v^2-8}}.$$\n由 $\\int\\frac{dt}{\\sqrt{t^2-a^2}}=\\ln\\left|t+\\sqrt{t^2-a^2}\\right|+C$ 得\n$$\\int\\frac{dx}{\\sqrt{\\left(x+\\frac1x\\right)^2-12}}=\\frac12\\ln\\left|x+\\frac1x+\\sqrt{\\left(x+\\frac1x\\right)^2-12}\\right|+\\frac12\\ln\\left|x-\\frac1x+\\sqrt{\\left(x-\\frac1x\\right)^2-8}\\right|+C.$$\n（定义域为 $\\left|x+\\frac1x\\right|\\gt2\\sqrt3$，即 $x$ 远离 $0$。）",
+    "points": [
+      {
+        "text": "把 $1$ 拆成 $\\frac12\\left[\\left(1-\\frac1{x^2}\\right)+\\left(1+\\frac1{x^2}\\right)\\right]$",
+        "weight": 2
+      },
+      {
+        "text": "分别作代换 $u=x+\\frac1x$、$v=x-\\frac1x$，并利用 $\\left(x+\\frac1x\\right)^2-12=\\left(x-\\frac1x\\right)^2-8$",
+        "weight": 2
+      },
+      {
+        "text": "用 $\\int\\frac{dt}{\\sqrt{t^2-a^2}}=\\ln|t+\\sqrt{t^2-a^2}|+C$ 写出结果",
+        "weight": 2
+      }
+    ],
+    "explain": "关键拆项：$\\frac{dx}{\\sqrt{\\cdot}}$ 乘以 $1=\\frac12[(1-1/x^2)+(1+1/x^2)]$，两项分别凑成 $du$、$dv$。两个根式中的常数 $12$ 与 $8$ 差 $4$，由 $(x+1/x)^2-(x-1/x)^2=4$ 联系。",
+    "source": {
+      "type": "reference",
+      "ref": "2023年工科数学分析（上）期末串讲（戴睿）Eg（第55页）"
+    },
+    "tags": [
+      "不定积分",
+      "换元积分",
+      "分式代换"
+    ]
+  },
+  {
+    "id": "cj-024",
+    "dir": "int",
+    "topic": "不定积分（分部积分与有理分式）",
+    "type": "calc",
+    "difficulty": 3,
+    "stem": "计算不定积分 $$\\int\\frac{\\arctan x}{x^2(1+x^2)}\\,dx.$$",
+    "answerText": "先分解\n$$\\frac1{x^2(1+x^2)}=\\frac1{x^2}-\\frac1{1+x^2}.$$\n于是原积分拆成两个积分。第一项分部积分（$u=\\arctan x$，$dv=\\frac{dx}{x^2}$，$v=-\\frac1x$）：\n$$\\int\\frac{\\arctan x}{x^2}\\,dx=-\\frac{\\arctan x}{x}+\\int\\frac1{x(1+x^2)}\\,dx,$$\n而\n$$\\int\\frac1{x(1+x^2)}\\,dx=\\int\\left(\\frac1x-\\frac{x}{1+x^2}\\right)dx=\\ln|x|-\\frac12\\ln(1+x^2).$$\n第二项因 $d(\\arctan x)=\\frac{dx}{1+x^2}$：\n$$\\int\\frac{\\arctan x}{1+x^2}\\,dx=\\frac12(\\arctan x)^2.$$\n合并（注意两项被减）得\n$$\\int\\frac{\\arctan x}{x^2(1+x^2)}\\,dx=-\\frac{\\arctan x}{x}+\\ln|x|-\\frac12\\ln(1+x^2)-\\frac12(\\arctan x)^2+C.$$",
+    "points": [
+      {
+        "text": "分解 $\\frac1{x^2(1+x^2)}=\\frac1{x^2}-\\frac1{1+x^2}$",
+        "weight": 1
+      },
+      {
+        "text": "对 $\\int\\frac{\\arctan x}{x^2}dx$ 分部积分得 $-\\frac{\\arctan x}x+\\int\\frac{dx}{x(1+x^2)}$",
+        "weight": 2
+      },
+      {
+        "text": "求出 $\\int\\frac{dx}{x(1+x^2)}=\\ln|x|-\\frac12\\ln(1+x^2)$，以及 $\\int\\frac{\\arctan x}{1+x^2}dx=\\frac12(\\arctan x)^2$",
+        "weight": 2
+      },
+      {
+        "text": "合并并写出 $+C$",
+        "weight": 1
+      }
+    ],
+    "explain": "$\\frac1{x^2(1+x^2)}$ 的部分分式是第一步；含 $\\arctan x$ 的两项处理方式相反：配 $1/x^2$ 的用分部积分，配 $1/(1+x^2)$ 的直接凑 $d(\\arctan x)$。",
+    "source": {
+      "type": "reference",
+      "ref": "2023年工科数学分析（上）期末串讲（戴睿）Eg（第56页，2018期末）"
+    },
+    "tags": [
+      "不定积分",
+      "分部积分",
+      "有理分式"
+    ]
+  },
+  {
+    "id": "cj-025",
+    "dir": "int",
+    "topic": "不定积分（有理函数部分分式）",
+    "type": "calc",
+    "difficulty": 2,
+    "stem": "计算不定积分 $$\\int\\frac{dx}{x(x^2+2x+2)}.$$",
+    "answerText": "先部分分式：\n$$\\frac1{x(x^2+2x+2)}=\\frac{1/2}{x}-\\frac{\\frac12x+1}{x^2+2x+2}.$$\n（验证：右边通分后分子为 $\\frac12(x^2+2x+2)-x(\\frac12x+1)=1$。）于是\n$$\\int\\frac{dx}{x(x^2+2x+2)}=\\frac12\\ln|x|-\\frac12\\int\\frac{x+2}{x^2+2x+2}\\,dx.$$\n而 $x+2=(x+1)+1$，$x^2+2x+2=(x+1)^2+1$，故\n$$\\int\\frac{x+2}{x^2+2x+2}\\,dx=\\frac12\\ln(x^2+2x+2)+\\arctan(x+1).$$\n所以\n$$\\int\\frac{dx}{x(x^2+2x+2)}=\\frac12\\ln|x|-\\frac14\\ln(x^2+2x+2)-\\frac12\\arctan(x+1)+C.$$",
+    "points": [
+      {
+        "text": "部分分式 $\\frac1{x(x^2+2x+2)}=\\frac{1/2}{x}-\\frac{\\frac12x+1}{x^2+2x+2}$",
+        "weight": 2
+      },
+      {
+        "text": "把 $x+2$ 拆成 $(x+1)+1$，利用 $x^2+2x+2=(x+1)^2+1$ 积分",
+        "weight": 2
+      },
+      {
+        "text": "得结果 $\\frac12\\ln|x|-\\frac14\\ln(x^2+2x+2)-\\frac12\\arctan(x+1)+C$",
+        "weight": 2
+      }
+    ],
+    "explain": "分母二次项配方为 $(x+1)^2+1$；分子 $x+2$ 拆成 $(x+1)+1$ 后分别凑 $\\ln$ 与 $\\arctan$，这是有理函数积分的常规套路。",
+    "source": {
+      "type": "reference",
+      "ref": "2023年工科数学分析（上）期末串讲（戴睿）Eg（第57页，2021期末）"
+    },
+    "tags": [
+      "不定积分",
+      "部分分式",
+      "有理函数"
+    ]
+  },
+  {
+    "id": "cj-026",
+    "dir": "int",
+    "topic": "定积分定义求极限（黎曼和）",
+    "type": "calc",
+    "difficulty": 3,
+    "stem": "用定积分计算极限：$$\\lim_{n\\to+\\infty}n^2\\sum_{i=1}^{n}\\frac{i}{(n^2+i^2)^2}.$$",
+    "answerText": "把根式提出 $n^4$：\n$$n^2\\sum_{i=1}^{n}\\frac{i}{(n^2+i^2)^2}=n^2\\sum_{i=1}^{n}\\frac{i}{n^4\\left(1+(i/n)^2\\right)^2}=\\frac1n\\sum_{i=1}^{n}\\frac{i/n}{\\left(1+(i/n)^2\\right)^2}.$$\n这是函数 $f(x)=\\dfrac{x}{(1+x^2)^2}$ 在 $[0,1]$ 上的黎曼和，故\n$$\\lim_{n\\to+\\infty}\\frac1n\\sum_{i=1}^{n}\\frac{i/n}{\\left(1+(i/n)^2\\right)^2}=\\int_0^1\\frac{x}{(1+x^2)^2}\\,dx.$$\n而\n$$\\int_0^1\\frac{x}{(1+x^2)^2}\\,dx=\\left[-\\frac1{2(1+x^2)}\\right]_0^1=-\\frac14+\\frac12=\\frac14.$$\n故所求极限为 $\\frac14$。",
+    "points": [
+      {
+        "text": "把和式写成 $\\frac1n\\sum\\frac{i/n}{(1+(i/n)^2)^2}$ 的黎曼和形式",
+        "weight": 2
+      },
+      {
+        "text": "识别为 $\\int_0^1\\frac{x}{(1+x^2)^2}dx$",
+        "weight": 1
+      },
+      {
+        "text": "算出 $\\int_0^1\\frac{x}{(1+x^2)^2}dx=\\frac14$，得极限 $\\frac14$",
+        "weight": 2
+      }
+    ],
+    "explain": "$n^2$ 提出来后会留下 $1/n$ 做 $dx$、$i/n$ 做 $x$；积分用 $u=1+x^2$ 得 $-\\frac1{2(1+x^2)}$。",
+    "source": {
+      "type": "reference",
+      "ref": "2023年工科数学分析（上）期末串讲（戴睿）Eg（第61页）"
+    },
+    "tags": [
+      "定积分",
+      "黎曼和",
+      "极限"
+    ]
+  },
+  {
+    "id": "cj-027",
+    "dir": "int",
+    "topic": "定积分计算（对称性与华里士公式）",
+    "type": "calc",
+    "difficulty": 2,
+    "stem": "计算定积分 $$\\int_0^{\\pi}x\\sin^9x\\,dx.$$",
+    "answerText": "令 $x=\\pi-t$，则\n$$I=\\int_0^{\\pi}(\\pi-t)\\sin^9t\\,dt=\\pi\\int_0^{\\pi}\\sin^9t\\,dt-I,$$\n故 $2I=\\pi\\int_0^\\pi\\sin^9x\\,dx$。又 $\\sin^9x$ 关于 $x=\\frac\\pi2$ 对称，$\\int_0^\\pi\\sin^9x\\,dx=2\\int_0^{\\pi/2}\\sin^9x\\,dx$。由华里士公式\n$$\\int_0^{\\pi/2}\\sin^9x\\,dx=\\frac89\\cdot\\frac67\\cdot\\frac45\\cdot\\frac23=\\frac{128}{315}.$$\n于是\n$$I=\\frac\\pi2\\cdot2\\cdot\\frac{128}{315}=\\frac{128\\pi}{315}.$$",
+    "points": [
+      {
+        "text": "用 $x=\\pi-t$ 得 $2I=\\pi\\int_0^\\pi\\sin^9x\\,dx$",
+        "weight": 2
+      },
+      {
+        "text": "用对称性化为 $2\\int_0^{\\pi/2}\\sin^9x\\,dx$",
+        "weight": 1
+      },
+      {
+        "text": "用华里士公式算出 $\\frac{128}{315}$，得 $I=\\frac{128\\pi}{315}$",
+        "weight": 2
+      }
+    ],
+    "explain": "$x\\sin^9x$ 在 $[0,\\pi]$ 上关于中点对称，直接得到 $2I=\\pi\\int_0^\\pi\\sin^9x\\,dx$；再用华里士公式（奇数幂）。",
+    "source": {
+      "type": "reference",
+      "ref": "2023年工科数学分析（上）期末串讲（戴睿）Eg（第62页，2021期末）"
+    },
+    "tags": [
+      "定积分",
+      "对称性",
+      "华里士公式"
+    ]
+  },
+  {
+    "id": "cj-028",
+    "dir": "int",
+    "topic": "定积分物理应用（静水压力）",
+    "type": "calc",
+    "difficulty": 3,
+    "stem": "长轴为 $4\\,\\mathrm{m}$、短轴为 $2\\,\\mathrm{m}$ 的椭圆薄板竖直放在水中，长轴水平且与水面齐平，求薄板一侧所受水的压力（取水的密度 $\\rho=10^3\\,\\mathrm{kg/m^3}$，$g=9.8\\,\\mathrm{m/s^2}$）。",
+    "answerText": "以水面为 $y=0$、竖直向下为 $y$ 轴正方向、长轴为 $x$ 轴。椭圆中心在原点，半长轴 $a=2$（水平）、半短轴 $b=1$（竖直），方程为 $\\frac{x^2}{4}+y^2=1$。只有下半椭圆 $0\\le y\\le1$ 浸没在水中。\n在深度 $y$ 处取高 $dy$ 的水平微条，其宽度为 $2x=4\\sqrt{1-y^2}$，该处压强为 $\\rho gy$，于是压力微元\n$$dF=\\rho gy\\cdot4\\sqrt{1-y^2}\\,dy.$$\n积分得\n$$F=\\int_0^1 4\\rho g\\,y\\sqrt{1-y^2}\\,dy=4\\rho g\\left[-\\frac13(1-y^2)^{3/2}\\right]_0^1=\\frac43\\rho g.$$\n代入数据：$F=\\frac43\\times10^3\\times9.8\\approx1.31\\times10^4\\,\\mathrm{N}$。",
+    "points": [
+      {
+        "text": "建立坐标系，写出椭圆方程与浸没部分 $0\\le y\\le1$",
+        "weight": 1
+      },
+      {
+        "text": "写出水平微条的压力微元 $dF=\\rho gy\\cdot4\\sqrt{1-y^2}\\,dy$",
+        "weight": 2
+      },
+      {
+        "text": "积分得 $F=\\frac43\\rho g$",
+        "weight": 2
+      },
+      {
+        "text": "代入数据得 $F\\approx1.31\\times10^4\\,\\mathrm{N}$",
+        "weight": 1
+      }
+    ],
+    "explain": "图中水面过椭圆中心且沿长轴，故只有下半椭圆浸没；深度 $y$ 处板宽由 $x=2\\sqrt{1-y^2}$ 给出。结果 $\\frac43\\rho g\\approx1.31\\times10^4$ N。",
+    "source": {
+      "type": "reference",
+      "ref": "2023年工科数学分析（上）期末串讲（戴睿）Eg（第66页，2022期末）"
+    },
+    "tags": [
+      "定积分",
+      "物理应用",
+      "静水压力"
+    ]
+  },
+  {
+    "id": "cj-029",
+    "dir": "int",
+    "topic": "定积分物理应用（万有引力与运动时间）",
+    "type": "calc",
+    "difficulty": 3,
+    "stem": "两个质量均为 $1\\,\\mathrm{kg}$ 的质点相距 $1\\,\\mathrm{m}$，在万有引力作用下由静止开始相向运动，求它们撞到一起所需的时间（用引力常量 $G$ 表示，并给出数值估算）。",
+    "answerText": "设两质点的距离为 $r(t)$，初始 $r(0)=1$，$\\dot r(0)=0$。每个质点受力为 $G/r^2$（$m=1$），由对称性各向中心运动，相对距离满足\n$$\\ddot r=-\\frac{2G}{r^2}.$$\n两边乘 $\\dot r$ 并积分：$\\frac12\\dot r^2=\\frac{2G}{r}+C$。由 $r(0)=1$、$\\dot r(0)=0$ 得 $C=-2G$，故\n$$\\dot r^2=4G\\left(\\frac1r-1\\right)=\\frac{4G(1-r)}{r}.$$\n$\\dot r\\lt0$，从而\n$$T=\\int_0^1\\frac{dr}{\\sqrt{\\dot r^2}}=\\int_0^1\\frac{\\sqrt r}{2\\sqrt{G(1-r)}}\\,dr.$$\n令 $r=\\sin^2\\theta$，$\\theta\\in[0,\\frac\\pi2]$，则 $dr=2\\sin\\theta\\cos\\theta\\,d\\theta$，$\\sqrt{\\frac r{1-r}}=\\tan\\theta$，故\n$$T=\\frac1{2\\sqrt G}\\int_0^{\\pi/2}\\tan\\theta\\cdot2\\sin\\theta\\cos\\theta\\,d\\theta=\\frac1{\\sqrt G}\\int_0^{\\pi/2}\\sin^2\\theta\\,d\\theta=\\frac{\\pi}{4\\sqrt G}.$$\n代入 $G\\approx6.674\\times10^{-11}\\,\\mathrm{m^3/(kg\\cdot s^2)}$：\n$$T\\approx\\frac{\\pi}{4\\sqrt{6.674\\times10^{-11}}}\\approx9.61\\times10^4\\,\\mathrm{s}\\approx26.7\\,\\mathrm{h}.$$",
+    "points": [
+      {
+        "text": "建立相对运动方程 $\\ddot r=-2G/r^2$（或等价地考虑各自到中点的运动）",
+        "weight": 2
+      },
+      {
+        "text": "用能量积分（乘 $\\dot r$）得 $\\dot r^2=4G(1/r-1)$",
+        "weight": 2
+      },
+      {
+        "text": "写出时间积分并作 $r=\\sin^2\\theta$ 代换，得 $T=\\pi/(4\\sqrt G)$",
+        "weight": 2
+      },
+      {
+        "text": "数值估算 $T\\approx9.61\\times10^4\\,\\mathrm{s}\\approx26.7\\,\\mathrm{h}$",
+        "weight": 1
+      }
+    ],
+    "explain": "用相对距离 $r$ 最简便：质量相等的两质点相对加速度为 $2G/r^2$；能量积分后积分下限 $r\\to0$ 收敛。结果 $T=\\frac{\\pi}{4\\sqrt G}$，约 $26.7$ 小时。",
+    "source": {
+      "type": "reference",
+      "ref": "2023年工科数学分析（上）期末串讲（戴睿）Eg（第67页）"
+    },
+    "tags": [
+      "定积分",
+      "物理应用",
+      "万有引力"
+    ]
+  },
+  {
+    "id": "cj-030",
+    "dir": "ode",
+    "topic": "一阶微分方程（变量代换化为齐次）",
+    "type": "calc",
+    "difficulty": 5,
+    "stem": "解微分方程 $$(x^2+y^2+3)\\frac{dy}{dx}=2x\\left(2y-\\frac{x^2}{y}\\right).$$",
+    "answerText": "两边乘 $y$（$y\\ne0$），得\n$$(x^2+y^2+3)y\\frac{dy}{dx}=2x(2y^2-x^2).$$\n令 $s=x^2$，$u=y^2$，则 $ds=2x\\,dx$，$du=2y\\,dy$，故 $y\\frac{dy}{dx}=x\\frac{du}{ds}$，方程化为\n$$(s+u+3)\\frac{du}{ds}=4u-2s.$$\n再平移 $S=s+2$，$U=u+1$，则 $S+U=s+u+3$，$4U-2S=4u-2s$，方程成为齐次方程\n$$(S+U)\\frac{dU}{dS}=4U-2S.$$\n令 $v=\\frac US$，则 $U=Sv$，$\\frac{dU}{dS}=v+S\\frac{dv}{dS}$，代入得\n$$(1+v)\\left(v+S\\frac{dv}{dS}\\right)=4v-2\\quad\\Longrightarrow\\quad S\\frac{dv}{dS}=\\frac{4v-2-v-v^2}{1+v}=-\\frac{(v-1)(v-2)}{1+v}.$$\n分离变量：\n$$\\frac{dS}{S}=-\\frac{1+v}{(v-1)(v-2)}\\,dv=\\left(\\frac2{v-1}-\\frac3{v-2}\\right)dv.$$\n积分得 $\\ln|S|=2\\ln|v-1|-3\\ln|v-2|+\\ln|C_0|$，即\n$$S=C_0\\frac{(v-1)^2}{(v-2)^3}.$$\n回代 $v=\\frac{U}{S}=\\frac{y^2+1}{x^2+2}$，有 $v-1=\\frac{y^2-x^2-1}{x^2+2}$，$v-2=\\frac{y^2-2x^2-3}{x^2+2}$，整理得\n$$(y^2-2x^2-3)^3=C\\,(y^2-x^2-1)^2\\qquad(C\\ \\text{为任意常数}).$$\n（$C=0$ 对应 $y^2=2x^2+3$，直接代入也是解。）",
+    "points": [
+      {
+        "text": "两边乘 $y$，令 $s=x^2,u=y^2$，化为 $(s+u+3)\\frac{du}{ds}=4u-2s$",
+        "weight": 2
+      },
+      {
+        "text": "平移 $S=s+2,U=u+1$ 得齐次方程 $(S+U)\\frac{dU}{dS}=4U-2S$",
+        "weight": 2
+      },
+      {
+        "text": "令 $v=U/S$ 分离变量并部分分式积分得 $S=C_0\\frac{(v-1)^2}{(v-2)^3}$",
+        "weight": 2
+      },
+      {
+        "text": "回代得通解 $(y^2-2x^2-3)^3=C(y^2-x^2-1)^2$",
+        "weight": 2
+      }
+    ],
+    "explain": "方程只通过 $x^2$ 与 $y^2$ 出现，取 $s=x^2,u=y^2$ 后化为一次分式方程；平移 $S=s+2,U=u+1$ 使常数项消失（$S+U=s+u+3$，$4U-2S=4u-2s$），成为齐次方程，再令 $v=U/S$ 分离变量。",
+    "source": {
+      "type": "reference",
+      "ref": "2023年工科数学分析（上）期末串讲（戴睿）Eg（第75页，CMC2023）"
+    },
+    "tags": [
+      "常微分方程",
+      "齐次方程",
+      "变量代换"
+    ]
+  },
+  {
+    "id": "cj-031",
+    "dir": "ode",
+    "topic": "可降阶方程（缺 x 型）",
+    "type": "calc",
+    "difficulty": 3,
+    "stem": "设地球半径为 $R$，一陨石质量为 $m$，从距地面 $h$ 高处由静止开始下落（不计空气阻力）。由万有引力定律，其下落距离 $x(t)$ 满足动力学方程 $$\\frac{GM}{(R+h-x(t))^2}=x''(t),\\qquad x(0)=x'(0)=0,$$ 其中 $G$ 为引力常量，$M$ 为地球质量。求解该方程，写出 $x$ 与 $t$ 的关系。",
+    "answerText": "这是不显含 $t$ 的方程，令 $v=x'$，则 $x''=v\\frac{dv}{dx}$：\n$$v\\frac{dv}{dx}=\\frac{GM}{(R+h-x)^2}.$$\n积分得 $\\frac12v^2=\\frac{GM}{R+h-x}+C$。由 $x=0$ 时 $v=0$ 得 $C=-\\frac{GM}{R+h}$，故\n$$v^2=2GM\\left(\\frac1{R+h-x}-\\frac1{R+h}\\right)=\\frac{2GMx}{(R+h)(R+h-x)},\\qquad v=\\sqrt{\\frac{2GM}{R+h}}\\sqrt{\\frac{x}{R+h-x}}.$$\n于是\n$$dt=\\frac{dx}{v}=\\sqrt{\\frac{R+h}{2GM}}\\sqrt{\\frac{R+h-x}{x}}\\,dx.$$\n令 $x=(R+h)\\sin^2\\theta$（$0\\le\\theta\\le\\frac\\pi2$），则 $dx=2(R+h)\\sin\\theta\\cos\\theta\\,d\\theta$，$\\sqrt{\\frac{R+h-x}{x}}=\\cot\\theta$，代入得\n$$dt=2\\sqrt{\\frac{(R+h)^3}{2GM}}\\cos^2\\theta\\,d\\theta,$$\n积分（$t=0$ 时 $x=0$ 即 $\\theta=0$）得\n$$t=\\sqrt{\\frac{(R+h)^3}{2GM}}\\int_0^\\theta(1+\\cos2\\varphi)\\,d\\varphi=\\sqrt{\\frac{(R+h)^3}{2GM}}\\left(\\theta+\\sin\\theta\\cos\\theta\\right).$$\n所以方程的解以参数形式给出：\n$$x=(R+h)\\sin^2\\theta,\\qquad t=\\sqrt{\\frac{(R+h)^3}{2GM}}\\left(\\theta+\\sin\\theta\\cos\\theta\\right),\\qquad \\theta\\in\\left[0,\\frac\\pi2\\right].$$",
+    "points": [
+      {
+        "text": "令 $v=x'$，把方程降为 $v\\frac{dv}{dx}=\\frac{GM}{(R+h-x)^2}$",
+        "weight": 2
+      },
+      {
+        "text": "积分并用初值定出 $C=-\\frac{GM}{R+h}$，得 $v=\\sqrt{\\frac{2GM}{R+h}}\\sqrt{\\frac{x}{R+h-x}}$",
+        "weight": 2
+      },
+      {
+        "text": "令 $x=(R+h)\\sin^2\\theta$ 化为 $dt=2\\sqrt{\\frac{(R+h)^3}{2GM}}\\cos^2\\theta d\\theta$ 并积分",
+        "weight": 2
+      }
+    ],
+    "explain": "缺 $x$ 型方程的标准处理：$x''=v\\frac{dv}{dx}$，先求速度—位移关系，再分离变量积分求 $t$；积分换元 $x=(R+h)\\sin^2\\theta$ 使根式化为三角形式。",
+    "source": {
+      "type": "reference",
+      "ref": "2023年工科数学分析（上）期末串讲（戴睿）Eg（第82页）"
+    },
+    "tags": [
+      "常微分方程",
+      "降阶",
+      "万有引力"
+    ]
+  },
+  {
+    "id": "cj-032",
+    "dir": "ode",
+    "topic": "二阶常系数线性非齐次方程",
+    "type": "calc",
+    "difficulty": 2,
+    "stem": "求微分方程 $$y''-2y'-3y=e^{-x}+x$$ 的通解。",
+    "answerText": "齐次方程的特征方程为 $r^2-2r-3=0$，特征根 $r_1=3$，$r_2=-1$，故齐次通解为 $C_1e^{3x}+C_2e^{-x}$。\n对右端 $e^{-x}$（$\\lambda=-1$ 是特征单根），设 $y_1^*=Axe^{-x}$。代入得\n$$y_1^{*\\prime\\prime}-2y_1^{*\\prime}-3y_1^*=Ae^{-x}(x-2)-2Ae^{-x}(1-x)-3Axe^{-x}=-4Ae^{-x}=e^{-x},$$\n故 $A=-\\frac14$，$y_1^*=-\\frac14xe^{-x}$。\n对右端 $x$，设 $y_2^*=ax+b$，则 $y_2^{*\\prime}=a$，$y_2^{*\\prime\\prime}=0$，代入得\n$$-2a-3(ax+b)=x,$$\n比较系数：$-3a=1$，$-2a-3b=0$，得 $a=-\\frac13$，$b=\\frac29$，即 $y_2^*=-\\frac13x+\\frac29$。\n由叠加原理，通解为\n$$y=C_1e^{3x}+C_2e^{-x}-\\frac14xe^{-x}-\\frac13x+\\frac29,$$\n其中 $C_1,C_2$ 为任意常数。",
+    "points": [
+      {
+        "text": "写出特征方程 $r^2-2r-3=0$，得 $r=3,-1$ 及齐次通解 $C_1e^{3x}+C_2e^{-x}$",
+        "weight": 1
+      },
+      {
+        "text": "注意到 $\\lambda=-1$ 是单重根，设 $y_1^*=Axe^{-x}$，求得 $A=-\\frac14$",
+        "weight": 2
+      },
+      {
+        "text": "设 $y_2^*=ax+b$，求得 $a=-\\frac13$，$b=\\frac29$",
+        "weight": 1
+      },
+      {
+        "text": "叠加写出通解 $y=C_1e^{3x}+C_2e^{-x}-\\frac14xe^{-x}-\\frac13x+\\frac29$",
+        "weight": 1
+      }
+    ],
+    "explain": "右端含共振项 $e^{-x}$（$-1$ 是特征根），特解须多乘一个 $x$；$x$ 是 $P_1(x)e^{0x}$ 型（$0$ 不是特征根），设一次多项式。两部分特解相加即得通解。",
+    "source": {
+      "type": "reference",
+      "ref": "2023年工科数学分析（上）期末串讲（戴睿）Eg（第91页，22期末）"
+    },
+    "tags": [
+      "常微分方程",
+      "二阶线性方程",
+      "特征根法"
+    ]
+  }
+]

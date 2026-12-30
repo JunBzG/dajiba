@@ -1,0 +1,112 @@
+[
+  {
+    "id": "maex-001",
+    "dir": "lim",
+    "topic": "函数与极限",
+    "type": "judge",
+    "difficulty": 2,
+    "stem": "函数 $f(x)=x$ 与 $g(x)=\\arccos(\\cos x)$ 在 $\\mathbb{R}$ 上相同。",
+    "answer": [
+      "F"
+    ],
+    "explain": "**$\\arccos(\\cos x)$ 只在 $[0,\\pi]$ 上等于 $x$，不能在整个 $\\mathbb{R}$ 上恒等。** 例如 $x=\\pi$ 时 $\\arccos(\\cos\\pi)=\\pi$，而 $x=-\\pi$ 时 $\\arccos(\\cos(-\\pi))=\\pi\\ne -\\pi$。",
+    "source": {
+      "type": "reference",
+      "ref": "示例（非真题，请替换/删除）",
+      "url": ""
+    },
+    "tags": [
+      "示例",
+      "判断"
+    ]
+  },
+  {
+    "id": "maex-002",
+    "dir": "lim",
+    "topic": "极限与连续",
+    "type": "fill",
+    "difficulty": 1,
+    "stem": "极限 $\\lim_{x\\to 0}\\frac{\\sin x}{x}=$ {{1}}。",
+    "blanks": [
+      {
+        "accept": [
+          "1"
+        ],
+        "kind": "number"
+      }
+    ],
+    "explain": "**重要极限：$\\lim_{x\\to 0}\\frac{\\sin x}{x}=1$。** 这是数值填空示例；符号表达式不要使用 fill。",
+    "source": {
+      "type": "reference",
+      "ref": "示例（非真题，请替换/删除）",
+      "url": ""
+    },
+    "tags": [
+      "示例",
+      "填空"
+    ]
+  },
+  {
+    "id": "maex-003",
+    "dir": "int",
+    "topic": "定积分",
+    "type": "calc",
+    "difficulty": 2,
+    "stem": "求定积分 $\\int_0^1 x\\,dx$。",
+    "answerText": "由牛顿—莱布尼茨公式，$\\int_0^1 x\\,dx=\\left[\\frac{x^2}{2}\\right]_0^1=\\frac{1}{2}$。",
+    "points": [
+      {
+        "text": "写出原函数 $\\frac{x^2}{2}$",
+        "weight": 1
+      },
+      {
+        "text": "正确代入上下限并得到 $\\frac{1}{2}$",
+        "weight": 2
+      }
+    ],
+    "explain": "**直接用牛顿—莱布尼茨公式。** 原函数为 $x^2/2$，结果为 $(1-0)/2=1/2$。",
+    "source": {
+      "type": "reference",
+      "ref": "示例（非真题，请替换/删除）",
+      "url": ""
+    },
+    "tags": [
+      "示例",
+      "计算"
+    ]
+  },
+  {
+    "id": "maex-004",
+    "dir": "app",
+    "topic": "微分中值定理",
+    "type": "short",
+    "kind": "proof",
+    "difficulty": 3,
+    "stem": "设函数 $f$ 在 $[a,b]$ 上连续、在 $(a,b)$ 内可导，且其导数处处为正。证明：$f$ 在 $[a,b]$ 上严格单调递增。",
+    "answerText": "任取 $a\\le x_1,x_2\\le b$ 且 $x_1\\ne x_2$；不妨设 $x_2$ 大于 $x_1$。由拉格朗日中值定理，存在 $\\xi$ 介于 $x_1,x_2$ 之间，使 $$f(x_2)-f(x_1)=f'(\\xi)(x_2-x_1).$$ 因为 $f'(\\xi)$ 与 $x_2-x_1$ 均为正，所以 $f(x_2)$ 大于 $f(x_1)$。因此 $f$ 在 $[a,b]$ 上严格单调递增。",
+    "points": [
+      {
+        "text": "任取两点并说明使用拉格朗日中值定理的条件",
+        "weight": 1
+      },
+      {
+        "text": "写出 $f(x_2)-f(x_1)=f'(\\xi)(x_2-x_1)$",
+        "weight": 2
+      },
+      {
+        "text": "由 $f'(\\xi)$ 与 $x_2-x_1$ 均为正推出 $f(x_2)$ 大于 $f(x_1)$，从而严格递增",
+        "weight": 2
+      }
+    ],
+    "explain": "**用拉格朗日中值定理连接函数差与导数符号。** 注意先验证连续/可导条件，再取任意两点；不能只对某个特殊区间讨论。",
+    "source": {
+      "type": "reference",
+      "ref": "示例（非真题，请替换/删除）",
+      "url": ""
+    },
+    "tags": [
+      "示例",
+      "证明"
+    ]
+  }
+]

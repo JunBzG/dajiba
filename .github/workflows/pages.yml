@@ -32,17 +32,34 @@ jobs:
 
       - name: Build and sanity-check
         run: |
+          set -euo pipefail
+          # 动态取唯一构建产物，避免版本号写死导致 Pages 失败。
           python3 tools/validate_course.py --all
+          python3 tools/validate_blank_kinds.py
           python3 tools/build.py
-          python3 tools/verify_html.py dist/期末大绩霸V1.3.1.html
-          node tools/check_view.mjs dist/期末大绩霸V1.3.1.html
-          node tools/smoke2.mjs dist/期末大绩霸V1.3.1.html
+          mapfile -t BUILT_FILES < <(ls dist/期末大绩霸V*.html)
+          if [ "${#BUILT_FILES[@]}" -ne 1 ]; then
+            echo "dist/ 下应恰好有一个 期末大绩霸V*.html，实际：${BUILT_FILES[*]:-无}" >&2
+            exit 1
+          fi
+          BUILT="${BUILT_FILES[0]}"
+          python3 tools/verify_html.py "$BUILT"
+          node tools/check_view.mjs "$BUILT"
+          node tools/smoke2.mjs "$BUILT"
 
       - name: Prepare Pages artifact
         run: |
           set -euo pipefail
-          BUILT="$(ls dist/期末大绩霸V*.html | head -n 1)"
+          # 动态取构建产物版本，保证 index.html 与 qimo-dajibaV<版本>.html 永远同源；
+          # 若 dist/ 里出现多个版本（例如残留旧产物），直接失败而不是随机挑一个。
+          mapfile -t BUILT_FILES < <(ls dist/期末大绩霸V*.html)
+          if [ "${#BUILT_FILES[@]}" -ne 1 ]; then
+            echo "dist/ 下应恰好有一个 期末大绩霸V*.html，实际：${BUILT_FILES[*]:-无}" >&2
+            exit 1
+          fi
+          BUILT="${BUILT_FILES[0]}"
           VERSION="$(basename "$BUILT" .html | sed 's/^期末大绩霸//')"
+          echo "Publishing ${BUILT} as index.html + qimo-dajiba${VERSION}.html"
           mkdir -p _site
           cp "$BUILT" _site/index.html
           cp "$BUILT" "_site/qimo-dajiba${VERSION}.html"

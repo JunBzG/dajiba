@@ -1,0 +1,727 @@
+[
+  {
+    "id": "t4e-001",
+    "dir": "int",
+    "topic": "定积分定义求极限",
+    "type": "calc",
+    "difficulty": 2,
+    "stem": "求极限：$$\\lim_{n\\to\\infty}\\left(\\frac{n}{n^2+1}+\\frac{n}{n^2+4}+\\cdots+\\frac{n}{n^2+n^2}\\right).$$",
+    "explain": "把和式改写成 $\\frac1n\\sum_{i=1}^n\\frac{1}{1+(i/n)^2}$，它是 $f(x)=\\frac{1}{1+x^2}$ 在 $[0,1]$ 上以 $\\frac in$ 为分点的黎曼和。$f$ 在 $[0,1]$ 连续可积，故极限等于 $\\int_0^1\\frac{dx}{1+x^2}=\\frac{\\pi}{4}$。注意通项分母为 $n^2+i^2$，最后一项 $i=n$ 对应 $n/(2n^2)$。",
+    "answerText": "原式 $=\\lim\\limits_{n\\to\\infty}\\sum\\limits_{i=1}^{n}\\frac{n}{n^2+i^2}=\\lim\\limits_{n\\to\\infty}\\frac1n\\sum\\limits_{i=1}^{n}\\frac{1}{1+\\left(\\frac{i}{n}\\right)^2}$。\n函数 $f(x)=\\frac{1}{1+x^2}$ 在 $[0,1]$ 上连续，故可积，上述和式的极限为\n$$\\int_0^1\\frac{dx}{1+x^2}=\\arctan x\\Big|_0^1=\\frac{\\pi}{4}.$$",
+    "points": [
+      {
+        "text": "把和式恒等改写为 $\\frac1n\\sum_{i=1}^{n}\\frac{1}{1+(i/n)^2}$",
+        "weight": 2
+      },
+      {
+        "text": "识别它是 $\\frac{1}{1+x^2}$ 在 $[0,1]$ 上的黎曼和，等于 $\\int_0^1\\frac{dx}{1+x^2}$",
+        "weight": 2
+      },
+      {
+        "text": "计算得 $\\frac{\\pi}{4}$",
+        "weight": 1
+      }
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第四章 综合例题 例1"
+    },
+    "tags": [
+      "定积分定义",
+      "黎曼和",
+      "极限",
+      "计算"
+    ]
+  },
+  {
+    "id": "t4e-002",
+    "dir": "int",
+    "topic": "定积分定义求连乘极限",
+    "type": "calc",
+    "difficulty": 3,
+    "stem": "求极限：$$\\lim_{n\\to\\infty}\\left[\\left(1+\\frac{1}{n^2}\\right)\\left(1+\\frac{2^2}{n^2}\\right)\\cdots\\left(1+\\frac{n^2}{n^2}\\right)\\right]^{\\frac1n}.$$",
+    "explain": "先取对数，把 $n$ 次根化为算术平均 $\\frac1n\\sum\\ln\\left(1+\\frac{i^2}{n^2}\\right)$，它是 $\\ln(1+x^2)$ 在 $[0,1]$ 上的黎曼和。用分部积分计算 $\\int_0^1\\ln(1+x^2)dx=\\ln2-2+\\frac\\pi2$，最后取指数还原。",
+    "answerText": "令 $y_n=\\left[\\prod_{i=1}^{n}\\left(1+\\frac{i^2}{n^2}\\right)\\right]^{\\frac1n}$，则\n$$\\ln y_n=\\frac1n\\sum_{i=1}^{n}\\ln\\left(1+\\frac{i^2}{n^2}\\right).$$\n因 $\\ln(1+x^2)$ 连续，$\\lim\\limits_{n\\to\\infty}\\ln y_n=\\int_0^1\\ln(1+x^2)\\,dx$。分部积分：\n$$\\int_0^1\\ln(1+x^2)dx=\\Big[x\\ln(1+x^2)\\Big]_0^1-\\int_0^1\\frac{2x^2}{1+x^2}dx=\\ln2-2\\int_0^1\\left(1-\\frac1{1+x^2}\\right)dx=\\ln2-2+\\frac{\\pi}{2}.$$\n故原极限 $=e^{\\ln2-2+\\frac\\pi2}=2e^{\\frac\\pi2-2}$。",
+    "points": [
+      {
+        "text": "取对数，把 $\\ln y_n$ 化为 $\\frac1n\\sum_{i=1}^n\\ln\\left(1+\\frac{i^2}{n^2}\\right)$",
+        "weight": 1
+      },
+      {
+        "text": "写出 $\\lim\\ln y_n=\\int_0^1\\ln(1+x^2)dx$",
+        "weight": 2
+      },
+      {
+        "text": "正确算得 $\\int_0^1\\ln(1+x^2)dx=\\ln2-2+\\frac\\pi2$",
+        "weight": 2
+      },
+      {
+        "text": "还原得极限 $2e^{\\frac\\pi2-2}$",
+        "weight": 1
+      }
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第四章 综合例题 例1"
+    },
+    "tags": [
+      "定积分定义",
+      "黎曼和",
+      "分部积分",
+      "计算"
+    ]
+  },
+  {
+    "id": "t4e-003",
+    "dir": "int",
+    "topic": "定积分定义与夹逼准则",
+    "type": "calc",
+    "difficulty": 4,
+    "stem": "求极限：$$\\lim_{n\\to\\infty}\\left(\\frac{\\sin\\frac{\\pi}{n}}{n+1}+\\frac{\\sin\\frac{2\\pi}{n}}{n+\\frac12}+\\cdots+\\frac{\\sin\\pi}{n+\\frac1n}\\right).$$",
+    "explain": "分母不齐次时不能直接写成黎曼和，需先放缩。通项为 $\\frac{\\sin\\frac{i\\pi}{n}}{n+\\frac1i}$，由 $\\sin\\frac{i\\pi}{n}\\ge0$ 及 $n\\le n+\\frac1i\\le n+1$ 得两端和式。两端均为 $\\frac1n\\sum\\sin\\frac{i\\pi}{n}$ 乘趋于 1 的因子，其极限是 $\\int_0^1\\sin\\pi x\\,dx=\\frac2\\pi$，再用夹逼准则。",
+    "answerText": "记 $S_n=\\sum_{i=1}^n\\frac{\\sin\\frac{i\\pi}{n}}{n+\\frac1i}$。因 $0\\le\\sin\\frac{i\\pi}{n}$ 且 $n\\le n+\\frac1i\\le n+1$，有\n$$\\frac{1}{n+1}\\sum_{i=1}^{n}\\sin\\frac{i\\pi}{n}\\le S_n\\le\\frac1n\\sum_{i=1}^{n}\\sin\\frac{i\\pi}{n}.$$\n右端 $\\frac1n\\sum_{i=1}^{n}\\sin\\frac{i\\pi}{n}\\to\\int_0^1\\sin\\pi x\\,dx=\\left[-\\frac{\\cos\\pi x}{\\pi}\\right]_0^1=\\frac2\\pi$；\n左端 $\\frac{1}{n+1}\\sum_{i=1}^{n}\\sin\\frac{i\\pi}{n}=\\frac{n}{n+1}\\cdot\\frac1n\\sum_{i=1}^{n}\\sin\\frac{i\\pi}{n}\\to 1\\cdot\\frac2\\pi=\\frac2\\pi$。\n由夹逼准则，$\\lim\\limits_{n\\to\\infty}S_n=\\frac2\\pi$。",
+    "points": [
+      {
+        "text": "把和式写成 $S_n=\\sum_{i=1}^n\\frac{\\sin\\frac{i\\pi}{n}}{n+\\frac1i}$",
+        "weight": 1
+      },
+      {
+        "text": "利用 $n\\le n+\\frac1i\\le n+1$ 给出正确夹逼",
+        "weight": 2
+      },
+      {
+        "text": "两端黎曼和的极限均为 $\\frac2\\pi$",
+        "weight": 2
+      },
+      {
+        "text": "由夹逼得极限 $\\frac2\\pi$",
+        "weight": 1
+      }
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第四章 综合例题 例1"
+    },
+    "tags": [
+      "定积分定义",
+      "夹逼准则",
+      "极限",
+      "计算"
+    ]
+  },
+  {
+    "id": "t4e-004",
+    "dir": "int",
+    "topic": "积分方程求函数",
+    "type": "calc",
+    "difficulty": 2,
+    "stem": "设函数 $f(x)$ 连续，且 $$f(x)=x+2\\int_0^1 f(t)\\,dt,$$ 求 $f(x)$。",
+    "explain": "定积分 $\\int_0^1 f(t)dt$ 是常数，记为 $a$，则 $f(x)=x+2a$。两边在 $[0,1]$ 上积分得到关于 $a$ 的方程 $a=\\frac12+2a$，解出 $a$ 再代回。",
+    "answerText": "记 $a=\\int_0^1 f(t)\\,dt$，则 $f(x)=x+2a$。两边在 $[0,1]$ 上积分：\n$$a=\\int_0^1(x+2a)\\,dx=\\frac12+2a,$$\n解得 $a=-\\frac12$。故 $$f(x)=x-1.$$\n验证：$\\int_0^1(t-1)dt=-\\frac12$，确有 $x+2\\left(-\\frac12\\right)=x-1$。",
+    "points": [
+      {
+        "text": "设 $a=\\int_0^1f(t)dt$，写出 $f(x)=x+2a$",
+        "weight": 1
+      },
+      {
+        "text": "两边积分得到 $a=\\frac12+2a$",
+        "weight": 2
+      },
+      {
+        "text": "解得 $a=-\\frac12$ 并写 $f(x)=x-1$",
+        "weight": 2
+      }
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第四章 综合例题 例2"
+    },
+    "tags": [
+      "定积分",
+      "积分方程",
+      "计算"
+    ]
+  },
+  {
+    "id": "t4e-005",
+    "dir": "int",
+    "topic": "变限积分与反函数",
+    "type": "calc",
+    "difficulty": 3,
+    "stem": "设函数 $f(x)$ 及其反函数 $g(x)$ 都可微，且有关系式 $$\\int_1^{f(x)}g(t)\\,dt=\\frac13\\left(x^{\\frac32}-8\\right),$$ 求 $f(x)$。",
+    "explain": "两边对 $x$ 求导，左边用变限积分求导并利用 $g(f(x))=x$，得 $xf'(x)=\\frac12\\sqrt x$，积分得 $f(x)=\\sqrt x+C$。再利用原式：取使 $f(x)=1$ 的点，左端积分为 0，求得该点 $x=4$，由 $f(4)=1$ 定出 $C=-1$。",
+    "answerText": "两边对 $x$ 求导：$g(f(x))f'(x)=\\frac12x^{\\frac12}$。因 $g$ 是 $f$ 的反函数，$g(f(x))=x$，故对 $x\\gt0$\n$$xf'(x)=\\frac12\\sqrt x,\\qquad f'(x)=\\frac{1}{2\\sqrt x},$$\n积分得 $f(x)=\\sqrt x+C$。\n在原关系式中取使 $f(x)=1$ 的 $x$，则左端 $\\int_1^1g(t)dt=0$，右端 $\\frac13(x^{\\frac32}-8)=0$，得 $x^{\\frac32}=8$，即 $x=4$。于是 $f(4)=1$，即 $2+C=1$，$C=-1$。\n故 $$f(x)=\\sqrt x-1\\quad(x\\ge0).$$\n此时 $g(t)=(t+1)^2$，验证 $\\int_1^{\\sqrt x-1}(t+1)^2dt=\\frac13\\left(x^{\\frac32}-8\\right)$。",
+    "points": [
+      {
+        "text": "两边求导并用 $g(f(x))=x$ 得 $f'(x)=\\frac{1}{2\\sqrt x}$",
+        "weight": 2
+      },
+      {
+        "text": "积分得 $f(x)=\\sqrt x+C$",
+        "weight": 1
+      },
+      {
+        "text": "令 $f(x)=1$ 得 $x=4$",
+        "weight": 2
+      },
+      {
+        "text": "由 $f(4)=1$ 定出 $C=-1$，得 $f(x)=\\sqrt x-1$",
+        "weight": 1
+      }
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第四章 综合例题 例3"
+    },
+    "tags": [
+      "变限积分",
+      "反函数",
+      "定积分",
+      "计算"
+    ]
+  },
+  {
+    "id": "t4e-006",
+    "dir": "int",
+    "topic": "变限积分求导",
+    "type": "calc",
+    "difficulty": 3,
+    "stem": "设 $f(x)$ 是连续函数，且 $$f(x)=\\frac12\\int_0^x (x-t)^2g(t)\\,dt,$$ 求 $f''(x)$。",
+    "explain": "被积函数含参数 $x$，先展开 $(x-t)^2=x^2-2xt+t^2$，把仅含 $x$ 的因子提到积分号外，再逐项求导。第一次求导后含 $g$ 的项恰好抵消，第二次求导即得结果。",
+    "answerText": "展开整理：\n$$f(x)=\\frac{x^2}{2}\\int_0^xg(t)dt-x\\int_0^xtg(t)dt+\\frac12\\int_0^xt^2g(t)dt.$$\n求导：\n$$f'(x)=x\\int_0^xg(t)dt+\\frac{x^2}{2}g(x)-\\int_0^xtg(t)dt-x^2g(x)+\\frac{x^2}{2}g(x)=x\\int_0^xg(t)dt-\\int_0^xtg(t)dt.$$\n再求导：\n$$f''(x)=\\int_0^xg(t)dt+xg(x)-xg(x)=\\int_0^xg(t)\\,dt.$$",
+    "points": [
+      {
+        "text": "展开并提到积分号外得到 $\\frac{x^2}{2}\\int_0^xg-x\\int_0^xtg+\\frac12\\int_0^xt^2g$",
+        "weight": 2
+      },
+      {
+        "text": "求得 $f'(x)=x\\int_0^xg(t)dt-\\int_0^xtg(t)dt$",
+        "weight": 2
+      },
+      {
+        "text": "求得 $f''(x)=\\int_0^xg(t)dt$",
+        "weight": 1
+      }
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第四章 综合例题 例4"
+    },
+    "tags": [
+      "变限积分",
+      "求导",
+      "计算"
+    ]
+  },
+  {
+    "id": "t4e-007",
+    "dir": "int",
+    "topic": "积分形式的柯西不等式",
+    "type": "short",
+    "kind": "proof",
+    "difficulty": 4,
+    "stem": "证明柯西不等式：对 $[a,b]$ 上的连续函数 $f,g$，有 $$\\left[\\int_a^b f(x)g(x)\\,dx\\right]^2\\le\\int_a^b f^2(x)\\,dx\\cdot\\int_a^b g^2(x)\\,dx.$$",
+    "explain": "构造关于参数 $\\lambda$ 的非负二次式 $\\int_a^b[\\lambda f(x)+g(x)]^2dx\\ge0$，其判别式非正即得结论。需单独处理 $\\int_a^bf^2=0$ 的退化情形：由 $f$ 连续知 $f\\equiv0$。",
+    "answerText": "记 $A=\\int_a^bf^2(x)dx$，$B=\\int_a^bf(x)g(x)dx$，$C=\\int_a^bg^2(x)dx$。对任意 $\\lambda\\in\\mathbb R$，由 $(\\lambda f+g)^2\\ge0$ 得\n$$\\lambda^2A+2\\lambda B+C=\\int_a^b[\\lambda f(x)+g(x)]^2dx\\ge0.$$\n若 $A=0$，由 $f$ 连续且 $f^2\\ge0$ 知 $f\\equiv0$，于是 $B=C=0$，不等式两边均为 0，成立。\n若 $A\\gt0$，上述关于 $\\lambda$ 的二次三项式恒非负，判别式 $4B^2-4AC\\le0$，即 $B^2\\le AC$。综上\n$$\\left[\\int_a^bf(x)g(x)dx\\right]^2\\le\\int_a^bf^2(x)dx\\cdot\\int_a^bg^2(x)dx.$$",
+    "points": [
+      {
+        "text": "构造 $\\int_a^b[\\lambda f+g]^2dx=\\lambda^2A+2\\lambda B+C\\ge0$",
+        "weight": 2
+      },
+      {
+        "text": "单独处理 $A=0$ 的退化情形",
+        "weight": 1
+      },
+      {
+        "text": "由判别式 $4B^2-4AC\\le0$ 得出 $B^2\\le AC$",
+        "weight": 2
+      }
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第四章 综合例题 例5"
+    },
+    "tags": [
+      "定积分",
+      "柯西不等式",
+      "证明"
+    ]
+  },
+  {
+    "id": "t4e-008",
+    "dir": "int",
+    "topic": "积分中值定理与罗尔定理",
+    "type": "short",
+    "kind": "proof",
+    "difficulty": 4,
+    "stem": "设函数 $f(x)$ 在 $[0,1]$ 上连续，在 $(0,1)$ 内可导，且满足 $$f(1)=k\\int_0^{\\frac1k}x e^{1-x}f(x)\\,dx\\quad(k\\gt1),$$ 证明：存在 $\\xi\\in(0,1)$，使 $$f'(\\xi)=(1-\\xi^{-1})f(\\xi).$$",
+    "explain": "把待证式整理为 $e^{1-\\xi}[(1-\\xi)f(\\xi)+\\xi f'(\\xi)]=0$，识别出它是 $F(x)=xe^{1-x}f(x)$ 的导数零点。用积分中值定理把条件化为 $F(c)=F(1)$，再在 $[c,1]$ 上用罗尔定理。",
+    "answerText": "令 $F(x)=xe^{1-x}f(x)$，则 $F$ 在 $[0,1]$ 上连续、在 $(0,1)$ 内可导，且 $F(1)=f(1)$。\n对连续函数 $xe^{1-x}f(x)$ 在 $\\left[0,\\frac1k\\right]$ 上用积分中值定理，存在 $c\\in\\left[0,\\frac1k\\right]$，使\n$$\\int_0^{\\frac1k}xe^{1-x}f(x)dx=ce^{1-c}f(c)\\cdot\\frac1k.$$\n代入条件得 $f(1)=k\\cdot ce^{1-c}f(c)\\cdot\\frac1k=ce^{1-c}f(c)=F(c)$。又 $F(1)=f(1)$，故 $F(c)=F(1)$。\n因 $k\\gt1$，$c\\le\\frac1k\\lt1$。在 $[c,1]$ 上对 $F$ 用罗尔定理，存在 $\\xi\\in(c,1)\\subset(0,1)$，使 $F'(\\xi)=0$。\n而 $F'(x)=e^{1-x}\\big[(1-x)f(x)+xf'(x)\\big]$，故 $(1-\\xi)f(\\xi)+\\xi f'(\\xi)=0$，即\n$$f'(\\xi)=\\frac{\\xi-1}{\\xi}f(\\xi)=(1-\\xi^{-1})f(\\xi).$$",
+    "points": [
+      {
+        "text": "构造辅助函数 $F(x)=xe^{1-x}f(x)$",
+        "weight": 2
+      },
+      {
+        "text": "用积分中值定理得 $F(c)=F(1)$",
+        "weight": 2
+      },
+      {
+        "text": "在 $[c,1]$ 上用罗尔定理得 $F'(\\xi)=0$",
+        "weight": 1
+      },
+      {
+        "text": "求导并化简到 $f'(\\xi)=(1-\\xi^{-1})f(\\xi)$",
+        "weight": 2
+      }
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第四章 综合例题 例6"
+    },
+    "tags": [
+      "积分中值定理",
+      "罗尔定理",
+      "证明"
+    ]
+  },
+  {
+    "id": "t4e-009",
+    "dir": "int",
+    "topic": "积分中值定理与罗尔定理",
+    "type": "short",
+    "kind": "proof",
+    "difficulty": 4,
+    "stem": "设 $y=f(x)$ 是区间 $[0,1]$ 上的任一非负连续函数。试证：存在 $x_0\\in(0,1)$，使得在区间 $[0,x_0]$ 上以 $f(x_0)$ 为高的矩形的面积等于在区间 $[x_0,1]$ 上以 $y=f(x)$ 为曲边的曲边梯形的面积。",
+    "explain": "矩形面积为 $x_0f(x_0)$，曲边梯形面积为 $\\int_{x_0}^1f(x)dx$，待证式即 $x_0f(x_0)=\\int_{x_0}^1f(x)dx$。构造 $F(t)=t\\int_t^1f(x)dx$，它在 $[0,1]$ 上可导且两端为 0，用罗尔定理。",
+    "answerText": "待证式为 $x_0f(x_0)=\\int_{x_0}^1f(x)dx$。令\n$$F(t)=t\\int_t^1f(x)dx,\\qquad t\\in[0,1].$$\n因 $f$ 连续，$F$ 在 $[0,1]$ 上可导，且 $F(0)=0$，$F(1)=0$。由罗尔定理，存在 $x_0\\in(0,1)$，使 $F'(x_0)=0$。\n而 $F'(t)=\\int_t^1f(x)dx-tf(t)$，所以\n$$\\int_{x_0}^1f(x)dx=x_0f(x_0).$$\n此即矩形面积 $x_0f(x_0)$ 等于区间 $[x_0,1]$ 上曲边梯形的面积 $\\int_{x_0}^1f(x)dx$。",
+    "points": [
+      {
+        "text": "构造 $F(t)=t\\int_t^1f(x)dx$",
+        "weight": 2
+      },
+      {
+        "text": "验证 $F$ 在 $[0,1]$ 可导且 $F(0)=F(1)=0$",
+        "weight": 1
+      },
+      {
+        "text": "由罗尔定理得 $F'(x_0)=0$",
+        "weight": 2
+      },
+      {
+        "text": "由 $F'(t)=\\int_t^1f-tf$ 还原面积等式",
+        "weight": 1
+      }
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第四章 综合例题 例7"
+    },
+    "tags": [
+      "定积分",
+      "罗尔定理",
+      "面积",
+      "证明"
+    ]
+  },
+  {
+    "id": "t4e-010",
+    "dir": "int",
+    "topic": "积分等式解的唯一性",
+    "type": "short",
+    "kind": "proof",
+    "difficulty": 4,
+    "stem": "设 $y=f(x)$ 是区间 $[0,1]$ 上的任一非负连续函数，且 $f(x)$ 在 $(0,1)$ 内可导，满足 $$f'(x)\\gt-\\frac{2f(x)}{x}.$$ 证明：满足 $$x_0f(x_0)=\\int_{x_0}^1f(x)\\,dx$$ 的 $x_0\\in(0,1)$ 是唯一的。",
+    "explain": "所求解是 $F'(t)=\\int_t^1f(x)dx-tf(t)$ 的零点，其中 $F(t)=t\\int_t^1f(x)dx$。条件 $xf'(x)+2f(x)\\gt0$ 恰给出 $F''(t)=-(2f(t)+tf'(t))\\lt0$，即 $F'$ 严格单调减，零点至多一个；存在性由罗尔定理保证。",
+    "answerText": "令 $F(t)=t\\int_t^1f(x)dx$，$t\\in[0,1]$。因 $f$ 连续，$F$ 在 $[0,1]$ 上可导，$F(0)=F(1)=0$，由罗尔定理存在 $x_0\\in(0,1)$ 使 $F'(x_0)=0$，即存在满足所给等式的 $x_0$。\n又\n$$F'(t)=\\int_t^1f(x)dx-tf(t),\\qquad F''(t)=-f(t)-\\big[f(t)+tf'(t)\\big]=-\\big(2f(t)+tf'(t)\\big).$$\n对 $t\\in(0,1)$，由条件 $f'(t)\\gt-\\frac{2f(t)}{t}$ 得 $2f(t)+tf'(t)\\gt0$，故 $F''(t)\\lt0$，$F'(t)$ 在 $(0,1)$ 内严格单调减少。\n严格单调的函数至多有一个零点，故 $F'$ 在 $(0,1)$ 内至多有一个零点。结合上面的存在性，满足 $x_0f(x_0)=\\int_{x_0}^1f(x)dx$ 的 $x_0\\in(0,1)$ 唯一。",
+    "points": [
+      {
+        "text": "构造 $F(t)=t\\int_t^1f(x)dx$，由罗尔定理说明存在性",
+        "weight": 2
+      },
+      {
+        "text": "求出 $F''(t)=-(2f(t)+tf'(t))$",
+        "weight": 2
+      },
+      {
+        "text": "由条件判断 $F''\\lt0$，$F'$ 严格单调减",
+        "weight": 2
+      },
+      {
+        "text": "说明零点至多一个，得出唯一性",
+        "weight": 1
+      }
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第四章 综合例题 例7"
+    },
+    "tags": [
+      "罗尔定理",
+      "单调性",
+      "定积分",
+      "证明"
+    ]
+  },
+  {
+    "id": "t4e-011",
+    "dir": "int",
+    "topic": "极限确定常数（变限积分与泰勒）",
+    "type": "calc",
+    "difficulty": 4,
+    "stem": "确定常数 $a,b,c$ 的值，使 $$\\lim_{x\\to0}\\frac{ax-\\sin x}{\\int_b^x\\frac{\\ln(1+t^3)}{t}\\,dt}=c\\quad(c\\ne0).$$",
+    "explain": "分子趋于 0，故分母须趋于 0，得到 $\\int_b^0\\frac{\\ln(1+t^3)}{t}dt=0$；被积函数在 0 附近（除 0 外）恒正，只能 $b=0$。再用泰勒公式：分子 $(a-1)x+\\frac{x^3}{6}+o(x^3)$，分母 $\\frac{x^3}{3}+o(x^3)$，由极限存在且非零定 $a$，并求 $c$。",
+    "answerText": "令 $h(t)=\\frac{\\ln(1+t^3)}{t}$。由 $\\ln(1+u)\\sim u$（$u\\to0$）知 $h(t)=t^2+o(t^2)$，故 $h$ 在 0 附近连续且 $h(t)\\gt0$（$t\\ne0$ 且充分接近 0）。因 $x\\to0$ 时分子 $ax-\\sin x\\to0$，极限存在有限，分母须趋于 0：\n$$\\int_b^0h(t)dt=0.$$\n若 $b\\ne0$，$h$ 在 $b$ 与 0 之间除 0 外恒正，积分不为 0，矛盾，故 $b=0$。\n由 $\\sin x=x-\\frac{x^3}{6}+o(x^3)$，得\n$$ax-\\sin x=(a-1)x+\\frac{x^3}{6}+o(x^3).$$\n又 $\\ln(1+t^3)=t^3+o(t^3)$，故 $h(t)=t^2+o(t^2)$，\n$$\\int_0^xh(t)dt=\\frac{x^3}{3}+o(x^3).$$\n于是极限为 $\\lim\\limits_{x\\to0}\\frac{(a-1)x+\\frac{x^3}{6}+o(x^3)}{\\frac{x^3}{3}+o(x^3)}$。为使极限存在且非零，须 $a-1=0$，即 $a=1$；此时\n$$c=\\frac{\\frac16}{\\frac13}=\\frac12.$$\n所以 $a=1$，$b=0$，$c=\\frac12$。",
+    "points": [
+      {
+        "text": "由分母趋于 0 推出 $b=0$（并说明被积函数恒正）",
+        "weight": 2
+      },
+      {
+        "text": "由极限存在且非零推出 $a=1$",
+        "weight": 2
+      },
+      {
+        "text": "用泰勒公式算得 $c=\\frac12$",
+        "weight": 2
+      }
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第四章 综合例题 例8"
+    },
+    "tags": [
+      "变限积分",
+      "泰勒公式",
+      "极限",
+      "计算"
+    ]
+  },
+  {
+    "id": "t4e-012",
+    "dir": "int",
+    "topic": "反常积分（瑕积分）",
+    "type": "calc",
+    "difficulty": 4,
+    "stem": "设 $f(x)=\\frac{\\sqrt{1+x}}{\\sin\\frac{\\pi x}{2}}$，计算积分 $$\\int_{-1}^1\\frac{f'(x)}{1+f^2(x)}\\,dx.$$",
+    "explain": "注意 $\\frac{f'}{1+f^2}=(\\arctan f)'$。$x=0$ 是瑕点（$f$ 在两侧分别趋于 $-\\infty$ 与 $+\\infty$），须拆成两个反常积分分别取极限。求出 $\\arctan f$ 在瑕点两侧的极限以及 $f(-1),f(1)$ 后代入。",
+    "answerText": "因 $\\sin\\frac{\\pi x}{2}\\to0$ 而 $\\sqrt{1+x}\\to1$（$x\\to0$），$x=0$ 为瑕点，且\n$$\\frac{f'(x)}{1+f^2(x)}=(\\arctan f(x))'.$$\n拆开计算：\n$$\\int_{-1}^1\\frac{f'(x)}{1+f^2(x)}dx=\\lim_{\\varepsilon_1\\to0^-}\\int_{-1}^{\\varepsilon_1}+\\lim_{\\varepsilon_2\\to0^+}\\int_{\\varepsilon_2}^1=\\big[\\arctan f(x)\\big]_{-1}^{0^-}+\\big[\\arctan f(x)\\big]_{0^+}^{1}.$$\n$f(-1)=0$，$f(1)=\\sqrt2$；$x\\to0^-$ 时 $\\sin\\frac{\\pi x}{2}\\to0^-$，$f(x)\\to-\\infty$，$\\arctan f\\to-\\frac\\pi2$；$x\\to0^+$ 时 $f(x)\\to+\\infty$，$\\arctan f\\to\\frac\\pi2$。故\n$$\\int_{-1}^1\\frac{f'(x)}{1+f^2(x)}dx=\\left(-\\frac\\pi2-0\\right)+\\left(\\arctan\\sqrt2-\\frac\\pi2\\right)=\\arctan\\sqrt2-\\pi.$$",
+    "points": [
+      {
+        "text": "识别原函数 $\\arctan f(x)$",
+        "weight": 2
+      },
+      {
+        "text": "拆成 $( -1,0)$ 与 $(0,1)$ 两个瑕积分",
+        "weight": 2
+      },
+      {
+        "text": "求两侧极限 $\\arctan f(0^-)=-\\frac\\pi2$，$\\arctan f(0^+)=\\frac\\pi2$",
+        "weight": 2
+      },
+      {
+        "text": "算出结果 $\\arctan\\sqrt2-\\pi$",
+        "weight": 1
+      }
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第四章 综合例题 例9"
+    },
+    "tags": [
+      "反常积分",
+      "瑕积分",
+      "计算"
+    ]
+  },
+  {
+    "id": "t4e-013",
+    "dir": "int",
+    "topic": "变限积分求导与连续性",
+    "type": "calc",
+    "difficulty": 4,
+    "stem": "设函数 $f(x)$ 连续，$\\varphi(x)=\\int_0^1 f(xt)\\,dt$，且 $\\lim_{x\\to0}\\frac{f(x)}{x}=A$（$A$ 为常数），求 $\\varphi'(x)$，并讨论 $\\varphi'(x)$ 在 $x=0$ 处的连续性。",
+    "explain": "先由 $\\lim f(x)/x=A$ 得 $f(0)=0$，从而 $\\varphi(0)=0$。对 $x\\ne0$ 作代换 $u=xt$ 化为 $\\frac1x\\int_0^xf(u)du$ 再求导；$x=0$ 处用导数定义结合洛必达法则得 $A/2$。最后验证 $\\lim_{x\\to0}\\varphi'(x)=\\varphi'(0)$。",
+    "answerText": "由 $\\lim\\limits_{x\\to0}\\frac{f(x)}{x}=A$ 及 $f$ 连续得 $f(0)=\\lim\\limits_{x\\to0}x\\cdot\\frac{f(x)}{x}=0$，故 $\\varphi(0)=\\int_0^1f(0)dt=0$。\n当 $x\\ne0$ 时，令 $u=xt$，则\n$$\\varphi(x)=\\int_0^1f(xt)dt=\\frac1x\\int_0^xf(u)du,$$\n所以\n$$\\varphi'(x)=\\frac{f(x)}{x}-\\frac{1}{x^2}\\int_0^xf(u)du.$$\n在 $x=0$ 处按定义：\n$$\\varphi'(0)=\\lim_{x\\to0}\\frac{\\varphi(x)-\\varphi(0)}{x}=\\lim_{x\\to0}\\frac{\\int_0^xf(u)du}{x^2}=\\lim_{x\\to0}\\frac{f(x)}{2x}=\\frac A2$$\n（最后一步用洛必达法则）。\n再考察 $x\\to0$ 时 $\\varphi'$ 的极限：\n$$\\lim_{x\\to0}\\varphi'(x)=\\lim_{x\\to0}\\frac{f(x)}{x}-\\lim_{x\\to0}\\frac{\\int_0^xf(u)du}{x^2}=A-\\frac A2=\\frac A2=\\varphi'(0).$$\n因此 $\\varphi'(x)$ 在 $x=0$ 处连续。",
+    "points": [
+      {
+        "text": "由条件得 $f(0)=0$，$\\varphi(0)=0$",
+        "weight": 1
+      },
+      {
+        "text": "对 $x\\ne0$ 作代换得 $\\varphi(x)=\\frac1x\\int_0^xf(u)du$ 并求出 $\\varphi'(x)$",
+        "weight": 2
+      },
+      {
+        "text": "用导数定义求得 $\\varphi'(0)=\\frac A2$",
+        "weight": 2
+      },
+      {
+        "text": "验证 $\\lim_{x\\to0}\\varphi'(x)=\\frac A2=\\varphi'(0)$，得出连续",
+        "weight": 2
+      }
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第四章 综合例题 例10"
+    },
+    "tags": [
+      "变限积分",
+      "求导",
+      "连续性",
+      "计算"
+    ]
+  },
+  {
+    "id": "t4e-014",
+    "dir": "int",
+    "topic": "定积分与和式估计",
+    "type": "short",
+    "kind": "proof",
+    "difficulty": 4,
+    "stem": "设函数 $f(x)$ 在 $[0,1]$ 上可导，且 $|f'(x)|\\lt M$，证明：$$\\left|\\int_0^1 f(x)\\,dx-\\frac1n\\sum_{k=1}^n f\\left(\\frac{k}{n}\\right)\\right|\\le\\frac{M}{2n}.$$",
+    "explain": "把积分按 $k/n$ 分割成 $n$ 段，每段上减去右端点函数值 $f(k/n)$，用拉格朗日中值定理把差化为 $|f'(\\xi_k)||x-k/n|$。每段上 $\\int_{(k-1)/n}^{k/n}(k/n-x)dx=\\frac{1}{2n^2}$，$n$ 段求和即得 $\\frac{M}{2n}$。",
+    "answerText": "将 $[0,1]$ 等分，注意 $\\frac1n\\sum_{k=1}^nf\\left(\\frac{k}{n}\\right)=\\sum_{k=1}^n\\int_{\\frac{k-1}{n}}^{\\frac{k}{n}}f\\left(\\frac{k}{n}\\right)dx$，于是\n$$\\left|\\int_0^1f(x)dx-\\frac1n\\sum_{k=1}^nf\\left(\\frac{k}{n}\\right)\\right|=\\left|\\sum_{k=1}^n\\int_{\\frac{k-1}{n}}^{\\frac{k}{n}}\\left[f(x)-f\\left(\\frac{k}{n}\\right)\\right]dx\\right|\\le\\sum_{k=1}^n\\int_{\\frac{k-1}{n}}^{\\frac{k}{n}}\\left|f(x)-f\\left(\\frac{k}{n}\\right)\\right|dx.$$\n在 $\\left[\\frac{k-1}{n},\\frac{k}{n}\\right]$ 上由拉格朗日中值定理，存在 $\\xi_k$ 使 $\\left|f(x)-f\\left(\\frac{k}{n}\\right)\\right|=|f'(\\xi_k)|\\left|\\frac{k}{n}-x\\right|\\le M\\left(\\frac{k}{n}-x\\right)$。\n所以原式 $\\le M\\sum_{k=1}^n\\int_{\\frac{k-1}{n}}^{\\frac{k}{n}}\\left(\\frac{k}{n}-x\\right)dx=M\\sum_{k=1}^n\\frac{1}{2n^2}=\\frac{M}{2n}$。",
+    "points": [
+      {
+        "text": "把 $\\frac1n\\sum f(k/n)$ 写成 $\\sum\\int_{\\frac{k-1}{n}}^{\\frac{k}{n}}f(k/n)dx$，合并成 $n$ 段积分",
+        "weight": 2
+      },
+      {
+        "text": "用拉格朗日中值定理得到 $\\left|f(x)-f(k/n)\\right|\\le M(k/n-x)$",
+        "weight": 2
+      },
+      {
+        "text": "计算每段积分 $\\frac{1}{2n^2}$，求和得 $\\frac{M}{2n}$",
+        "weight": 2
+      }
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第四章 综合例题 例11"
+    },
+    "tags": [
+      "定积分",
+      "中值定理",
+      "不等式",
+      "证明"
+    ]
+  },
+  {
+    "id": "t4e-015",
+    "dir": "int",
+    "topic": "积分方程与变限积分求导",
+    "type": "calc",
+    "difficulty": 4,
+    "stem": "设函数 $f(x)$ 连续，且 $$\\int_0^x t f(2x-t)\\,dt=\\frac12\\arctan x^2,$$ 已知 $f(1)=1$，求 $\\int_1^2 f(x)\\,dx$ 的值。",
+    "explain": "令 $u=2x-t$ 把积分化为 $2x\\int_x^{2x}f-\\int_x^{2x}uf$，两端对 $x$ 求导，注意上限 $2x$ 的求导因子与下限 $x$。整理出 $\\int_x^{2x}f$ 的表达式后令 $x=1$ 即得。",
+    "answerText": "令 $u=2x-t$，则 $t=2x-u$，$dt=-du$，$t:0\\to x$ 对应 $u:2x\\to x$：\n$$\\int_0^xtf(2x-t)dt=\\int_x^{2x}(2x-u)f(u)du=2x\\int_x^{2x}f(u)du-\\int_x^{2x}uf(u)du=\\frac12\\arctan x^2.$$\n两端对 $x$ 求导：\n$$2\\int_x^{2x}f(u)du+2x\\big[2f(2x)-f(x)\\big]-\\big[4xf(2x)-xf(x)\\big]=\\frac{x}{1+x^4}.$$\n化简得\n$$2\\int_x^{2x}f(u)du-xf(x)=\\frac{x}{1+x^4},$$\n即\n$$\\int_x^{2x}f(u)du=\\frac{x}{2(1+x^4)}+\\frac x2f(x).$$\n令 $x=1$，并用 $f(1)=1$：\n$$\\int_1^2f(u)du=\\frac{1}{2\\times2}+\\frac12=\\frac14+\\frac12=\\frac34.$$",
+    "points": [
+      {
+        "text": "令 $u=2x-t$，化为 $2x\\int_x^{2x}f-\\int_x^{2x}uf$",
+        "weight": 2
+      },
+      {
+        "text": "两端求导（上限 $2x$ 处理正确）并化简得 $2\\int_x^{2x}f-xf(x)=\\frac{x}{1+x^4}$",
+        "weight": 2
+      },
+      {
+        "text": "令 $x=1$，结合 $f(1)=1$ 得 $\\int_1^2f=\\frac34$",
+        "weight": 2
+      }
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第四章 综合例题 例12"
+    },
+    "tags": [
+      "变限积分",
+      "换元",
+      "定积分",
+      "计算"
+    ]
+  },
+  {
+    "id": "t4e-016",
+    "dir": "int",
+    "topic": "介值定理与平面图形面积",
+    "type": "short",
+    "kind": "proof",
+    "difficulty": 4,
+    "stem": "设函数 $f(x)$ 在 $[a,b]$ 上连续且单调增加，证明：在 $(a,b)$ 内存在点 $\\xi$，使曲线 $y=f(x)$ 与两直线 $y=f(\\xi)$、$x=a$ 所围平面图形的面积 $S_1$ 是曲线 $y=f(x)$ 与两直线 $y=f(\\xi)$、$x=b$ 所围平面图形面积 $S_2$ 的 3 倍。",
+    "explain": "由单调性，$S_1(\\xi)=\\int_a^\\xi[f(\\xi)-f(x)]dx$，$S_2(\\xi)=\\int_\\xi^b[f(x)-f(\\xi)]dx$。构造 $F(t)=S_1(t)-3S_2(t)$，用连续性验证 $F(a)\\lt0$，$F(b)\\gt0$，再用介值定理找零点。",
+    "answerText": "对 $t\\in[a,b]$ 令\n$$F(t)=\\int_a^t[f(t)-f(x)]dx-3\\int_t^b[f(x)-f(t)]dx.$$\n由 $f$ 连续知 $F$ 在 $[a,b]$ 上连续。由 $f$ 单调增加，当 $x\\in[a,t]$ 时 $f(t)\\ge f(x)$，当 $x\\in[t,b]$ 时 $f(x)\\ge f(t)$，故第一项为 $t$ 对应的 $S_1$，第二项为 $t$ 对应的 $S_2$。\n且\n$$F(a)=-3\\int_a^b[f(x)-f(a)]dx\\lt0,\\qquad F(b)=\\int_a^b[f(b)-f(x)]dx\\gt0$$\n（被积函数非负且不恒为零）。由连续函数的介值定理，存在 $\\xi\\in(a,b)$ 使 $F(\\xi)=0$，即\n$$\\int_a^\\xi[f(\\xi)-f(x)]dx=3\\int_\\xi^b[f(x)-f(\\xi)]dx,$$\n也就是 $S_1=3S_2$。",
+    "points": [
+      {
+        "text": "写出面积积分 $S_1(t)=\\int_a^t[f(t)-f(x)]dx$，$S_2(t)=\\int_t^b[f(x)-f(t)]dx$",
+        "weight": 2
+      },
+      {
+        "text": "构造连续辅助函数 $F(t)=S_1(t)-3S_2(t)$",
+        "weight": 2
+      },
+      {
+        "text": "验证 $F(a)\\lt0$，$F(b)\\gt0$",
+        "weight": 2
+      },
+      {
+        "text": "由介值定理得 $\\xi$，并还原 $S_1=3S_2$",
+        "weight": 1
+      }
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第四章 综合例题 例13"
+    },
+    "tags": [
+      "定积分",
+      "面积",
+      "介值定理",
+      "证明"
+    ]
+  },
+  {
+    "id": "t4e-017",
+    "dir": "int",
+    "topic": "旋转体体积",
+    "type": "calc",
+    "difficulty": 3,
+    "stem": "过点 $P(1,0)$ 作抛物线 $y=\\sqrt{x-2}$ 的切线，该切线与抛物线及 $x$ 轴围成一平面图形，求此平面图形绕 $x$ 轴旋转一周所成旋转体的体积。",
+    "explain": "设切点 $(x_0,\\sqrt{x_0-2})$，由切线过 $P(1,0)$ 求出 $x_0=3$，切线为 $y=\\frac{x-1}{2}$。所求体积等于由切线生成的圆锥（$1\\le x\\le3$）减去抛物线下方绕 $x$ 轴的旋转体（$2\\le x\\le3$）。",
+    "answerText": "设切点为 $\\left(x_0,\\sqrt{x_0-2}\\right)$（$x_0\\gt2$），切线斜率\n$$y'\\big|_{x=x_0}=\\frac{1}{2\\sqrt{x_0-2}},$$\n切线方程为 $y-\\sqrt{x_0-2}=\\frac{1}{2\\sqrt{x_0-2}}(x-x_0)$。代入 $P(1,0)$：\n$$-\\sqrt{x_0-2}=\\frac{1-x_0}{2\\sqrt{x_0-2}}\\ \\Rightarrow\\ -2(x_0-2)=1-x_0\\ \\Rightarrow\\ x_0=3.$$\n切点为 $(3,1)$，切线为 $y=\\frac{x-1}{2}$。\n所求体积等于底面半径 1、高 2 的圆锥体积减去曲线 $y=\\sqrt{x-2}$（$2\\le x\\le3$）绕 $x$ 轴旋转所得体积：\n$$V=\\frac13\\pi\\cdot1^2\\cdot2-\\int_2^3\\pi(\\sqrt{x-2})^2dx=\\frac{2\\pi}{3}-\\pi\\int_2^3(x-2)dx=\\frac{2\\pi}{3}-\\frac{\\pi}{2}=\\frac{\\pi}{6}.$$",
+    "points": [
+      {
+        "text": "求导并利用切线过 $P(1,0)$ 得切点 $(3,1)$",
+        "weight": 2
+      },
+      {
+        "text": "写出切线方程 $y=\\frac{x-1}{2}$",
+        "weight": 1
+      },
+      {
+        "text": "把体积表示为圆锥体积减去抛物线下旋转体",
+        "weight": 2
+      },
+      {
+        "text": "计算得 $V=\\frac{\\pi}{6}$",
+        "weight": 1
+      }
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第四章 综合例题 例14"
+    },
+    "tags": [
+      "旋转体体积",
+      "切线",
+      "定积分应用",
+      "计算"
+    ]
+  },
+  {
+    "id": "t4e-018",
+    "dir": "int",
+    "topic": "定积分物理应用（变力做功）",
+    "type": "calc",
+    "difficulty": 3,
+    "stem": "某建筑工地打地基时，需用汽锤将桩打进土层。汽锤每次击打都将克服土层对桩的阻力而做功。设土层对桩的阻力的大小与桩被打进地下的深度成正比（比例系数为 $k$，$k\\gt0$），汽锤第一次击打将桩打进地下 $a\\,\\mathrm{m}$。根据设计方案，要求汽锤每次击打时所做的功与前一次击打时所做的功之比为常数 $r$（$0\\lt r\\lt1$）。\n\n(1) 汽锤击打桩 3 次后，可将桩打进地下多深？",
+    "explain": "阻力 $F=kx$，第 $n$ 次击打克服阻力做功 $W_n=\\int_{x_{n-1}}^{x_n}kxdx=\\frac k2(x_n^2-x_{n-1}^2)$。由 $W_n=r^{n-1}W_1$ 逐次递推得 $x_n^2-x_{n-1}^2=r^{n-1}a^2$，再求 $x_3$。",
+    "answerText": "设第 $n$ 次击打后桩深入地下 $x_n$，$x_0=0$，$x_1=a$。阻力 $F=kx$，故第 $n$ 次击打做功\n$$W_n=\\int_{x_{n-1}}^{x_n}kxdx=\\frac k2\\left(x_n^2-x_{n-1}^2\\right).$$\n$W_1=\\frac k2a^2$，由 $W_2=rW_1$ 得\n$$\\frac k2(x_2^2-a^2)=r\\cdot\\frac k2a^2\\ \\Rightarrow\\ x_2^2=(1+r)a^2.$$\n又 $W_3=rW_2=r^2W_1$，即\n$$\\frac k2\\left(x_3^2-x_2^2\\right)=r^2\\cdot\\frac k2a^2\\ \\Rightarrow\\ x_3^2=x_2^2+r^2a^2=(1+r+r^2)a^2,$$\n所以 $$x_3=a\\sqrt{1+r+r^2}.$$\n故击打 3 次后可把桩打进地下 $a\\sqrt{1+r+r^2}\\,\\mathrm m$。",
+    "points": [
+      {
+        "text": "写出 $W_n=\\frac k2(x_n^2-x_{n-1}^2)$",
+        "weight": 2
+      },
+      {
+        "text": "由 $W_2=rW_1$ 得 $x_2^2=(1+r)a^2$",
+        "weight": 1
+      },
+      {
+        "text": "由 $W_3=r^2W_1$ 得 $x_3=a\\sqrt{1+r+r^2}$",
+        "weight": 3
+      }
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第四章 综合例题 例15"
+    },
+    "tags": [
+      "定积分应用",
+      "变力做功",
+      "物理应用",
+      "计算"
+    ]
+  },
+  {
+    "id": "t4e-019",
+    "dir": "int",
+    "topic": "定积分物理应用（变力做功）",
+    "type": "calc",
+    "difficulty": 3,
+    "stem": "某建筑工地打地基时，需用汽锤将桩打进土层。汽锤每次击打都将克服土层对桩的阻力而做功。设土层对桩的阻力的大小与桩被打进地下的深度成正比（比例系数为 $k$，$k\\gt0$），汽锤第一次击打将桩打进地下 $a\\,\\mathrm{m}$。根据设计方案，要求汽锤每次击打时所做的功与前一次击打时所做的功之比为常数 $r$（$0\\lt r\\lt1$）。\n\n(2) 若击打次数不限，汽锤至多能将桩打进地下多深？",
+    "explain": "由递推 $x_n^2-x_{n-1}^2=r^{n-1}a^2$ 累加得 $x_n^2=a^2\\frac{1-r^n}{1-r}$，再对 $n\\to\\infty$ 取极限（$0\\lt r\\lt1$）。$x_n$ 单调增加，故其极限就是最大深度。",
+    "answerText": "同第(1)问，设 $x_n$ 为第 $n$ 次击打后桩的深度，阻力 $F=kx$，第 $n$ 次做功 $W_n=\\int_{x_{n-1}}^{x_n}kxdx=\\frac k2(x_n^2-x_{n-1}^2)$，且 $x_1=a$，$W_n=r^{n-1}W_1$，故\n$$x_n^2-x_{n-1}^2=r^{n-1}a^2.$$\n累加得\n$$x_n^2=a^2(1+r+\\cdots+r^{n-1})=a^2\\cdot\\frac{1-r^n}{1-r},$$\n故\n$$x_n=a\\sqrt{\\frac{1-r^n}{1-r}}.$$\n因 $0\\lt r\\lt1$，$\\lim\\limits_{n\\to\\infty}r^n=0$，于是\n$$\\lim_{n\\to\\infty}x_n=a\\sqrt{\\frac{1}{1-r}}.$$\n又 $x_n$ 单调增加，故击打次数不限时，汽锤至多能将桩打进地下 $\\frac{a}{\\sqrt{1-r}}\\,\\mathrm m$。",
+    "points": [
+      {
+        "text": "写出 $x_n^2-x_{n-1}^2=r^{n-1}a^2$ 并累加得 $x_n^2=a^2\\frac{1-r^n}{1-r}$",
+        "weight": 2
+      },
+      {
+        "text": "得 $x_n=a\\sqrt{\\frac{1-r^n}{1-r}}$",
+        "weight": 2
+      },
+      {
+        "text": "取极限得最大深度 $\\frac{a}{\\sqrt{1-r}}$",
+        "weight": 2
+      }
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第四章 综合例题 例15"
+    },
+    "tags": [
+      "定积分应用",
+      "变力做功",
+      "极限",
+      "物理应用"
+    ]
+  },
+  {
+    "id": "t4e-020",
+    "dir": "int",
+    "topic": "定积分物理应用（取球做功）",
+    "type": "calc",
+    "difficulty": 4,
+    "stem": "将密度与水相同（$1000\\,\\mathrm{kg/m^3}$）、半径为 $R\\,\\mathrm m$ 的球沉没在水中，使它的最高点与水面相接，若将它从水中取出需做多少功？",
+    "explain": "取球心为原点、竖直向下为 $x$ 轴，球占 $-R\\le x\\le R$。在 $x$ 处厚 $dx$ 的薄片体积 $dV=\\pi(R^2-x^2)dx$。它从水面下 $R+x$ 处升到水面上 $R-x$ 处；在水中因密度相同浮力与重力抵消不做功，只有出水后上升 $R-x$ 时需克服重力做功。积分即可。",
+    "answerText": "以球心为原点，取竖直向下为 $x$ 轴，则球占 $-R\\le x\\le R$，最高点（$x=-R$）与水面相接。在 $x$ 处取厚 $dx$ 的水平薄片，其半径为 $\\sqrt{R^2-x^2}$，体积\n$$dV=\\pi(R^2-x^2)dx.$$\n把球取出（直到最低点恰好离开水面）时，该薄片从水面下 $R+x$ 处升到水面上 $R-x$ 处。在水中上升的 $R+x$ 过程中，因球与水密度相同，浮力与重力大小相等、方向相反，合力做功为零；出水后上升 $R-x$ 的过程中重力做功的微元为\n$$dW=\\rho g(R-x)dV=1000\\pi g(R-x)(R^2-x^2)dx.$$\n于是\n$$W=1000\\pi g\\int_{-R}^{R}(R-x)(R^2-x^2)dx=1000\\pi g\\int_{-R}^{R}R(R^2-x^2)dx=1000\\pi g\\cdot R\\cdot\\frac{4R^3}{3}=\\frac{4000}{3}\\pi gR^4.$$\n所以所需功为 $$W=\\frac{4000}{3}\\pi gR^4\\ \\mathrm{(J)}.$$",
+    "points": [
+      {
+        "text": "建立坐标并写出薄片体积 $dV=\\pi(R^2-x^2)dx$",
+        "weight": 2
+      },
+      {
+        "text": "说明球在水中时浮力与重力抵消，只需算出水后上升 $R-x$ 的功",
+        "weight": 2
+      },
+      {
+        "text": "列出积分 $W=1000\\pi g\\int_{-R}^{R}(R-x)(R^2-x^2)dx$ 并计算",
+        "weight": 2
+      },
+      {
+        "text": "得结果 $W=\\frac{4000}{3}\\pi gR^4$ J",
+        "weight": 1
+      }
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第四章 综合例题 例16"
+    },
+    "tags": [
+      "定积分应用",
+      "做功",
+      "物理应用",
+      "计算"
+    ]
+  }
+]

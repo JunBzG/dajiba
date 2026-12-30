@@ -1,0 +1,672 @@
+[
+  {
+    "id": "e24-001",
+    "dir": "lim",
+    "topic": "极限计算（幂指函数）",
+    "type": "calc",
+    "difficulty": 2,
+    "stem": "求极限 $$\\lim\\limits_{x\\to0}(\\cos x)^{\\frac{1}{2x^{2}}}.$$",
+    "answerText": "原式为 $1^{\\infty}$ 型。取对数，利用 $x\\to0$ 时 $\\ln\\cos x=-\\frac{x^{2}}{2}+o(x^{2})$，得 $$\\lim_{x\\to0}\\frac{\\ln\\cos x}{2x^{2}}=\\lim_{x\\to0}\\left(-\\frac14+o(1)\\right)=-\\frac14.$$ 故 $$\\lim_{x\\to0}(\\cos x)^{\\frac{1}{2x^{2}}}=e^{-\\frac14}=\\frac{1}{\\sqrt[4]{e}}.$$",
+    "points": [
+      {
+        "text": "取对数，把幂指函数极限化为 $\\frac{\\ln\\cos x}{2x^{2}}$ 的极限",
+        "weight": 1
+      },
+      {
+        "text": "利用 $\\ln\\cos x=-\\frac{x^{2}}{2}+o(x^{2})$（或洛必达）算得该极限为 $-\\frac14$",
+        "weight": 3
+      },
+      {
+        "text": "写出原极限为 $e^{-\\frac14}$",
+        "weight": 1
+      }
+    ],
+    "explain": "$1^{\\infty}$ 型幂指函数先取对数；$\\ln\\cos x=-\\frac{x^2}{2}+o(x^2)$ 是最快路径，也可对 $\\frac{\\ln\\cos x}{2x^2}$ 用洛必达法则。易错点是把指数的极限误算成 $-\\frac12$。",
+    "source": {
+      "type": "exam",
+      "ref": "2023-2024学年 工科数学分析（上）期末试题A 一、1"
+    },
+    "tags": [
+      "极限",
+      "幂指函数",
+      "泰勒公式"
+    ]
+  },
+  {
+    "id": "e24-002",
+    "dir": "lim",
+    "topic": "极限计算（泰勒展开）",
+    "type": "calc",
+    "difficulty": 3,
+    "stem": "求极限 $$\\lim\\limits_{x\\to0}\\frac{e^{x}-(1+3x)^{\\frac13}}{2x^{2}}.$$",
+    "answerText": "用泰勒公式展开到 $x^{2}$ 项：$e^{x}=1+x+\\frac12x^{2}+o(x^{2})$，且 $$(1+3x)^{\\frac13}=1+\\frac13(3x)+\\frac{\\frac13\\left(\\frac13-1\\right)}{2!}(3x)^{2}+o(x^{2})=1+x-x^{2}+o(x^{2}).$$ 两式相减得 $e^{x}-(1+3x)^{\\frac13}=\\frac32x^{2}+o(x^{2})$，所以 $$\\lim_{x\\to0}\\frac{e^{x}-(1+3x)^{\\frac13}}{2x^{2}}=\\lim_{x\\to0}\\frac{\\frac32x^{2}+o(x^{2})}{2x^{2}}=\\frac34.$$",
+    "points": [
+      {
+        "text": "写出 $e^{x}=1+x+\\frac12x^{2}+o(x^{2})$",
+        "weight": 1
+      },
+      {
+        "text": "写出 $(1+3x)^{\\frac13}=1+x-x^{2}+o(x^{2})$",
+        "weight": 2
+      },
+      {
+        "text": "相减并求极限得 $\\frac34$",
+        "weight": 2
+      }
+    ],
+    "explain": "分子是两个函数之差的 $0/0$ 型，展开到 $x^{2}$ 项即可；$(1+3x)^{\\frac13}$ 的二阶项系数为 $\\frac{\\frac13(\\frac13-1)}{2}\\cdot9=-1$。也可用洛必达法则两次，但泰勒更简洁。",
+    "source": {
+      "type": "exam",
+      "ref": "2023-2024学年 工科数学分析（上）期末试题A 一、2"
+    },
+    "tags": [
+      "极限",
+      "泰勒公式",
+      "洛必达"
+    ]
+  },
+  {
+    "id": "e24-003",
+    "dir": "int",
+    "topic": "不定积分（有理函数）",
+    "type": "calc",
+    "difficulty": 2,
+    "stem": "求不定积分 $$\\int\\frac{4x+5}{x^{2}+x-2}\\,dx.$$",
+    "answerText": "分母分解为 $x^{2}+x-2=(x-1)(x+2)$，设 $\\frac{4x+5}{(x-1)(x+2)}=\\frac{A}{x-1}+\\frac{B}{x+2}$，通分得 $4x+5=A(x+2)+B(x-1)$。令 $x=1$ 得 $A=3$，令 $x=-2$ 得 $B=1$。于是 $$\\int\\frac{4x+5}{x^{2}+x-2}\\,dx=\\int\\left(\\frac{3}{x-1}+\\frac{1}{x+2}\\right)dx=3\\ln|x-1|+\\ln|x+2|+C.$$",
+    "points": [
+      {
+        "text": "因式分解 $x^{2}+x-2=(x-1)(x+2)$，用待定系数得分拆 $\\frac{3}{x-1}+\\frac{1}{x+2}$",
+        "weight": 3
+      },
+      {
+        "text": "逐项积分得 $3\\ln|x-1|+\\ln|x+2|$",
+        "weight": 1
+      },
+      {
+        "text": "写出 $+C$",
+        "weight": 1
+      }
+    ],
+    "explain": "有理函数用部分分式分解；注意对数内取绝对值，不定积分不要漏 $+C$。",
+    "source": {
+      "type": "exam",
+      "ref": "2023-2024学年 工科数学分析（上）期末试题A 一、3"
+    },
+    "tags": [
+      "不定积分",
+      "有理函数",
+      "部分分式"
+    ]
+  },
+  {
+    "id": "e24-004",
+    "dir": "int",
+    "topic": "定积分（换元与分部积分）",
+    "type": "calc",
+    "difficulty": 2,
+    "stem": "求定积分 $$\\int_{0}^{4}\\sin\\sqrt{x}\\,dx.$$",
+    "answerText": "令 $u=\\sqrt{x}$，则 $x=u^{2}$，$dx=2u\\,du$，$x$ 从 $0$ 到 $4$ 时 $u$ 从 $0$ 到 $2$。于是 $$\\int_{0}^{4}\\sin\\sqrt{x}\\,dx=\\int_{0}^{2}2u\\sin u\\,du=-2\\int_{0}^{2}u\\,d(\\cos u)=-2\\left[u\\cos u\\right]_{0}^{2}+2\\int_{0}^{2}\\cos u\\,du$$ $$=-4\\cos2+2\\sin2.$$",
+    "points": [
+      {
+        "text": "令 $u=\\sqrt{x}$，正确换元并换限得 $\\int_0^2 2u\\sin u\\,du$",
+        "weight": 2
+      },
+      {
+        "text": "分部积分得 $-2[u\\cos u]_0^2+2\\int_0^2\\cos u\\,du$",
+        "weight": 2
+      },
+      {
+        "text": "算出结果 $2\\sin2-4\\cos2$",
+        "weight": 1
+      }
+    ],
+    "explain": "含 $\\sin\\sqrt{x}$ 的积分先令 $u=\\sqrt{x}$ 去掉根号，再对 $u\\sin u$ 分部积分；换元后必须同时换积分限。",
+    "source": {
+      "type": "exam",
+      "ref": "2023-2024学年 工科数学分析（上）期末试题A 一、4"
+    },
+    "tags": [
+      "定积分",
+      "换元积分",
+      "分部积分"
+    ]
+  },
+  {
+    "id": "e24-005",
+    "dir": "der",
+    "topic": "参数方程求导（二阶导数）",
+    "type": "calc",
+    "difficulty": 2,
+    "stem": "求由 $$\\begin{cases}x=2t-t^{2},\\\\ y=4t-t^{4}\\end{cases}$$ 所确定的函数 $y=y(x)$ 的一阶导数 $\\frac{dy}{dx}$ 和二阶导数 $\\frac{d^{2}y}{dx^{2}}$。",
+    "answerText": "$\\frac{dx}{dt}=2-2t$，$\\frac{dy}{dt}=4-4t^{3}=4(1-t)(1+t+t^{2})$，故（$t\\neq1$ 时）$$\\frac{dy}{dx}=\\frac{4(1-t)(1+t+t^{2})}{2(1-t)}=2(1+t+t^{2}).$$ 再由参数方程二阶导数公式，$$\\frac{d^{2}y}{dx^{2}}=\\frac{\\frac{d}{dt}\\left(2+2t+2t^{2}\\right)}{\\frac{dx}{dt}}=\\frac{2+4t}{2-2t}=\\frac{1+2t}{1-t}.$$",
+    "points": [
+      {
+        "text": "求出 $\\frac{dx}{dt}=2-2t$ 与 $\\frac{dy}{dt}=4(1-t)(1+t+t^{2})$",
+        "weight": 2
+      },
+      {
+        "text": "得 $\\frac{dy}{dx}=2(1+t+t^{2})$",
+        "weight": 1
+      },
+      {
+        "text": "按公式 $\\frac{d^{2}y}{dx^{2}}=\\frac{(dy/dx)'_t}{dx/dt}$ 算得 $\\frac{1+2t}{1-t}$",
+        "weight": 2
+      }
+    ],
+    "explain": "参数方程二阶导不是对一阶导再除以 $dx/dt$ 之外的简单求导，而要先对 $t$ 求导再除以 $x'(t)$。$dy/dx$ 化简时约去了 $(1-t)$，故结果在 $t\\neq1$ 时成立。",
+    "source": {
+      "type": "exam",
+      "ref": "2023-2024学年 工科数学分析（上）期末试题A 一、5"
+    },
+    "tags": [
+      "导数",
+      "参数方程求导",
+      "二阶导数"
+    ]
+  },
+  {
+    "id": "e24-006",
+    "dir": "int",
+    "topic": "反常积分（换元）",
+    "type": "calc",
+    "difficulty": 3,
+    "stem": "计算反常积分 $$\\int_{0}^{+\\infty}\\frac{1+t^{2}}{1-t^{2}+t^{4}}\\,dt$$ 的值。",
+    "answerText": "分子分母同除以 $t^{2}$：$$\\frac{1+t^{2}}{1-t^{2}+t^{4}}=\\frac{1+\\frac{1}{t^{2}}}{t^{2}-1+\\frac{1}{t^{2}}}=\\frac{\\left(t-\\frac1t\\right)'}{\\left(t-\\frac1t\\right)^{2}+1}.$$ 令 $u=t-\\frac1t$，则 $du=\\left(1+\\frac1{t^{2}}\\right)dt$；当 $t\\to0^{+}$ 时 $u\\to-\\infty$，当 $t\\to+\\infty$ 时 $u\\to+\\infty$，于是 $$\\int_{0}^{+\\infty}\\frac{1+t^{2}}{1-t^{2}+t^{4}}\\,dt=\\int_{-\\infty}^{+\\infty}\\frac{du}{1+u^{2}}=\\left.\\arctan u\\right|_{-\\infty}^{+\\infty}=\\pi.$$",
+    "points": [
+      {
+        "text": "分子分母同除以 $t^{2}$，凑成 $\\frac{(t-1/t)'}{(t-1/t)^{2}+1}$",
+        "weight": 3
+      },
+      {
+        "text": "令 $u=t-\\frac1t$，确定新上下限 $-\\infty$ 与 $+\\infty$，算出积分 $\\pi$",
+        "weight": 2
+      }
+    ],
+    "explain": "关键是除以 $t^{2}$ 后识别 $\\left(t-\\frac1t\\right)'=1+\\frac1{t^2}$，凑成 $\\frac{du}{1+u^{2}}$。注意 $t\\to0^{+}$ 时 $u\\to-\\infty$、$t\\to+\\infty$ 时 $u\\to+\\infty$，这是反常积分换元，需理解成极限过程。",
+    "source": {
+      "type": "exam",
+      "ref": "2023-2024学年 工科数学分析（上）期末试题A 一、6"
+    },
+    "tags": [
+      "反常积分",
+      "换元积分"
+    ]
+  },
+  {
+    "id": "e24-007",
+    "dir": "der",
+    "topic": "高阶导数（Leibniz公式）",
+    "type": "calc",
+    "difficulty": 2,
+    "stem": "设 $f(x)=x\\cos x$，求 $f^{(5)}(0)$。",
+    "answerText": "由 Leibniz 公式，$$f^{(5)}(x)=x\\cos^{(5)}x+5\\cos^{(4)}x.$$ 又 $\\cos^{(n)}x=\\cos\\left(x+\\frac{n\\pi}{2}\\right)$，所以 $\\cos^{(4)}x=\\cos x$，$\\cos^{(5)}x=-\\sin x$。代入得 $f^{(5)}(x)=-x\\sin x+5\\cos x$，故 $f^{(5)}(0)=5$。",
+    "points": [
+      {
+        "text": "用 Leibniz 公式写出 $f^{(5)}(x)=x\\cos^{(5)}x+5\\cos^{(4)}x$",
+        "weight": 2
+      },
+      {
+        "text": "写出 $\\cos^{(n)}x=\\cos\\left(x+\\frac{n\\pi}{2}\\right)$，算出 $f^{(5)}(x)=-x\\sin x+5\\cos x$",
+        "weight": 2
+      },
+      {
+        "text": "得 $f^{(5)}(0)=5$",
+        "weight": 1
+      }
+    ],
+    "explain": "乘积的高阶导用 Leibniz 公式，$x$ 的二阶及以上导数为 0，只保留两项；$\\cos$ 的高阶导数每求一次导相当于相位加 $\\frac{\\pi}{2}$。",
+    "source": {
+      "type": "exam",
+      "ref": "2023-2024学年 工科数学分析（上）期末试题A 一、7"
+    },
+    "tags": [
+      "导数",
+      "高阶导数",
+      "Leibniz公式"
+    ]
+  },
+  {
+    "id": "e24-008",
+    "dir": "der",
+    "topic": "复合函数微分与二阶导数",
+    "type": "calc",
+    "difficulty": 2,
+    "stem": "设函数 $f(u)$ 二阶可导，求 $y=f(\\sin^{2}x)$ 的一阶微分 $dy$ 和二阶导数 $\\frac{d^{2}y}{dx^{2}}$。",
+    "answerText": "$\\frac{dy}{dx}=f'(\\sin^{2}x)\\cdot2\\sin x\\cos x=\\sin2x\\,f'(\\sin^{2}x)$，所以 $$dy=\\sin2x\\,f'(\\sin^{2}x)\\,dx.$$ 再求导，$$\\frac{d^{2}y}{dx^{2}}=2\\cos2x\\,f'(\\sin^{2}x)+\\sin2x\\,f''(\\sin^{2}x)\\cdot2\\sin x\\cos x=2\\cos2x\\,f'(\\sin^{2}x)+\\sin^{2}2x\\,f''(\\sin^{2}x).$$",
+    "points": [
+      {
+        "text": "求导并用倍角公式得 $dy=\\sin2x\\,f'(\\sin^{2}x)dx$",
+        "weight": 2
+      },
+      {
+        "text": "对 $\\sin2x\\,f'(\\sin^{2}x)$ 求导得第一项 $2\\cos2x\\,f'(\\sin^{2}x)$",
+        "weight": 1
+      },
+      {
+        "text": "第二项为 $\\sin2x\\,f''(\\sin^{2}x)\\cdot2\\sin x\\cos x=\\sin^{2}2x\\,f''(\\sin^{2}x)$",
+        "weight": 2
+      }
+    ],
+    "explain": "复合函数求导要层层乘内层导数：$\\sin^{2}x$ 的导数是 $\\sin2x$。二阶导时乘积法则与链式法则同时用，注意 $2\\sin x\\cos x=\\sin2x$ 的化简。",
+    "source": {
+      "type": "exam",
+      "ref": "2023-2024学年 工科数学分析（上）期末试题A 二、(1)"
+    },
+    "tags": [
+      "导数",
+      "微分",
+      "复合函数求导",
+      "二阶导数"
+    ]
+  },
+  {
+    "id": "e24-009",
+    "dir": "ode",
+    "topic": "二阶常系数非齐次线性方程",
+    "type": "calc",
+    "difficulty": 2,
+    "stem": "求微分方程 $$y''+y=x^{2}+3x$$ 的通解。",
+    "answerText": "对应齐次方程的特征方程为 $r^{2}+1=0$，特征根 $r=\\pm i$，齐次通解 $\\bar y=A\\cos x+B\\sin x$。由于自由项 $x^{2}+3x$ 是二次多项式且 $0$ 不是特征根，设特解 $y^{*}=ax^{2}+bx+c$，则 $y^{*''}=2a$，代入得 $2a+ax^{2}+bx+c=x^{2}+3x$，比较系数得 $a=1$，$b=3$，$c=-2$。故通解为 $$y=x^{2}+3x-2+A\\cos x+B\\sin x,$$ 其中 $A,B$ 为任意常数。",
+    "points": [
+      {
+        "text": "特征方程 $r^{2}+1=0$，得齐次通解 $A\\cos x+B\\sin x$",
+        "weight": 1
+      },
+      {
+        "text": "正确设特解 $y^{*}=ax^{2}+bx+c$",
+        "weight": 1
+      },
+      {
+        "text": "代入比较系数得 $a=1,b=3,c=-2$",
+        "weight": 2
+      },
+      {
+        "text": "写出完整通解",
+        "weight": 1
+      }
+    ],
+    "explain": "二阶常系数非齐次方程：先求齐次通解，再按自由项类型设特解。自由项为多项式时特解也设同次多项式（$0$ 不是特征根）；通解中任意常数个数应与方程阶数一致。",
+    "source": {
+      "type": "exam",
+      "ref": "2023-2024学年 工科数学分析（上）期末试题A 二、(2)"
+    },
+    "tags": [
+      "常微分方程",
+      "二阶线性方程",
+      "待定系数"
+    ]
+  },
+  {
+    "id": "e24-010",
+    "dir": "int",
+    "topic": "变限积分与反函数",
+    "type": "calc",
+    "difficulty": 3,
+    "stem": "已知 $f(x)$ 在区间 $[0,+\\infty)$ 上可导，$f(0)=0$，且其反函数为 $g(x)$。若 $$\\int_{0}^{f(x)}g(t)\\,dt=x^{2},$$ 求 $f(x)$。",
+    "answerText": "两边对 $x$ 求导（变上限积分求导），得 $g(f(x))f'(x)=2x$。由 $g$ 是 $f$ 的反函数知 $g(f(x))=x$，代入得 $xf'(x)=2x$。当 $x\\gt0$ 时得 $f'(x)=2$，积分得 $f(x)=2x+C$；由 $f(0)=0$ 得 $C=0$。故 $$f(x)=2x.$$",
+    "points": [
+      {
+        "text": "对等式两边求导得 $g(f(x))f'(x)=2x$",
+        "weight": 2
+      },
+      {
+        "text": "用反函数关系 $g(f(x))=x$ 化简为 $xf'(x)=2x$，得 $f'(x)=2$（$x\\gt0$）",
+        "weight": 2
+      },
+      {
+        "text": "积分并用 $f(0)=0$ 得特解 $f(x)=2x$",
+        "weight": 1
+      }
+    ],
+    "explain": "变下限（上限）为函数的积分求导是本题核心；反函数与自身复合得到恒等 $g(f(x))=x$。由 $xf'(x)=2x$ 除以 $x$ 时需说明 $x\\gt0$（$x=0$ 处由连续性补上）。",
+    "source": {
+      "type": "exam",
+      "ref": "2023-2024学年 工科数学分析（上）期末试题A 二、(3)"
+    },
+    "tags": [
+      "变限积分",
+      "反函数",
+      "积分方程"
+    ]
+  },
+  {
+    "id": "e24-011",
+    "dir": "app",
+    "topic": "泰勒展开与高阶导数",
+    "type": "calc",
+    "difficulty": 3,
+    "stem": "设 $F(x)=x^{2}f(x)$。若 $f(x)=e^{\\frac{x}{1-x}}$，求 $F(x)$ 在 $x=0$ 处的 5 阶泰勒展开式，并求 $F^{(5)}(0)$。",
+    "answerText": "因为 $\\frac{x}{1-x}=x+x^{2}+x^{3}+o(x^{3})$，令 $u=\\frac{x}{1-x}$，由 $e^{u}=1+u+\\frac{u^{2}}{2!}+\\frac{u^{3}}{3!}+o(u^{3})$ 得 $$f(x)=1+(x+x^{2}+x^{3})+\\frac12(x+x^{2})^{2}+\\frac16x^{3}+o(x^{3})=1+x+\\frac32x^{2}+\\frac{13}{6}x^{3}+o(x^{3}).$$ 于是 $$F(x)=x^{2}f(x)=x^{2}+x^{3}+\\frac32x^{4}+\\frac{13}{6}x^{5}+o(x^{5}).$$ 由泰勒公式 $F^{(5)}(0)=5!\\cdot\\frac{13}{6}=120\\cdot\\frac{13}{6}=260$。",
+    "points": [
+      {
+        "text": "展开 $\\frac{x}{1-x}=x+x^{2}+x^{3}+o(x^{3})$",
+        "weight": 2
+      },
+      {
+        "text": "复合展开得 $f(x)=1+x+\\frac32x^{2}+\\frac{13}{6}x^{3}+o(x^{3})$",
+        "weight": 2
+      },
+      {
+        "text": "乘 $x^{2}$ 得 $F(x)$ 的 5 阶泰勒展开式 $x^{2}+x^{3}+\\frac32x^{4}+\\frac{13}{6}x^{5}+o(x^{5})$",
+        "weight": 3
+      },
+      {
+        "text": "由 $x^{5}$ 系数算得 $F^{(5)}(0)=260$",
+        "weight": 1
+      }
+    ],
+    "explain": "先展开内层 $u=\\frac{x}{1-x}$，再代入 $e^{u}$ 展开到 $x^{3}$，最后乘 $x^{2}$ 得到 $F$ 的 5 阶展开。求 $F^{(5)}(0)$ 时注意 $F^{(5)}(0)=5!\\times x^{5}$ 项系数，而不是系数本身。",
+    "source": {
+      "type": "exam",
+      "ref": "2023-2024学年 工科数学分析（上）期末试题A 三、(1)"
+    },
+    "tags": [
+      "泰勒公式",
+      "高阶导数",
+      "复合函数"
+    ]
+  },
+  {
+    "id": "e24-012",
+    "dir": "app",
+    "topic": "罗尔定理的应用",
+    "type": "short",
+    "kind": "proof",
+    "difficulty": 3,
+    "stem": "设 $F(x)=x^{2}f(x)$。若 $f(x)$ 在区间 $[0,b]$ 上二阶可导，且 $f(b)=0$，证明：存在 $\\xi\\in(0,b)$，使得 $F''(\\xi)=0$。",
+    "answerText": "由 $F(x)=x^{2}f(x)$ 得 $F(0)=0$，$F(b)=b^{2}f(b)=0$。$F$ 在 $[0,b]$ 上连续、在 $(0,b)$ 内可导（因为 $f$ 可导），由罗尔定理，存在 $\\eta\\in(0,b)$，使 $F'(\\eta)=0$。另一方面，对 $x\\ge0$ 有 $F'(x)=2xf(x)+x^{2}f'(x)$，故 $F'(0)=0$。由于 $f$ 二阶可导，$F'$ 在 $[0,\\eta]$ 上连续且在 $(0,\\eta)$ 内可导，又 $F'(0)=F'(\\eta)=0$，对 $F'$ 再用罗尔定理，存在 $\\xi\\in(0,\\eta)\\subset(0,b)$，使 $F''(\\xi)=0$。证毕。",
+    "points": [
+      {
+        "text": "计算 $F(0)=F(b)=0$，用罗尔定理得 $\\eta\\in(0,b)$ 使 $F'(\\eta)=0$",
+        "weight": 2
+      },
+      {
+        "text": "计算 $F'(x)=2xf(x)+x^{2}f'(x)$，得到 $F'(0)=0$",
+        "weight": 2
+      },
+      {
+        "text": "对 $F'$ 在 $[0,\\eta]$ 上再用罗尔定理，得 $\\xi\\in(0,\\eta)\\subset(0,b)$ 使 $F''(\\xi)=0$",
+        "weight": 2
+      }
+    ],
+    "explain": "两次使用罗尔定理：第一次在 $[0,b]$ 上对 $F$ 用，得到 $F'$ 的零点 $\\eta$；再结合 $F'(0)=0$，第二次在 $[0,\\eta]$ 上对 $F'$ 用。关键细节是验证 $F'(0)=0$ 以及 $F'$ 的连续性、可导性。",
+    "source": {
+      "type": "exam",
+      "ref": "2023-2024学年 工科数学分析（上）期末试题A 三、(2)"
+    },
+    "tags": [
+      "中值定理",
+      "罗尔定理",
+      "证明"
+    ]
+  },
+  {
+    "id": "e24-013",
+    "dir": "lim",
+    "topic": "数列极限（单调有界准则）",
+    "type": "short",
+    "kind": "proof",
+    "difficulty": 3,
+    "stem": "设 $x_{1}=2\\sqrt{3}$，$x_{n+1}=\\sqrt{12+x_{n}}$（$n=1,2,\\cdots$）。证明：$\\{x_{n}\\}$ 收敛，并求 $\\lim\\limits_{n\\to+\\infty}x_{n}$。",
+    "answerText": "先证有界。$x_{1}=2\\sqrt{3}=\\sqrt{12}\\lt4$；设 $0\\lt x_{n}\\lt4$，则 $x_{n+1}=\\sqrt{12+x_{n}}\\lt\\sqrt{16}=4$ 且 $x_{n+1}\\gt0$，由数学归纳法 $0\\lt x_{n}\\lt4$ 对一切 $n$ 成立。再证单调。因为 $0\\lt x_{n}\\lt4$，$$x_{n+1}^{2}-x_{n}^{2}=12+x_{n}-x_{n}^{2}=-(x_{n}-4)(x_{n}+3)\\gt0,$$ 故 $x_{n+1}\\gt x_{n}$，$\\{x_{n}\\}$ 单调递增。由单调有界准则，$\\{x_{n}\\}$ 收敛。设 $\\lim_{n\\to+\\infty}x_{n}=L$，对 $x_{n+1}=\\sqrt{12+x_{n}}$ 取极限得 $L=\\sqrt{12+L}$，即 $L^{2}-L-12=0$，解得 $L=4$ 或 $L=-3$。由 $x_{n}\\gt0$ 知 $L\\ge0$，故 $$\\lim_{n\\to+\\infty}x_{n}=4.$$",
+    "points": [
+      {
+        "text": "用归纳法证明 $0\\lt x_{n}\\lt4$",
+        "weight": 3
+      },
+      {
+        "text": "通过 $x_{n+1}^{2}-x_{n}^{2}=-(x_{n}-4)(x_{n}+3)$ 证明单调递增，并由单调有界准则得收敛",
+        "weight": 3
+      },
+      {
+        "text": "取极限解 $L^{2}-L-12=0$，舍去 $L=-3$ 得 $L=4$",
+        "weight": 2
+      }
+    ],
+    "explain": "递推数列先证单调有界再取极限。证明单调时可用 $x_{n+1}-x_{n}$ 变形或用平方差；取极限后解方程，需根据 $x_n\\gt0$ 舍去负根。",
+    "source": {
+      "type": "exam",
+      "ref": "2023-2024学年 工科数学分析（上）期末试题A 四"
+    },
+    "tags": [
+      "极限",
+      "单调有界准则",
+      "递推数列",
+      "证明"
+    ]
+  },
+  {
+    "id": "e24-014",
+    "dir": "app",
+    "topic": "单调性与不等式证明",
+    "type": "short",
+    "kind": "proof",
+    "difficulty": 2,
+    "stem": "构造辅助函数，利用函数单调性证明：$$e^{\\pi}\\gt\\pi^{e}.$$",
+    "answerText": "两边取对数只需证 $\\pi\\gt e\\ln\\pi$，即 $\\frac{\\ln\\pi}{\\pi}\\gt\\frac1e=\\frac{\\ln e}{e}$。令 $f(x)=\\frac{\\ln x}{x}$（$x\\ge e$），则 $f'(x)=\\frac{1-\\ln x}{x^{2}}\\lt0$（$x\\gt e$），所以 $f$ 在 $[e,+\\infty)$ 上严格单调递减。由 $e\\lt\\pi$ 得 $f(e)\\gt f(\\pi)$，即 $\\frac1e\\gt\\frac{\\ln\\pi}{\\pi}$，整理得 $\\pi\\gt e\\ln\\pi=\\ln\\pi^{e}$，从而 $e^{\\pi}\\gt\\pi^{e}$。证毕。",
+    "points": [
+      {
+        "text": "构造辅助函数 $f(x)=\\frac{\\ln x}{x}$（或 $g(x)=x-e\\ln x$）",
+        "weight": 2
+      },
+      {
+        "text": "求导判断单调性：$f'(x)=\\frac{1-\\ln x}{x^{2}}\\lt0$（$x\\gt e$）",
+        "weight": 2
+      },
+      {
+        "text": "由 $e\\lt\\pi$ 得 $f(e)\\gt f(\\pi)$，整理推出 $e^{\\pi}\\gt\\pi^{e}$",
+        "weight": 2
+      }
+    ],
+    "explain": "幂指型比较大小先取对数，把问题化为比较 $\\frac{\\ln x}{x}$ 在 $x=e,\\pi$ 处的值；求导后由 $1-\\ln x$ 的符号得单调性。也可令 $g(x)=x-e\\ln x$，由 $g'(x)=1-\\frac{e}{x}\\gt0$（$x\\gt e$）及 $g(e)=0$ 得 $g(\\pi)\\gt0$。",
+    "source": {
+      "type": "exam",
+      "ref": "2023-2024学年 工科数学分析（上）期末试题A 五"
+    },
+    "tags": [
+      "导数应用",
+      "单调性",
+      "不等式",
+      "证明"
+    ]
+  },
+  {
+    "id": "e24-015",
+    "dir": "lim",
+    "topic": "分段函数的连续性与可导性",
+    "type": "calc",
+    "difficulty": 2,
+    "stem": "设函数 $$f(x)=\\begin{cases}b+\\sqrt{x}\\arctan x, & x\\gt0,\\\\ a, & x=0,\\\\ \\dfrac{\\sin x}{x}, & x\\lt0,\\end{cases}$$ 在 $x=0$ 处可导。（1）求常数 $a,b$ 的值。",
+    "answerText": "$f$ 在 $x=0$ 处可导，故在 $x=0$ 处连续。左极限 $\\lim_{x\\to0^{-}}f(x)=\\lim_{x\\to0^{-}}\\frac{\\sin x}{x}=1$，右极限 $\\lim_{x\\to0^{+}}f(x)=\\lim_{x\\to0^{+}}(b+\\sqrt{x}\\arctan x)=b$，而 $f(0)=a$。由连续性得 $a=\\lim_{x\\to0^{-}}f(x)=\\lim_{x\\to0^{+}}f(x)$，所以 $$a=1,\\qquad b=1.$$",
+    "points": [
+      {
+        "text": "利用 $\\lim_{x\\to0^{-}}\\frac{\\sin x}{x}=1$ 得左极限为 $1$",
+        "weight": 1
+      },
+      {
+        "text": "利用 $\\lim_{x\\to0^{+}}(b+\\sqrt{x}\\arctan x)=b$ 得右极限为 $b$",
+        "weight": 1
+      },
+      {
+        "text": "由可导必连续得 $a=b=1$",
+        "weight": 1
+      }
+    ],
+    "explain": "可导必连续，所以先由左右极限存在且等于 $f(0)$ 求出 $a,b$。$x\\to0^{+}$ 时 $\\sqrt{x}\\arctan x\\to0$；$x\\to0^{-}$ 时用重要极限 $\\frac{\\sin x}{x}\\to1$。",
+    "source": {
+      "type": "exam",
+      "ref": "2023-2024学年 工科数学分析（上）期末试题A 六、(1)"
+    },
+    "tags": [
+      "连续性",
+      "分段函数",
+      "极限"
+    ]
+  },
+  {
+    "id": "e24-016",
+    "dir": "der",
+    "topic": "分段函数在分界点的导数",
+    "type": "calc",
+    "difficulty": 3,
+    "stem": "设函数 $$f(x)=\\begin{cases}b+\\sqrt{x}\\arctan x, & x\\gt0,\\\\ a, & x=0,\\\\ \\dfrac{\\sin x}{x}, & x\\lt0,\\end{cases}$$ 在 $x=0$ 处可导。（2）求 $f'(0)$。",
+    "answerText": "由（1）知 $a=b=1$。用导数定义求左右导数。左导数：$$f'_{-}(0)=\\lim_{x\\to0^{-}}\\frac{\\frac{\\sin x}{x}-1}{x}=\\lim_{x\\to0^{-}}\\frac{\\sin x-x}{x^{2}}=\\lim_{x\\to0^{-}}\\frac{\\cos x-1}{2x}=0.$$ 右导数：$$f'_{+}(0)=\\lim_{x\\to0^{+}}\\frac{1+\\sqrt{x}\\arctan x-1}{x}=\\lim_{x\\to0^{+}}\\frac{\\arctan x}{\\sqrt{x}}=0.$$ 左右导数存在且相等，故 $$f'(0)=0.$$",
+    "points": [
+      {
+        "text": "用定义求左导数 $f'_{-}(0)=\\lim_{x\\to0^{-}}\\frac{\\sin x-x}{x^{2}}=0$",
+        "weight": 2
+      },
+      {
+        "text": "用定义求右导数 $f'_{+}(0)=\\lim_{x\\to0^{+}}\\frac{\\sqrt{x}\\arctan x}{x}=0$",
+        "weight": 2
+      }
+    ],
+    "explain": "分界点处的导数必须用定义分别求左右导数；左极限可用 $\\sin x-x=-\\frac{x^{3}}{6}+o(x^{3})$ 或洛必达。左右导数相等才能下结论 $f'(0)=0$。",
+    "source": {
+      "type": "exam",
+      "ref": "2023-2024学年 工科数学分析（上）期末试题A 六、(2)"
+    },
+    "tags": [
+      "导数",
+      "左右导数",
+      "分段函数"
+    ]
+  },
+  {
+    "id": "e24-017",
+    "dir": "der",
+    "topic": "导函数的连续性",
+    "type": "calc",
+    "difficulty": 3,
+    "stem": "设函数 $$f(x)=\\begin{cases}b+\\sqrt{x}\\arctan x, & x\\gt0,\\\\ a, & x=0,\\\\ \\dfrac{\\sin x}{x}, & x\\lt0,\\end{cases}$$ 在 $x=0$ 处可导。（3）讨论 $f'(x)$ 在 $x=0$ 处的连续性。",
+    "answerText": "由（2）知 $f'(0)=0$。当 $x\\lt0$ 时，$f(x)=\\frac{\\sin x}{x}$，$f'(x)=\\frac{x\\cos x-\\sin x}{x^{2}}$，由 $x\\cos x-\\sin x=-\\frac{x^{3}}{3}+o(x^{3})$ 得 $\\lim_{x\\to0^{-}}f'(x)=\\lim_{x\\to0^{-}}\\frac{-x^{3}/3+o(x^{3})}{x^{2}}=0$。当 $x\\gt0$ 时，$f(x)=1+\\sqrt{x}\\arctan x$，$$f'(x)=\\frac{\\arctan x}{2\\sqrt{x}}+\\frac{\\sqrt{x}}{1+x^{2}},$$ 且 $\\lim_{x\\to0^{+}}f'(x)=0+0=0$。由于 $\\lim\\limits_{x\\to0^{-}}f'(x)=\\lim\\limits_{x\\to0^{+}}f'(x)=f'(0)=0$，所以 $f'(x)$ 在 $x=0$ 处连续。",
+    "points": [
+      {
+        "text": "$x\\lt0$ 时求导得 $f'(x)=\\frac{x\\cos x-\\sin x}{x^{2}}$，并算得左极限为 $0$",
+        "weight": 2
+      },
+      {
+        "text": "$x\\gt0$ 时求导得 $f'(x)=\\frac{\\arctan x}{2\\sqrt{x}}+\\frac{\\sqrt{x}}{1+x^{2}}$，并算得右极限为 $0$",
+        "weight": 2
+      },
+      {
+        "text": "由左右极限等于 $f'(0)=0$ 得出连续",
+        "weight": 1
+      }
+    ],
+    "explain": "讨论导函数在分界点的连续性，要先分别求出两侧的导函数表达式，再求 $x\\to0^{\\pm}$ 时导函数的极限并与 $f'(0)$ 比较。$x\\gt0$ 部分求导时注意 $\\sqrt{x}$ 与 $\\arctan x$ 的乘积法则。",
+    "source": {
+      "type": "exam",
+      "ref": "2023-2024学年 工科数学分析（上）期末试题A 六、(3)"
+    },
+    "tags": [
+      "导数",
+      "导函数连续性",
+      "分段函数"
+    ]
+  },
+  {
+    "id": "e24-018",
+    "dir": "int",
+    "topic": "定积分几何应用（面积）",
+    "type": "calc",
+    "difficulty": 2,
+    "stem": "求由曲线 $y=-x^{2}+2x$ 和直线 $2x+y=3$ 所围成的平面图形的面积。",
+    "answerText": "联立 $y=-x^{2}+2x$ 与 $y=3-2x$，得 $-x^{2}+2x=3-2x$，即 $x^{2}-4x+3=0$，解得 $x=1$ 或 $x=3$，交点为 $(1,1)$ 和 $(3,-3)$。在 $[1,3]$ 上抛物线在直线上方，故面积 $$S=\\int_{1}^{3}\\left[(-x^{2}+2x)-(3-2x)\\right]dx=\\int_{1}^{3}(-x^{2}+4x-3)\\,dx=\\left[-\\frac{x^{3}}{3}+2x^{2}-3x\\right]_{1}^{3}=0-\\left(-\\frac43\\right)=\\frac43.$$",
+    "points": [
+      {
+        "text": "联立求交点 $(1,1)$ 与 $(3,-3)$，得积分区间 $[1,3]$",
+        "weight": 2
+      },
+      {
+        "text": "正确列出面积积分 $\\int_1^3(-x^{2}+4x-3)dx$",
+        "weight": 1
+      },
+      {
+        "text": "算出面积 $\\frac43$",
+        "weight": 1
+      }
+    ],
+    "explain": "求两曲线围成面积：先求交点定积分限，再判断上下曲线（上减下）。本题抛物线开口向下，在 $[1,3]$ 上位于直线上方。",
+    "source": {
+      "type": "exam",
+      "ref": "2023-2024学年 工科数学分析（上）期末试题A 七、(1)"
+    },
+    "tags": [
+      "定积分",
+      "面积",
+      "几何应用"
+    ]
+  },
+  {
+    "id": "e24-019",
+    "dir": "int",
+    "topic": "旋转体体积（柱壳法）",
+    "type": "calc",
+    "difficulty": 3,
+    "stem": "求由曲线 $y=-x^{2}+2x$ 和直线 $2x+y=3$ 所围成的平面图形绕直线 $x=1$ 旋转一周所得的旋转体体积。",
+    "answerText": "由（1）知交点横坐标为 $x=1$ 与 $x=3$，在该区间上抛物线 $y_{1}=-x^{2}+2x$ 在上、直线 $y_{2}=3-2x$ 在下。旋转轴为竖直线 $x=1$，用柱壳法，柱壳半径为 $x-1$，高为 $y_{1}-y_{2}=-x^{2}+4x-3$，故 $$V=\\int_{1}^{3}2\\pi(x-1)\\left[(-x^{2}+2x)-(3-2x)\\right]dx=2\\pi\\int_{1}^{3}(x-1)(-x^{2}+4x-3)\\,dx.$$ 令 $u=x-1$，则 $-x^{2}+4x-3=2u-u^{2}$，$u$ 从 $0$ 到 $2$，$$V=2\\pi\\int_{0}^{2}u(2u-u^{2})\\,du=2\\pi\\left[\\frac{2u^{3}}{3}-\\frac{u^{4}}{4}\\right]_{0}^{2}=2\\pi\\left(\\frac{16}{3}-4\\right)=\\frac{8\\pi}{3}.$$",
+    "points": [
+      {
+        "text": "确定积分区间 $[1,3]$ 与上下曲线，识别绕竖直线 $x=1$ 旋转宜用柱壳法",
+        "weight": 2
+      },
+      {
+        "text": "列出 $V=\\int_1^3 2\\pi(x-1)(-x^{2}+4x-3)dx$",
+        "weight": 1
+      },
+      {
+        "text": "通过代换 $u=x-1$ 正确计算积分，得 $V=\\frac{8\\pi}{3}$",
+        "weight": 1
+      }
+    ],
+    "explain": "绕竖直直线 $x=1$ 旋转，用柱壳法（半径 $x-1$、高为上下曲线之差）比圆环法更直接；也可移轴令 $u=x-1$ 后用圆盘法验证。注意积分区间为 $[1,3]$。",
+    "source": {
+      "type": "exam",
+      "ref": "2023-2024学年 工科数学分析（上）期末试题A 七、(2)"
+    },
+    "tags": [
+      "定积分",
+      "旋转体体积",
+      "柱壳法"
+    ]
+  },
+  {
+    "id": "e24-020",
+    "dir": "app",
+    "topic": "切线截距与极限（泰勒公式）",
+    "type": "calc",
+    "difficulty": 4,
+    "stem": "设函数 $y=f(x)$ 二阶可导，且 $f''(x)\\gt0$，$f(0)=0$，$f'(0)=0$。求 $$\\lim\\limits_{x\\to0}\\frac{x^{3}f(u)}{f(x)\\sin^{3}u},$$ 其中 $u$ 是曲线 $y=f(x)$ 上点 $P(x,f(x))$（$x\\neq0$）处切线在 $x$ 轴上的截距。",
+    "answerText": "曲线在点 $P$ 处的切线方程为 $Y-f(x)=f'(x)(X-x)$。令 $Y=0$ 得横截距 $u=x-\\frac{f(x)}{f'(x)}$。由 $f''(x)\\gt0$ 知 $f'$ 严格递增，又 $f'(0)=0$，故 $x\\neq0$ 时 $f'(x)\\neq0$，截距有意义。由 $f(0)=f'(0)=0$ 及二阶可导，$f(x)=\\frac12f''(0)x^{2}+o(x^{2})$，$f'(x)=f''(0)x+o(x)$，于是 $\\frac{u}{x}=1-\\frac{f(x)}{xf'(x)}\\to1-\\frac{\\frac12f''(0)}{f''(0)}=\\frac12$，从而 $u\\to0$ 且 $u\\sim\\frac x2$。再由 $\\sin u\\sim u$ 及 $f(u)\\sim\\frac12f''(0)u^{2}$，$$\\lim_{x\\to0}\\frac{x^{3}f(u)}{f(x)\\sin^{3}u}=\\lim_{x\\to0}\\frac{x^{3}\\cdot\\frac12f''(0)u^{2}}{\\frac12f''(0)x^{2}\\cdot u^{3}}=\\lim_{x\\to0}\\frac{x}{u}=2.$$",
+    "points": [
+      {
+        "text": "写出切线方程并得横截距 $u=x-\\frac{f(x)}{f'(x)}$",
+        "weight": 1
+      },
+      {
+        "text": "由 $f''(0)\\gt0$ 说明 $f'(x)\\neq0$（$x\\neq0$），并用 Taylor 公式得 $u\\to0$、$\\lim\\frac{u}{x}=\\frac12$",
+        "weight": 2
+      },
+      {
+        "text": "用 $f(u)\\sim\\frac12f''(0)u^{2}$、$f(x)\\sim\\frac12f''(0)x^{2}$、$\\sin^{3}u\\sim u^{3}$ 化简极限为 $\\lim\\frac{x}{u}$",
+        "weight": 2
+      },
+      {
+        "text": "求得极限为 $2$",
+        "weight": 1
+      }
+    ],
+    "explain": "先用切线方程求横截距；关键在于用泰勒（或洛必达）得到 $\\frac{u}{x}\\to\\frac12$。化简时 $x^{3}f(u)/(f(x)\\sin^{3}u)\\sim x^{3}\\cdot u^{2}/(x^{2}u^{3})=x/u$，注意 $f''(0)$ 与 $\\frac12$ 因子相消。",
+    "source": {
+      "type": "exam",
+      "ref": "2023-2024学年 工科数学分析（上）期末试题A 八"
+    },
+    "tags": [
+      "导数应用",
+      "切线",
+      "极限",
+      "泰勒公式"
+    ]
+  }
+]

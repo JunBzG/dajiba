@@ -1,0 +1,1946 @@
+[
+  {
+    "id": "t3x-001",
+    "dir": "app",
+    "topic": "方程根的存在性",
+    "type": "short",
+    "difficulty": 2,
+    "kind": "proof",
+    "stem": "证明方程 $\\tan x=1-x$ 在 $(0,1)$ 内有根。",
+    "answerText": "令 $f(x)=\\tan x+x-1$。因为 $1\\lt\\frac{\\pi}{2}$，所以 $f$ 在 $[0,1]$ 上连续，且 $f(0)=-1\\lt0$，$f(1)=\\tan 1\\gt0$。由闭区间上连续函数的零点定理，存在 $\\xi\\in(0,1)$ 使 $f(\\xi)=0$，即 $\\tan\\xi=1-\\xi$，故方程在 $(0,1)$ 内有根。",
+    "points": [
+      {
+        "text": "构造 $f(x)=\\tan x+x-1$，并说明 $1\\lt\\frac{\\pi}{2}$ 保证其在 $[0,1]$ 上连续",
+        "weight": 2
+      },
+      {
+        "text": "验证 $f(0)\\lt0$，$f(1)\\gt0$",
+        "weight": 1
+      },
+      {
+        "text": "由零点定理得存在 $\\xi\\in(0,1)$ 使 $\\tan\\xi=1-\\xi$",
+        "weight": 2
+      }
+    ],
+    "explain": "构造 $f(x)=\\tan x+x-1$，注意 $1\\lt\\frac{\\pi}{2}$ 保证 $\\tan x$ 在 $[0,1]$ 上连续。端点函数值异号后用零点定理即得结论。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第三章 习题3-7 第1题"
+    },
+    "tags": [
+      "零点定理",
+      "方程根",
+      "证明"
+    ]
+  },
+  {
+    "id": "t3x-002",
+    "dir": "app",
+    "topic": "罗尔定理与方程根",
+    "type": "short",
+    "difficulty": 2,
+    "kind": "proof",
+    "stem": "证明方程 $4ax^3+3bx^2+2cx=a+b+c$ 在 $(0,1)$ 内至少有一根。",
+    "answerText": "令 $F(x)=ax^4+bx^3+cx^2-(a+b+c)x$，则 $F$ 在 $[0,1]$ 上连续、在 $(0,1)$ 内可导，且 $F(0)=0$，$F(1)=a+b+c-(a+b+c)=0$。由罗尔定理，存在 $\\xi\\in(0,1)$ 使 $F'(\\xi)=0$，即 $4a\\xi^3+3b\\xi^2+2c\\xi-(a+b+c)=0$，故原方程在 $(0,1)$ 内至少有一根。",
+    "points": [
+      {
+        "text": "构造原函数 $F(x)=ax^4+bx^3+cx^2-(a+b+c)x$",
+        "weight": 2
+      },
+      {
+        "text": "验证 $F$ 在 $[0,1]$ 上连续、在 $(0,1)$ 内可导，且 $F(0)=F(1)=0$",
+        "weight": 2
+      },
+      {
+        "text": "由罗尔定理得 $F'(\\xi)=0$，即原方程有根",
+        "weight": 2
+      }
+    ],
+    "explain": "把方程移项后的左端看作某个函数的导数，构造 $F$ 使其导数恰为方程左端；$F(0)=F(1)=0$ 后用罗尔定理。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第三章 习题3-7 第2题"
+    },
+    "tags": [
+      "罗尔定理",
+      "方程根",
+      "证明"
+    ]
+  },
+  {
+    "id": "t3x-003",
+    "dir": "app",
+    "topic": "导数与常数函数",
+    "type": "short",
+    "difficulty": 2,
+    "kind": "proof",
+    "stem": "设 $f(x)$ 在 $(-\\infty,+\\infty)$ 内有定义，并且对任意实数 $x,y$ 都有 $|f(x)-f(y)|\\le(x-y)^2$，证明 $f(x)$ 恒为常数。",
+    "answerText": "任取 $x\\in(-\\infty,+\\infty)$。对任意 $h\\ne0$，由条件有 $0\\le\\left|\\frac{f(x+h)-f(x)}{h}\\right|\\le\\frac{(x+h-x)^2}{|h|}=|h|$。令 $h\\to0$，由夹逼准则得 $f'(x)=\\lim_{h\\to0}\\frac{f(x+h)-f(x)}{h}=0$。因为 $f$ 在 $(-\\infty,+\\infty)$ 内处处可导且导数为零，由拉格朗日中值定理，对任意 $x_1\\lt x_2$ 有 $f(x_2)-f(x_1)=f'(\\xi)(x_2-x_1)=0$，故 $f(x_2)=f(x_1)$，即 $f(x)$ 恒为常数。",
+    "points": [
+      {
+        "text": "对差商作估计 $\\left|\\frac{f(x+h)-f(x)}{h}\\right|\\le|h|$，由夹逼准则得 $f'(x)=0$",
+        "weight": 2
+      },
+      {
+        "text": "用拉格朗日中值定理说明 $f$ 任意两点函数值相等",
+        "weight": 2
+      },
+      {
+        "text": "结论：$f(x)$ 恒为常数",
+        "weight": 1
+      }
+    ],
+    "explain": "由条件直接估计差商，令 $h\\to0$ 得 $f'(x)=0$；再用拉格朗日中值定理说明导数为零的函数是常数。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第三章 习题3-7 第3题"
+    },
+    "tags": [
+      "导数定义",
+      "夹逼准则",
+      "常数函数",
+      "证明"
+    ]
+  },
+  {
+    "id": "t3x-004",
+    "dir": "app",
+    "topic": "微分中值定理与辅助函数",
+    "type": "short",
+    "difficulty": 3,
+    "kind": "proof",
+    "stem": "设函数 $f(x)$ 在 $[a,b]$ 上连续，在 $(a,b)$ 内可导，且 $f(a)=f(b)=0$，证明：存在 $\\xi\\in(a,b)$，使 $f'(\\xi)=\\lambda f(\\xi)$（$\\lambda$ 是常数）。",
+    "answerText": "令 $F(x)=\\mathrm e^{-\\lambda x}f(x)$。则 $F$ 在 $[a,b]$ 上连续、在 $(a,b)$ 内可导，且 $F(a)=\\mathrm e^{-\\lambda a}f(a)=0$，$F(b)=\\mathrm e^{-\\lambda b}f(b)=0$。由罗尔定理，存在 $\\xi\\in(a,b)$ 使 $F'(\\xi)=0$。而 $F'(x)=\\mathrm e^{-\\lambda x}[f'(x)-\\lambda f(x)]$，且 $\\mathrm e^{-\\lambda\\xi}\\ne0$，故 $f'(\\xi)-\\lambda f(\\xi)=0$，即 $f'(\\xi)=\\lambda f(\\xi)$。",
+    "points": [
+      {
+        "text": "构造辅助函数 $F(x)=\\mathrm e^{-\\lambda x}f(x)$",
+        "weight": 2
+      },
+      {
+        "text": "验证 $F(a)=F(b)=0$，说明满足罗尔定理条件",
+        "weight": 2
+      },
+      {
+        "text": "求导 $F'=\\mathrm e^{-\\lambda x}(f'-\\lambda f)$ 并由 $F'(\\xi)=0$ 得结论",
+        "weight": 2
+      }
+    ],
+    "explain": "要证 $f'-\\lambda f=0$，乘积分因子 $\\mathrm e^{-\\lambda x}$ 后恰是 $\\mathrm e^{-\\lambda x}f(x)$ 的导数；再对 $F$ 用罗尔定理。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第三章 习题3-7 第4题"
+    },
+    "tags": [
+      "罗尔定理",
+      "辅助函数",
+      "证明"
+    ]
+  },
+  {
+    "id": "t3x-005",
+    "dir": "app",
+    "topic": "多次应用罗尔定理",
+    "type": "short",
+    "difficulty": 3,
+    "kind": "proof",
+    "stem": "设抛物线 $y=-x^2+Bx+C$ 与 $x$ 轴有两个交点 $x=a$ 和 $x=b$（$a\\lt b$），函数 $f(x)$ 在 $[a,b]$ 上二阶可导，$f(a)=f(b)=0$，并且曲线 $y=f(x)$ 与 $y=-x^2+Bx+C$ 在 $(a,b)$ 内有一个交点，证明：存在 $\\xi\\in(a,b)$，使 $f''(\\xi)=-2$。",
+    "answerText": "由抛物线过 $(a,0)$、$(b,0)$ 得 $-a^2+Ba+C=0$，$-b^2+Bb+C=0$。令 $g(x)=f(x)+x^2-Bx-C$，则 $g$ 在 $[a,b]$ 上二阶可导，且 $g(a)=f(a)+a^2-Ba-C=0$，$g(b)=0$。设两曲线在 $(a,b)$ 内的交点为 $(c,f(c))$（$a\\lt c\\lt b$），则 $f(c)=-c^2+Bc+C$，故 $g(c)=0$。对 $g$ 在 $[a,c]$、$[c,b]$ 上分别用罗尔定理，存在 $\\xi_1\\in(a,c)$、$\\xi_2\\in(c,b)$ 使 $g'(\\xi_1)=g'(\\xi_2)=0$。再对 $g'$ 在 $[\\xi_1,\\xi_2]$ 上用罗尔定理，存在 $\\xi\\in(\\xi_1,\\xi_2)\\subset(a,b)$ 使 $g''(\\xi)=0$。因 $g''(x)=f''(x)+2$，故 $f''(\\xi)=-2$。",
+    "points": [
+      {
+        "text": "构造 $g(x)=f(x)+x^2-Bx-C$，并验证 $g(a)=g(b)=0$",
+        "weight": 2
+      },
+      {
+        "text": "利用交点在 $(a,b)$ 内得 $g(c)=0$",
+        "weight": 1
+      },
+      {
+        "text": "在 $[a,c]$、$[c,b]$ 上两次用罗尔定理得 $g'(\\xi_1)=g'(\\xi_2)=0$",
+        "weight": 2
+      },
+      {
+        "text": "再对 $g'$ 用罗尔定理得 $g''(\\xi)=0$，即 $f''(\\xi)=-2$",
+        "weight": 2
+      }
+    ],
+    "explain": "作差 $g=f-(-x^2+Bx+C)$，它在 $a,c,b$ 三点为零；对 $g$ 用两次罗尔定理得 $g'$ 的两个零点，再对 $g'$ 用罗尔定理得 $g''=0$，而 $g''=f''+2$。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第三章 习题3-7 第5题"
+    },
+    "tags": [
+      "罗尔定理",
+      "二阶导数",
+      "交点",
+      "证明"
+    ]
+  },
+  {
+    "id": "t3x-006",
+    "dir": "app",
+    "topic": "构造辅助函数与单调性",
+    "type": "short",
+    "difficulty": 2,
+    "kind": "proof",
+    "stem": "设函数 $f(x)$ 在 $[0,+\\infty)$ 内可导，$f'(x)$ 单调减少，且 $f(0)=0$，证明：对满足 $0\\le a\\le b$ 的任意 $a,b$，恒有 $f(a+b)\\le f(a)+f(b)$。",
+    "answerText": "固定 $a\\ge0$，令 $\\varphi(x)=f(x+a)-f(x)$，$x\\ge0$。则 $\\varphi$ 可导，且 $\\varphi'(x)=f'(x+a)-f'(x)$。由于 $x+a\\ge x$ 且 $f'$ 单调减少，有 $f'(x+a)\\le f'(x)$，故 $\\varphi'(x)\\le0$，$\\varphi$ 在 $[0,+\\infty)$ 上单调减少。于是 $\\varphi(b)\\le\\varphi(0)$，即 $f(a+b)-f(b)\\le f(a)-f(0)=f(a)$，整理得 $f(a+b)\\le f(a)+f(b)$。",
+    "points": [
+      {
+        "text": "构造 $\\varphi(x)=f(x+a)-f(x)$",
+        "weight": 2
+      },
+      {
+        "text": "求导得 $\\varphi'(x)=f'(x+a)-f'(x)\\le0$，说明 $\\varphi$ 单调减少",
+        "weight": 2
+      },
+      {
+        "text": "由 $\\varphi(b)\\le\\varphi(0)$ 整理得 $f(a+b)\\le f(a)+f(b)$",
+        "weight": 2
+      }
+    ],
+    "explain": "把 $f(a+b)-f(b)$ 与 $f(a)-f(0)$ 比较，作 $\\varphi(x)=f(x+a)-f(x)$；由 $f'$ 单调减少得 $\\varphi'\\le0$，再用 $\\varphi(b)\\le\\varphi(0)$。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第三章 习题3-7 第6题"
+    },
+    "tags": [
+      "单调性",
+      "辅助函数",
+      "证明"
+    ]
+  },
+  {
+    "id": "t3x-007",
+    "dir": "app",
+    "topic": "微分中值定理",
+    "type": "short",
+    "difficulty": 3,
+    "kind": "proof",
+    "stem": "设 $f(x),g(x)$ 在 $[a,b]$ 上可导，且 $g'(x)\\ne0$，证明存在 $c\\in(a,b)$，使 $\\frac{f(a)-f(c)}{g(c)-g(b)}=\\frac{f'(c)}{g'(c)}$。",
+    "answerText": "令 $F(x)=[f(a)-f(x)][g(x)-g(b)]$。则 $F$ 在 $[a,b]$ 上连续、在 $(a,b)$ 内可导，且 $F(a)=0$，$F(b)=0$。由罗尔定理，存在 $c\\in(a,b)$ 使 $F'(c)=0$，即 $-f'(c)[g(c)-g(b)]+[f(a)-f(c)]g'(c)=0$，从而 $[f(a)-f(c)]g'(c)=f'(c)[g(c)-g(b)]$。又 $g'(x)\\ne0$ 在 $[a,b]$ 上成立，由达布定理 $g'$ 在 $[a,b]$ 上保持同一符号，故 $g$ 严格单调，从而 $c\\lt b$ 时 $g(c)\\ne g(b)$；结合 $g'(c)\\ne0$，两边分别除以 $g'(c)[g(c)-g(b)]$，即得 $\\frac{f(a)-f(c)}{g(c)-g(b)}=\\frac{f'(c)}{g'(c)}$。",
+    "points": [
+      {
+        "text": "构造 $F(x)=[f(a)-f(x)][g(x)-g(b)]$，并验证 $F(a)=F(b)=0$",
+        "weight": 2
+      },
+      {
+        "text": "由罗尔定理得 $F'(c)=0$ 并展开",
+        "weight": 2
+      },
+      {
+        "text": "说明 $g'(c)\\ne0$ 且 $g(c)\\ne g(b)$（由 $g'\\ne0$ 得 $g$ 严格单调）",
+        "weight": 2
+      },
+      {
+        "text": "整理得所证等式",
+        "weight": 1
+      }
+    ],
+    "explain": "将要证的等式交叉相乘，看出它是 $[f(a)-f(x)][g(x)-g(b)]$ 的导数在 $c$ 处为零；由 $F(a)=F(b)=0$ 用罗尔定理。还需说明 $g(c)\\ne g(b)$ 以保证分母有意义。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第三章 习题3-7 第7题"
+    },
+    "tags": [
+      "罗尔定理",
+      "辅助函数",
+      "证明"
+    ]
+  },
+  {
+    "id": "t3x-008",
+    "dir": "app",
+    "topic": "由极限确定参数",
+    "type": "calc",
+    "difficulty": 2,
+    "stem": "已知 $\\lim_{x\\to0}\\frac{\\ln(1+x)-(ax+bx^2)}{x^2}=2$，求 $a$ 与 $b$ 的值。",
+    "answerText": "由泰勒公式 $\\ln(1+x)=x-\\frac{x^2}{2}+\\frac{x^3}{3}+o(x^3)$，得 $$\\ln(1+x)-(ax+bx^2)=(1-a)x-\\left(\\frac12+b\\right)x^2+\\frac{x^3}{3}+o(x^3).$$ 因为该式除以 $x^2$ 后极限存在且为 $2$，故一次项系数必须为零：$1-a=0$，即 $a=1$。此时 $$\\lim_{x\\to0}\\frac{\\ln(1+x)-(x+bx^2)}{x^2}=-\\frac12-b=2,$$ 解得 $b=-\\frac52$。故 $a=1$，$b=-\\frac52$。",
+    "points": [
+      {
+        "text": "展开 $\\ln(1+x)$ 到 $x^3$ 项并整理分子",
+        "weight": 2
+      },
+      {
+        "text": "由一次项系数为零得 $a=1$",
+        "weight": 1
+      },
+      {
+        "text": "由二次项系数等于 $2$ 得 $b=-\\frac52$",
+        "weight": 2
+      },
+      {
+        "text": "结论：$a=1$，$b=-\\frac52$",
+        "weight": 1
+      }
+    ],
+    "explain": "对 $\\ln(1+x)$ 展开到 $x^2$（带余项即可）；极限存在且有限要求分子的 $x$ 项系数为零，再由 $x^2$ 项系数等于 $2$ 定 $b$。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第三章 习题3-7 第8题(1)"
+    },
+    "tags": [
+      "泰勒公式",
+      "极限",
+      "待定系数"
+    ]
+  },
+  {
+    "id": "t3x-009",
+    "dir": "app",
+    "topic": "由极限存在确定参数",
+    "type": "calc",
+    "difficulty": 3,
+    "stem": "试确定常数 $a,b$，使极限 $\\lim_{x\\to0}\\frac{1+a\\cos2x+b\\cos4x}{x^4}$ 存在，并求出它的值。",
+    "answerText": "由泰勒公式 $\\cos2x=1-2x^2+\\frac{2}{3}x^4+o(x^4)$，$\\cos4x=1-8x^2+\\frac{32}{3}x^4+o(x^4)$，得分子 $$(1+a+b)+(-2a-8b)x^2+\\left(\\frac23a+\\frac{32}{3}b\\right)x^4+o(x^4).$$ 要使该式除以 $x^4$ 的极限存在（有限），必须 $1+a+b=0$ 且 $-2a-8b=0$，解得 $a=-\\frac43$，$b=\\frac13$。此时极限为 $$\\frac23a+\\frac{32}{3}b=\\frac23\\cdot\\left(-\\frac43\\right)+\\frac{32}{3}\\cdot\\frac13=-\\frac89+\\frac{32}{9}=\\frac83.$$ 故 $a=-\\frac43$，$b=\\frac13$，极限值为 $\\frac83$。",
+    "points": [
+      {
+        "text": "将 $\\cos2x$、$\\cos4x$ 展开到 $x^4$ 项",
+        "weight": 2
+      },
+      {
+        "text": "令常数项与 $x^2$ 项系数为零",
+        "weight": 2
+      },
+      {
+        "text": "解得 $a=-\\frac43$，$b=\\frac13$",
+        "weight": 1
+      },
+      {
+        "text": "求极限值 $\\frac83$",
+        "weight": 2
+      }
+    ],
+    "explain": "分母为 $x^4$，分子须展开到 $x^4$；极限有限要求低次项（常数项、$x^2$ 项）系数全为零，由此解 $a,b$，剩下的 $x^4$ 系数即极限值。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第三章 习题3-7 第8题(2)"
+    },
+    "tags": [
+      "泰勒公式",
+      "极限",
+      "待定系数"
+    ]
+  },
+  {
+    "id": "t3x-010",
+    "dir": "lim",
+    "topic": "分段函数的连续性",
+    "type": "calc",
+    "difficulty": 1,
+    "stem": "设函数 $f$ 具有一阶连续导数，且 $f(0)=0$，$f'(0)=0$，$f''(0)$ 存在。设 $$g(x)=\\begin{cases}\\frac{f(x)}{x},&x\\ne0,\\\\ a,&x=0,\\end{cases}$$ 确定 $a$，使 $g(x)$ 处处连续。",
+    "answerText": "当 $x\\ne0$ 时 $g(x)=\\frac{f(x)}{x}$ 是连续函数之比，且分母不为零，故 $g$ 在 $x\\ne0$ 处连续。在 $x=0$ 处，由 $f(0)=0$ 及导数定义 $$\\lim_{x\\to0}g(x)=\\lim_{x\\to0}\\frac{f(x)-f(0)}{x}=f'(0)=0.$$ 要使 $g$ 在 $x=0$ 处连续，需 $g(0)=a=\\lim_{x\\to0}g(x)=0$。故 $a=0$。",
+    "points": [
+      {
+        "text": "说明 $x\\ne0$ 时 $g$ 连续",
+        "weight": 1
+      },
+      {
+        "text": "用导数定义求 $\\lim_{x\\to0}\\frac{f(x)}{x}=f'(0)=0$",
+        "weight": 2
+      },
+      {
+        "text": "由连续性得 $a=0$",
+        "weight": 1
+      }
+    ],
+    "explain": "除 $x=0$ 外 $g$ 是连续函数之比；在 $0$ 处 $\\frac{f(x)}{x}$ 的极限就是 $f'(0)$，令其等于 $g(0)=a$ 即可。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第三章 习题3-7 第9题(1)"
+    },
+    "tags": [
+      "连续性",
+      "导数定义",
+      "分段函数"
+    ]
+  },
+  {
+    "id": "t3x-011",
+    "dir": "der",
+    "topic": "分段函数导数的连续性",
+    "type": "short",
+    "difficulty": 4,
+    "kind": "proof",
+    "stem": "设函数 $f$ 具有一阶连续导数，且 $f(0)=0$，$f'(0)=0$，$f''(0)$ 存在。设 $$g(x)=\\begin{cases}\\frac{f(x)}{x},&x\\ne0,\\\\ 0,&x=0,\\end{cases}$$ 证明 $g(x)$ 具有一阶连续导数。",
+    "answerText": "先求 $g'(0)$。由 $g(0)=0$，$$g'(0)=\\lim_{x\\to0}\\frac{g(x)-g(0)}{x}=\\lim_{x\\to0}\\frac{f(x)}{x^2}.$$ 因为 $f(0)=f'(0)=0$ 且 $f''(0)$ 存在，由带佩亚诺余项的泰勒公式 $f(x)=\\frac{f''(0)}{2}x^2+o(x^2)$（$x\\to0$），故 $g'(0)=\\frac{f''(0)}{2}$。当 $x\\ne0$ 时，$g'(x)=\\frac{xf'(x)-f(x)}{x^2}$，由于 $f'$ 连续，$g'$ 在 $x\\ne0$ 处连续。又由 $f''(0)$ 的定义，$f'(x)=f'(0)+f''(0)x+o(x)=f''(0)x+o(x)$，于是 $$g'(x)=\\frac{x[f''(0)x+o(x)]-\\left[\\frac{f''(0)}{2}x^2+o(x^2)\\right]}{x^2}=\\frac{f''(0)}{2}+o(1)\\to\\frac{f''(0)}{2}\\quad(x\\to0).$$ 所以 $\\lim_{x\\to0}g'(x)=\\frac{f''(0)}{2}=g'(0)$，$g'$ 在 $x=0$ 处也连续。故 $g$ 具有一阶连续导数。",
+    "points": [
+      {
+        "text": "对 $x\\ne0$ 求导得 $g'(x)=\\frac{xf'(x)-f(x)}{x^2}$，说明其在 $x\\ne0$ 处连续",
+        "weight": 1
+      },
+      {
+        "text": "用导数定义与泰勒公式求得 $g'(0)=\\frac{f''(0)}{2}$",
+        "weight": 2
+      },
+      {
+        "text": "展开 $f'(x)$、$f(x)$，证明 $\\lim_{x\\to0}g'(x)=\\frac{f''(0)}{2}$",
+        "weight": 2
+      },
+      {
+        "text": "结论：$g'$ 在 $x=0$ 处连续，从而 $g$ 具有一阶连续导数",
+        "weight": 1
+      }
+    ],
+    "explain": "先用导数定义把 $g'(0)$ 化成 $\\lim\\frac{f(x)}{x^2}$，由 $f''(0)$ 存在用泰勒公式得 $\\frac{f''(0)}{2}$；再对 $x\\ne0$ 的 $g'$ 用同一展开证明其极限也等于 $\\frac{f''(0)}{2}$。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第三章 习题3-7 第9题(2)"
+    },
+    "tags": [
+      "导数定义",
+      "连续性",
+      "分段函数",
+      "证明"
+    ]
+  },
+  {
+    "id": "t3x-012",
+    "dir": "app",
+    "topic": "三角型极限",
+    "type": "calc",
+    "difficulty": 2,
+    "stem": "求极限：$$\\lim_{x\\to\\pi}\\left(1-\\tan\\frac{x}{4}\\right)\\sec\\frac{x}{2}.$$",
+    "answerText": "当 $x$ 充分接近 $\\pi$ 时，$$\\left(1-\\tan\\frac x4\\right)\\sec\\frac x2=\\frac{\\cos\\frac x4-\\sin\\frac x4}{\\cos\\frac x4}\\cdot\\frac{1}{\\cos\\frac x2}.$$ 利用 $\\cos\\frac x2=\\cos^2\\frac x4-\\sin^2\\frac x4=\\left(\\cos\\frac x4-\\sin\\frac x4\\right)\\left(\\cos\\frac x4+\\sin\\frac x4\\right)$，约去 $\\cos\\frac x4-\\sin\\frac x4$（$x\\ne\\pi$ 时非零），得原式 $$=\\frac{1}{\\cos\\frac x4\\left(\\cos\\frac x4+\\sin\\frac x4\\right)}\\to\\frac{1}{\\frac{\\sqrt2}{2}\\left(\\frac{\\sqrt2}{2}+\\frac{\\sqrt2}{2}\\right)}=1\\quad(x\\to\\pi).$$ 故极限为 $1$。",
+    "points": [
+      {
+        "text": "化弦并用二倍角公式分解 $\\cos\\frac x2$",
+        "weight": 2
+      },
+      {
+        "text": "约去零因子 $\\cos\\frac x4-\\sin\\frac x4$",
+        "weight": 2
+      },
+      {
+        "text": "代入 $x=\\pi$ 得极限 $1$",
+        "weight": 1
+      }
+    ],
+    "explain": "$\\sec\\frac x2$ 在 $x\\to\\pi$ 时趋于无穷，需与 $1-\\tan\\frac x4$ 的零因子约去；用 $\\cos\\frac x2=(\\cos\\frac x4-\\sin\\frac x4)(\\cos\\frac x4+\\sin\\frac x4)$。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第三章 习题3-7 第10题(1)"
+    },
+    "tags": [
+      "极限",
+      "三角恒等式",
+      "约去零因子"
+    ]
+  },
+  {
+    "id": "t3x-013",
+    "dir": "app",
+    "topic": "幂指型极限",
+    "type": "calc",
+    "difficulty": 3,
+    "stem": "求极限：$$\\lim_{x\\to0}\\frac{(1+x)^{\\frac1x}-\\mathrm e}{x}.$$",
+    "answerText": "写成 $(1+x)^{\\frac1x}=\\mathrm e^{\\frac{\\ln(1+x)}{x}}$。由 $\\ln(1+x)=x-\\frac{x^2}{2}+o(x^2)$ 得 $$\\frac{\\ln(1+x)}{x}=1-\\frac x2+o(x),\\qquad (1+x)^{\\frac1x}=\\mathrm e\\cdot\\mathrm e^{-\\frac x2+o(x)}=\\mathrm e\\left(1-\\frac x2+o(x)\\right).$$ 故 $$\\frac{(1+x)^{\\frac1x}-\\mathrm e}{x}=\\frac{\\mathrm e\\left(-\\frac x2+o(x)\\right)}{x}\\to-\\frac{\\mathrm e}{2}.$$ 即极限为 $-\\frac{\\mathrm e}{2}$。",
+    "points": [
+      {
+        "text": "化为 $\\mathrm e^{\\frac{\\ln(1+x)}{x}}$",
+        "weight": 1
+      },
+      {
+        "text": "展开 $\\ln(1+x)$ 得 $\\frac{\\ln(1+x)}{x}=1-\\frac x2+o(x)$",
+        "weight": 2
+      },
+      {
+        "text": "展开指数得 $(1+x)^{\\frac1x}=\\mathrm e(1-\\frac x2+o(x))$",
+        "weight": 2
+      },
+      {
+        "text": "求得极限 $-\\frac{\\mathrm e}{2}$",
+        "weight": 1
+      }
+    ],
+    "explain": "幂指函数先化为 $\\mathrm e^{\\frac{\\ln(1+x)}{x}}$，再把指数展开到 $x$ 项：$\\frac{\\ln(1+x)}x=1-\\frac x2+o(x)$，从而 $(1+x)^{1/x}=\\mathrm e(1-\\frac x2+o(x))$。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第三章 习题3-7 第10题(2)"
+    },
+    "tags": [
+      "极限",
+      "泰勒公式",
+      "重要极限"
+    ]
+  },
+  {
+    "id": "t3x-014",
+    "dir": "app",
+    "topic": "幂指型极限",
+    "type": "calc",
+    "difficulty": 3,
+    "stem": "求极限：$$\\lim_{x\\to0}\\left(\\frac{a_1^x+a_2^x+\\cdots+a_n^x}{n}\\right)^{\\frac1x},\\quad a_i\\gt0,\\ i=1,2,\\cdots,n.$$",
+    "answerText": "记 $A(x)=\\frac{a_1^x+a_2^x+\\cdots+a_n^x}{n}$，则原式 $=\\mathrm e^{\\frac{\\ln A(x)}{x}}$。由 $a_i^x=\\mathrm e^{x\\ln a_i}=1+x\\ln a_i+o(x)$，得 $$A(x)=1+\\frac xn\\sum_{i=1}^n\\ln a_i+o(x).$$ 于是 $\\ln A(x)=\\frac xn\\sum_{i=1}^n\\ln a_i+o(x)$，从而 $$\\lim_{x\\to0}\\frac{\\ln A(x)}{x}=\\frac1n\\sum_{i=1}^n\\ln a_i=\\frac1n\\ln(a_1a_2\\cdots a_n).$$ 故原极限为 $\\mathrm e^{\\frac1n\\ln(a_1a_2\\cdots a_n)}=(a_1a_2\\cdots a_n)^{\\frac1n}$。",
+    "points": [
+      {
+        "text": "取对数化为 $\\mathrm e^{\\frac{\\ln A(x)}{x}}$",
+        "weight": 1
+      },
+      {
+        "text": "展开 $a_i^x=1+x\\ln a_i+o(x)$ 并求 $A(x)$",
+        "weight": 2
+      },
+      {
+        "text": "求 $\\lim_{x\\to0}\\frac{\\ln A(x)}{x}=\\frac1n\\sum\\ln a_i$",
+        "weight": 2
+      },
+      {
+        "text": "还原得 $(a_1a_2\\cdots a_n)^{\\frac1n}$",
+        "weight": 1
+      }
+    ],
+    "explain": "幂指型先取对数；$a_i^x=1+x\\ln a_i+o(x)$，故 $A(x)=1+\\frac xn\\sum\\ln a_i+o(x)$，$\\ln A(x)$ 除以 $x$ 得 $\\frac1n\\ln(a_1\\cdots a_n)$，再取指数。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第三章 习题3-7 第10题(3)"
+    },
+    "tags": [
+      "极限",
+      "幂指函数",
+      "对数"
+    ]
+  },
+  {
+    "id": "t3x-015",
+    "dir": "app",
+    "topic": "极限计算",
+    "type": "calc",
+    "difficulty": 2,
+    "stem": "求极限：$$\\lim_{x\\to+\\infty}\\left[x-x^2\\ln\\left(1+\\frac1x\\right)\\right].$$",
+    "answerText": "令 $t=\\frac1x$，则 $t\\to0^+$，且 $$x-x^2\\ln\\left(1+\\frac1x\\right)=\\frac1t-\\frac{1}{t^2}\\ln(1+t)=\\frac{t-\\ln(1+t)}{t^2}.$$ 由 $\\ln(1+t)=t-\\frac{t^2}{2}+\\frac{t^3}{3}+o(t^3)$，得 $t-\\ln(1+t)=\\frac{t^2}{2}-\\frac{t^3}{3}+o(t^3)$，故 $$\\lim_{t\\to0^+}\\frac{t-\\ln(1+t)}{t^2}=\\lim_{t\\to0^+}\\left(\\frac12-\\frac t3+o(t)\\right)=\\frac12.$$ 即原极限为 $\\frac12$。",
+    "points": [
+      {
+        "text": "令 $t=\\frac1x$ 化为 $t\\to0^+$ 的极限",
+        "weight": 1
+      },
+      {
+        "text": "通分得 $\\frac{t-\\ln(1+t)}{t^2}$",
+        "weight": 1
+      },
+      {
+        "text": "展开 $\\ln(1+t)$ 求出极限 $\\frac12$",
+        "weight": 2
+      }
+    ],
+    "explain": "令 $t=1/x$ 化为 $t\\to0^+$ 的极限，通分后分子 $t-\\ln(1+t)$ 的最低次项是 $\\frac{t^2}{2}$。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第三章 习题3-7 第10题(4)"
+    },
+    "tags": [
+      "极限",
+      "泰勒公式",
+      "换元"
+    ]
+  },
+  {
+    "id": "t3x-016",
+    "dir": "app",
+    "topic": "极限计算",
+    "type": "calc",
+    "difficulty": 3,
+    "stem": "求极限：$$\\lim_{x\\to0}\\frac{\\ln(1+x)-\\sin x}{\\sqrt{1+x^2}-\\cos x^2}.$$",
+    "answerText": "将分子、分母分别展开。由 $\\ln(1+x)=x-\\frac{x^2}{2}+\\frac{x^3}{3}-\\frac{x^4}{4}+o(x^4)$，$\\sin x=x-\\frac{x^3}{6}+o(x^4)$，得 $$\\ln(1+x)-\\sin x=-\\frac{x^2}{2}+\\frac{x^3}{2}-\\frac{x^4}{4}+o(x^4).$$ 又 $\\sqrt{1+x^2}=1+\\frac{x^2}{2}-\\frac{x^4}{8}+o(x^4)$，$\\cos x^2=1-\\frac{x^4}{2}+o(x^4)$，得 $$\\sqrt{1+x^2}-\\cos x^2=\\frac{x^2}{2}+\\frac{3x^4}{8}+o(x^4).$$ 因此 $$\\lim_{x\\to0}\\frac{\\ln(1+x)-\\sin x}{\\sqrt{1+x^2}-\\cos x^2}=\\lim_{x\\to0}\\frac{-\\frac12+\\frac{x}{2}-\\frac{x^2}{4}+o(x^2)}{\\frac12+\\frac{3x^2}{8}+o(x^2)}=-1.$$ 即极限为 $-1$。",
+    "points": [
+      {
+        "text": "将 $\\ln(1+x)$ 与 $\\sin x$ 展开并作差",
+        "weight": 2
+      },
+      {
+        "text": "将 $\\sqrt{1+x^2}$ 与 $\\cos x^2$ 展开并作差",
+        "weight": 2
+      },
+      {
+        "text": "同阶相除得极限 $-1$",
+        "weight": 1
+      }
+    ],
+    "explain": "分母的最低次项是 $\\frac{x^2}{2}$（注意 $\\cos x^2=1-\\frac{x^4}{2}+\\cdots$），分子最低次项是 $-\\frac{x^2}{2}$，同阶相除得 $-1$。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第三章 习题3-7 第10题(5)"
+    },
+    "tags": [
+      "极限",
+      "泰勒公式",
+      "无穷小"
+    ]
+  },
+  {
+    "id": "t3x-017",
+    "dir": "app",
+    "topic": "极限计算",
+    "type": "calc",
+    "difficulty": 2,
+    "stem": "求极限：$$\\lim_{x\\to0}\\left(\\frac{1}{x^2}-\\frac{1}{x\\tan x}\\right).$$",
+    "answerText": "通分得 $$\\frac{1}{x^2}-\\frac{1}{x\\tan x}=\\frac{\\tan x-x}{x^2\\tan x}.$$ 由 $\\tan x=x+\\frac{x^3}{3}+o(x^3)$，得 $\\tan x-x=\\frac{x^3}{3}+o(x^3)$，又 $x^2\\tan x\\sim x^3$，故 $$\\lim_{x\\to0}\\frac{\\tan x-x}{x^2\\tan x}=\\lim_{x\\to0}\\frac{\\frac{x^3}{3}+o(x^3)}{x^3}=\\frac13.$$ 即极限为 $\\frac13$。",
+    "points": [
+      {
+        "text": "通分得 $\\frac{\\tan x-x}{x^2\\tan x}$",
+        "weight": 1
+      },
+      {
+        "text": "展开 $\\tan x$ 得 $\\tan x-x\\sim\\frac{x^3}{3}$",
+        "weight": 2
+      },
+      {
+        "text": "求得极限 $\\frac13$",
+        "weight": 1
+      }
+    ],
+    "explain": "通分后为 $\\frac{\\tan x-x}{x^2\\tan x}$；$\\tan x-x$ 的最低次项是 $\\frac{x^3}{3}$，分母 $x^2\\tan x\\sim x^3$。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第三章 习题3-7 第10题(6)"
+    },
+    "tags": [
+      "极限",
+      "泰勒公式",
+      "通分"
+    ]
+  },
+  {
+    "id": "t3x-018",
+    "dir": "app",
+    "topic": "极限计算",
+    "type": "calc",
+    "difficulty": 3,
+    "stem": "求极限：$$\\lim_{x\\to0}\\frac{\\sqrt{1+\\tan x}-\\sqrt{1+\\sin x}}{x\\ln(1+x)-x^2}.$$",
+    "answerText": "分子有理化：$$\\sqrt{1+\\tan x}-\\sqrt{1+\\sin x}=\\frac{\\tan x-\\sin x}{\\sqrt{1+\\tan x}+\\sqrt{1+\\sin x}}.$$ 当 $x\\to0$ 时，分母 $\\sqrt{1+\\tan x}+\\sqrt{1+\\sin x}\\to2$，而 $$\\tan x-\\sin x=\\sin x\\left(\\frac1{\\cos x}-1\\right)=\\sin x\\cdot\\frac{1-\\cos x}{\\cos x}\\sim x\\cdot\\frac{x^2}{2}=\\frac{x^3}{2},$$ 故分子 $\\sim\\frac{x^3}{4}$。又 $$x\\ln(1+x)-x^2=x\\left(x-\\frac{x^2}{2}+o(x^2)\\right)-x^2=-\\frac{x^3}{2}+o(x^3).$$ 于是原极限 $=\\lim_{x\\to0}\\frac{\\frac{x^3}{4}+o(x^3)}{-\\frac{x^3}{2}+o(x^3)}=-\\frac12$。",
+    "points": [
+      {
+        "text": "分子有理化，分母因子 $\\sqrt{1+\\tan x}+\\sqrt{1+\\sin x}\\to2$",
+        "weight": 2
+      },
+      {
+        "text": "化简 $\\tan x-\\sin x\\sim\\frac{x^3}{2}$，得分子 $\\sim\\frac{x^3}{4}$",
+        "weight": 2
+      },
+      {
+        "text": "展开 $x\\ln(1+x)-x^2\\sim-\\frac{x^3}{2}$，求得极限 $-\\frac12$",
+        "weight": 2
+      }
+    ],
+    "explain": "含根号差先有理化；$\\tan x-\\sin x=\\sin x\\cdot\\frac{1-\\cos x}{\\cos x}\\sim\\frac{x^3}{2}$，分母 $x\\ln(1+x)-x^2\\sim-\\frac{x^3}{2}$。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第三章 习题3-7 第10题(7)"
+    },
+    "tags": [
+      "极限",
+      "等价无穷小",
+      "有理化"
+    ]
+  },
+  {
+    "id": "t3x-019",
+    "dir": "app",
+    "topic": "极限计算",
+    "type": "calc",
+    "difficulty": 4,
+    "stem": "求极限：$$\\lim_{x\\to1^-}\\left[\\frac{1}{\\pi x}+\\frac{1}{\\sin\\pi x}-\\frac{1}{\\pi(1-x)}\\right].$$",
+    "answerText": "令 $t=1-x$，则 $t\\to0^+$，$\\sin\\pi x=\\sin\\pi(1-t)=\\sin\\pi t$，原式化为 $$\\frac{1}{\\pi(1-t)}+\\frac{1}{\\sin\\pi t}-\\frac{1}{\\pi t}.$$ 由 $\\sin\\pi t=\\pi t-\\frac{\\pi^3t^3}{6}+o(t^3)$ 得 $\\frac{1}{\\sin\\pi t}=\\frac{1}{\\pi t}+\\frac{\\pi t}{6}+o(t)$。又 $$\\frac{1}{\\pi(1-t)}-\\frac{1}{\\pi t}=\\frac{2t-1}{\\pi t(1-t)}=\\frac{1}{\\pi}\\cdot\\frac{2t-1}{t}(1+t+o(t))=\\frac{1}{\\pi}\\left(-\\frac1t+1+o(1)\\right).$$ 代入得原式 $$=\\frac{1}{\\pi}\\left(-\\frac1t+1+o(1)\\right)+\\left(\\frac{1}{\\pi t}+\\frac{\\pi t}{6}+o(t)\\right)=\\frac1\\pi+o(1)\\to\\frac1\\pi.$$ 即极限为 $\\frac1\\pi$。",
+    "points": [
+      {
+        "text": "令 $t=1-x$，用 $\\sin\\pi x=\\sin\\pi t$ 改写",
+        "weight": 1
+      },
+      {
+        "text": "展开 $\\frac{1}{\\sin\\pi t}=\\frac1{\\pi t}+\\frac{\\pi t}{6}+o(t)$",
+        "weight": 2
+      },
+      {
+        "text": "展开 $\\frac{1}{\\pi(1-t)}-\\frac{1}{\\pi t}$，主要部分 $-\\frac1{\\pi t}$ 与上式抵消",
+        "weight": 2
+      },
+      {
+        "text": "求得极限 $\\frac1\\pi$",
+        "weight": 1
+      }
+    ],
+    "explain": "令 $t=1-x$ 化为 $t\\to0^+$，$\\sin\\pi x=\\sin\\pi t$；注意 $\\frac{1}{\\pi(1-t)}-\\frac1{\\pi t}$ 的主要部分是 $-\\frac1{\\pi t}$，恰好与 $\\frac1{\\sin\\pi t}$ 的 $\\frac1{\\pi t}$ 抵消。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第三章 习题3-7 第10题(8)"
+    },
+    "tags": [
+      "极限",
+      "泰勒公式",
+      "换元"
+    ]
+  },
+  {
+    "id": "t3x-020",
+    "dir": "app",
+    "topic": "极限计算",
+    "type": "calc",
+    "difficulty": 2,
+    "stem": "求极限：$$\\lim_{x\\to0}\\left(\\frac{1}{\\sin^2x}-\\frac{\\cos^2x}{x^2}\\right).$$",
+    "answerText": "由 $\\frac{x}{\\sin x}=1+\\frac{x^2}{6}+o(x^2)$，得 $$\\frac{1}{\\sin^2x}=\\frac{1}{x^2}\\left(\\frac{x}{\\sin x}\\right)^2=\\frac{1}{x^2}\\left(1+\\frac{x^2}{3}+o(x^2)\\right)=\\frac{1}{x^2}+\\frac13+o(1).$$ 又 $\\frac{\\cos^2x}{x^2}=\\frac{1-\\sin^2x}{x^2}=\\frac{1}{x^2}-\\left(\\frac{\\sin x}{x}\\right)^2=\\frac{1}{x^2}-1+o(1)$。两式相减得 $$\\lim_{x\\to0}\\left(\\frac{1}{\\sin^2x}-\\frac{\\cos^2x}{x^2}\\right)=\\frac13+1=\\frac43.$$ 即极限为 $\\frac43$。",
+    "points": [
+      {
+        "text": "展开 $\\frac{1}{\\sin^2x}=\\frac{1}{x^2}+\\frac13+o(1)$",
+        "weight": 2
+      },
+      {
+        "text": "改写 $\\frac{\\cos^2x}{x^2}=\\frac{1-\\sin^2x}{x^2}=\\frac{1}{x^2}-1+o(1)$",
+        "weight": 1
+      },
+      {
+        "text": "相减得极限 $\\frac43$",
+        "weight": 2
+      }
+    ],
+    "explain": "分别把两项展开到常数项：$\\frac{1}{\\sin^2x}=\\frac{1}{x^2}+\\frac13+o(1)$，$\\frac{\\cos^2x}{x^2}=\\frac1{x^2}-1+o(1)$，$\\frac1{x^2}$ 相消。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第三章 习题3-7 第10题(9)"
+    },
+    "tags": [
+      "极限",
+      "泰勒公式",
+      "三角极限"
+    ]
+  },
+  {
+    "id": "t3x-021",
+    "dir": "app",
+    "topic": "函数最大值",
+    "type": "calc",
+    "difficulty": 2,
+    "stem": "设 $f(x)=nx(1-x)^n$（$n$ 为自然数），求 $f(x)$ 在 $[0,1]$ 上的最大值 $M(n)$。",
+    "answerText": "$$f'(x)=n(1-x)^n-n^2x(1-x)^{n-1}=n(1-x)^{n-1}[1-(n+1)x].$$ 令 $f'(x)=0$ 得驻点 $x=\\frac{1}{n+1}\\in(0,1)$（$x=1$ 为端点）。当 $0\\lt x\\lt\\frac{1}{n+1}$ 时 $f'(x)\\gt0$；当 $\\frac{1}{n+1}\\lt x\\lt1$ 时 $f'(x)\\lt0$，故 $f$ 在 $x=\\frac{1}{n+1}$ 处取 $[0,1]$ 上的最大值（且 $f(0)=f(1)=0$）。于是 $$M(n)=f\\left(\\frac{1}{n+1}\\right)=n\\cdot\\frac{1}{n+1}\\cdot\\left(\\frac{n}{n+1}\\right)^n=\\frac{n^{n+1}}{(n+1)^{n+1}}=\\left(\\frac{n}{n+1}\\right)^{n+1}.$$",
+    "points": [
+      {
+        "text": "求导并因式分解得 $f'(x)=n(1-x)^{n-1}[1-(n+1)x]$",
+        "weight": 2
+      },
+      {
+        "text": "求出驻点 $x=\\frac1{n+1}$，并由导数符号说明它是最大值点",
+        "weight": 2
+      },
+      {
+        "text": "代值得 $M(n)=\\left(\\frac{n}{n+1}\\right)^{n+1}$",
+        "weight": 2
+      }
+    ],
+    "explain": "求导后提取公因子 $(1-x)^{n-1}$，驻点唯一为 $\\frac1{n+1}$；比较 $f(0)=f(1)=0$ 与驻点处函数值即可。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第三章 习题3-7 第11题(1)"
+    },
+    "tags": [
+      "导数应用",
+      "最大值",
+      "驻点"
+    ]
+  },
+  {
+    "id": "t3x-022",
+    "dir": "app",
+    "topic": "数列极限",
+    "type": "calc",
+    "difficulty": 2,
+    "stem": "设 $f(x)=nx(1-x)^n$（$n$ 为自然数），记 $M(n)$ 为 $f(x)$ 在 $[0,1]$ 上的最大值，求 $\\lim_{n\\to\\infty}M(n)$。",
+    "answerText": "由第 11 题(1)的结论 $$M(n)=\\left(\\frac{n}{n+1}\\right)^{n+1}=\\frac{1}{\\left(1+\\frac1n\\right)^{n+1}}.$$ 因为 $\\lim_{n\\to\\infty}\\left(1+\\frac1n\\right)^{n+1}=\\lim_{n\\to\\infty}\\left(1+\\frac1n\\right)^n\\cdot\\left(1+\\frac1n\\right)=\\mathrm e$，所以 $$\\lim_{n\\to\\infty}M(n)=\\frac{1}{\\mathrm e}.$$",
+    "points": [
+      {
+        "text": "写出 $M(n)=\\left(\\frac{n}{n+1}\\right)^{n+1}$",
+        "weight": 2
+      },
+      {
+        "text": "变形为 $\\frac{1}{(1+1/n)^{n+1}}$ 并求分母极限 $\\mathrm e$",
+        "weight": 2
+      },
+      {
+        "text": "得极限 $\\frac1{\\mathrm e}$",
+        "weight": 1
+      }
+    ],
+    "explain": "$M(n)=\\left(\\frac{n}{n+1}\\right)^{n+1}=\\left(1-\\frac1{n+1}\\right)^{n+1}$ 或写成 $\\frac{1}{(1+1/n)^{n+1}}$，用重要极限 $\\lim(1+1/n)^n=\\mathrm e$。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第三章 习题3-7 第11题(2)"
+    },
+    "tags": [
+      "数列极限",
+      "重要极限",
+      "最大值"
+    ]
+  },
+  {
+    "id": "t3x-023",
+    "dir": "app",
+    "topic": "隐函数极值",
+    "type": "calc",
+    "difficulty": 3,
+    "stem": "求由方程 $x^2+2xy+y^2-4x+2y-2=0$ 所确定的函数 $y=y(x)$ 的驻点，并判断是否为极值点。",
+    "answerText": "设 $F(x,y)=x^2+2xy+y^2-4x+2y-2$，则 $F_x=2x+2y-4$，$F_y=2x+2y+2$，故 $$y'=-\\frac{F_x}{F_y}=\\frac{2-x-y}{x+y+1}.$$ 驻点满足 $y'=0$，即 $x+y=2$，$y=2-x$。代入原方程：$$x^2+2x(2-x)+(2-x)^2-4x+2(2-x)-2=0,$$ 化简得 $-6x+6=0$，故 $x=1$，$y=1$。此时 $F_y(1,1)=6\\ne0$，$y=y(x)$ 在 $x=1$ 附近可导。再求二阶导：$$y''=\\frac{-(1+y')(x+y+1)-(2-x-y)(1+y')}{(x+y+1)^2},$$ 在 $(1,1)$ 处 $y'=0$，得 $y''(1)=-\\frac{3}{9}=-\\frac13\\lt0$。故 $(1,1)$ 是驻点，且为极大值点（$y$ 在 $x=1$ 处取极大值 $1$）。",
+    "points": [
+      {
+        "text": "隐函数求导得 $y'=\\frac{2-x-y}{x+y+1}$",
+        "weight": 2
+      },
+      {
+        "text": "由 $x+y=2$ 与曲线方程联立解得驻点 $(1,1)$",
+        "weight": 2
+      },
+      {
+        "text": "求二阶导并判断 $y''(1)=-\\frac13\\lt0$",
+        "weight": 2
+      },
+      {
+        "text": "结论：$(1,1)$ 为极大值点",
+        "weight": 1
+      }
+    ],
+    "explain": "先隐函数求导，令 $y'=0$ 得 $x+y=2$ 后回代曲线方程求驻点；再用 $y''$ 的符号（或 $y'$ 的变号）判断极值类型。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第三章 习题3-7 第12题(1)"
+    },
+    "tags": [
+      "隐函数求导",
+      "驻点",
+      "极值"
+    ]
+  },
+  {
+    "id": "t3x-024",
+    "dir": "app",
+    "topic": "隐函数极值",
+    "type": "calc",
+    "difficulty": 3,
+    "stem": "求由方程 $x^3+y^3-3axy=0$（$x\\gt0$，$a\\gt0$）所确定的函数 $y=y(x)$ 的驻点，并判断是否为极值点。",
+    "answerText": "设 $F(x,y)=x^3+y^3-3axy$，则 $F_x=3x^2-3ay$，$F_y=3y^2-3ax$，故 $$y'=-\\frac{F_x}{F_y}=\\frac{ay-x^2}{y^2-ax}.$$ 驻点满足 $ay=x^2$，即 $y=\\frac{x^2}{a}$。代入原方程：$$x^3+\\frac{x^6}{a^3}-3ax\\cdot\\frac{x^2}{a}=0\\ \\Longrightarrow\\ \\frac{x^6}{a^3}-2x^3=0.$$ 由 $x\\gt0$ 得 $x^3=2a^3$，$x=2^{\\frac13}a$，$y=\\frac{x^2}{a}=2^{\\frac23}a$。此时 $y^2-ax=2^{\\frac43}a^2-2^{\\frac13}a^2=2^{\\frac13}a^2\\ne0$，故隐函数可导。求二阶导：设 $N=ay-x^2$，$D=y^2-ax$，在驻点处 $N=0$、$y'=0$，故 $$y''=\\frac{N'D-ND'}{D^2}=\\frac{N'}{D}=\\frac{ay'-2x}{y^2-ax}=-\\frac{2x}{y^2-ax}=-\\frac{2\\cdot2^{\\frac13}a}{2^{\\frac13}a^2}=-\\frac2a\\lt0.$$ 故驻点为 $\\left(2^{\\frac13}a,2^{\\frac23}a\\right)$，且是极大值点。",
+    "points": [
+      {
+        "text": "隐函数求导得 $y'=\\frac{ay-x^2}{y^2-ax}$",
+        "weight": 2
+      },
+      {
+        "text": "由 $ay=x^2$ 代入曲线方程解得 $x=2^{\\frac13}a$，$y=2^{\\frac23}a$",
+        "weight": 2
+      },
+      {
+        "text": "求 $y''=-\\frac2a\\lt0$",
+        "weight": 2
+      },
+      {
+        "text": "结论：该驻点为极大值点",
+        "weight": 1
+      }
+    ],
+    "explain": "注意驻点条件 $ay=x^2$ 与曲线方程联立时，$y=x^2/a$ 代入后提取 $x^3$，由 $x\\gt0$ 取唯一正根；二阶导在驻点处因 $N=0$ 可化简为 $\\frac{N'}{D}$。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第三章 习题3-7 第12题(2)"
+    },
+    "tags": [
+      "隐函数求导",
+      "驻点",
+      "极值"
+    ]
+  },
+  {
+    "id": "t3x-025",
+    "dir": "app",
+    "topic": "参数方程极值",
+    "type": "calc",
+    "difficulty": 2,
+    "stem": "求由参数方程 $\\begin{cases}x=t^3+3t+1,\\\\ y=t^3-3t+1\\end{cases}$ 所确定的函数 $y=y(x)$ 的驻点，并判断是否为极值点。",
+    "answerText": "$\\frac{\\mathrm dx}{\\mathrm dt}=3(t^2+1)\\gt0$，故 $x$ 单调增加，$y$ 是 $x$ 的可导函数，且 $$\\frac{\\mathrm dy}{\\mathrm dx}=\\frac{3(t^2-1)}{3(t^2+1)}=\\frac{t^2-1}{t^2+1}.$$ 令 $\\frac{\\mathrm dy}{\\mathrm dx}=0$ 得 $t=\\pm1$，对应点：$t=1$ 时 $(x,y)=(5,-1)$；$t=-1$ 时 $(x,y)=(-3,3)$。又 $$\\frac{\\mathrm d^2y}{\\mathrm dx^2}=\\frac{\\frac{\\mathrm d}{\\mathrm dt}\\left(\\frac{t^2-1}{t^2+1}\\right)}{\\frac{\\mathrm dx}{\\mathrm dt}}=\\frac{\\frac{4t}{(t^2+1)^2}}{3(t^2+1)}=\\frac{4t}{3(t^2+1)^3}.$$ 在 $t=1$ 处 $\\frac{\\mathrm d^2y}{\\mathrm dx^2}=\\frac16\\gt0$；在 $t=-1$ 处 $\\frac{\\mathrm d^2y}{\\mathrm dx^2}=-\\frac16\\lt0$。故 $(5,-1)$ 为驻点且是极小值点，$(-3,3)$ 为驻点且是极大值点。",
+    "points": [
+      {
+        "text": "求 $\\frac{\\mathrm dy}{\\mathrm dx}=\\frac{t^2-1}{t^2+1}$ 及驻点 $t=\\pm1$",
+        "weight": 2
+      },
+      {
+        "text": "求出对应坐标 $(5,-1)$、$(-3,3)$",
+        "weight": 1
+      },
+      {
+        "text": "求 $\\frac{\\mathrm d^2y}{\\mathrm dx^2}=\\frac{4t}{3(t^2+1)^3}$ 并判断符号",
+        "weight": 2
+      },
+      {
+        "text": "结论：$(5,-1)$ 极小，$(-3,3)$ 极大",
+        "weight": 1
+      }
+    ],
+    "explain": "参数方程求导 $\\frac{\\mathrm dy}{\\mathrm dx}=\\frac{y'_t}{x'_t}$，注意 $x'_t=3(t^2+1)\\gt0$ 保证 $x$ 单调；二阶导再用 $\\frac{\\mathrm d}{\\mathrm dt}\\left(\\frac{\\mathrm dy}{\\mathrm dx}\\right)\\big/x'_t$。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第三章 习题3-7 第12题(3)"
+    },
+    "tags": [
+      "参数方程",
+      "驻点",
+      "极值"
+    ]
+  },
+  {
+    "id": "t3x-026",
+    "dir": "app",
+    "topic": "参数方程极值",
+    "type": "calc",
+    "difficulty": 3,
+    "stem": "求由参数方程 $\\begin{cases}x=t\\mathrm e^t,\\\\ y=t\\mathrm e^{-t}\\end{cases}$ 所确定的函数 $y=y(x)$ 的驻点，并判断是否为极值点。",
+    "answerText": "$\\frac{\\mathrm dx}{\\mathrm dt}=(1+t)\\mathrm e^t$，$\\frac{\\mathrm dy}{\\mathrm dt}=(1-t)\\mathrm e^{-t}$，故 $$\\frac{\\mathrm dy}{\\mathrm dx}=\\frac{(1-t)\\mathrm e^{-t}}{(1+t)\\mathrm e^t}=\\frac{1-t}{1+t}\\mathrm e^{-2t}.$$ 令 $\\frac{\\mathrm dy}{\\mathrm dx}=0$ 得 $t=1$，此时 $\\frac{\\mathrm dx}{\\mathrm dt}=2\\mathrm e\\ne0$，对应点 $(x,y)=(\\mathrm e,\\mathrm e^{-1})$。（$t=-1$ 时 $\\frac{\\mathrm dx}{\\mathrm dt}=0$ 而 $\\frac{\\mathrm dy}{\\mathrm dt}\\ne0$，曲线有竖直切线，不是 $y=y(x)$ 的驻点。）记 $h(t)=\\frac{1-t}{1+t}\\mathrm e^{-2t}$，则 $$h'(1)=\\frac{\\left(-1-2(1-t)\\right)\\mathrm e^{-t}\\cdot\\ldots}{\\ldots}\\Big|_{t=1}=-\\frac{\\mathrm e^{-2}}{2},$$ 更直接地，由商的求导法则算得 $h'(1)=-\\frac{\\mathrm e^{-2}}{2}$。于是 $$\\frac{\\mathrm d^2y}{\\mathrm dx^2}\\Big|_{t=1}=\\frac{h'(1)}{\\frac{\\mathrm dx}{\\mathrm dt}\\big|_{t=1}}=\\frac{-\\frac{\\mathrm e^{-2}}{2}}{2\\mathrm e}=-\\frac{\\mathrm e^{-3}}{4}\\lt0.$$ 故驻点为 $(\\mathrm e,\\mathrm e^{-1})$，且是极大值点。",
+    "points": [
+      {
+        "text": "求 $\\frac{\\mathrm dy}{\\mathrm dx}=\\frac{1-t}{1+t}\\mathrm e^{-2t}$",
+        "weight": 2
+      },
+      {
+        "text": "由 $\\frac{\\mathrm dy}{\\mathrm dx}=0$ 得 $t=1$，驻点 $(\\mathrm e,\\mathrm e^{-1})$，并说明 $t=-1$ 不是驻点",
+        "weight": 1
+      },
+      {
+        "text": "求 $\\frac{\\mathrm d^2y}{\\mathrm dx^2}\\big|_{t=1}=-\\frac{\\mathrm e^{-3}}{4}\\lt0$",
+        "weight": 2
+      },
+      {
+        "text": "结论：$(\\mathrm e,\\mathrm e^{-1})$ 为极大值点",
+        "weight": 1
+      }
+    ],
+    "explain": "先求 $\\frac{\\mathrm dy}{\\mathrm dx}=\\frac{1-t}{1+t}\\mathrm e^{-2t}$，驻点 $t=1$；注意 $t=-1$ 处 $x'_t=0$ 是竖直切线而非驻点。二阶导为 $\\frac{\\mathrm d}{\\mathrm dt}\\left(\\frac{\\mathrm dy}{\\mathrm dx}\\right)\\big/x'_t$。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第三章 习题3-7 第12题(4)"
+    },
+    "tags": [
+      "参数方程",
+      "驻点",
+      "极值"
+    ]
+  },
+  {
+    "id": "t3x-027",
+    "dir": "app",
+    "topic": "不等式证明",
+    "type": "short",
+    "difficulty": 2,
+    "kind": "proof",
+    "stem": "证明不等式：$\\mathrm e^x\\le\\frac{1}{1-x}$，$x\\in(-\\infty,1)$。",
+    "answerText": "令 $\\varphi(x)=(1-x)\\mathrm e^x$，$x\\in(-\\infty,1)$。则 $\\varphi'(x)=-\\mathrm e^x+(1-x)\\mathrm e^x=-x\\mathrm e^x$。当 $x\\lt0$ 时 $\\varphi'(x)\\gt0$，$\\varphi$ 单调增加；当 $0\\lt x\\lt1$ 时 $\\varphi'(x)\\lt0$，$\\varphi$ 单调减少。故 $\\varphi(x)\\le\\varphi(0)=1$，即 $(1-x)\\mathrm e^x\\le1$。因 $x\\lt1$ 时 $1-x\\gt0$，两边除以 $1-x$ 得 $\\mathrm e^x\\le\\frac{1}{1-x}$，等号仅在 $x=0$ 时成立。",
+    "points": [
+      {
+        "text": "构造 $\\varphi(x)=(1-x)\\mathrm e^x$",
+        "weight": 2
+      },
+      {
+        "text": "求导 $\\varphi'(x)=-x\\mathrm e^x$，判断单调性",
+        "weight": 2
+      },
+      {
+        "text": "得最大值 $\\varphi(0)=1$，除以 $1-x\\gt0$ 得结论",
+        "weight": 2
+      }
+    ],
+    "explain": "将不等式变形为 $(1-x)\\mathrm e^x\\le1$（因 $1-x\\gt0$），构造 $\\varphi=(1-x)\\mathrm e^x$，其导数化简为 $-x\\mathrm e^x$，最大值在 $x=0$ 处为 $1$。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第三章 习题3-7 第13题(1)"
+    },
+    "tags": [
+      "不等式",
+      "导数应用",
+      "单调性",
+      "证明"
+    ]
+  },
+  {
+    "id": "t3x-028",
+    "dir": "app",
+    "topic": "不等式证明",
+    "type": "short",
+    "difficulty": 2,
+    "kind": "proof",
+    "stem": "证明不等式：$1+x\\ln\\left(x+\\sqrt{1+x^2}\\right)\\gt\\sqrt{1+x^2}$，$x\\gt0$。",
+    "answerText": "令 $f(x)=1+x\\ln\\left(x+\\sqrt{1+x^2}\\right)-\\sqrt{1+x^2}$，$x\\ge0$。则 $f(0)=1-1=0$，且由 $\\left[\\ln\\left(x+\\sqrt{1+x^2}\\right)\\right]'=\\frac{1}{\\sqrt{1+x^2}}$、$\\left(\\sqrt{1+x^2}\\right)'=\\frac{x}{\\sqrt{1+x^2}}$，得 $$f'(x)=\\ln\\left(x+\\sqrt{1+x^2}\\right)+\\frac{x}{\\sqrt{1+x^2}}-\\frac{x}{\\sqrt{1+x^2}}=\\ln\\left(x+\\sqrt{1+x^2}\\right).$$ 当 $x\\gt0$ 时 $x+\\sqrt{1+x^2}\\gt1$，故 $f'(x)=\\ln\\left(x+\\sqrt{1+x^2}\\right)\\gt0$，$f$ 在 $[0,+\\infty)$ 上单调增加，于是 $f(x)\\gt f(0)=0$，即 $1+x\\ln\\left(x+\\sqrt{1+x^2}\\right)\\gt\\sqrt{1+x^2}$。",
+    "points": [
+      {
+        "text": "构造 $f(x)=1+x\\ln\\left(x+\\sqrt{1+x^2}\\right)-\\sqrt{1+x^2}$，$f(0)=0$",
+        "weight": 1
+      },
+      {
+        "text": "求导化简得 $f'(x)=\\ln\\left(x+\\sqrt{1+x^2}\\right)$",
+        "weight": 2
+      },
+      {
+        "text": "说明 $x\\gt0$ 时 $f'(x)\\gt0$",
+        "weight": 2
+      },
+      {
+        "text": "由单调性得 $f(x)\\gt f(0)=0$",
+        "weight": 1
+      }
+    ],
+    "explain": "把不等式移项构造 $f$，注意 $\\ln\\left(x+\\sqrt{1+x^2}\\right)$ 的导数是 $\\frac{1}{\\sqrt{1+x^2}}$，恰好与 $\\sqrt{1+x^2}$ 的导数部分相消，只剩 $\\ln\\left(x+\\sqrt{1+x^2}\\right)\\gt0$。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第三章 习题3-7 第13题(2)"
+    },
+    "tags": [
+      "不等式",
+      "导数应用",
+      "单调性",
+      "证明"
+    ]
+  },
+  {
+    "id": "t3x-029",
+    "dir": "app",
+    "topic": "不等式证明",
+    "type": "short",
+    "difficulty": 3,
+    "kind": "proof",
+    "stem": "证明不等式：$\\frac{1-x}{1+x}\\lt\\mathrm e^{-2x}$，$x\\gt0$。",
+    "answerText": "令 $h(x)=(1-x)\\mathrm e^{2x}-(1+x)$，$x\\ge0$。则 $h(0)=0$，$h'(x)=\\left(-1+2(1-x)\\right)\\mathrm e^{2x}-1=(1-2x)\\mathrm e^{2x}-1$，且 $h'(0)=0$，$h''(x)=-4x\\mathrm e^{2x}$。当 $x\\gt0$ 时 $h''(x)\\lt0$，故 $h'$ 在 $[0,+\\infty)$ 上单调减少，于是 $h'(x)\\lt h'(0)=0$（$x\\gt0$），从而 $h$ 在 $[0,+\\infty)$ 上单调减少，得 $h(x)\\lt h(0)=0$，即 $(1-x)\\mathrm e^{2x}\\lt1+x$。两边乘以 $\\mathrm e^{-2x}\\cdot\\frac{1}{1+x}\\gt0$，得 $\\frac{1-x}{1+x}\\lt\\mathrm e^{-2x}$。",
+    "points": [
+      {
+        "text": "构造 $h(x)=(1-x)\\mathrm e^{2x}-(1+x)$，$h(0)=0$",
+        "weight": 2
+      },
+      {
+        "text": "求 $h'(x)=(1-2x)\\mathrm e^{2x}-1$，$h'(0)=0$，$h''(x)=-4x\\mathrm e^{2x}\\lt0$",
+        "weight": 2
+      },
+      {
+        "text": "两次单调性得 $h(x)\\lt0$",
+        "weight": 1
+      },
+      {
+        "text": "同乘 $\\mathrm e^{-2x}/(1+x)\\gt0$ 得结论",
+        "weight": 1
+      }
+    ],
+    "explain": "先化去分母，证 $(1-x)\\mathrm e^{2x}\\lt1+x$；一阶导在 $0$ 处为零，需再看二阶导 $h''=-4x\\mathrm e^{2x}\\lt0$ 确定 $h'$ 的符号。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第三章 习题3-7 第13题(3)"
+    },
+    "tags": [
+      "不等式",
+      "导数应用",
+      "单调性",
+      "证明"
+    ]
+  },
+  {
+    "id": "t3x-030",
+    "dir": "app",
+    "topic": "不等式证明",
+    "type": "short",
+    "difficulty": 4,
+    "kind": "proof",
+    "stem": "证明不等式：$\\frac{2a}{a^2+b^2}\\lt\\frac{\\ln b-\\ln a}{b-a}\\lt\\frac{1}{\\sqrt{ab}}$，$0\\lt a\\lt b$。",
+    "answerText": "令 $t=\\frac ba\\gt1$，则 $b=at$，$\\frac{\\ln b-\\ln a}{b-a}=\\frac{\\ln t}{a(t-1)}$，$\\frac{2a}{a^2+b^2}=\\frac{2}{a(1+t^2)}$，$\\frac{1}{\\sqrt{ab}}=\\frac{1}{a\\sqrt t}$。故只需证 $$\\frac{2}{1+t^2}\\lt\\frac{\\ln t}{t-1}\\lt\\frac{1}{\\sqrt t}\\quad(t\\gt1).$$ 左边：令 $\\psi(t)=(1+t^2)\\ln t-2(t-1)$，则 $\\psi(1)=0$，$\\psi'(t)=2t\\ln t+\\frac{1}{t}+t-2$，$\\psi'(1)=0$，$\\psi''(t)=2\\ln t+3-\\frac{1}{t^2}\\gt0$（$t\\gt1$），故 $\\psi$ 单调增加，$\\psi(t)\\gt0$，即左边不等式成立。右边：令 $\\theta(t)=t-1-\\sqrt t\\ln t$，则 $\\theta(1)=0$，$\\theta'(t)=1-\\frac{\\ln t}{2\\sqrt t}-\\frac{1}{\\sqrt t}$，$\\theta'(1)=0$，$\\theta''(t)=\\frac{\\ln t}{4t^{\\frac32}}\\gt0$（$t\\gt1$），故 $\\theta(t)\\gt0$，即 $\\ln t\\lt\\frac{t-1}{\\sqrt t}$，右边不等式成立。综上原不等式成立。",
+    "points": [
+      {
+        "text": "换元 $t=\\frac ba\\gt1$，把三式化为 $\\frac{2}{1+t^2}\\lt\\frac{\\ln t}{t-1}\\lt\\frac{1}{\\sqrt t}$",
+        "weight": 2
+      },
+      {
+        "text": "构造 $\\psi(t)=(1+t^2)\\ln t-2(t-1)$，用二阶导证明左半不等式",
+        "weight": 2
+      },
+      {
+        "text": "构造 $\\theta(t)=t-1-\\sqrt t\\ln t$，用二阶导证明右半不等式",
+        "weight": 2
+      },
+      {
+        "text": "合并得原不等式",
+        "weight": 1
+      }
+    ],
+    "explain": "换元 $t=b/a$ 后两边都化成关于 $t$ 的单个函数不等式；左、右分别构造 $\\psi,\\theta$，它们的二阶导数都易判号。注意 $\\psi'(1)=\\theta'(1)=0$，需由二阶导推一阶导符号。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第三章 习题3-7 第13题(4)"
+    },
+    "tags": [
+      "不等式",
+      "导数应用",
+      "换元",
+      "证明"
+    ]
+  },
+  {
+    "id": "t3x-031",
+    "dir": "app",
+    "topic": "方程根的个数",
+    "type": "calc",
+    "difficulty": 2,
+    "stem": "讨论方程 $\\ln x-ax=0$（$a\\gt0$）的实根个数。",
+    "answerText": "令 $f(x)=\\ln x-ax$，$x\\in(0,+\\infty)$，则 $$f'(x)=\\frac1x-a=\\frac{1-ax}{x}.$$ 令 $f'(x)=0$ 得 $x=\\frac1a$。当 $0\\lt x\\lt\\frac1a$ 时 $f'(x)\\gt0$，$f$ 单调增加；当 $x\\gt\\frac1a$ 时 $f'(x)\\lt0$，$f$ 单调减少，故 $f$ 在 $x=\\frac1a$ 处取最大值 $$f\\left(\\frac1a\\right)=\\ln\\frac1a-1=-(1+\\ln a).$$ 又 $\\lim_{x\\to0^+}f(x)=-\\infty$，$\\lim_{x\\to+\\infty}f(x)=-\\infty$。于是：（1）当 $a\\lt\\frac1{\\mathrm e}$ 时，最大值 $-(1+\\ln a)\\gt0$，由单调性，$f$ 在 $\\left(0,\\frac1a\\right)$ 与 $\\left(\\frac1a,+\\infty\\right)$ 内各恰有一个零点，共 $2$ 个实根；（2）当 $a=\\frac1{\\mathrm e}$ 时，最大值为 $0$，仅 $x=\\mathrm e$ 一个实根；（3）当 $a\\gt\\frac1{\\mathrm e}$ 时，最大值小于 $0$，无实根。",
+    "points": [
+      {
+        "text": "求导得驻点 $x=\\frac1a$ 及单调性",
+        "weight": 2
+      },
+      {
+        "text": "求最大值为 $-(1+\\ln a)$ 及两端极限",
+        "weight": 2
+      },
+      {
+        "text": "按 $a$ 与 $\\frac1{\\mathrm e}$ 的大小分类讨论根数",
+        "weight": 2
+      }
+    ],
+    "explain": "$f$ 在 $(0,1/a)$ 增、在 $(1/a,+\\infty)$ 减，两端都趋于 $-\\infty$，根的个数由最大值 $-(1+\\ln a)$ 与 $0$ 的关系决定。临界情形 $a=1/\\mathrm e$ 时最大值恰为 $0$。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第三章 习题3-7 第14题"
+    },
+    "tags": [
+      "方程根",
+      "导数应用",
+      "分类讨论"
+    ]
+  },
+  {
+    "id": "t3x-032",
+    "dir": "app",
+    "topic": "曲线的拐点",
+    "type": "calc",
+    "difficulty": 3,
+    "stem": "已知曲线 $x^2y+\\alpha x+\\beta y=0$ 以 $(2,2.5)$ 为拐点，试确定 $\\alpha,\\beta$ 的值。",
+    "answerText": "由方程得 $y(x^2+\\beta)=-\\alpha x$。因 $(2,2.5)$ 在曲线上，故 $2^2+\\beta\\ne0$，且 $$y=-\\frac{\\alpha x}{x^2+\\beta}.$$ 先求导：$$y'=-\\alpha\\cdot\\frac{(x^2+\\beta)-x\\cdot2x}{(x^2+\\beta)^2}=\\frac{\\alpha(x^2-\\beta)}{(x^2+\\beta)^2},$$ $$y''=\\alpha\\cdot\\frac{2x(x^2+\\beta)^2-(x^2-\\beta)\\cdot2(x^2+\\beta)\\cdot2x}{(x^2+\\beta)^4}=\\frac{2\\alpha x(3\\beta-x^2)}{(x^2+\\beta)^3}.$$ 以 $(2,2.5)$ 为拐点，需 $y''(2)=0$，即 $3\\beta-4=0$，得 $\\beta=\\frac43$。此时 $y''=\\frac{2\\alpha x(4-x^2)}{(x^2+\\frac43)^3}$，在 $x=2$ 两侧 $y''$ 变号，确为拐点。又 $(2,2.5)$ 在曲线上：$$4\\cdot\\frac52+2\\alpha+\\frac43\\cdot\\frac52=0,$$ 即 $10+2\\alpha+\\frac{10}{3}=0$，解得 $\\alpha=-\\frac{20}{3}$。故 $\\alpha=-\\frac{20}{3}$，$\\beta=\\frac43$。",
+    "points": [
+      {
+        "text": "由方程解出 $y=-\\frac{\\alpha x}{x^2+\\beta}$ 并求 $y'$、$y''$",
+        "weight": 2
+      },
+      {
+        "text": "由拐点处 $y''(2)=0$ 得 $\\beta=\\frac43$",
+        "weight": 2
+      },
+      {
+        "text": "将 $(2,2.5)$ 代入曲线方程解得 $\\alpha=-\\frac{20}{3}$",
+        "weight": 2
+      },
+      {
+        "text": "验证 $y''$ 在 $x=2$ 两侧变号",
+        "weight": 1
+      }
+    ],
+    "explain": "曲线方程可显式解出 $y$；拐点要求 $y''(2)=0$ 且两侧变号，先由此定 $\\beta$，再用点 $(2,2.5)$ 在曲线上定 $\\alpha$。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第三章 习题3-7 第15题"
+    },
+    "tags": [
+      "拐点",
+      "隐函数",
+      "待定系数"
+    ]
+  },
+  {
+    "id": "t3x-033",
+    "dir": "app",
+    "topic": "中值定理的综合应用",
+    "type": "short",
+    "difficulty": 3,
+    "kind": "proof",
+    "stem": "设 $f(x)$ 在 $[a,b]$（$a\\gt0$）上连续，在 $(a,b)$ 内可导，证明：存在 $\\xi,\\eta\\in(a,b)$，使 $f'(\\xi)=\\frac{\\eta^2f'(\\eta)}{ab}$。",
+    "answerText": "由拉格朗日中值定理，存在 $\\xi\\in(a,b)$ 使 $$f(b)-f(a)=f'(\\xi)(b-a).\\qquad(1)$$ 再对 $f(x)$ 与 $g(x)=\\frac1x$ 在 $[a,b]$ 上用柯西中值定理：$g$ 在 $[a,b]$ 上连续、在 $(a,b)$ 内可导，且 $g'(x)=-\\frac1{x^2}\\ne0$，故存在 $\\eta\\in(a,b)$ 使 $$\\frac{f(b)-f(a)}{g(b)-g(a)}=\\frac{f'(\\eta)}{g'(\\eta)}.$$ 因 $g(b)-g(a)=\\frac1b-\\frac1a=-\\frac{b-a}{ab}$，$g'(\\eta)=-\\frac1{\\eta^2}$，得 $$\\frac{f(b)-f(a)}{-\\frac{b-a}{ab}}=-\\eta^2f'(\\eta),$$ 即 $$f(b)-f(a)=\\frac{(b-a)\\eta^2f'(\\eta)}{ab}.\\qquad(2)$$ 比较 (1)、(2) 两式，由 $b-a\\ne0$ 得 $f'(\\xi)=\\frac{\\eta^2f'(\\eta)}{ab}$。",
+    "points": [
+      {
+        "text": "对 $f$ 在 $[a,b]$ 上用拉格朗日中值定理得 (1)",
+        "weight": 2
+      },
+      {
+        "text": "取 $g(x)=\\frac1x$，对 $f,g$ 用柯西中值定理",
+        "weight": 2
+      },
+      {
+        "text": "化简得 $f(b)-f(a)=\\frac{(b-a)\\eta^2f'(\\eta)}{ab}$",
+        "weight": 2
+      },
+      {
+        "text": "比较两式得结论",
+        "weight": 1
+      }
+    ],
+    "explain": "同一个差 $f(b)-f(a)$ 用两次中值定理：一次对 $f$ 用拉格朗日（得 $f'(\\xi)$），一次对 $f$ 与 $\\frac1x$ 用柯西（得 $\\eta^2f'(\\eta)$），消去 $f(b)-f(a)$ 即得。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第三章 习题3-7 第16题"
+    },
+    "tags": [
+      "拉格朗日中值定理",
+      "柯西中值定理",
+      "证明"
+    ]
+  },
+  {
+    "id": "t3x-034",
+    "dir": "app",
+    "topic": "零点定理",
+    "type": "short",
+    "difficulty": 1,
+    "kind": "proof",
+    "stem": "设 $f(x)$ 在 $[0,1]$ 上连续，在 $(0,1)$ 内可导，且 $f(0)=0$，$f(1)=1$。证明：存在 $c\\in(0,1)$，使 $f(c)=1-c$。",
+    "answerText": "令 $F(x)=f(x)+x-1$。则 $F$ 在 $[0,1]$ 上连续，且 $F(0)=f(0)-1=-1\\lt0$，$F(1)=f(1)+1-1=1\\gt0$。由闭区间上连续函数的零点定理，存在 $c\\in(0,1)$ 使 $F(c)=0$，即 $f(c)+c-1=0$，故 $f(c)=1-c$。",
+    "points": [
+      {
+        "text": "构造 $F(x)=f(x)+x-1$",
+        "weight": 2
+      },
+      {
+        "text": "验证 $F$ 在 $[0,1]$ 上连续且 $F(0)\\lt0$，$F(1)\\gt0$",
+        "weight": 2
+      },
+      {
+        "text": "由零点定理得 $c\\in(0,1)$ 使 $f(c)=1-c$",
+        "weight": 2
+      }
+    ],
+    "explain": "把 $f(c)=1-c$ 移项成 $f(c)+c-1=0$，构造 $F(x)=f(x)+x-1$，端点函数值异号后用零点定理。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第三章 习题3-7 第17题(1)"
+    },
+    "tags": [
+      "零点定理",
+      "辅助函数",
+      "证明"
+    ]
+  },
+  {
+    "id": "t3x-035",
+    "dir": "app",
+    "topic": "拉格朗日中值定理",
+    "type": "short",
+    "difficulty": 3,
+    "kind": "proof",
+    "stem": "设 $f(x)$ 在 $[0,1]$ 上连续，在 $(0,1)$ 内可导，且 $f(0)=0$，$f(1)=1$。证明：存在两个不同的点 $\\xi,\\eta\\in(0,1)$，使 $f'(\\xi)f'(\\eta)=1$。",
+    "answerText": "先证明存在 $c\\in(0,1)$ 使 $f(c)=1-c$：令 $F(x)=f(x)+x-1$，则 $F(0)=-1\\lt0$，$F(1)=1\\gt0$，由零点定理存在 $c\\in(0,1)$ 使 $F(c)=0$，即 $f(c)=1-c$。在 $[0,c]$ 上对 $f$ 用拉格朗日中值定理，存在 $\\xi\\in(0,c)$ 使 $$f'(\\xi)=\\frac{f(c)-f(0)}{c-0}=\\frac{1-c}{c}.$$ 在 $[c,1]$ 上对 $f$ 用拉格朗日中值定理，存在 $\\eta\\in(c,1)$ 使 $$f'(\\eta)=\\frac{f(1)-f(c)}{1-c}=\\frac{1-(1-c)}{1-c}=\\frac{c}{1-c}.$$ 于是 $f'(\\xi)f'(\\eta)=\\frac{1-c}{c}\\cdot\\frac{c}{1-c}=1$，且由 $0\\lt\\xi\\lt c\\lt\\eta\\lt1$ 知 $\\xi\\ne\\eta$。",
+    "points": [
+      {
+        "text": "由零点定理找 $c\\in(0,1)$ 使 $f(c)=1-c$",
+        "weight": 2
+      },
+      {
+        "text": "在 $[0,c]$ 上用拉格朗日中值定理得 $f'(\\xi)=\\frac{1-c}{c}$",
+        "weight": 2
+      },
+      {
+        "text": "在 $[c,1]$ 上用拉格朗日中值定理得 $f'(\\eta)=\\frac{c}{1-c}$",
+        "weight": 2
+      },
+      {
+        "text": "相乘得 $1$，并说明 $\\xi\\lt c\\lt\\eta$ 故不同",
+        "weight": 1
+      }
+    ],
+    "explain": "关键是先在 $c$ 处把 $[0,1]$ 分成两段，使两段割线斜率互为倒数；$c$ 由 $f(c)=1-c$ 确定（零点定理）。两段分别用拉格朗日中值定理。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第三章 习题3-7 第17题(2)"
+    },
+    "tags": [
+      "拉格朗日中值定理",
+      "零点定理",
+      "证明"
+    ]
+  },
+  {
+    "id": "t3x-036",
+    "dir": "app",
+    "topic": "等价无穷小",
+    "type": "calc",
+    "difficulty": 3,
+    "stem": "设当 $x\\to0$ 时，$\\sqrt{1-2x}-\\sqrt[3]{1-3x}$ 与 $ax^n$ 是等价无穷小，求 $a$ 和 $n$ 的值。",
+    "answerText": "由二项式展开（$x\\to0$）：$$\\sqrt{1-2x}=1+\\frac12(-2x)+\\frac{\\frac12(-\\frac12)}{2}(-2x)^2+\\frac{\\frac12(-\\frac12)(-\\frac32)}{6}(-2x)^3+o(x^3)=1-x-\\frac{x^2}{2}-\\frac{x^3}{2}+o(x^3),$$ $$\\sqrt[3]{1-3x}=1+\\frac13(-3x)+\\frac{\\frac13(-\\frac23)}{2}(-3x)^2+\\frac{\\frac13(-\\frac23)(-\\frac53)}{6}(-3x)^3+o(x^3)=1-x-x^2-\\frac{5x^3}{3}+o(x^3).$$ 两式相减得 $$\\sqrt{1-2x}-\\sqrt[3]{1-3x}=\\left(-\\frac12+1\\right)x^2+\\left(-\\frac12+\\frac53\\right)x^3+o(x^3)=\\frac{x^2}{2}+\\frac{7x^3}{6}+o(x^3).$$ 因此 $\\sqrt{1-2x}-\\sqrt[3]{1-3x}\\sim\\frac{x^2}{2}$，与 $ax^n$ 等价当且仅当 $n=2$，$a=\\frac12$。",
+    "points": [
+      {
+        "text": "展开 $\\sqrt{1-2x}=1-x-\\frac{x^2}{2}-\\frac{x^3}{2}+o(x^3)$",
+        "weight": 2
+      },
+      {
+        "text": "展开 $\\sqrt[3]{1-3x}=1-x-x^2-\\frac{5x^3}{3}+o(x^3)$",
+        "weight": 2
+      },
+      {
+        "text": "相减找出最低次项 $\\frac{x^2}{2}$，得 $n=2$，$a=\\frac12$",
+        "weight": 1
+      }
+    ],
+    "explain": "用广义二项式展开到 $x^2$ 项（$x^3$ 项用于核对）：两式的一次项都是 $-x$，相消后最低次为 $\\frac{x^2}{2}$，故 $n=2$、$a=\\frac12$。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第三章 习题3-7 第18题"
+    },
+    "tags": [
+      "等价无穷小",
+      "泰勒公式",
+      "待定系数"
+    ]
+  },
+  {
+    "id": "t3x-037",
+    "dir": "app",
+    "topic": "等价无穷小",
+    "type": "calc",
+    "difficulty": 4,
+    "stem": "确定常数 $a,b,c$ 的值，使得当 $x\\to0$ 时，$x-(a+b\\cos x)\\sin x$ 与 $c\\left(\\sqrt[3]{1+x^5}-1\\right)$ 是等价无穷小。",
+    "answerText": "由 $\\sin x\\cos x=\\frac12\\sin2x$，$$\\sin x=x-\\frac{x^3}{6}+\\frac{x^5}{120}+o(x^5),\\qquad \\sin2x=2x-\\frac{4x^3}{3}+\\frac{4x^5}{15}+o(x^5).$$ 于是 $$(a+b\\cos x)\\sin x=a\\sin x+\\frac b2\\sin2x=(a+b)x-\\left(\\frac a6+\\frac{2b}{3}\\right)x^3+\\left(\\frac a{120}+\\frac{2b}{15}\\right)x^5+o(x^5),$$ $$x-(a+b\\cos x)\\sin x=(1-a-b)x+\\left(\\frac a6+\\frac{2b}{3}\\right)x^3-\\left(\\frac a{120}+\\frac{2b}{15}\\right)x^5+o(x^5).$$ 又 $c\\left(\\sqrt[3]{1+x^5}-1\\right)=c\\left(\\frac{x^5}{3}+o(x^5)\\right)=\\frac c3x^5+o(x^5)$。两式为等价无穷小，需 $1-a-b=0$，$\\frac a6+\\frac{2b}{3}=0$，解得 $a=\\frac43$，$b=-\\frac13$。再由 $\\frac c3=-\\left(\\frac a{120}+\\frac{2b}{15}\\right)=-\\left(\\frac{1}{90}-\\frac{2}{45}\\right)=\\frac1{30}$（且 $\\frac1{30}\\ne0$），得 $c=\\frac1{10}$。故 $a=\\frac43$，$b=-\\frac13$，$c=\\frac1{10}$。",
+    "points": [
+      {
+        "text": "将 $\\sin x$、$\\sin2x$ 展开到 $x^5$ 项",
+        "weight": 2
+      },
+      {
+        "text": "令 $x$、$x^3$ 项系数为零解得 $a=\\frac43$，$b=-\\frac13$",
+        "weight": 2
+      },
+      {
+        "text": "计算 $x^5$ 项系数 $\\frac1{30}$，由 $\\frac c3=\\frac1{30}$ 得 $c=\\frac1{10}$",
+        "weight": 2
+      }
+    ],
+    "explain": "把 $(a+b\\cos x)\\sin x$ 化为 $a\\sin x+\\frac b2\\sin2x$ 再展开到 $x^5$；等价要求低次项全消，故 $x$、$x^3$ 系数为零，剩下的 $x^5$ 系数与 $\\frac c3$ 相等。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第三章 习题3-7 第19题"
+    },
+    "tags": [
+      "等价无穷小",
+      "泰勒公式",
+      "待定系数"
+    ]
+  },
+  {
+    "id": "t3x-038",
+    "dir": "app",
+    "topic": "比较大小",
+    "type": "calc",
+    "difficulty": 2,
+    "stem": "设函数 $f(x)$ 在 $[a,b]$ 上有二阶导数，且 $f''(x)\\gt0$，试比较 $f(b)-f(a)$、$(b-a)f'(a)$、$(b-a)f'(b)$ 的大小。",
+    "answerText": "因为 $f''(x)\\gt0$，所以 $f'(x)$ 在 $[a,b]$ 上单调增加，从而 $f'(a)\\lt f'(b)$（$a\\lt b$）。由拉格朗日中值定理，存在 $\\xi\\in(a,b)$ 使 $$f(b)-f(a)=(b-a)f'(\\xi).$$ 由 $f'$ 单调增加得 $f'(a)\\lt f'(\\xi)\\lt f'(b)$，两边乘以 $b-a\\gt0$，得 $$(b-a)f'(a)\\lt f(b)-f(a)\\lt(b-a)f'(b).$$ 即三式的大小关系为 $(b-a)f'(a)\\lt f(b)-f(a)\\lt(b-a)f'(b)$。",
+    "points": [
+      {
+        "text": "由 $f''\\gt0$ 得 $f'$ 单调增加",
+        "weight": 2
+      },
+      {
+        "text": "用拉格朗日中值定理写出 $f(b)-f(a)=(b-a)f'(\\xi)$",
+        "weight": 2
+      },
+      {
+        "text": "由 $f'(a)\\lt f'(\\xi)\\lt f'(b)$ 乘 $b-a\\gt0$ 得结论",
+        "weight": 2
+      }
+    ],
+    "explain": "$f''\\gt0$ 说明 $f'$ 严格递增；把差商的中值 $f'(\\xi)$ 夹在 $f'(a)$ 与 $f'(b)$ 之间，再乘以 $b-a\\gt0$。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第三章 习题3-7 第20题"
+    },
+    "tags": [
+      "拉格朗日中值定理",
+      "单调性",
+      "比较大小"
+    ]
+  },
+  {
+    "id": "t3x-039",
+    "dir": "app",
+    "topic": "函数单调性",
+    "type": "short",
+    "difficulty": 3,
+    "kind": "proof",
+    "stem": "设 $f(0)=0$，且 $f'(x)$ 在 $(0,+\\infty)$ 内单调增加，证明 $\\frac{f(x)}{x}$ 在 $(0,+\\infty)$ 内也是单调增加的。",
+    "answerText": "令 $F(x)=\\frac{f(x)}{x}$，$x\\gt0$，则 $$F'(x)=\\frac{xf'(x)-f(x)}{x^2}.$$ 对任意 $x\\gt0$，在 $[0,x]$ 上对 $f$ 用拉格朗日中值定理，存在 $\\xi\\in(0,x)$ 使 $f(x)-f(0)=xf'(\\xi)$，因 $f(0)=0$，故 $f(x)=xf'(\\xi)$。由 $\\xi\\lt x$ 及 $f'$ 单调增加，得 $f'(\\xi)\\le f'(x)$，于是 $$xf'(x)-f(x)=x\\left[f'(x)-f'(\\xi)\\right]\\ge0,$$ 从而 $F'(x)\\ge0$，$F(x)=\\frac{f(x)}{x}$ 在 $(0,+\\infty)$ 内单调增加（若 $f'$ 严格增加，则 $F'(x)\\gt0$，为严格单调增加）。",
+    "points": [
+      {
+        "text": "设 $F(x)=\\frac{f(x)}{x}$，求导得 $F'(x)=\\frac{xf'(x)-f(x)}{x^2}$",
+        "weight": 2
+      },
+      {
+        "text": "由 $f(0)=0$ 及中值定理得 $f(x)=xf'(\\xi)$，$\\xi\\in(0,x)$",
+        "weight": 2
+      },
+      {
+        "text": "由 $f'$ 单调增加得 $f'(\\xi)\\le f'(x)$，故 $F'(x)\\ge0$",
+        "weight": 2
+      },
+      {
+        "text": "结论：$\\frac{f(x)}{x}$ 单调增加",
+        "weight": 1
+      }
+    ],
+    "explain": "要判断 $f(x)/x$ 的单调性，考察其导数分子 $xf'(x)-f(x)$；把 $f(x)$ 用 $f(0)=0$ 与中值定理写成 $xf'(\\xi)$，再由 $f'$ 单调增加比较 $f'(\\xi)$ 与 $f'(x)$。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第三章 习题3-7 第21题"
+    },
+    "tags": [
+      "单调性",
+      "拉格朗日中值定理",
+      "证明"
+    ]
+  },
+  {
+    "id": "t3x-040",
+    "dir": "app",
+    "topic": "由拐点条件定函数",
+    "type": "calc",
+    "difficulty": 2,
+    "stem": "设 $f(x)$ 是 $x$ 的 $4$ 次多项式，它有两个拐点 $(2,16)$ 和 $(0,0)$，并且在点 $(2,16)$ 处的切线平行于 $x$ 轴，求函数 $f(x)$ 的表达式。",
+    "answerText": "设 $f(x)=ax^4+bx^3+cx^2+dx+e$（$a\\ne0$）。由 $(0,0)$ 在曲线上得 $e=0$；由 $(0,0)$ 为拐点得 $f''(0)=2c=0$，即 $c=0$。于是 $f(x)=ax^4+bx^3+dx$，$f'(x)=4ax^3+3bx^2+d$，$f''(x)=12ax^2+6bx$。由 $(2,16)$ 为拐点得 $f''(2)=48a+12b=0$，即 $b=-4a$。由 $(2,16)$ 在曲线上得 $16=16a+8b+2d=16a-32a+2d=-16a+2d$，即 $d=8a+8$。由在 $(2,16)$ 处切线平行于 $x$ 轴得 $f'(2)=32a+12b+d=32a-48a+d=-16a+d=0$，即 $d=16a$。联立 $8a+8=16a$ 得 $a=1$，从而 $b=-4$，$d=16$。故 $$f(x)=x^4-4x^3+16x.$$ 验证：$f''(x)=12x^2-24x=12x(x-2)$ 在 $x=0$、$x=2$ 两侧均变号，确为两个拐点；$f(2)=16$，$f'(2)=0$。",
+    "points": [
+      {
+        "text": "设四个待定系数，由 $f(0)=0$、$f''(0)=0$ 得 $e=0$、$c=0$",
+        "weight": 2
+      },
+      {
+        "text": "由 $(2,16)$ 为拐点得 $f''(2)=0$，即 $b=-4a$",
+        "weight": 2
+      },
+      {
+        "text": "由 $f(2)=16$ 与 $f'(2)=0$ 联立解得 $a=1$，$b=-4$，$d=16$",
+        "weight": 2
+      },
+      {
+        "text": "写出 $f(x)=x^4-4x^3+16x$（并可由 $f''$ 变号验证）",
+        "weight": 1
+      }
+    ],
+    "explain": "四次多项式有五个系数，$(0,0)$ 给出 $e=0$ 与 $c=0$；$(2,16)$ 是拐点给出 $f''(2)=0$，$(2,16)$ 在曲线上给出 $f(2)=16$，切线水平给出 $f'(2)=0$，四式解出 $a,b,d$。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第三章 习题3-7 第22题"
+    },
+    "tags": [
+      "多项式",
+      "拐点",
+      "待定系数"
+    ]
+  },
+  {
+    "id": "t3x-041",
+    "dir": "app",
+    "topic": "泰勒公式与二阶导数估计",
+    "type": "short",
+    "difficulty": 3,
+    "kind": "proof",
+    "stem": "设 $f(x)$ 在 $[0,1]$ 上有二阶导数，且 $f(0)=f(1)=0$，$\\min_{x\\in[0,1]}f(x)=-1$，证明存在点 $\\xi\\in(0,1)$，使 $f''(\\xi)\\ge8$。",
+    "answerText": "因为 $f$ 在 $[0,1]$ 上可导，所以连续，最小值必能达到。设 $f(c)=-1$。由 $f(0)=f(1)=0\\gt-1$ 知 $c\\in(0,1)$，且 $c$ 为极小值点，由费马引理 $f'(c)=0$。在 $x=c$ 处作带拉格朗日余项的泰勒展开：存在 $\\xi_1\\in(0,c)$、$\\xi_2\\in(c,1)$，使 $$0=f(0)=f(c)+f'(c)(0-c)+\\frac{f''(\\xi_1)}{2}(0-c)^2=-1+\\frac{f''(\\xi_1)}{2}c^2,$$ $$0=f(1)=f(c)+f'(c)(1-c)+\\frac{f''(\\xi_2)}{2}(1-c)^2=-1+\\frac{f''(\\xi_2)}{2}(1-c)^2.$$ 故 $f''(\\xi_1)=\\frac{2}{c^2}$，$f''(\\xi_2)=\\frac{2}{(1-c)^2}$。因为 $0\\lt c\\lt1$，所以 $\\min\\{c,1-c\\}\\le\\frac12$，于是 $$\\max\\left\\{\\frac{2}{c^2},\\frac{2}{(1-c)^2}\\right\\}=\\frac{2}{\\min\\{c,1-c\\}^2}\\ge\\frac{2}{\\left(\\frac12\\right)^2}=8.$$ 取 $\\xi$ 为 $\\xi_1,\\xi_2$ 中使 $f''$ 取较大值者，则 $\\xi\\in(0,1)$ 且 $f''(\\xi)\\ge8$。",
+    "points": [
+      {
+        "text": "设最小值点为 $c\\in(0,1)$，得 $f'(c)=0$",
+        "weight": 2
+      },
+      {
+        "text": "在 $c$ 处对 $f(0)$、$f(1)$ 作泰勒展开得 $f''(\\xi_1)=\\frac{2}{c^2}$、$f''(\\xi_2)=\\frac{2}{(1-c)^2}$",
+        "weight": 2
+      },
+      {
+        "text": "由 $\\min\\{c,1-c\\}\\le\\frac12$ 得两者中至少一个 $\\ge8$",
+        "weight": 2
+      }
+    ],
+    "explain": "由最小值 $-1$ 在内部 $c$ 处取得可知 $f'(c)=0$；分别在 $x=c$ 处把 $f(0)$、$f(1)$ 展开到二阶，得到两点的 $f''$ 值 $2/c^2$ 与 $2/(1-c)^2$，其中必有一个不小于 $8$。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第三章 习题3-7 第23题"
+    },
+    "tags": [
+      "泰勒公式",
+      "最小值",
+      "二阶导数",
+      "证明"
+    ]
+  },
+  {
+    "id": "t3x-042",
+    "dir": "app",
+    "topic": "方程根的个数",
+    "type": "calc",
+    "difficulty": 2,
+    "stem": "设 $f(x)=\\ln x-\\frac{x}{\\mathrm e}+k$，$k\\gt0$ 为常数，求方程 $f(x)=0$ 在 $(0,+\\infty)$ 内实根的个数。",
+    "answerText": "$f'(x)=\\frac1x-\\frac1{\\mathrm e}=\\frac{\\mathrm e-x}{\\mathrm ex}$。当 $0\\lt x\\lt\\mathrm e$ 时 $f'(x)\\gt0$；当 $x\\gt\\mathrm e$ 时 $f'(x)\\lt0$。故 $f$ 在 $(0,\\mathrm e)$ 上单调增加，在 $(\\mathrm e,+\\infty)$ 上单调减少，最大值 $f(\\mathrm e)=\\ln\\mathrm e-1+k=k\\gt0$。又 $\\lim_{x\\to0^+}f(x)=-\\infty$，$\\lim_{x\\to+\\infty}f(x)=-\\infty$。由单调性与介值定理，$f$ 在 $(0,\\mathrm e)$ 内恰有一个零点，在 $(\\mathrm e,+\\infty)$ 内也恰有一个零点，且 $f(\\mathrm e)\\ne0$。故方程恰有 $2$ 个实根。",
+    "points": [
+      {
+        "text": "求导得驻点 $x=\\mathrm e$ 及单调区间",
+        "weight": 2
+      },
+      {
+        "text": "求最大值 $f(\\mathrm e)=k\\gt0$ 及两端极限 $-\\infty$",
+        "weight": 2
+      },
+      {
+        "text": "由单调性与零点定理得 $2$ 个实根",
+        "weight": 2
+      }
+    ],
+    "explain": "先求导判断单调性，最大值 $f(\\mathrm e)=k\\gt0$，而 $x\\to0^+$ 与 $x\\to+\\infty$ 时 $f\\to-\\infty$，故在最大值两侧各有一个零点。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第三章 习题3-7 第24题"
+    },
+    "tags": [
+      "方程根",
+      "导数应用",
+      "单调性"
+    ]
+  },
+  {
+    "id": "t3x-043",
+    "dir": "app",
+    "topic": "极限与中值定理",
+    "type": "calc",
+    "difficulty": 3,
+    "stem": "已知 $f(x)$ 在 $(-\\infty,+\\infty)$ 内可导，且 $\\lim_{x\\to+\\infty}f'(x)=\\mathrm e$，$\\lim_{x\\to+\\infty}\\left(\\frac{x+c}{x-c}\\right)^x=\\lim_{x\\to+\\infty}[f(x)-f(x-1)]$，求 $c$ 的值。",
+    "answerText": "右边：对 $f$ 在 $[x-1,x]$ 上用拉格朗日中值定理，存在 $\\xi_x\\in(x-1,x)$ 使 $f(x)-f(x-1)=f'(\\xi_x)$。当 $x\\to+\\infty$ 时 $\\xi_x\\to+\\infty$，故由 $\\lim_{x\\to+\\infty}f'(x)=\\mathrm e$ 得 $$\\lim_{x\\to+\\infty}[f(x)-f(x-1)]=\\mathrm e.$$ 左边：$$\\left(\\frac{x+c}{x-c}\\right)^x=\\left(1+\\frac{2c}{x-c}\\right)^x=\\exp\\left[x\\ln\\left(1+\\frac{2c}{x-c}\\right)\\right],$$ 而 $$x\\ln\\left(1+\\frac{2c}{x-c}\\right)=x\\left(\\frac{2c}{x-c}+o\\left(\\frac1x\\right)\\right)\\to2c\\quad(x\\to+\\infty),$$ 故 $\\lim_{x\\to+\\infty}\\left(\\frac{x+c}{x-c}\\right)^x=\\mathrm e^{2c}$。由题意 $\\mathrm e^{2c}=\\mathrm e$，得 $2c=1$，即 $c=\\frac12$。",
+    "points": [
+      {
+        "text": "用拉格朗日中值定理求 $\\lim_{x\\to+\\infty}[f(x)-f(x-1)]=\\mathrm e$",
+        "weight": 2
+      },
+      {
+        "text": "把左端写成 $[1+\\frac{2c}{x-c}]^x$ 并求得极限 $\\mathrm e^{2c}$",
+        "weight": 2
+      },
+      {
+        "text": "由 $\\mathrm e^{2c}=\\mathrm e$ 解得 $c=\\frac12$",
+        "weight": 1
+      }
+    ],
+    "explain": "右边的差用拉格朗日中值定理化为 $f'(\\xi_x)$，$\\xi_x\\to+\\infty$ 时趋于 $\\mathrm e$；左边是 $1^\\infty$ 型，化为指数极限后得 $\\mathrm e^{2c}$。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第三章 习题3-7 第25题"
+    },
+    "tags": [
+      "拉格朗日中值定理",
+      "重要极限",
+      "极限"
+    ]
+  },
+  {
+    "id": "t3x-044",
+    "dir": "app",
+    "topic": "极值点判定",
+    "type": "short",
+    "difficulty": 2,
+    "stem": "设 $f(x)=|x(1-x)|$，判断 $x=0$ 是否为 $f(x)$ 的极值点。",
+    "answerText": "当 $-1\\lt x\\lt0$ 时 $x(1-x)\\lt0$，故 $f(x)=-x(1-x)=x^2-x=x(x-1)\\gt0$；当 $0\\lt x\\lt1$ 时 $x(1-x)\\gt0$，故 $f(x)=x(1-x)=x-x^2=x(1-x)\\gt0$。而 $f(0)=0$。因此存在 $x=0$ 的邻域 $(-1,1)$，当 $x\\ne0$ 时恒有 $f(x)\\gt f(0)=0$，故 $x=0$ 是 $f(x)$ 的严格极小值点（虽然在 $x=0$ 处 $f$ 不可导：$f'_-(0)=-1$，$f'_+(0)=1$）。",
+    "points": [
+      {
+        "text": "分 $x\\lt0$ 与 $x\\gt0$ 写出 $x=0$ 邻域内 $f(x)$ 的表达式",
+        "weight": 2
+      },
+      {
+        "text": "比较：$x\\ne0$ 时 $f(x)\\gt0=f(0)$",
+        "weight": 2
+      },
+      {
+        "text": "结论：$x=0$ 是极小值点（可指出此处不可导）",
+        "weight": 1
+      }
+    ],
+    "explain": "去绝对值后分别写出两侧表达式，发现 $x=0$ 附近 $f(x)\\gt0=f(0)$，故是极小值点；此处左右导数不相等，说明极值点不一定可导。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第三章 习题3-7 第26题(1)"
+    },
+    "tags": [
+      "极值",
+      "绝对值函数",
+      "分段函数"
+    ]
+  },
+  {
+    "id": "t3x-045",
+    "dir": "app",
+    "topic": "拐点判定",
+    "type": "short",
+    "difficulty": 3,
+    "stem": "设 $f(x)=|x(1-x)|$，判断 $(0,0)$ 是否为曲线 $y=f(x)$ 的拐点。",
+    "answerText": "在 $x=0$ 附近：当 $-1\\lt x\\lt0$ 时 $f(x)=x^2-x$，$f''(x)=2\\gt0$，曲线是凹的（凹向上）；当 $0\\lt x\\lt1$ 时 $f(x)=x-x^2$，$f''(x)=-2\\lt0$，曲线是凸的（凹向下）。$f$ 在 $x=0$ 处连续，且曲线在 $x=0$ 两侧的凹凸性相反，故 $(0,0)$ 是曲线 $y=f(x)$ 的拐点（虽然 $f''(0)$ 不存在）。",
+    "points": [
+      {
+        "text": "在 $x=0$ 两侧分别写出 $f(x)$ 并求 $f''$",
+        "weight": 2
+      },
+      {
+        "text": "判断左侧 $f''=2\\gt0$ 凹、右侧 $f''=-2\\lt0$ 凸",
+        "weight": 2
+      },
+      {
+        "text": "由 $f$ 连续且两侧凹凸性相反得 $(0,0)$ 为拐点",
+        "weight": 1
+      }
+    ],
+    "explain": "拐点只需曲线在点两侧凹凸性相反且函数连续，不要求在该点二阶可导。分段求 $f''$ 即可判断左侧凹、右侧凸。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第三章 习题3-7 第26题(1)"
+    },
+    "tags": [
+      "拐点",
+      "凹凸性",
+      "绝对值函数"
+    ]
+  },
+  {
+    "id": "t3x-046",
+    "dir": "app",
+    "topic": "极值点判定",
+    "type": "short",
+    "difficulty": 3,
+    "stem": "设 $f(x)$ 的导数在 $x=a$ 处连续，又 $\\lim_{x\\to a}\\frac{f'(x)}{x-a}=-1$，判别 $f(a)$ 是否为 $f(x)$ 的极值。",
+    "answerText": "由 $f'$ 在 $x=a$ 处连续及 $\\lim_{x\\to a}\\frac{f'(x)}{x-a}=-1$ 存在，得 $$f'(a)=\\lim_{x\\to a}f'(x)=\\lim_{x\\to a}(x-a)\\cdot\\frac{f'(x)}{x-a}=0,$$ 且 $$f''(a)=\\lim_{x\\to a}\\frac{f'(x)-f'(a)}{x-a}=\\lim_{x\\to a}\\frac{f'(x)}{x-a}=-1.$$ 又由极限的保号性，当 $x$ 在 $a$ 附近且 $x\\ne a$ 时 $\\frac{f'(x)}{x-a}\\lt0$。于是当 $x\\lt a$ 时 $f'(x)\\gt0$，$f$ 单调增加；当 $x\\gt a$ 时 $f'(x)\\lt0$，$f$ 单调减少。故 $f(a)$ 是 $f(x)$ 的极大值。",
+    "points": [
+      {
+        "text": "由 $f'$ 连续与极限存在得 $f'(a)=0$",
+        "weight": 1
+      },
+      {
+        "text": "求得 $f''(a)=-1$",
+        "weight": 1
+      },
+      {
+        "text": "由极限符号判断：$x\\lt a$ 时 $f'(x)\\gt0$，$x\\gt a$ 时 $f'(x)\\lt0$",
+        "weight": 2
+      },
+      {
+        "text": "结论：$f(a)$ 是极大值",
+        "weight": 1
+      }
+    ],
+    "explain": "先由 $f'$ 连续得 $f'(a)=0$，极限值就是 $f''(a)=-1$；更关键的是由 $\\frac{f'(x)}{x-a}\\to-1\\lt0$ 判断 $f'$ 在 $a$ 两侧的符号，从而 $f$ 先增后减。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第三章 习题3-7 第26题(2)"
+    },
+    "tags": [
+      "极值",
+      "导数符号",
+      "极限"
+    ]
+  },
+  {
+    "id": "t3x-047",
+    "dir": "app",
+    "topic": "拐点判定",
+    "type": "short",
+    "difficulty": 4,
+    "stem": "设 $f(x)$ 的导数在 $x=a$ 处连续，又 $\\lim_{x\\to a}\\frac{f'(x)}{x-a}=-1$，判别 $(a,f(a))$ 是否为曲线 $y=f(x)$ 的拐点。",
+    "answerText": "同前，$f'(a)=0$ 且 $f''(a)=\\lim_{x\\to a}\\frac{f'(x)-f'(a)}{x-a}=-1\\ne0$。若 $(a,f(a))$ 是拐点，则曲线在 $a$ 两侧凹凸性相反。在凹向上的一侧，$f'$ 单调增加，结合 $f'$ 在 $x=a$ 处连续，有：当 $x\\lt a$ 时 $f'(x)\\le f'(a)=0$，当 $x\\gt a$ 时 $f'(x)\\ge f'(a)=0$，从而 $\\frac{f'(x)-f'(a)}{x-a}\\ge0$，令 $x\\to a$ 得 $f''(a)\\ge0$。同理，在凹向下的一侧可得 $f''(a)\\le0$。由于拐点两侧凹凸性相反，上述两种情形同时出现，只能有 $f''(a)=0$，这与 $f''(a)=-1$ 矛盾。因此 $(a,f(a))$ 不是曲线 $y=f(x)$ 的拐点。",
+    "points": [
+      {
+        "text": "得 $f'(a)=0$，$f''(a)=-1$",
+        "weight": 2
+      },
+      {
+        "text": "若为拐点则两侧凹凸相反，分别导出 $f''(a)\\ge0$ 与 $f''(a)\\le0$",
+        "weight": 2
+      },
+      {
+        "text": "于是需 $f''(a)=0$，与 $-1$ 矛盾",
+        "weight": 2
+      },
+      {
+        "text": "结论：$(a,f(a))$ 不是拐点",
+        "weight": 1
+      }
+    ],
+    "explain": "拐点的必要条件是 $f''(a)=0$（当 $f''(a)$ 存在时）：若两侧凹凸相反，则由 $f'$ 的单调性可得 $f''(a)$ 既 $\\ge0$ 又 $\\le0$。而本题 $f''(a)=-1\\ne0$，故不是拐点。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第三章 习题3-7 第26题(2)"
+    },
+    "tags": [
+      "拐点",
+      "二阶导数",
+      "反证法"
+    ]
+  },
+  {
+    "id": "t3x-048",
+    "dir": "app",
+    "topic": "无穷小比较",
+    "type": "calc",
+    "difficulty": 2,
+    "stem": "设函数 $f(x)$ 在 $x=0$ 的某邻域内有一阶连续导数，且 $f(0)\\ne0$，$f'(0)\\ne0$。若 $af(h)+bf(2h)-f(0)$ 当 $h\\to0$ 时是比 $h$ 高阶的无穷小，试确定 $a,b$ 的值。",
+    "answerText": "由 $f$ 在 $0$ 附近可导且一阶导数连续，$$f(h)=f(0)+f'(0)h+o(h),\\qquad f(2h)=f(0)+2f'(0)h+o(h)\\quad(h\\to0).$$ 于是 $$af(h)+bf(2h)-f(0)=(a+b-1)f(0)+(a+2b)f'(0)h+o(h).$$ 它是比 $h$ 高阶的无穷小，即除以 $h$ 后极限为 $0$：$$\\lim_{h\\to0}\\frac{af(h)+bf(2h)-f(0)}{h}=\\lim_{h\\to0}\\left[\\frac{(a+b-1)f(0)}{h}+(a+2b)f'(0)+o(1)\\right]=0.$$ 因为 $f(0)\\ne0$、$f'(0)\\ne0$，故必须 $$a+b-1=0,\\qquad a+2b=0,$$ 解得 $b=-1$，$a=2$。",
+    "points": [
+      {
+        "text": "写出 $f(h)=f(0)+f'(0)h+o(h)$、$f(2h)=f(0)+2f'(0)h+o(h)$",
+        "weight": 2
+      },
+      {
+        "text": "整理得 $(a+b-1)f(0)+(a+2b)f'(0)h+o(h)$",
+        "weight": 2
+      },
+      {
+        "text": "令常数项与 $h$ 项系数为零，解得 $a=2$，$b=-1$",
+        "weight": 2
+      }
+    ],
+    "explain": "用一阶泰勒展开（或一阶导数连续）把 $f(h)$、$f(2h)$ 展开到 $h$ 项；条件“比 $h$ 高阶”要求常数项与 $h$ 项系数均为零，注意 $f(0)\\ne0$、$f'(0)\\ne0$ 保证两式独立。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第三章 习题3-7 第27题"
+    },
+    "tags": [
+      "无穷小",
+      "泰勒公式",
+      "待定系数"
+    ]
+  },
+  {
+    "id": "t3x-049",
+    "dir": "app",
+    "topic": "分段函数的连续性",
+    "type": "calc",
+    "difficulty": 3,
+    "stem": "设函数 $$f(x)=\\begin{cases}\\frac{\\ln(1+ax^3)}{x-\\arcsin x},&x\\lt0,\\\\ 6,&x=0,\\\\ \\frac{\\mathrm e^{ax}+x^2-ax-1}{x\\sin\\frac x4},&x\\gt0.\\end{cases}$$ 问 $a$ 为何值时，$f(x)$ 在 $x=0$ 处连续？",
+    "answerText": "当 $x\\to0^-$ 时，$\\ln(1+ax^3)\\sim ax^3$，又 $\\arcsin x=x+\\frac{x^3}{6}+o(x^3)$，故 $x-\\arcsin x\\sim-\\frac{x^3}{6}$，于是 $$\\lim_{x\\to0^-}f(x)=\\lim_{x\\to0^-}\\frac{ax^3}{-\\frac{x^3}{6}}=-6a.$$ 当 $x\\to0^+$ 时，$\\mathrm e^{ax}=1+ax+\\frac{a^2x^2}{2}+o(x^2)$，故分子 $\\mathrm e^{ax}+x^2-ax-1=\\left(\\frac{a^2}{2}+1\\right)x^2+o(x^2)$，分母 $x\\sin\\frac x4\\sim\\frac{x^2}{4}$，于是 $$\\lim_{x\\to0^+}f(x)=\\lim_{x\\to0^+}\\frac{\\left(\\frac{a^2}{2}+1\\right)x^2}{\\frac{x^2}{4}}=2a^2+4.$$ $f$ 在 $x=0$ 处连续需 $\\lim_{x\\to0^-}f(x)=\\lim_{x\\to0^+}f(x)=f(0)=6$。由 $-6a=6$ 得 $a=-1$；此时 $2a^2+4=6$ 也成立。故 $a=-1$。",
+    "points": [
+      {
+        "text": "求左极限：$\\ln(1+ax^3)\\sim ax^3$，$x-\\arcsin x\\sim-\\frac{x^3}{6}$，得 $-6a$",
+        "weight": 2
+      },
+      {
+        "text": "求右极限：分子 $\\sim(\\frac{a^2}{2}+1)x^2$，分母 $\\sim\\frac{x^2}{4}$，得 $2a^2+4$",
+        "weight": 2
+      },
+      {
+        "text": "由左右极限都等于 $6$ 解得 $a=-1$",
+        "weight": 2
+      }
+    ],
+    "explain": "分别求 $x\\to0^-$ 与 $x\\to0^+$ 的极限：左侧用 $\\arcsin x$ 的泰勒展开，右侧用 $\\mathrm e^{ax}$ 的二阶展开，再令两者都等于 $f(0)=6$。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第三章 习题3-7 第28题"
+    },
+    "tags": [
+      "连续性",
+      "等价无穷小",
+      "分段函数"
+    ]
+  },
+  {
+    "id": "t3x-050",
+    "dir": "app",
+    "topic": "可去间断点",
+    "type": "calc",
+    "difficulty": 3,
+    "stem": "设函数 $$f(x)=\\begin{cases}\\frac{\\ln(1+ax^3)}{x-\\arcsin x},&x\\lt0,\\\\ 6,&x=0,\\\\ \\frac{\\mathrm e^{ax}+x^2-ax-1}{x\\sin\\frac x4},&x\\gt0.\\end{cases}$$ 问 $a$ 为何值时，$x=0$ 是 $f(x)$ 的可去间断点？",
+    "answerText": "由前计算，$$\\lim_{x\\to0^-}f(x)=-6a,\\qquad \\lim_{x\\to0^+}f(x)=2a^2+4.$$ $x=0$ 为可去间断点，需左右极限存在且相等（记为 $L$），但 $L\\ne f(0)=6$。由 $-6a=2a^2+4$ 得 $2a^2+6a+4=0$，即 $a^2+3a+2=0$，解得 $a=-1$ 或 $a=-2$。当 $a=-1$ 时 $L=6=f(0)$，$f$ 在 $x=0$ 处连续，$x=0$ 不是间断点；当 $a=-2$ 时 $L=12\\ne6$，$x=0$ 是可去间断点。故 $a=-2$。",
+    "points": [
+      {
+        "text": "左右极限分别为 $-6a$ 与 $2a^2+4$",
+        "weight": 2
+      },
+      {
+        "text": "令二者相等得 $a^2+3a+2=0$，解得 $a=-1$ 或 $a=-2$",
+        "weight": 2
+      },
+      {
+        "text": "排除 $a=-1$（此时连续），得 $a=-2$（极限 $12\\ne6$）",
+        "weight": 2
+      }
+    ],
+    "explain": "可去间断点要求左右极限相等但不等于函数值（或函数无定义）；先由左右极限相等解出两个 $a$，再排除使函数连续的 $a=-1$。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第三章 习题3-7 第28题"
+    },
+    "tags": [
+      "可去间断点",
+      "分段函数",
+      "极限"
+    ]
+  },
+  {
+    "id": "t3x-051",
+    "dir": "app",
+    "topic": "曲线交点个数",
+    "type": "calc",
+    "difficulty": 3,
+    "stem": "讨论曲线 $y=4\\ln x+k$ 与 $y=4x+\\ln^4x$ 的交点个数。",
+    "answerText": "交点横坐标满足 $4\\ln x+k=4x+\\ln^4x$，即 $\\ln^4x-4\\ln x+4x-k=0$。令 $t=\\ln x$（$x=\\mathrm e^t$，$t\\in(-\\infty,+\\infty)$），方程化为 $$t^4-4t+4\\mathrm e^t-k=0.$$ 设 $g(t)=t^4-4t+4\\mathrm e^t$，则 $$g'(t)=4t^3-4+4\\mathrm e^t=4(t^3-1+\\mathrm e^t),\\qquad g''(t)=12t^2+4\\mathrm e^t\\gt0.$$ 故 $g'$ 在 $(-\\infty,+\\infty)$ 上严格单调增加，又 $g'(0)=4(0-1+1)=0$，所以 $t\\lt0$ 时 $g'(t)\\lt0$，$t\\gt0$ 时 $g'(t)\\gt0$，$g$ 在 $t=0$ 处取最小值 $g(0)=4$。又 $\\lim_{t\\to-\\infty}g(t)=+\\infty$，$\\lim_{t\\to+\\infty}g(t)=+\\infty$。因此方程 $g(t)=k$ 的实根个数为：当 $k\\lt4$ 时无根；当 $k=4$ 时恰有一根 $t=0$（$x=1$）；当 $k\\gt4$ 时有两个根。由于 $x=\\mathrm e^t$ 是 $(-\\infty,+\\infty)$ 到 $(0,+\\infty)$ 的双射，两曲线的交点个数与上述根数相同：$k\\lt4$ 时 $0$ 个，$k=4$ 时 $1$ 个，$k\\gt4$ 时 $2$ 个。",
+    "points": [
+      {
+        "text": "换元 $t=\\ln x$ 化为 $t^4-4t+4\\mathrm e^t=k$",
+        "weight": 2
+      },
+      {
+        "text": "求导 $g'(t)=4(t^3-1+\\mathrm e^t)$、$g''(t)=12t^2+4\\mathrm e^t\\gt0$",
+        "weight": 2
+      },
+      {
+        "text": "得 $g$ 在 $t=0$ 取最小值 $4$，两端趋于 $+\\infty$",
+        "weight": 2
+      },
+      {
+        "text": "按 $k\\lt4$、$k=4$、$k\\gt4$ 分类得交点数 $0,1,2$",
+        "weight": 1
+      }
+    ],
+    "explain": "令 $t=\\ln x$ 把含 $\\ln x$ 的方程化为一元函数 $g(t)=t^4-4t+4\\mathrm e^t$ 与 $k$ 的比较；$g''\\gt0$ 保证 $g'$ 单调，且 $g'(0)=0$，故最小值在 $t=0$ 处为 $4$。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第三章 习题3-7 第29题"
+    },
+    "tags": [
+      "方程根",
+      "导数应用",
+      "分类讨论"
+    ]
+  },
+  {
+    "id": "t3x-052",
+    "dir": "app",
+    "topic": "泰勒公式",
+    "type": "calc",
+    "difficulty": 2,
+    "stem": "设方程 $y=1-x\\mathrm e^y$ 确定隐函数 $x=x(y)$，求 $x(y)$ 在 $y=1$ 处带有拉格朗日型余项的一阶泰勒公式。",
+    "answerText": "当 $y=1$ 时，$1=1-x\\mathrm e$，得 $x=0$，即 $x(1)=0$。由方程得 $x\\mathrm e^y=1-y$，即 $$x(y)=(1-y)\\mathrm e^{-y}.$$ 求导得 $$x'(y)=-\\mathrm e^{-y}-(1-y)\\mathrm e^{-y}=(y-2)\\mathrm e^{-y},\\qquad x'(1)=-\\mathrm e^{-1}.$$ 再求导得 $$x''(y)=\\mathrm e^{-y}-(y-2)\\mathrm e^{-y}=(3-y)\\mathrm e^{-y}.$$ 由带拉格朗日型余项的一阶泰勒公式，存在 $\\xi$ 介于 $1$ 与 $y$ 之间，使 $$x(y)=x(1)+x'(1)(y-1)+\\frac{x''(\\xi)}{2}(y-1)^2=-\\frac{1}{\\mathrm e}(y-1)+\\frac{\\mathrm e^{-\\xi}(3-\\xi)}{2}(y-1)^2,$$ 其中 $\\xi$ 介于 $1$ 与 $y$ 之间。",
+    "points": [
+      {
+        "text": "由 $y=1$ 得 $x(1)=0$，并解出 $x(y)=(1-y)\\mathrm e^{-y}$",
+        "weight": 2
+      },
+      {
+        "text": "求 $x'(1)=-\\mathrm e^{-1}$",
+        "weight": 2
+      },
+      {
+        "text": "求 $x''(y)=(3-y)\\mathrm e^{-y}$，写出拉格朗日余项",
+        "weight": 2
+      }
+    ],
+    "explain": "方程可直接解出 $x=(1-y)\\mathrm e^{-y}$；在这个显式函数上求 $x(1)$、$x'(1)$ 及 $x''(y)$，再套一阶泰勒公式，余项中的点 $\\xi$ 介于 $1$ 与 $y$ 之间。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第三章 习题3-7 第30题"
+    },
+    "tags": [
+      "泰勒公式",
+      "隐函数",
+      "拉格朗日余项"
+    ]
+  },
+  {
+    "id": "t3x-053",
+    "dir": "app",
+    "topic": "中值定理与最值",
+    "type": "short",
+    "difficulty": 3,
+    "kind": "proof",
+    "stem": "设 $f(x)$ 在 $[0,1]$ 上连续，在 $(0,1)$ 内可导，且 $f(0)=f(1)=0$，$f\\left(\\frac12\\right)=1$，证明在 $(0,1)$ 内存在点 $\\xi$，使 $|f'(\\xi)|=1$。",
+    "answerText": "令 $F(x)=f(x)-x$。则 $F$ 在 $[0,1]$ 上连续，在 $(0,1)$ 内可导，且 $$F(0)=0,\\qquad F\\left(\\frac12\\right)=1-\\frac12=\\frac12\\gt0,\\qquad F(1)=-1\\lt0.$$ 由介值定理，$F$ 在 $[0,1]$ 上取到最大值 $M\\ge F\\left(\\frac12\\right)=\\frac12\\gt0$。设最大值在 $c\\in[0,1]$ 处取到，则 $c\\ne0$（因 $F(0)=0\\lt M$），$c\\ne1$（因 $F(1)=-1\\lt M$），故 $c\\in(0,1)$，最大值 $M\\gt F(0)=0$。由于 $F$ 在 $x=c$ 处取得最大值且可导，由费马引理 $F'(c)=0$，即 $f'(c)-1=0$，$f'(c)=1$。取 $\\xi=c\\in(0,1)$，则 $|f'(\\xi)|=1$。",
+    "points": [
+      {
+        "text": "构造 $F(x)=f(x)-x$，并算得 $F(\\frac12)=\\frac12\\gt0$、$F(1)=-1\\lt0$",
+        "weight": 2
+      },
+      {
+        "text": "由介值定理得最大值 $M\\gt0$，且最大值不在端点处取到",
+        "weight": 2
+      },
+      {
+        "text": "由费马引理 $F'(c)=0$ 得 $f'(c)=1$",
+        "weight": 2
+      }
+    ],
+    "explain": "要证 $|f'(\\xi)|=1$，可试证 $f'(\\xi)=1$：构造 $F=f-x$。由 $F(\\frac12)=\\frac12\\gt0$、$F(1)=-1\\lt0$ 知最大值在内部取得，费马引理给出 $F'=0$。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第三章 习题3-7 第31题"
+    },
+    "tags": [
+      "最值",
+      "费马引理",
+      "辅助函数",
+      "证明"
+    ]
+  },
+  {
+    "id": "t3x-054",
+    "dir": "app",
+    "topic": "二阶导数与导数估计",
+    "type": "short",
+    "difficulty": 4,
+    "kind": "proof",
+    "stem": "设 $f(x)$ 在 $[0,1]$ 上有二阶导数，且 $f(0)=f(1)=0$，$|f''(x)|\\le A$，证明 $|f'(x)|\\le\\frac A2$。",
+    "answerText": "任取 $x\\in(0,1)$。在 $x=c$（此处即 $x$）处分别对 $f(0)$、$f(1)$ 用带拉格朗日余项的泰勒公式：存在 $\\xi_1\\in(0,x)$、$\\xi_2\\in(x,1)$，使 $$0=f(0)=f(x)-xf'(x)+\\frac{x^2}{2}f''(\\xi_1),$$ $$0=f(1)=f(x)+(1-x)f'(x)+\\frac{(1-x)^2}{2}f''(\\xi_2).$$ 两式相减得 $$0=f'(x)+\\frac{(1-x)^2}{2}f''(\\xi_2)-\\frac{x^2}{2}f''(\\xi_1),$$ 即 $$f'(x)=\\frac{x^2}{2}f''(\\xi_1)-\\frac{(1-x)^2}{2}f''(\\xi_2).$$ 由 $|f''(x)|\\le A$ 得 $$|f'(x)|\\le\\frac{x^2}{2}A+\\frac{(1-x)^2}{2}A=\\frac A2\\left[x^2+(1-x)^2\\right].$$ 而当 $x\\in[0,1]$ 时 $x^2+(1-x)^2=2\\left(x-\\frac12\\right)^2+\\frac12\\le1$，故 $|f'(x)|\\le\\frac A2$。对 $x=0,1$，由 $f'$ 的连续性（$f$ 在 $[0,1]$ 上有二阶导数）取极限同样得 $|f'(0)|\\le\\frac A2$、$|f'(1)|\\le\\frac A2$。因此对一切 $x\\in[0,1]$ 有 $|f'(x)|\\le\\frac A2$。",
+    "points": [
+      {
+        "text": "对 $f(0)$、$f(1)$ 在 $x$ 处作泰勒展开",
+        "weight": 2
+      },
+      {
+        "text": "相减解出 $f'(x)=\\frac{x^2}{2}f''(\\xi_1)-\\frac{(1-x)^2}{2}f''(\\xi_2)$",
+        "weight": 2
+      },
+      {
+        "text": "由 $|f''|\\le A$ 得 $|f'(x)|\\le\\frac A2[x^2+(1-x)^2]$",
+        "weight": 2
+      },
+      {
+        "text": "用 $x^2+(1-x)^2\\le1$ 及端点连续性得结论",
+        "weight": 1
+      }
+    ],
+    "explain": "在任意 $x\\in(0,1)$ 处把 $f(0)$ 与 $f(1)$ 分别用泰勒公式展开到二阶，相减消去 $f(x)$ 解出 $f'$；再用 $|f''|\\le A$ 和 $x^2+(1-x)^2\\le1$ 估计。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第三章 习题3-7 第32题"
+    },
+    "tags": [
+      "泰勒公式",
+      "二阶导数",
+      "导数估计",
+      "证明"
+    ]
+  },
+  {
+    "id": "t3x-055",
+    "dir": "app",
+    "topic": "最值应用",
+    "type": "calc",
+    "difficulty": 4,
+    "stem": "一个圆柱体是由一个矩形绕 $x$ 轴旋转而成，矩形的底边在 $x$ 轴上，而且整个矩形位于曲线 $y=\\frac{x}{1+x^2}$ 与 $x$ 轴之间，矩形的两个角顶在曲线上，求可能得到的最大圆柱体的体积。",
+    "answerText": "设矩形位于第一象限，底边在 $x$ 轴上，两端横坐标为 $x_1\\lt x_2$，高为 $r\\gt0$。两个上顶点 $(x_1,r)$、$(x_2,r)$ 都在曲线 $y=\\frac{x}{1+x^2}$ 上，故 $$r=\\frac{x_1}{1+x_1^2}=\\frac{x_2}{1+x_2^2}.$$ 由 $x_1(1+x_2^2)=x_2(1+x_1^2)$ 得 $(x_1-x_2)(1-x_1x_2)=0$，因 $x_1\\ne x_2$，故 $x_1x_2=1$，即 $x_2=\\frac1{x_1}$，且 $0\\lt x_1\\lt1$。此时 $r=\\frac{x_1}{1+x_1^2}$，高 $h=x_2-x_1=\\frac1{x_1}-x_1=\\frac{1-x_1^2}{x_1}$，圆柱体积 $$V=\\pi r^2h=\\pi\\cdot\\frac{x_1^2}{(1+x_1^2)^2}\\cdot\\frac{1-x_1^2}{x_1}=\\pi\\frac{x_1(1-x_1^2)}{(1+x_1^2)^2},\\quad 0\\lt x_1\\lt1.$$ 求导：$$V'(x_1)=\\pi\\frac{(1-3x_1^2)(1+x_1^2)^2-x_1(1-x_1^2)\\cdot2(1+x_1^2)\\cdot2x_1}{(1+x_1^2)^4}=\\pi\\frac{1-6x_1^2+x_1^4}{(1+x_1^2)^3}.$$ 令 $V'=0$ 得 $x_1^4-6x_1^2+1=0$，解得 $x_1^2=3\\pm2\\sqrt2=(\\sqrt2\\pm1)^2$。由 $0\\lt x_1\\lt1$ 得唯一驻点 $x_1=\\sqrt2-1$；且当 $0\\lt x_1\\lt\\sqrt2-1$ 时 $V'\\gt0$，当 $\\sqrt2-1\\lt x_1\\lt1$ 时 $V'\\lt0$，故该驻点为最大值点。此时 $$r=\\frac{x_1}{1+x_1^2}=\\frac{\\sqrt2-1}{4-2\\sqrt2}=\\frac{1}{2\\sqrt2}=\\frac{\\sqrt2}{4},\\qquad h=\\frac1{x_1}-x_1=(\\sqrt2+1)-(\\sqrt2-1)=2,$$ 最大体积 $$V_{\\max}=\\pi\\left(\\frac{\\sqrt2}{4}\\right)^2\\cdot2=\\pi\\cdot\\frac18\\cdot2=\\frac{\\pi}{4}.$$",
+    "points": [
+      {
+        "text": "由两上顶点等高得 $x_1x_2=1$，设 $0\\lt x_1\\lt1$",
+        "weight": 2
+      },
+      {
+        "text": "写出体积函数 $V=\\pi\\frac{x_1(1-x_1^2)}{(1+x_1^2)^2}$",
+        "weight": 2
+      },
+      {
+        "text": "求导 $V'=\\pi\\frac{1-6x_1^2+x_1^4}{(1+x_1^2)^3}$，得驻点 $x_1=\\sqrt2-1$ 并判断为最大值",
+        "weight": 2
+      },
+      {
+        "text": "算出 $r=\\frac{\\sqrt2}{4}$、$h=2$，得最大体积 $\\frac\\pi4$",
+        "weight": 1
+      }
+    ],
+    "explain": "矩形两上顶点等高给出 $\\frac{x_1}{1+x_1^2}=\\frac{x_2}{1+x_2^2}$，即 $x_1x_2=1$；把体积化为 $x_1$ 的一元函数后求导，注意 $x_1=\\sqrt2-1$ 时 $r=\\frac{\\sqrt2}{4}$、$h=2$。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第三章 习题3-7 第33题"
+    },
+    "tags": [
+      "最值",
+      "导数应用",
+      "旋转体"
+    ]
+  }
+]

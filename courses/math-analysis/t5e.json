@@ -1,0 +1,468 @@
+[
+  {
+    "id": "t5e-001",
+    "dir": "ode",
+    "topic": "一阶线性方程初值问题",
+    "type": "calc",
+    "difficulty": 3,
+    "stem": "设 $f(x)$ 为连续函数，求初值问题\n$$\\begin{cases} y'+ay=f(x),\\\\ y|_{x=0}=0 \\end{cases}$$\n的解 $y(x)$，其中 $a$ 为正的常数。",
+    "explain": "一阶线性方程，积分因子为 $e^{ax}$；把方程写成 $(ye^{ax})'=f(x)e^{ax}$ 后从 $0$ 到 $x$ 定积分。初值 $y(0)=0$ 使积分表示中不出现自由常数，再由变上限积分的可微性说明所得函数确为解。",
+    "answerText": "方程 $y'+ay=f(x)$ 是一阶线性方程，取积分因子 $e^{\\int a\\,dx}=e^{ax}$，两边同乘得\n$$(ye^{ax})'=f(x)e^{ax}.$$\n从 $0$ 到 $x$ 积分：\n$$y(x)e^{ax}-y(0)e^{0}=\\int_0^x f(t)e^{at}\\,dt.$$\n由初值 $y(0)=0$，得\n$$y(x)=e^{-ax}\\int_0^x f(t)e^{at}\\,dt.$$\n因 $f$ 连续，右端变上限积分可导，代回可验证它满足方程与初值。",
+    "points": [
+      {
+        "text": "识别为一阶线性方程，取积分因子 $e^{ax}$，写出 $(ye^{ax})'=f(x)e^{ax}$",
+        "weight": 2
+      },
+      {
+        "text": "由 $y(0)=0$ 定出常数，得 $y(x)=e^{-ax}\\int_0^x f(t)e^{at}\\,dt$",
+        "weight": 3
+      },
+      {
+        "text": "说明因 $f$ 连续，该积分表达式确为初值问题的解",
+        "weight": 1
+      }
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第五章 综合例题 例1（1）"
+    },
+    "tags": [
+      "一阶线性方程",
+      "积分因子",
+      "初值问题"
+    ]
+  },
+  {
+    "id": "t5e-002",
+    "dir": "ode",
+    "topic": "一阶线性方程解的估计",
+    "type": "short",
+    "kind": "proof",
+    "difficulty": 3,
+    "stem": "设 $f(x)$ 为连续函数，$a$ 为正的常数，$y(x)$ 是初值问题\n$$\\begin{cases} y'+ay=f(x),\\\\ y(0)=0 \\end{cases}$$\n的解。若 $|f(x)|\\le k$（$k$ 为常数），证明：当 $x\\ge 0$ 时，\n$$y(x)\\le \\frac{k}{a}\\left(1-e^{-ax}\\right).$$",
+    "explain": "先写出解的积分表示，再用 $|f|\\le k$ 放大被积函数并逐项积分。注意放缩得到的是 $|y(x)|$ 的上界，由 $y(x)\\le|y(x)|$ 即得对 $y(x)$ 本身的上界。",
+    "answerText": "由积分因子法（见前一小题）得\n$$y(x)=e^{-ax}\\int_0^x f(t)e^{at}\\,dt.$$\n当 $x\\ge 0$ 时，取绝对值并利用 $|f(t)|\\le k$：\n$$|y(x)|\\le e^{-ax}\\int_0^x |f(t)|e^{at}\\,dt\\le e^{-ax}\\int_0^x k\\,e^{at}\\,dt.$$\n计算积分：\n$$|y(x)|\\le e^{-ax}\\cdot k\\cdot\\frac{e^{ax}-1}{a}=\\frac{k}{a}\\left(1-e^{-ax}\\right).$$\n又 $y(x)\\le |y(x)|$，所以\n$$y(x)\\le \\frac{k}{a}\\left(1-e^{-ax}\\right),\\qquad x\\ge 0.$$\n（实际上证明的是更强的结论 $|y(x)|\\le\\frac{k}{a}(1-e^{-ax})$。）",
+    "points": [
+      {
+        "text": "写出 $y(x)=e^{-ax}\\int_0^x f(t)e^{at}\\,dt$",
+        "weight": 1
+      },
+      {
+        "text": "取绝对值，把 $|f(t)|$ 放大为 $k$，得 $|y(x)|\\le k e^{-ax}\\int_0^x e^{at}\\,dt$",
+        "weight": 2
+      },
+      {
+        "text": "计算积分得 $|y(x)|\\le\\frac{k}{a}(1-e^{-ax})$",
+        "weight": 2
+      },
+      {
+        "text": "由 $y(x)\\le|y(x)|$ 得出所需不等式",
+        "weight": 1
+      }
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第五章 综合例题 例1（2）"
+    },
+    "tags": [
+      "一阶线性方程",
+      "积分估计",
+      "不等式证明"
+    ]
+  },
+  {
+    "id": "t5e-003",
+    "dir": "ode",
+    "topic": "分段非齐次项的二阶方程",
+    "type": "calc",
+    "difficulty": 4,
+    "stem": "求解初值问题\n$$\\begin{cases} y''+4y=f(x),\\\\ y(0)=0,\\ y'(0)=0, \\end{cases}$$\n其中\n$$f(x)=\\begin{cases}\\sin x, & 0\\le x\\le \\dfrac{\\pi}{2},\\\\[4pt] 1, & \\dfrac{\\pi}{2}\\lt x\\lt +\\infty.\\end{cases}$$",
+    "explain": "非齐次项分段给出，先在 $[0,\\frac{\\pi}{2}]$ 上解初值问题，再取 $y(\\frac{\\pi}{2})$、$y'(\\frac{\\pi}{2})$ 作为第二段的初值（解要在分段点连续可导）。第二段用 $y(\\frac{\\pi}{2})=\\frac13,\\ y'(\\frac{\\pi}{2})=\\frac13$ 定常数，注意 $\\cos\\pi=-1,\\ \\sin\\pi=0$。",
+    "answerText": "当 $0\\le x\\le\\frac{\\pi}{2}$ 时，方程为 $y''+4y=\\sin x$。齐次通解为 $C_1\\cos2x+C_2\\sin2x$，设特解 $y^*=A\\sin x$，代入得 $3A=1$，即 $A=\\frac13$。故\n$$y=C_1\\cos2x+C_2\\sin2x+\\frac13\\sin x.$$\n由 $y(0)=0$ 得 $C_1=0$；由 $y'(0)=2C_2+\\frac13=0$ 得 $C_2=-\\frac16$。于是\n$$y(x)=-\\frac16\\sin2x+\\frac13\\sin x,\\qquad 0\\le x\\le\\frac{\\pi}{2}.$$\n由此\n$$y\\left(\\frac{\\pi}{2}\\right)=\\frac13,\\qquad y'\\left(\\frac{\\pi}{2}\\right)=-\\frac13\\cos\\pi+\\frac13\\cos\\frac{\\pi}{2}=\\frac13.$$\n当 $x\\gt\\frac{\\pi}{2}$ 时，方程为 $y''+4y=1$，通解为 $y=C_1\\cos2x+C_2\\sin2x+\\frac14$。用上式的值作初值：\n$$-C_1+\\frac14=\\frac13\\Rightarrow C_1=-\\frac1{12},\\qquad -2C_2=\\frac13\\Rightarrow C_2=-\\frac16.$$\n所以\n$$y(x)=-\\frac1{12}\\cos2x-\\frac16\\sin2x+\\frac14,\\qquad x\\gt\\frac{\\pi}{2}.$$\n综上，所求初值问题的解为\n$$y(x)=\\begin{cases}-\\frac16\\sin2x+\\frac13\\sin x, & 0\\le x\\le\\frac{\\pi}{2},\\\\[4pt] -\\frac1{12}\\cos2x-\\frac16\\sin2x+\\frac14, & \\frac{\\pi}{2}\\lt x\\lt+\\infty.\\end{cases}$$",
+    "points": [
+      {
+        "text": "在 $0\\le x\\le\\frac{\\pi}{2}$ 上求得 y=-\\frac16\\sin2x+\\frac13\\sin x",
+        "weight": 2
+      },
+      {
+        "text": "算出分段点处 y(\\frac{\\pi}{2})=\\frac13,\\ y'(\\frac{\\pi}{2})=\\frac13",
+        "weight": 1
+      },
+      {
+        "text": "在 $x\\gt\\frac{\\pi}{2}$ 上以该值为初值求得 y=-\\frac1{12}\\cos2x-\\frac16\\sin2x+\\frac14",
+        "weight": 2
+      },
+      {
+        "text": "合并写出分段解，分段点处函数值与一阶导数均衔接",
+        "weight": 1
+      }
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第五章 综合例题 例2"
+    },
+    "tags": [
+      "二阶常系数线性方程",
+      "分段非齐次项",
+      "初值问题"
+    ]
+  },
+  {
+    "id": "t5e-004",
+    "dir": "ode",
+    "topic": "由特解反求方程系数",
+    "type": "calc",
+    "difficulty": 3,
+    "stem": "设二阶常系数线性方程\n$$y''+\\alpha y'+\\beta y=\\gamma e^x$$\n有一个特解 $y_0=e^{2x}+(1+x)e^x$。试确定 $\\alpha,\\beta,\\gamma$ 的值，并求该方程的通解。",
+    "explain": "把 $y_0$ 求两阶导后代入方程，按 $e^{2x}$、$e^x$、$xe^x$ 三个线性无关的函数整理并比较系数，得到关于 $\\alpha,\\beta,\\gamma$ 的方程组。求出方程后，因 $y_0$ 是特解，通解 = 齐次通解 + 特解，其中 $e^{2x},e^x$ 可并入齐次通解，只留 $xe^x$ 作特解。",
+    "answerText": "求导：\n$$y_0'=2e^{2x}+(2+x)e^x,\\qquad y_0''=4e^{2x}+(3+x)e^x.$$\n代入 $y''+\\alpha y'+\\beta y=\\gamma e^x$ 并整理：\n$$(4+2\\alpha+\\beta)e^{2x}+\\big[(3+2\\alpha+\\beta)+(1+\\alpha+\\beta)x\\big]e^x=\\gamma e^x.$$\n由于 $e^{2x},e^x,xe^x$ 线性无关，比较系数得\n$$4+2\\alpha+\\beta=0,\\qquad 1+\\alpha+\\beta=0,\\qquad 3+2\\alpha+\\beta=\\gamma.$$\n由前两式得 $\\alpha=-3$，$\\beta=2$，再得 $\\gamma=-1$。方程为\n$$y''-3y'+2y=-e^x.$$\n对应齐次方程的特征根为 $r=1,2$，齐次通解为 $C_1e^x+C_2e^{2x}$。$y_0=e^{2x}+(1+x)e^x$ 是特解，把其中 $e^{2x}$ 与 $e^x$ 并入齐次部分，可取 $y^*=xe^x$：验证\n$$(xe^x)''-3(xe^x)'+2xe^x=(x+2)e^x-3(x+1)e^x+2xe^x=-e^x.$$\n故原方程的通解为\n$$y=C_1e^x+C_2e^{2x}+xe^x.$$",
+    "points": [
+      {
+        "text": "求 $y_0',y_0''$ 并代入整理出 $(4+2\\alpha+\\beta)e^{2x}+[(3+2\\alpha+\\beta)+(1+\\alpha+\\beta)x]e^x=\\gamma e^x$",
+        "weight": 2
+      },
+      {
+        "text": "由 $e^{2x},e^x,xe^x$ 线性无关比较系数，解得 $\\alpha=-3,\\ \\beta=2,\\ \\gamma=-1$",
+        "weight": 2
+      },
+      {
+        "text": "写出方程 $y''-3y'+2y=-e^x$，特征根 $1,2$，得通解 $y=C_1e^x+C_2e^{2x}+xe^x$",
+        "weight": 2
+      }
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第五章 综合例题 例3"
+    },
+    "tags": [
+      "二阶线性方程",
+      "特解",
+      "待定系数"
+    ]
+  },
+  {
+    "id": "t5e-005",
+    "dir": "ode",
+    "topic": "由三个解反求二阶线性方程",
+    "type": "calc",
+    "difficulty": 3,
+    "stem": "已知 $y_1=xe^x+e^{2x}$，$y_2=xe^x+e^{-x}$，$y_3=xe^x+e^{2x}-e^{-x}$ 是某二阶线性微分方程的三个解，求此微分方程。",
+    "explain": "由非齐次线性方程解的结构，两解之差是齐次方程的解；从三个解中构造出 $e^{2x}$ 与 $e^{-x}$ 两个线性无关的齐次解，从而确定齐次部分。再用 $y_1$ 减去齐次解得特解 $xe^x$，代入即可写出非齐次项。",
+    "answerText": "由线性方程解的结构，非齐次方程任意两解之差是对应齐次方程的解，于是\n$$y_1-y_3=e^{-x},\\qquad y_1-y_2=e^{2x}-e^{-x}$$\n都是齐次方程的解，它们的和也是齐次方程的解：\n$$(y_1-y_2)+(y_1-y_3)=e^{2x}.$$\n$e^{2x}$ 与 $e^{-x}$ 线性无关，故齐次方程有两个特征根 $r_1=2,\\ r_2=-1$，对应\n$$y''-y'-2y=0.$$\n（也可设齐次方程为 $y''+py'+qy=0$，代入 $e^{2x},e^{-x}$ 得 $4+2p+q=0$、$1-p+q=0$，解得 $p=-1,q=-2$。）\n在 $y_1=xe^x+e^{2x}$ 中，$e^{2x}$ 是齐次解，故 $y^*=xe^x$ 为非齐次方程的特解。计算\n$$(y^*)''-(y^*)'-2y^*=(x+2)e^x-(x+1)e^x-2xe^x=(1-2x)e^x.$$\n因此所求微分方程为\n$$y''-y'-2y=(1-2x)e^x.$$",
+    "points": [
+      {
+        "text": "指出 $y_1-y_3$、$y_1-y_2$ 及其和 $e^{2x}$ 都是齐次方程的解",
+        "weight": 2
+      },
+      {
+        "text": "由 $e^{2x},e^{-x}$ 线性无关确定齐次方程 $y''-y'-2y=0$（特征根 $2,-1$）",
+        "weight": 2
+      },
+      {
+        "text": "取特解 $y^*=xe^x$，算得 $(y^*)''-(y^*)'-2y^*=(1-2x)e^x$",
+        "weight": 2
+      },
+      {
+        "text": "写出所求方程 $y''-y'-2y=(1-2x)e^x$",
+        "weight": 1
+      }
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第五章 综合例题 例4"
+    },
+    "tags": [
+      "解的结构",
+      "二阶线性方程",
+      "反推方程"
+    ]
+  },
+  {
+    "id": "t5e-006",
+    "dir": "ode",
+    "topic": "代换化简变系数方程",
+    "type": "calc",
+    "difficulty": 3,
+    "stem": "利用代换 $y=\\dfrac{u}{\\cos x}$ 将方程\n$$y''\\cos x-2y'\\sin x+3y\\cos x=e^x$$\n化简，并求此方程的通解。",
+    "explain": "令 $u=y\\cos x$，求 $u''$ 并与原方程左端比较，可发现原方程化为常系数方程 $u''+4u=e^x$。求出 $u$ 的通解后再除以 $\\cos x$ 回代，注意 $\\cos x\\ne0$ 的区间是通解成立的范围。",
+    "answerText": "令 $u=y\\cos x$，则\n$$u'=y'\\cos x-y\\sin x,$$\n$$u''=y''\\cos x-2y'\\sin x-y\\cos x.$$\n于是原方程左端\n$$y''\\cos x-2y'\\sin x+3y\\cos x=u''+4y\\cos x=u''+4u,$$\n原方程化为\n$$u''+4u=e^x.$$\n其齐次通解为 $C_1\\cos2x+C_2\\sin2x$；设特解 $u^*=Ae^x$，代入得 $5Ae^x=e^x$，即 $A=\\frac15$。故\n$$u=C_1\\cos2x+C_2\\sin2x+\\frac15e^x.$$\n回代 $y=\\frac{u}{\\cos x}$，得原方程的通解\n$$y=\\frac{C_1\\cos2x+C_2\\sin2x}{\\cos x}+\\frac{e^x}{5\\cos x}\\qquad(\\cos x\\ne0),$$\n也可写成 $y=C_1\\dfrac{\\cos2x}{\\cos x}+2C_2\\sin x+\\dfrac{e^x}{5\\cos x}$。",
+    "points": [
+      {
+        "text": "由 $u=y\\cos x$ 求导得 $u''=y''\\cos x-2y'\\sin x-y\\cos x$，原方程化为 $u''+4u=e^x$",
+        "weight": 2
+      },
+      {
+        "text": "求得 $u''+4u=e^x$ 的通解 $u=C_1\\cos2x+C_2\\sin2x+\\frac15e^x$",
+        "weight": 2
+      },
+      {
+        "text": "回代得 $y$ 的通解并注明 $\\cos x\\ne0$",
+        "weight": 2
+      }
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第五章 综合例题 例5"
+    },
+    "tags": [
+      "变量代换",
+      "二阶常系数线性方程",
+      "通解"
+    ]
+  },
+  {
+    "id": "t5e-007",
+    "dir": "ode",
+    "topic": "反函数方程变换与初值问题",
+    "type": "calc",
+    "difficulty": 4,
+    "stem": "设函数 $y=y(x)$ 在 $(-\\infty,+\\infty)$ 内具有二阶导数，且 $y'\\ne0$，$x=x(y)$ 是 $y=y(x)$ 的反函数。试将 $x=x(y)$ 满足的微分方程\n$$\\frac{d^2x}{dy^2}+(y+\\sin x)\\left(\\frac{dx}{dy}\\right)^3=0$$\n变换为 $y=y(x)$ 满足的微分方程，并求满足 $y(0)=0,\\ y'(0)=\\dfrac32$ 的解。",
+    "explain": "用反函数求导公式把 $\\frac{dx}{dy}$ 与 $\\frac{d^2x}{dy^2}$ 用 $y',y''$ 表示，代入后约去 $(y')^{-3}$ 即得一个常系数二阶方程 $y''-y=\\sin x$。再求通解并用两个初值条件定出 $C_1=1,C_2=-1$。",
+    "answerText": "由反函数求导法则，\n$$\\frac{dx}{dy}=\\frac1{y'},\\qquad\n\\frac{d^2x}{dy^2}=\\frac{d}{dy}\\left(\\frac1{y'}\\right)=\\frac{d}{dx}\\left(\\frac1{y'}\\right)\\frac{dx}{dy}\n=-\\frac{y''}{(y')^2}\\cdot\\frac1{y'}=-\\frac{y''}{(y')^3}.$$\n代入原方程：\n$$-\\frac{y''}{(y')^3}+(y+\\sin x)\\cdot\\frac1{(y')^3}=0,$$\n乘以 $(y')^3$ 得\n$$y''=y+\\sin x,\\quad\\text{即}\\quad y''-y=\\sin x.$$\n对应齐次方程的特征根为 $r=\\pm1$，齐次通解为 $C_1e^x+C_2e^{-x}$。设特解 $y^*=A\\cos x+B\\sin x$，则 $y^{*''}=-y^*$，代入得\n$$-2A\\cos x-2B\\sin x=\\sin x,$$\n故 $A=0,\\ B=-\\frac12$，即 $y^*=-\\frac12\\sin x$。通解为\n$$y=C_1e^x+C_2e^{-x}-\\frac12\\sin x.$$\n由 $y(0)=0$ 得 $C_1+C_2=0$；由 $y'(0)=C_1-C_2-\\frac12=\\frac32$ 得 $C_1-C_2=2$。解得 $C_1=1,\\ C_2=-1$。所求特解为\n$$y=e^x-e^{-x}-\\frac12\\sin x.$$",
+    "points": [
+      {
+        "text": "由反函数求导得 $\\frac{dx}{dy}=\\frac1{y'}$，$\\frac{d^2x}{dy^2}=-\\frac{y''}{(y')^3}$",
+        "weight": 2
+      },
+      {
+        "text": "代入化简得 $y''-y=\\sin x$",
+        "weight": 2
+      },
+      {
+        "text": "求得通解 $y=C_1e^x+C_2e^{-x}-\\frac12\\sin x$",
+        "weight": 2
+      },
+      {
+        "text": "由初值定出 $C_1=1,\\ C_2=-1$",
+        "weight": 1
+      }
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第五章 综合例题 例6"
+    },
+    "tags": [
+      "反函数求导",
+      "二阶常系数线性方程",
+      "初值问题"
+    ]
+  },
+  {
+    "id": "t5e-008",
+    "dir": "ode",
+    "topic": "积分方程化为微分方程",
+    "type": "calc",
+    "difficulty": 4,
+    "stem": "设\n$$f(x)=\\sin x-\\int_0^x (x-t)f(t)\\,dt,$$\n其中 $f(x)$ 是连续函数，求 $f(x)$。",
+    "explain": "先把积分中的 $x-t$ 拆开提出自变量 $x$，再对 $x$ 求导一次、两次，把积分方程化为 $f''+f=-\\sin x$。由原式与一阶导式分别读出 $f(0)=0$、$f'(0)=1$；因 $\\sin x$ 是齐次解，特解要取 $x(A\\cos x+B\\sin x)$ 形式。",
+    "answerText": "把积分拆开：\n$$f(x)=\\sin x-x\\int_0^x f(t)\\,dt+\\int_0^x tf(t)\\,dt.$$\n两边对 $x$ 求导（$f$ 连续，变上限积分可导）：\n$$f'(x)=\\cos x-\\int_0^x f(t)\\,dt-xf(x)+xf(x)=\\cos x-\\int_0^x f(t)\\,dt.$$\n再求导得\n$$f''(x)=-\\sin x-f(x),\\quad\\text{即}\\quad f''+f=-\\sin x.$$\n由原式得 $f(0)=\\sin0=0$；由一阶导式得 $f'(0)=\\cos0=1$。\n齐次通解为 $C_1\\cos x+C_2\\sin x$。因 $\\sin x$ 已是齐次解，设特解\n$$f^*=x(A\\cos x+B\\sin x),$$\n代入 $f''+f=-\\sin x$ 得\n$$-2A\\sin x+2B\\cos x=-\\sin x,$$\n故 $A=\\frac12,\\ B=0$，即 $f^*=\\frac{x}{2}\\cos x$。通解为\n$$f(x)=C_1\\cos x+C_2\\sin x+\\frac{x}{2}\\cos x.$$\n代入 $f(0)=0$ 得 $C_1=0$；$f'(0)=C_2+\\frac12=1$ 得 $C_2=\\frac12$。所以\n$$f(x)=\\frac12\\sin x+\\frac{x}{2}\\cos x.$$",
+    "points": [
+      {
+        "text": "拆开积分并求导一次得 $f'=\\cos x-\\int_0^x f(t)\\,dt$，再求导得 $f''+f=-\\sin x$",
+        "weight": 2
+      },
+      {
+        "text": "由原式与一阶导式读出初值 $f(0)=0,\\ f'(0)=1$",
+        "weight": 2
+      },
+      {
+        "text": "求出通解 $f=C_1\\cos x+C_2\\sin x+\\frac{x}{2}\\cos x$",
+        "weight": 2
+      },
+      {
+        "text": "由初值定 $C_1=0,\\ C_2=\\frac12$，得 $f=\\frac12\\sin x+\\frac{x}{2}\\cos x$",
+        "weight": 1
+      }
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第五章 综合例题 例7"
+    },
+    "tags": [
+      "积分方程",
+      "变上限积分",
+      "二阶常系数线性方程"
+    ]
+  },
+  {
+    "id": "t5e-009",
+    "dir": "ode",
+    "topic": "积分方程化为一阶线性方程",
+    "type": "calc",
+    "difficulty": 3,
+    "stem": "设 $f(x)$ 是连续函数，满足\n$$\\int_0^1 f(tx)\\,dt=\\frac12 f(x)+1,$$\n求 $f(x)$。",
+    "explain": "先令 $x=0$ 得 $f(0)=2$；对 $x\\ne0$ 作代换 $u=tx$ 把积分化为 $\\frac1x\\int_0^x f(u)du$，再去分母求导，得到一阶线性方程 $f'-\\frac1x f=-\\frac2x$。解出 $f=Cx+2$ 后要说明 $C$ 任意且 $x=0$ 处也吻合。",
+    "answerText": "令 $x=0$，得\n$$\\int_0^1 f(0)\\,dt=\\frac12 f(0)+1,\\quad\\text{即}\\quad f(0)=\\frac12 f(0)+1,$$\n故 $f(0)=2$。\n当 $x\\ne0$ 时，作代换 $u=tx$（$dt=\\frac{du}{x}$）：\n$$\\int_0^1 f(tx)\\,dt=\\frac1x\\int_0^x f(u)\\,du.$$\n于是原方程化为\n$$\\frac1x\\int_0^x f(u)\\,du=\\frac12 f(x)+1,$$\n即\n$$\\int_0^x f(u)\\,du=\\frac{x}{2}f(x)+x.$$\n两边对 $x$ 求导：\n$$f(x)=\\frac12 f(x)+\\frac{x}{2}f'(x)+1,$$\n整理得\n$$f'(x)-\\frac1x f(x)=-\\frac2x.$$\n取积分因子 $e^{-\\int\\frac1x dx}=\\frac1x$：\n$$\\left(\\frac{f(x)}{x}\\right)'=-\\frac{2}{x^2},$$\n积分得 $\\frac{f(x)}{x}=\\frac{2}{x}+C$，即\n$$f(x)=Cx+2.$$\n该式在 $x=0$ 处值为 $2=f(0)$；且对任意常数 $C$ 直接代回原方程，两边都等于 $\\frac{Cx}{2}+2$。故\n$$f(x)=Cx+2,\\qquad C\\ \\text{为任意常数}.$$",
+    "points": [
+      {
+        "text": "令 $x=0$ 求得 $f(0)=2$",
+        "weight": 1
+      },
+      {
+        "text": "$x\\ne0$ 时作代换 $u=tx$，化为 $\\int_0^x f(u)\\,du=\\frac{x}{2}f(x)+x$",
+        "weight": 2
+      },
+      {
+        "text": "求导整理为 $f'-\\frac1x f=-\\frac2x$，解得 $f=Cx+2$",
+        "weight": 2
+      },
+      {
+        "text": "验证 $f(0)=2$ 且 $Cx+2$ 对任意 $C$ 都满足原方程",
+        "weight": 1
+      }
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第五章 综合例题 例8"
+    },
+    "tags": [
+      "积分方程",
+      "一阶线性方程",
+      "换元"
+    ]
+  },
+  {
+    "id": "t5e-010",
+    "dir": "ode",
+    "topic": "原函数满足的微分方程",
+    "type": "calc",
+    "difficulty": 4,
+    "stem": "设 $F(x)$ 为 $f(x)$ 的原函数，且当 $x\\ge 0$ 时\n$$f(x)F(x)=\\frac{xe^x}{2(1+x)^2},\\qquad F(0)=1,\\quad F(x)\\gt 0,$$\n求 $f(x)$。",
+    "explain": "由 $F'=f$ 把条件写成 $FF'=\\frac{xe^x}{2(1+x)^2}$，两边积分；关键是把右端凑成 $\\left(\\frac{e^x}{1+x}\\right)'$。由 $F(0)=1$ 定常数，再由 $F\\gt0$ 取正平方根，最后求导得 $f$。",
+    "answerText": "由题设 $F'(x)=f(x)$，故\n$$F(x)F'(x)=\\frac{xe^x}{2(1+x)^2}.$$\n注意\n$$\\left(\\frac{e^x}{1+x}\\right)'=\\frac{e^x(1+x)-e^x}{(1+x)^2}=\\frac{xe^x}{(1+x)^2},$$\n两边积分得\n$$\\frac12 F^2(x)=\\frac12\\cdot\\frac{e^x}{1+x}+C_0,$$\n即\n$$F^2(x)=\\frac{e^x}{1+x}+C.$$\n由 $F(0)=1$ 得 $1=1+C$，故 $C=0$。又 $F(x)\\gt0$，取正平方根：\n$$F(x)=\\sqrt{\\frac{e^x}{1+x}}=\\frac{e^{x/2}}{\\sqrt{1+x}}.$$\n于是\n$$f(x)=F'(x)=\\frac{\\frac12 e^{x/2}\\sqrt{1+x}-e^{x/2}\\cdot\\frac{1}{2\\sqrt{1+x}}}{1+x}\n=\\frac{x\\,e^{x/2}}{2(1+x)^{3/2}}.$$\n也可由 $f(x)=\\frac{xe^x}{2(1+x)^2F(x)}$ 得到同一结果。",
+    "points": [
+      {
+        "text": "由 $F'=f$ 写成 $FF'=\\frac{xe^x}{2(1+x)^2}$，并识别 $\\left(\\frac{e^x}{1+x}\\right)'=\\frac{xe^x}{(1+x)^2}$",
+        "weight": 3
+      },
+      {
+        "text": "积分得 $F^2=\\frac{e^x}{1+x}+C$，由 $F(0)=1$ 得 $C=0$，由 $F\\gt0$ 取 $F=\\sqrt{\\frac{e^x}{1+x}}$",
+        "weight": 2
+      },
+      {
+        "text": "求导得 $f(x)=\\frac{xe^{x/2}}{2(1+x)^{3/2}}$",
+        "weight": 2
+      }
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第五章 综合例题 例9"
+    },
+    "tags": [
+      "原函数",
+      "分部积分",
+      "微分方程"
+    ]
+  },
+  {
+    "id": "t5e-011",
+    "dir": "ode",
+    "topic": "旋转体体积最小的特解",
+    "type": "calc",
+    "difficulty": 4,
+    "stem": "求微分方程\n$$x\\,dy+(x-2y)\\,dx=0$$\n的一个解 $y=y(x)$，使得由曲线 $y=y(x)$ 与直线 $x=1$、$x=2$ 以及 $x$ 轴所围成的平面图形绕 $x$ 轴旋转一周所得旋转体的体积最小。",
+    "explain": "先解一阶线性方程 $y'-\\frac2x y=-1$ 得含参数的通解 $y=x+Cx^2$；再把旋转体体积写成关于 $C$ 的二次函数 $V(C)$，求导令 $V'(C)=0$，并用 $V''\\gt0$ 验证是最小值。",
+    "answerText": "当 $x\\ne0$ 时，方程化为\n$$\\frac{dy}{dx}-\\frac2x y=-1.$$\n取积分因子 $e^{-\\int\\frac2x dx}=x^{-2}$，得\n$$\\left(yx^{-2}\\right)'=-x^{-2},$$\n积分得 $yx^{-2}=x^{-1}+C$，即通解\n$$y=x+Cx^2.$$\n曲线为 $y=x+Cx^2$，绕 $x$ 轴旋转所得体积\n$$V(C)=\\pi\\int_1^2(x+Cx^2)^2\\,dx\n=\\pi\\int_1^2\\left(x^2+2Cx^3+C^2x^4\\right)dx\n=\\pi\\left(\\frac{31}{5}C^2+\\frac{15}{2}C+\\frac73\\right).$$\n令\n$$V'(C)=\\pi\\left(\\frac{62}{5}C+\\frac{15}{2}\\right)=0,$$\n得 $C=-\\frac{75}{124}$。又\n$$V''(C)=\\frac{62}{5}\\pi\\gt0,$$\n故 $C=-\\frac{75}{124}$ 是极小值点，也是最小值点。所求特解为\n$$y=x-\\frac{75}{124}x^2.$$",
+    "points": [
+      {
+        "text": "化为一阶线性方程 $y'-\\frac2x y=-1$，求得通解 $y=x+Cx^2$",
+        "weight": 2
+      },
+      {
+        "text": "写出 $V(C)=\\pi\\int_1^2(x+Cx^2)^2\\,dx=\\pi\\left(\\frac{31}{5}C^2+\\frac{15}{2}C+\\frac73\\right)$",
+        "weight": 2
+      },
+      {
+        "text": "由 $V'(C)=0$ 得 $C=-\\frac{75}{124}$，并用 $V''\\gt0$ 说明是最小值",
+        "weight": 2
+      },
+      {
+        "text": "写出 $y=x-\\frac{75}{124}x^2$",
+        "weight": 1
+      }
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第五章 综合例题 例10"
+    },
+    "tags": [
+      "一阶线性方程",
+      "旋转体体积",
+      "最值"
+    ]
+  },
+  {
+    "id": "t5e-012",
+    "dir": "ode",
+    "topic": "由微分方程组求定积分",
+    "type": "calc",
+    "difficulty": 3,
+    "stem": "设函数 $f(x),g(x)$ 满足\n$$f'(x)=g(x),\\qquad g'(x)=2e^x-f(x),$$\n且 $f(0)=0,\\ g(0)=2$，求\n$$\\int_0^\\pi\\left[\\frac{g(x)}{1+x}-\\frac{f(x)}{(1+x)^2}\\right]dx.$$",
+    "explain": "由 $f'=g$ 消去 $g$ 得 $f''+f=2e^x$，解出 $f$ 并用初值定常数；被积式恰好是 $\\frac{f(x)}{1+x}$ 的导数（乘积求导的逆用），故积分等于 $\\frac{f(\\pi)}{1+\\pi}-\\frac{f(0)}{1+0}$，不必逐项积分。",
+    "answerText": "由 $f'=g$ 得\n$$f''(x)=g'(x)=2e^x-f(x),\\quad\\text{即}\\quad f''+f=2e^x.$$\n齐次通解为 $C_1\\cos x+C_2\\sin x$；设特解 $Ae^x$，代入得 $2Ae^x=2e^x$，故 $A=1$。于是\n$$f(x)=C_1\\cos x+C_2\\sin x+e^x.$$\n由 $f(0)=0$ 得 $C_1+1=0$，即 $C_1=-1$；又 $f'(0)=g(0)=2$，而 $f'(x)=-C_1\\sin x+C_2\\cos x+e^x$，故 $C_2+1=2$，即 $C_2=1$。所以\n$$f(x)=-\\cos x+\\sin x+e^x,\\qquad g(x)=f'(x)=\\sin x+\\cos x+e^x.$$\n被积函数恰是 $\\frac{f(x)}{1+x}$ 的导数：\n$$\\frac{d}{dx}\\left[\\frac{f(x)}{1+x}\\right]=\\frac{f'(x)}{1+x}-\\frac{f(x)}{(1+x)^2}\n=\\frac{g(x)}{1+x}-\\frac{f(x)}{(1+x)^2}.$$\n故\n$$\\int_0^\\pi\\left[\\frac{g(x)}{1+x}-\\frac{f(x)}{(1+x)^2}\\right]dx\n=\\left[\\frac{f(x)}{1+x}\\right]_0^\\pi=\\frac{f(\\pi)}{1+\\pi}-f(0).$$\n计算 $f(\\pi)=-\\cos\\pi+\\sin\\pi+e^\\pi=1+e^\\pi$，$f(0)=-1+0+1=0$，所以原积分等于\n$$\\frac{1+e^\\pi}{1+\\pi}.$$",
+    "points": [
+      {
+        "text": "由 $f'=g$ 推出 $f''+f=2e^x$",
+        "weight": 1
+      },
+      {
+        "text": "解得 $f=C_1\\cos x+C_2\\sin x+e^x$，由初值定 $C_1=-1,\\ C_2=1$",
+        "weight": 2
+      },
+      {
+        "text": "识别被积函数为 $\\frac{d}{dx}\\left[\\frac{f(x)}{1+x}\\right]$",
+        "weight": 2
+      },
+      {
+        "text": "算出 $\\frac{f(\\pi)}{1+\\pi}-f(0)=\\frac{1+e^\\pi}{1+\\pi}$",
+        "weight": 2
+      }
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第五章 综合例题 例11"
+    },
+    "tags": [
+      "二阶常系数线性方程",
+      "定积分计算",
+      "凑导数"
+    ]
+  },
+  {
+    "id": "t5e-013",
+    "dir": "ode",
+    "topic": "极坐标曲线由面积弧长条件确定",
+    "type": "calc",
+    "difficulty": 4,
+    "stem": "设曲线 $L$ 的极坐标方程为 $r=r(\\theta)$，$M(r,\\theta)$ 为 $L$ 上任意一点，$M_0(2,0)$ 为 $L$ 上一定点（即 $r(0)=2$）。若极径 $OM_0$、$OM$ 与曲线 $L$ 所围成的曲边扇形面积等于 $L$ 上 $M_0$、$M$ 两点间弧长的一半，求曲线 $L$ 的直角坐标方程。",
+    "explain": "用极坐标下的扇形面积公式与弧长公式写出“面积 $=\\frac12$ 弧长”的积分等式，对 $\\theta$ 求导去掉积分号得 $r'=\\pm r\\sqrt{r^2-1}$；分离变量并令 $u=\\frac1r$ 积分，由 $r(0)=2$ 定出常数，最后用 $r\\cos\\theta=x$、$r\\sin\\theta=y$ 化为直角坐标。",
+    "answerText": "设点 $M$ 对应的极角为 $\\theta$。曲边扇形面积与弧长分别为\n$$S=\\frac12\\int_0^\\theta r^2(t)\\,dt,\\qquad s=\\int_0^\\theta\\sqrt{r^2(t)+(r'(t))^2}\\,dt.$$\n由 $S=\\frac12 s$ 得\n$$\\int_0^\\theta r^2(t)\\,dt=\\int_0^\\theta\\sqrt{r^2(t)+(r'(t))^2}\\,dt.$$\n两边对 $\\theta$ 求导并平方：\n$$r^2=\\sqrt{r^2+(r')^2}\\ \\Rightarrow\\ r^4=r^2+(r')^2\\ \\Rightarrow\\ (r')^2=r^2(r^2-1),$$\n即\n$$r'=\\pm r\\sqrt{r^2-1},\\qquad r(0)=2.$$\n分离变量：\n$$\\frac{dr}{r\\sqrt{r^2-1}}=\\pm\\,d\\theta.$$\n令 $u=\\frac1r$，则 $du=-\\frac{dr}{r^2}$，$\\frac{dr}{r\\sqrt{r^2-1}}=\\frac{-du}{\\sqrt{1-u^2}}$，故\n$$-\\arcsin\\frac1r=\\pm\\theta+C_1,\\quad\\text{即}\\quad \\arcsin\\frac1r=\\mp\\theta+C.$$\n由 $r(0)=2$ 得 $C=\\arcsin\\frac12=\\frac{\\pi}{6}$。于是\n$$\\frac1r=\\sin\\left(\\frac{\\pi}{6}\\mp\\theta\\right)=\\frac12\\cos\\theta\\pm\\frac{\\sqrt3}{2}\\sin\\theta.$$\n两边乘以 $r$ 并用 $r\\cos\\theta=x$、$r\\sin\\theta=y$，得\n$$x\\pm\\sqrt3 y=2.$$\n因此曲线 $L$ 的直角坐标方程为\n$$x+\\sqrt3 y=2\\quad\\text{或}\\quad x-\\sqrt3 y=2.$$\n（在使 $r\\gt0$ 的相应 $\\theta$ 区间内成立。）",
+    "points": [
+      {
+        "text": "用极坐标面积与弧长公式列出 $\\int_0^\\theta r^2\\,dt=\\int_0^\\theta\\sqrt{r^2+(r')^2}\\,dt$",
+        "weight": 2
+      },
+      {
+        "text": "求导得 $r^4=r^2+(r')^2$，即 $r'=\\pm r\\sqrt{r^2-1}$",
+        "weight": 2
+      },
+      {
+        "text": "分离变量、令 $u=\\frac1r$ 积分，由 $r(0)=2$ 得 $\\arcsin(1/r)=\\frac{\\pi}{6}\\mp\\theta$",
+        "weight": 2
+      },
+      {
+        "text": "化为直角坐标方程 $x\\pm\\sqrt3 y=2$",
+        "weight": 2
+      }
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第五章 综合例题 例12"
+    },
+    "tags": [
+      "极坐标",
+      "面积与弧长",
+      "分离变量"
+    ]
+  }
+]

@@ -1,0 +1,732 @@
+[
+  {
+    "id": "cj2-001",
+    "dir": "lim",
+    "topic": "变限积分极限",
+    "type": "calc",
+    "difficulty": 2,
+    "stem": "求 $$\\lim_{x\\to0}\\frac{\\int_{\\cos x}^{1}e^{-t^2}\\,dt}{x^2}.$$",
+    "answerText": "$$\\frac{1}{2e}$$",
+    "points": [
+      {
+        "text": "识别为 $\\frac00$ 型，对变限积分分子求导：$\\frac{d}{dx}\\int_{\\cos x}^{1}e^{-t^2}dt=e^{-\\cos^2x}\\sin x$",
+        "weight": 2
+      },
+      {
+        "text": "分母求导得 $2x$，原极限化为 $\\lim\\limits_{x\\to0}\\frac{e^{-\\cos^2x}\\sin x}{2x}$",
+        "weight": 1
+      },
+      {
+        "text": "利用 $\\cos x\\to1$、$\\frac{\\sin x}{x}\\to1$，得 $\\frac{1}{2e}$",
+        "weight": 2
+      }
+    ],
+    "explain": "变限积分出现在分子，先直接用洛必达法则；求导时注意 $\\int_{\\cos x}^{1}$ 的下限是变量，导数为 $-e^{-\\cos^2x}\\cdot(-\\sin x)=e^{-\\cos^2x}\\sin x$，负号别丢。也可先把积分写成 $\\int_{\\cos x}^{1}\\approx(1-\\cos x)e^{-1}$ 再等价无穷小。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析I期末串讲》（李泽睿，2026）第14页 题型展示"
+    },
+    "tags": [
+      "串讲",
+      "极限",
+      "变限积分",
+      "洛必达法则"
+    ]
+  },
+  {
+    "id": "cj2-002",
+    "dir": "lim",
+    "topic": "差式极限与通分",
+    "type": "calc",
+    "difficulty": 3,
+    "stem": "求 $$\\lim_{x\\to0}\\left(\\frac{e^x+xe^x}{e^x-1}-\\frac{1}{x}\\right).$$",
+    "answerText": "$$\\frac32$$",
+    "points": [
+      {
+        "text": "通分得 $\\frac{xe^x(1+x)-(e^x-1)}{x(e^x-1)}$",
+        "weight": 2
+      },
+      {
+        "text": "分母用 $e^x-1\\sim x$，得 $x^2$ 量级",
+        "weight": 1
+      },
+      {
+        "text": "分子用泰勒展开：$e^x(x^2+x-1)+1=\\frac32x^2+O(x^3)$，故极限为 $\\frac32$",
+        "weight": 2
+      }
+    ],
+    "explain": "易错在差式中直接把 $e^x-1$ 换成 $x$ 再逐项求极限，会得到 2 的错误结果。正确做法是先通分，再对分母整体作等价无穷小、分子作泰勒展开；也可通分后连续用洛必达法则。原串讲强调：等价无穷小只能乘除，不能随意在加减中替换。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析I期末串讲》（李泽睿，2026）第11页 题型展示"
+    },
+    "tags": [
+      "串讲",
+      "极限",
+      "等价无穷小",
+      "泰勒公式"
+    ]
+  },
+  {
+    "id": "cj2-003",
+    "dir": "lim",
+    "topic": "已知极限求参数",
+    "type": "calc",
+    "difficulty": 2,
+    "stem": "已知 $$\\lim_{x\\to\\infty}\\left(\\frac{x-2}{x}\\right)^{kx}=\\frac1e,$$ 求常数 $k$ 的值。",
+    "answerText": "$$k=\\frac12$$",
+    "points": [
+      {
+        "text": "化为 $\\lim\\limits_{x\\to\\infty}\\left(1-\\frac2x\\right)^{kx}$",
+        "weight": 1
+      },
+      {
+        "text": "由重要极限得 $\\lim\\left(1-\\frac2x\\right)^{kx}=e^{-2k}$",
+        "weight": 2
+      },
+      {
+        "text": "由 $e^{-2k}=e^{-1}$ 解得 $k=\\frac12$",
+        "weight": 2
+      }
+    ],
+    "explain": "这是 $1^\\infty$ 型，用 $\\lim_{x\\to\\infty}(1+\\frac ax)^{bx}=e^{ab}$；这里 $a=-2,b=k$，所以指数是 $-2k$。也可先取对数化成 $\\frac{kx\\ln(1-2/x)}{1}\\to-2k$。注意不要漏掉指数上的 $x$。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析I期末串讲》（李泽睿，2026）第21页 题型展示"
+    },
+    "tags": [
+      "串讲",
+      "极限",
+      "重要极限",
+      "参数"
+    ]
+  },
+  {
+    "id": "cj2-004",
+    "dir": "lim",
+    "topic": "隐函数与导数定义",
+    "type": "calc",
+    "difficulty": 3,
+    "stem": "设 $y=f(x)$ 由方程 $$y-x=e^{x(2-y)}$$ 确定，求 $$\\lim_{n\\to\\infty}n\\left[f\\left(\\frac1n\\right)-1\\right].$$",
+    "answerText": "$$2$$",
+    "points": [
+      {
+        "text": "令 $x=0$ 得 $f(0)=1$",
+        "weight": 1
+      },
+      {
+        "text": "方程两边对 $x$ 求导：$y'-1=e^{x(2-y)}(2-y-xy')$，代入 $x=0,y=1$ 得 $f'(0)=2$",
+        "weight": 2
+      },
+      {
+        "text": "将所求极限化为 $\\lim\\limits_{n\\to\\infty}\\frac{f(1/n)-f(0)}{1/n}=f'(0)=2$",
+        "weight": 2
+      }
+    ],
+    "explain": "看到 $n[f(1/n)-1]$ 应先认出它是 $f'(0)$ 的定义式；为此需先求 $f(0)$ 并验证 $f(0)=1$。隐函数求导时将 $y$ 看作 $x$ 的函数，指数 $x(2-y)$ 的导数为 $2-y-xy'$，代入定点即可，不必解出 $y$ 的表达式。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析I期末串讲》（李泽睿，2026）第18页 题型展示"
+    },
+    "tags": [
+      "串讲",
+      "极限",
+      "导数定义",
+      "隐函数"
+    ]
+  },
+  {
+    "id": "cj2-005",
+    "dir": "der",
+    "topic": "分段函数高阶可导性",
+    "type": "calc",
+    "difficulty": 4,
+    "stem": "设 $\\alpha$ 为整数，函数 $$f(x)=\\begin{cases}x^{\\alpha}\\sin\\frac1x,&x\\neq0,\\\\0,&x=0.\\end{cases}$$ 问：当 $\\alpha$ 取何值时，$f(x)$ 在 $x=0$ 处二阶可导？",
+    "answerText": "当 $\\alpha\\gt3$（即整数 $\\alpha\\ge4$）时 $f(x)$ 在 $x=0$ 处二阶可导，且 $f''(0)=0$。",
+    "points": [
+      {
+        "text": "先由 $f'(0)=\\lim\\limits_{x\\to0}x^{\\alpha-1}\\sin\\frac1x=0$（需 $\\alpha\\gt1$）",
+        "weight": 2
+      },
+      {
+        "text": "$x\\neq0$ 时 $f'(x)=\\alpha x^{\\alpha-1}\\sin\\frac1x-x^{\\alpha-2}\\cos\\frac1x$",
+        "weight": 2
+      },
+      {
+        "text": "由定义 $f''(0)=\\lim\\limits_{x\\to0}\\frac{f'(x)}x=\\lim\\limits_{x\\to0}\\left(\\alpha x^{\\alpha-2}\\sin\\frac1x-x^{\\alpha-3}\\cos\\frac1x\\right)$",
+        "weight": 2
+      },
+      {
+        "text": "两项均为无穷小需 $\\alpha-2\\gt0$ 且 $\\alpha-3\\gt0$，故 $\\alpha\\gt3$，此时 $f''(0)=0$",
+        "weight": 2
+      }
+    ],
+    "explain": "必须用导数定义求 $f''(0)$，不能对 $x\\neq0$ 的 $f'(x)$ 再求导后令 $x=0$。$f'(0)=0$ 的前提是 $\\alpha\\gt1$；检查 $f''(0)$ 时 $\\cos\\frac1x$ 项要求 $\\alpha\\gt3$，是最强约束。若 $\\alpha\\le3$，该极限不存在。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析I期末串讲》（李泽睿，2026）第41页 题型展示"
+    },
+    "tags": [
+      "串讲",
+      "导数",
+      "可导性",
+      "分段函数",
+      "定义法"
+    ]
+  },
+  {
+    "id": "cj2-006",
+    "dir": "der",
+    "topic": "极坐标曲线切线",
+    "type": "calc",
+    "difficulty": 3,
+    "stem": "设曲线方程为 $$\\rho=1+\\cos\\theta.$$ 求曲线在 $$\\theta=\\frac{\\pi}{2}$$ 处的切线方程。",
+    "answerText": "$$y=x+1$$",
+    "points": [
+      {
+        "text": "化为参数方程：$x=\\cos\\theta+\\cos^2\\theta$，$y=\\sin\\theta+\\sin\\theta\\cos\\theta$",
+        "weight": 2
+      },
+      {
+        "text": "$\\theta=\\frac\\pi2$ 时点为 $(0,1)$，且 $x'=-1,y'=-1$，故 $\\frac{dy}{dx}=1$",
+        "weight": 2
+      },
+      {
+        "text": "切线为 $y-1=x-0$，即 $y=x+1$",
+        "weight": 1
+      }
+    ],
+    "explain": "极坐标曲线先化成参数方程再求导，也可用 $\\frac{dy}{dx}=\\frac{\\rho'\\sin\\theta+\\rho\\cos\\theta}{\\rho'\\cos\\theta-\\rho\\sin\\theta}$。$\\theta=\\frac\\pi2$ 时 $\\rho=1$，点为 $(0,1)$，$\\rho'=-1$，得斜率 1。易错是把 $\\rho'=-\\sin\\theta$ 直接当成切线斜率。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析I期末串讲》（李泽睿，2026）第52页 题型展示"
+    },
+    "tags": [
+      "串讲",
+      "导数",
+      "极坐标",
+      "切线"
+    ]
+  },
+  {
+    "id": "cj2-007",
+    "dir": "app",
+    "topic": "函数性态综合",
+    "type": "calc",
+    "difficulty": 3,
+    "stem": "求函数 $$y=\\frac{4(x+1)}{x^2}-2$$ 的单调区间与极值、凹凸区间与拐点，以及渐近线。",
+    "answerText": "定义域 $x\\neq0$。$y'=-\\frac{4(x+2)}{x^3}$，$y''=\\frac{8(x+3)}{x^4}$。单调减区间 $(-\\infty,-2)$、$(0,+\\infty)$，单调增区间 $(-2,0)$；极小值 $y(-2)=-3$，无极大值。凹区间（$y''\\gt0$）$(-3,0)$、$(0,+\\infty)$，凸区间（$y''\\lt0$）$(-\\infty,-3)$；拐点 $\\left(-3,-\\frac{26}{9}\\right)$。垂直渐近线 $x=0$，水平渐近线 $y=-2$，无斜渐近线。",
+    "points": [
+      {
+        "text": "求导并整理：$y'=-\\frac{4(x+2)}{x^3}$，$y''=\\frac{8(x+3)}{x^4}$",
+        "weight": 2
+      },
+      {
+        "text": "由 $y'$ 符号得单调区间及极小值 $y(-2)=-3$",
+        "weight": 2
+      },
+      {
+        "text": "由 $y''$ 符号得凹凸区间及拐点 $\\left(-3,-\\frac{26}{9}\\right)$",
+        "weight": 2
+      },
+      {
+        "text": "求渐近线：$x=0$ 为垂直渐近线，$y=-2$ 为水平渐近线",
+        "weight": 1
+      }
+    ],
+    "explain": "定义域挖去 $x=0$，它是间断点也是垂直渐近线，凹凸区间必须分别在 $(-3,0)$ 与 $(0,+\\infty)$ 上讨论，不能写成 $(-3,+\\infty)$。拐点要写坐标而不是只写 $x=-3$；$x=-2$ 是极值点但是 $y''\\gt0$，不是拐点。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析I期末串讲》（李泽睿，2026）第45页 题型展示"
+    },
+    "tags": [
+      "串讲",
+      "导数应用",
+      "单调性",
+      "凹凸性",
+      "渐近线"
+    ]
+  },
+  {
+    "id": "cj2-008",
+    "dir": "app",
+    "topic": "曲线交点个数",
+    "type": "calc",
+    "difficulty": 4,
+    "stem": "求曲线 $$y=4\\arctan x$$ 与直线 $$y=x-\\frac{4\\pi}{3}+\\sqrt3$$ 的交点个数。",
+    "answerText": "$$2$$ 个交点。",
+    "points": [
+      {
+        "text": "令 $F(x)=4\\arctan x-x+\\frac{4\\pi}{3}-\\sqrt3$，则 $F'(x)=\\frac{3-x^2}{1+x^2}$",
+        "weight": 2
+      },
+      {
+        "text": "$F$ 在 $(-\\sqrt3,\\sqrt3)$ 增、在 $(-\\infty,-\\sqrt3)$ 与 $(\\sqrt3,+\\infty)$ 减",
+        "weight": 1
+      },
+      {
+        "text": "$F(-\\sqrt3)=0$，$F(\\sqrt3)=\\frac{8\\pi}{3}-2\\sqrt3\\gt0$；$x\\to-\\infty$ 时 $F\\to+\\infty$，$x\\to+\\infty$ 时 $F\\to-\\infty$",
+        "weight": 2
+      },
+      {
+        "text": "左侧无零点，右侧 $(\\sqrt3,+\\infty)$ 恰有一个零点，共 2 个",
+        "weight": 2
+      }
+    ],
+    "explain": "交点个数转为 $F$ 的零点个数，先由 $F'$ 确定单调区间，再看端点和驻点函数值。$F(-\\sqrt3)=0$ 恰是一个零点；$(\\sqrt3,+\\infty)$ 上 $F$ 从正到负且严格减，恰有一个零点。易错：只算 $F(\\sqrt3)\\gt0$ 就断言无零点，或漏看 $x\\to-\\infty$ 的极限。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析I期末串讲》（李泽睿，2026）第46页 题型展示"
+    },
+    "tags": [
+      "串讲",
+      "导数应用",
+      "零点",
+      "交点个数"
+    ]
+  },
+  {
+    "id": "cj2-009",
+    "dir": "app",
+    "topic": "斜渐近线",
+    "type": "calc",
+    "difficulty": 3,
+    "stem": "求曲线 $$y=\\frac{x^3}{1+x^2}+\\arctan(1-x^2)$$ 的斜渐近线方程。",
+    "answerText": "$$y=x-\\frac{\\pi}{2}$$",
+    "points": [
+      {
+        "text": "斜率 $a=\\lim\\limits_{x\\to\\infty}\\frac{y}{x}=1$",
+        "weight": 1
+      },
+      {
+        "text": "截距 $b=\\lim\\limits_{x\\to\\infty}(y-x)=\\lim\\limits_{x\\to\\infty}\\left(-\\frac{x}{1+x^2}+\\arctan(1-x^2)\\right)$",
+        "weight": 2
+      },
+      {
+        "text": "第一项趋于 0，第二项趋于 $-\\frac\\pi2$，故 $b=-\\frac\\pi2$",
+        "weight": 2
+      },
+      {
+        "text": "斜渐近线 $y=x-\\frac\\pi2$",
+        "weight": 1
+      }
+    ],
+    "explain": "斜渐近线按 $a=\\lim y/x$、$b=\\lim(y-ax)$ 两步求。$x\\to\\pm\\infty$ 时 $\\arctan(1-x^2)\\to-\\frac\\pi2$，所以左右两侧同为 $y=x-\\frac\\pi2$。易错：忘记先化简 $\\frac{x^3}{1+x^2}-x=-\\frac{x}{1+x^2}$，或把 $\\arctan(1-x^2)$ 的极限误写成 $\\frac\\pi2$。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析I期末串讲》（李泽睿，2026）第50页 题型展示"
+    },
+    "tags": [
+      "串讲",
+      "导数应用",
+      "渐近线",
+      "极限"
+    ]
+  },
+  {
+    "id": "cj2-010",
+    "dir": "app",
+    "topic": "极坐标曲线曲率",
+    "type": "calc",
+    "difficulty": 4,
+    "stem": "设曲线方程为 $$\\rho=1+\\cos\\theta.$$ 求曲线在 $$\\theta=\\frac{\\pi}{2}$$ 处的曲率。",
+    "answerText": "$$\\frac{3\\sqrt2}{4}$$",
+    "points": [
+      {
+        "text": "化为参数方程 $x=\\cos\\theta+\\cos^2\\theta$，$y=\\sin\\theta+\\sin\\theta\\cos\\theta$，在 $\\theta=\\frac\\pi2$ 处 $x'=y'=-1$",
+        "weight": 2
+      },
+      {
+        "text": "$x''=2,y''=-1$，故 $\\frac{d^2y}{dx^2}=\\frac{y''x'-y'x''}{(x')^3}=-3$",
+        "weight": 2
+      },
+      {
+        "text": "代入 $K=\\frac{|y''|}{(1+y'^2)^{3/2}}=\\frac{3}{(2)^{3/2}}=\\frac{3\\sqrt2}{4}$",
+        "weight": 2
+      }
+    ],
+    "explain": "极坐标下可先化参数方程，或用 $K=\\frac{\\rho^2+2\\rho'^2-\\rho\\rho''}{(\\rho^2+\\rho'^2)^{3/2}}$（这里 $\\rho=1+\\cos\\theta,\\rho'=-\\sin\\theta,\\rho''=-\\cos\\theta$，在 $\\theta=\\frac\\pi2$ 得 $K=\\frac{3}{2\\sqrt2}$）。注意：串讲原解答误算 $y''=1$ 而给出 $\\frac{\\sqrt2}{4}$，严格按参数方程二阶导或极坐标曲率公式应为 $\\frac{3\\sqrt2}{4}$。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析I期末串讲》（李泽睿，2026）第52页 题型展示"
+    },
+    "tags": [
+      "串讲",
+      "导数应用",
+      "曲率",
+      "极坐标"
+    ]
+  },
+  {
+    "id": "cj2-011",
+    "dir": "int",
+    "topic": "三角代换与拆分",
+    "type": "calc",
+    "difficulty": 3,
+    "stem": "求不定积分 $$\\int\\frac{1}{2x+\\sqrt{1-x^2}}\\,dx.$$",
+    "answerText": "$$\\frac15\\arcsin x+\\frac25\\ln\\left|2x+\\sqrt{1-x^2}\\right|+C$$",
+    "points": [
+      {
+        "text": "令 $x=\\sin t$（$|t|\\lt\\frac\\pi2$），得 $\\int\\frac{\\cos t}{2\\sin t+\\cos t}\\,dt$",
+        "weight": 2
+      },
+      {
+        "text": "待定系数：$\\cos t=\\frac15(2\\sin t+\\cos t)+\\frac25(2\\cos t-\\sin t)$",
+        "weight": 2
+      },
+      {
+        "text": "积分得 $\\frac15t+\\frac25\\ln|2\\sin t+\\cos t|+C$，回代 $t=\\arcsin x$",
+        "weight": 2
+      }
+    ],
+    "explain": "根式 $\\sqrt{1-x^2}$ 用 $x=\\sin t$ 去掉；被积函数是 $\\sin t,\\cos t$ 的一次分式，标准做法是把分子拆成分母与分母导数的线性组合，分别得到 $t$ 与 $\\ln$。易错：回代时 $\\cos t=\\sqrt{1-x^2}$（注意符号范围），以及对数里漏绝对值。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析I期末串讲》（李泽睿，2026）第71页 题型展示"
+    },
+    "tags": [
+      "串讲",
+      "积分",
+      "三角代换",
+      "待定系数"
+    ]
+  },
+  {
+    "id": "cj2-012",
+    "dir": "int",
+    "topic": "反常积分陷阱（内部瑕点）",
+    "type": "calc",
+    "difficulty": 4,
+    "stem": "计算反常积分 $$\\int_0^1\\frac{e^x(1+x)}{(1-xe^x)^2}\\,dx,$$ 并判断其是否收敛。",
+    "answerText": "该反常积分发散，值为 $+\\infty$。",
+    "points": [
+      {
+        "text": "注意到 $\\frac{d}{dx}\\frac{1}{1-xe^x}=\\frac{e^x(1+x)}{(1-xe^x)^2}$",
+        "weight": 2
+      },
+      {
+        "text": "在 $(0,1)$ 内存在 $x_0$ 使 $x_0e^{x_0}=1$（因 $xe^x$ 从 $0$ 增到 $e$，$x_0\\approx0.567$），$x_0$ 是内部瑕点",
+        "weight": 2
+      },
+      {
+        "text": "$x\\to x_0$ 时被积函数 $\\sim\\frac{C}{(x-x_0)^2}$（$C\\gt0$），两侧积分均发散到 $+\\infty$",
+        "weight": 2
+      }
+    ],
+    "explain": "这是易错陷阱：形式上原函数 $\\frac{1}{1-xe^x}$ 在 $0$ 到 $1$ 有定义，直接代端点会得到 $\\frac{1}{1-e}-1$ 的有限值，但 $1-xe^x$ 在 $(0,1)$ 内变号并有一次零点。必须先找内部瑕点并分区间，这是 $\\frac{1}{(x-x_0)^2}$ 型不可积发散。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析I期末串讲》（李泽睿，2026）第74页 题型展示"
+    },
+    "tags": [
+      "串讲",
+      "积分",
+      "反常积分",
+      "瑕点",
+      "易错"
+    ]
+  },
+  {
+    "id": "cj2-013",
+    "dir": "int",
+    "topic": "分部积分与抽象原函数",
+    "type": "calc",
+    "difficulty": 3,
+    "stem": "已知 $\\frac{\\sin x}{x}$ 是函数 $f(x)$ 的一个原函数，求不定积分 $$\\int xf'(x)\\,dx.$$",
+    "answerText": "$$\\cos x-\\frac{2\\sin x}{x}+C$$",
+    "points": [
+      {
+        "text": "由题意 $\\int f(x)dx=\\frac{\\sin x}{x}+C_1$，故 $f(x)=\\left(\\frac{\\sin x}{x}\\right)'=\\frac{x\\cos x-\\sin x}{x^2}$",
+        "weight": 2
+      },
+      {
+        "text": "分部积分：$\\int xf'(x)dx=xf(x)-\\int f(x)dx$",
+        "weight": 2
+      },
+      {
+        "text": "代入得 $\\frac{x\\cos x-\\sin x}{x}-\\frac{\\sin x}{x}+C=\\cos x-\\frac{2\\sin x}{x}+C$",
+        "weight": 2
+      }
+    ],
+    "explain": "关键是把“$\\frac{\\sin x}{x}$ 是 $f$ 的原函数”翻译为 $\\int fdx=\\frac{\\sin x}{x}+C$；再用分部积分把 $\\int xf'$ 化为 $xf-\\int f$。易错：把 $\\frac{\\sin x}{x}$ 当成 $f(x)$ 本身，或求导时漏掉商的导数公式中的分母平方。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析I期末串讲》（李泽睿，2026）第75页 题型展示"
+    },
+    "tags": [
+      "串讲",
+      "积分",
+      "分部积分",
+      "原函数"
+    ]
+  },
+  {
+    "id": "cj2-014",
+    "dir": "int",
+    "topic": "含定积分的函数方程",
+    "type": "calc",
+    "difficulty": 4,
+    "stem": "设 $$f(x)=\\sqrt{1-x^2}+\\arctan x\\cdot\\int_0^1f(t)\\,dt,$$ 求 $f(x)$ 的表达式。",
+    "answerText": "$$f(x)=\\sqrt{1-x^2}+\\frac{\\pi}{4-\\pi+2\\ln2}\\arctan x$$",
+    "points": [
+      {
+        "text": "记 $A=\\int_0^1f(t)dt$，则 $f(x)=\\sqrt{1-x^2}+A\\arctan x$",
+        "weight": 1
+      },
+      {
+        "text": "在 $[0,1]$ 上积分：$A=\\frac\\pi4+A\\int_0^1\\arctan t\\,dt$",
+        "weight": 2
+      },
+      {
+        "text": "分部积分得 $\\int_0^1\\arctan t\\,dt=\\frac\\pi4-\\frac{\\ln2}{2}$，故 $A=\\frac\\pi4+A\\left(\\frac\\pi4-\\frac{\\ln2}{2}\\right)$",
+        "weight": 2
+      },
+      {
+        "text": "解得 $A=\\frac{\\pi}{4-\\pi+2\\ln2}$，回代即得 $f(x)$",
+        "weight": 2
+      }
+    ],
+    "explain": "定积分 $\\int_0^1f(t)dt$ 是常数，先设为 $A$ 得到 $f$ 的表达式，再两边在 $[0,1]$ 上积分建立关于 $A$ 的方程。易错：$\\int_0^1\\arctan t\\,dt$ 分部积分后是 $\\frac\\pi4-\\frac12\\ln2$，别漏 $\\frac12$，否则分母会错成 $4-\\pi+4\\ln2$。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析I期末串讲》（李泽睿，2026）第78页 题型展示"
+    },
+    "tags": [
+      "串讲",
+      "积分",
+      "定积分",
+      "函数方程"
+    ]
+  },
+  {
+    "id": "cj2-015",
+    "dir": "int",
+    "topic": "分部积分证明题",
+    "type": "short",
+    "kind": "proof",
+    "difficulty": 3,
+    "stem": "设函数 $f(x),g(x)$ 在 $[a,b]$ 上连续可导，且满足：$$\\text{(i)}\\ \\int_a^bf(x)\\,dx=\\int_a^bg(x)\\,dx=0;\\qquad\\text{(ii)}\\ f'(x)g(x)-f(x)g'(x)\\gt0,\\ x\\in[a,b];\\qquad\\text{(iii)}\\ g(x)\\text{ 在 }(a,b)\\text{ 上有唯一零点 }\\xi.$$ 证明：$$\\int_a^bf(x)\\left(\\int_a^xg(s)\\,ds\\right)dx=-\\int_a^bg(x)\\left(\\int_a^xf(s)\\,ds\\right)dx.$$",
+    "answerText": "记 $F(x)=\\int_a^xf(s)ds$，$G(x)=\\int_a^xg(s)ds$。则 $F'(x)=f(x)$，$G'(x)=g(x)$，且 $F(a)=G(a)=0$。由分部积分 $$\\int_a^bf(x)G(x)dx=\\int_a^bG(x)dF(x)=\\Big[F(x)G(x)\\Big]_a^b-\\int_a^bF(x)g(x)dx.$$ 由条件 (i) 得 $G(b)=\\int_a^bg=0$，又 $F(a)=0$，故边界项为 0，于是 $$\\int_a^bf(x)G(x)dx=-\\int_a^bF(x)g(x)dx=-\\int_a^bg(x)\\left(\\int_a^xf(s)ds\\right)dx.$$",
+    "points": [
+      {
+        "text": "记 $F(x)=\\int_a^xf(s)ds$，$G(x)=\\int_a^xg(s)ds$，则 $F'=f,G'=g$",
+        "weight": 1
+      },
+      {
+        "text": "对 $\\int_a^bf(x)G(x)dx$ 分部积分得 $\\big[F(x)G(x)\\big]_a^b-\\int_a^bF(x)g(x)dx$",
+        "weight": 2
+      },
+      {
+        "text": "由 $F(a)=0$ 与 $\\int_a^bg=0$ 得 $G(b)=0$，边界项为 0",
+        "weight": 2
+      },
+      {
+        "text": "整理得原恒等式",
+        "weight": 1
+      }
+    ],
+    "explain": "把内层变限积分设成 $F,G$，将原式看成 $\\int G\\,dF$，分部积分后边界项由 $F(a)=0$、$G(b)=0$ 消去。条件 (ii)(iii) 对第 (1) 问并非必需（它们用于原竞赛题的后续小问）；但考试中引用条件必须说明用在了哪一步。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析I期末串讲》（李泽睿，2026）第77页 题型展示"
+    },
+    "tags": [
+      "串讲",
+      "证明",
+      "分部积分",
+      "定积分"
+    ]
+  },
+  {
+    "id": "cj2-016",
+    "dir": "ode",
+    "topic": "含卷积积分的微分方程",
+    "type": "calc",
+    "difficulty": 5,
+    "stem": "设 $f(x)$ 连续，且满足 $$f(x)=xe^x+\\int_0^x(x-t)f(t)\\,dt,$$ 求 $f(x)$ 的表达式。",
+    "answerText": "$$f(x)=\\frac18\\left(e^x-e^{-x}\\right)+\\frac14\\left(x^2+3x\\right)e^x$$",
+    "points": [
+      {
+        "text": "拆开积分 $\\int_0^x(x-t)f(t)dt=x\\int_0^xf(t)dt-\\int_0^xtf(t)dt$，求导得 $f'(x)=e^x(1+x)+\\int_0^xf(t)dt$",
+        "weight": 2
+      },
+      {
+        "text": "再求导得 $f''(x)=(x+2)e^x+f(x)$，即 $f''-f=(x+2)e^x$",
+        "weight": 2
+      },
+      {
+        "text": "特征根 $\\pm1$，设特解 $(Ax^2+Bx)e^x$，代入得 $A=\\frac14,B=\\frac34$",
+        "weight": 2
+      },
+      {
+        "text": "由原式 $f(0)=0$、由一阶导式 $f'(0)=1$，解得 $C_1=\\frac18,C_2=-\\frac18$",
+        "weight": 2
+      }
+    ],
+    "explain": "含 $(x-t)$ 的积分先拆成 $x\\int f-\\int tf$ 再求导，这是标准处理。注意 $f(0)=0$ 与 $f'(0)=1$ 都要由原方程/一阶导方程取 $x=0$ 得到，再代入通解。特解形式 $(Ax^2+Bx)e^x$ 是因为 $1$ 是特征根（$r=1$），要乘 $x$。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析I期末串讲》（李泽睿，2026）第93页 题型展示"
+    },
+    "tags": [
+      "串讲",
+      "微分方程",
+      "积分方程",
+      "二阶常系数"
+    ]
+  },
+  {
+    "id": "cj2-017",
+    "dir": "ode",
+    "topic": "可化为齐次的一阶方程",
+    "type": "calc",
+    "difficulty": 4,
+    "stem": "求微分方程 $$\\frac{dy}{dx}=\\frac{x-y+1}{x+y-3}$$ 的通解。",
+    "answerText": "$$x^2-2xy-y^2+2x+6y=C$$",
+    "points": [
+      {
+        "text": "令 $x=X+1,y=Y+2$ 消去一次项（由 $h-k+1=0,h+k-3=0$ 得 $(h,k)=(1,2)$）",
+        "weight": 2
+      },
+      {
+        "text": "化为齐次方程 $\\frac{dY}{dX}=\\frac{X-Y}{X+Y}$，再令 $u=\\frac YX$ 得 $X\\frac{du}{dX}=\\frac{1-2u-u^2}{1+u}$",
+        "weight": 2
+      },
+      {
+        "text": "分离变量积分得 $1-2u-u^2=\\frac{C}{X^2}$",
+        "weight": 2
+      },
+      {
+        "text": "回代 $X=x-1,Y=y-2$ 并整理得 $x^2-2xy-y^2+2x+6y=C$",
+        "weight": 2
+      }
+    ],
+    "explain": "分子分母都是一次式时，先解线性方程组平移坐标消去常数项，再化齐次。积分时注意 $\\int\\frac{1+u}{1-2u-u^2}du=-\\frac12\\ln|1-2u-u^2|$，系数 $1/2$ 易漏；最后把 $X,Y$ 换回并吸收常数。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析I期末串讲》（李泽睿，2026）第95页 题型展示"
+    },
+    "tags": [
+      "串讲",
+      "微分方程",
+      "齐次方程",
+      "变量代换"
+    ]
+  },
+  {
+    "id": "cj2-018",
+    "dir": "ode",
+    "topic": "伯努利方程（反函数）",
+    "type": "calc",
+    "difficulty": 4,
+    "stem": "求微分方程 $$\\frac{dy}{dx}=\\frac{1}{xy+x^2y^3}$$ 的通解。",
+    "answerText": "$$\\frac1x=Ce^{-y^2/2}-y^2+2$$",
+    "points": [
+      {
+        "text": "将 $y$ 视为自变量，$x$ 视为 $y$ 的函数，方程化为 $\\frac{dx}{dy}-yx=y^3x^2$",
+        "weight": 2
+      },
+      {
+        "text": "这是 $n=2$ 的伯努利方程，令 $u=x^{-1}$，得 $\\frac{du}{dy}+yu=-y^3$",
+        "weight": 2
+      },
+      {
+        "text": "一阶线性方程通解 $u=e^{-y^2/2}\\left(C+\\int-y^3e^{y^2/2}dy\\right)$",
+        "weight": 2
+      },
+      {
+        "text": "由 $\\int y^3e^{y^2/2}dy=(y^2-2)e^{y^2/2}$ 得 $u=Ce^{-y^2/2}-y^2+2$，即通解",
+        "weight": 2
+      }
+    ],
+    "explain": "分母含 $y$ 的一次与三次，$x$ 的次数更高，直接求 $y(x)$ 困难；把方程倒过来并以 $y$ 为自变量，即得关于 $x$ 的伯努利方程。代换 $u=x^{1-n}=x^{-1}$ 后是一阶线性方程。注意 $\\int y^3e^{y^2/2}dy=(y^2-2)e^{y^2/2}$ 的符号。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析I期末串讲》（李泽睿，2026）第96页 题型展示"
+    },
+    "tags": [
+      "串讲",
+      "微分方程",
+      "伯努利方程",
+      "一阶线性"
+    ]
+  },
+  {
+    "id": "cj2-019",
+    "dir": "ode",
+    "topic": "欧拉方程",
+    "type": "calc",
+    "difficulty": 4,
+    "stem": "求欧拉方程 $$x^3y'''+x^2y''-4xy'=3x^2\\quad(x\\gt0)$$ 的通解。",
+    "answerText": "$$y=C_1+C_2x^3+\\frac{C_3}{x}-\\frac{x^2}{2}$$",
+    "points": [
+      {
+        "text": "令 $x=e^t$，$D=\\frac d{dt}$，则 $x^3y'''=D(D-1)(D-2)y$，$x^2y''=D(D-1)y$，$xy'=Dy$",
+        "weight": 2
+      },
+      {
+        "text": "化为常系数方程 $y'''-2y''-3y'=3e^{2t}$",
+        "weight": 2
+      },
+      {
+        "text": "特征方程 $r(r-3)(r+1)=0$，齐次通解 $C_1+C_2x^3+\\frac{C_3}{x}$",
+        "weight": 2
+      },
+      {
+        "text": "设特解 $y_p=Ae^{2t}=Ax^2$，代入得 $A=-\\frac12$",
+        "weight": 2
+      }
+    ],
+    "explain": "欧拉方程的标准代换 $x=e^t$，把 $x^ky^{(k)}$ 化为 $D(D-1)\\cdots(D-k+1)y$。本题特征根为 $0,3,-1$，因此齐次解含常数项 $C_1$；特解设 $Ax^2$ 是因为 $2$ 不是特征根。易错：把 $C_1$ 漏掉，或把 $x^2$ 项系数算成 $-\\frac12$ 以外。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析I期末串讲》（李泽睿，2026）第99页 题型展示"
+    },
+    "tags": [
+      "串讲",
+      "微分方程",
+      "欧拉方程",
+      "高阶方程"
+    ]
+  },
+  {
+    "id": "cj2-020",
+    "dir": "app",
+    "topic": "构造辅助函数与罗尔定理",
+    "type": "short",
+    "kind": "proof",
+    "difficulty": 4,
+    "stem": "已知 $f(x)$ 在闭区间 $[1,6]$ 上连续，在开区间 $(1,6)$ 内可导，且 $$f(1)=5,\\quad f(5)=1,\\quad f(6)=12.$$ 证明：存在 $\\xi\\in(1,6)$，使 $$f'(\\xi)+f(\\xi)-2\\xi=2.$$",
+    "answerText": "构造 $$F(x)=e^x\\big(f(x)-2x\\big),$$ 则 $F$ 在 $[1,6]$ 上连续、在 $(1,6)$ 内可导，且 $F(1)=e(5-2)=3e\\gt0$，$F(5)=e^5(1-10)=-9e^5\\lt0$，$F(6)=e^6(12-12)=0$。由零点定理，存在 $\\eta\\in(1,5)$，使 $F(\\eta)=0$。又 $F(6)=0$，在 $[\\eta,6]$ 上应用罗尔定理，存在 $\\xi\\in(\\eta,6)\\subset(1,6)$，使 $F'(\\xi)=0$。而 $$F'(x)=e^x\\big(f(x)-2x\\big)+e^x\\big(f'(x)-2\\big)=e^x\\big[f'(x)+f(x)-2x-2\\big],$$ 因 $e^\\xi\\gt0$，故 $f'(\\xi)+f(\\xi)-2\\xi-2=0$，即 $f'(\\xi)+f(\\xi)-2\\xi=2$。",
+    "points": [
+      {
+        "text": "将目标改写为 $e^x[f'+f-2x-2]=0$，构造 $F(x)=e^x(f(x)-2x)$",
+        "weight": 2
+      },
+      {
+        "text": "计算 $F(1)=3e\\gt0$，$F(5)=-9e^5\\lt0$，由零点定理得 $\\eta\\in(1,5)$ 使 $F(\\eta)=0$",
+        "weight": 2
+      },
+      {
+        "text": "又 $F(6)=0$，在 $[\\eta,6]$ 上用罗尔定理得 $\\xi\\in(\\eta,6)$ 使 $F'(\\xi)=0$",
+        "weight": 2
+      },
+      {
+        "text": "展开 $F'(x)=e^x[f'(x)+f(x)-2x-2]$，由 $e^\\xi\\gt0$ 得所证等式",
+        "weight": 2
+      }
+    ],
+    "explain": "看到 $f'+f$ 型条件，乘以积分因子 $e^x$ 构造 $F=e^x(f-2x)$；题目给了三个点函数值，需要先用零点定理制造两个函数值相等的点（$\\eta$ 与 $6$ 处都为 0），再用罗尔定理，而不是在 $[1,5]$ 上直接用罗尔。注意原串讲解答中 $F(5)$ 写成 $-11e^5$ 是笔误，正确为 $-9e^5$，不影响符号。",
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析I期末串讲》（李泽睿，2026）第110页 题型展示"
+    },
+    "tags": [
+      "串讲",
+      "证明",
+      "罗尔定理",
+      "零点定理",
+      "辅助函数"
+    ]
+  }
+]

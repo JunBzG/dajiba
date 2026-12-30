@@ -1,0 +1,457 @@
+[
+  {
+    "id": "t1e-001",
+    "dir": "lim",
+    "topic": "连乘消项极限",
+    "type": "calc",
+    "difficulty": 3,
+    "stem": "求极限：$$\\lim_{n\\to\\infty}\\left(1-\\frac{1}{2^2}\\right)\\left(1-\\frac{1}{3^2}\\right)\\cdots\\left(1-\\frac{1}{n^2}\\right).$$",
+    "explain": "通项化为 $\\frac{(k-1)(k+1)}{k^2}$，连乘后错项相消，只剩 $\\frac{1}{n}\\cdot\\frac{n+1}{2}$。关键是识别这是从 $k=2$ 到 $n$ 的乘积，分别对 $\\prod\\frac{k-1}{k}$ 与 $\\prod\\frac{k+1}{k}$ 消项。",
+    "answerText": "因为 $1-\\frac{1}{k^2}=\\frac{k^2-1}{k^2}=\\frac{k-1}{k}\\cdot\\frac{k+1}{k}$，所以\n$$\\prod_{k=2}^{n}\\left(1-\\frac{1}{k^2}\\right)=\\prod_{k=2}^{n}\\frac{k-1}{k}\\cdot\\prod_{k=2}^{n}\\frac{k+1}{k}=\\frac{1}{n}\\cdot\\frac{n+1}{2}=\\frac{n+1}{2n}.$$\n令 $n\\to\\infty$，得\n$$\\lim_{n\\to\\infty}\\left(1-\\frac{1}{2^2}\\right)\\left(1-\\frac{1}{3^2}\\right)\\cdots\\left(1-\\frac{1}{n^2}\\right)=\\lim_{n\\to\\infty}\\frac{n+1}{2n}=\\frac{1}{2}.$$",
+    "points": [
+      {
+        "text": "将 $1-\\frac{1}{k^2}$ 分解为 $\\frac{k-1}{k}\\cdot\\frac{k+1}{k}$，并把连乘拆成两个乘积",
+        "weight": 2
+      },
+      {
+        "text": "分别消项得 $\\prod_{k=2}^{n}\\frac{k-1}{k}=\\frac{1}{n}$ 与 $\\prod_{k=2}^{n}\\frac{k+1}{k}=\\frac{n+1}{2}$",
+        "weight": 2
+      },
+      {
+        "text": "合并得 $\\frac{n+1}{2n}$，取极限得 $\\frac{1}{2}$",
+        "weight": 2
+      }
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第一章 综合例题 例1"
+    },
+    "tags": [
+      "数列极限",
+      "连乘消项",
+      "计算"
+    ]
+  },
+  {
+    "id": "t1e-002",
+    "dir": "lim",
+    "topic": "夹逼准则",
+    "type": "calc",
+    "difficulty": 2,
+    "stem": "设 $x_n=\\sqrt[n]{a^n+b^n+c^n}$，其中 $0\\le a\\lt b\\lt c$，求 $\\lim_{n\\to\\infty}x_n$。",
+    "explain": "用夹逼准则：最大的 $c^n$ 给出下界，三项都不超过 $c^n$ 给出上界 $c\\sqrt[n]{3}$。再说明 $\\lim_{n\\to\\infty}\\sqrt[n]{3}=1$（如由 $1\\lt\\sqrt[n]{3}\\le\\sqrt[n]{n}$ 或已知结论），夹逼得极限为 $c$。",
+    "answerText": "由 $0\\le a\\lt b\\lt c$ 知 $c\\gt0$。因为\n$$c^n\\le a^n+b^n+c^n\\le c^n+c^n+c^n=3c^n,$$\n两边开 $n$ 次方得\n$$c\\le x_n\\le c\\sqrt[n]{3}.$$\n由于 $c\\gt0$ 且 $\\lim_{n\\to\\infty}\\sqrt[n]{3}=1$（$\\sqrt[n]{3}=e^{\\frac{\\ln 3}{n}}\\to e^0=1$），故 $\\lim_{n\\to\\infty}c\\sqrt[n]{3}=c$。由夹逼准则，\n$$\\lim_{n\\to\\infty}x_n=\\lim_{n\\to\\infty}\\sqrt[n]{a^n+b^n+c^n}=c.$$",
+    "points": [
+      {
+        "text": "对 $a^n+b^n+c^n$ 给出下界 $c^n$ 与上界 $3c^n$",
+        "weight": 2
+      },
+      {
+        "text": "开 $n$ 次方得 $c\\le x_n\\le c\\sqrt[n]{3}$",
+        "weight": 1
+      },
+      {
+        "text": "说明 $\\lim\\sqrt[n]{3}=1$，由夹逼准则得极限为 $c$",
+        "weight": 2
+      }
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第一章 综合例题 例2"
+    },
+    "tags": [
+      "数列极限",
+      "夹逼准则",
+      "根式"
+    ]
+  },
+  {
+    "id": "t1e-003",
+    "dir": "lim",
+    "topic": "等价无穷小替换",
+    "type": "calc",
+    "difficulty": 3,
+    "stem": "求 $\\lim_{x\\to0}\\frac{1-\\sqrt{1-x^2}}{e^x-\\cos x}$。",
+    "explain": "分子有理化（或等价无穷小）得 $1-\\sqrt{1-x^2}\\sim\\frac{x^2}{2}$；分母拆为 $(e^x-1)+(1-\\cos x)$，分别是一阶与二阶无穷小，整体 $\\sim x$。分子二阶、分母一阶，极限为 0；易错点是直接把分母换成 $x^2/2$。",
+    "answerText": "当 $x\\to0$ 时，分子\n$$1-\\sqrt{1-x^2}=\\frac{x^2}{1+\\sqrt{1-x^2}}\\sim\\frac{x^2}{2}.$$\n分母写成\n$$e^x-\\cos x=(e^x-1)+(1-\\cos x),$$\n其中 $e^x-1\\sim x$，$1-\\cos x\\sim\\frac{x^2}{2}$，故 $e^x-\\cos x\\sim x$；也可直接除以 $x$：\n$$\\frac{e^x-\\cos x}{x}=\\frac{e^x-1}{x}+\\frac{1-\\cos x}{x}\\to1+0=1.$$\n于是\n$$\\lim_{x\\to0}\\frac{1-\\sqrt{1-x^2}}{e^x-\\cos x}=\\lim_{x\\to0}\\frac{\\frac{x^2}{2}}{x}=\\lim_{x\\to0}\\frac{x}{2}=0.$$",
+    "points": [
+      {
+        "text": "分子有理化（或等价无穷小）得 $1-\\sqrt{1-x^2}\\sim\\frac{x^2}{2}$",
+        "weight": 2
+      },
+      {
+        "text": "分母拆分并判定 $e^x-\\cos x\\sim x$ 或 $(e^x-\\cos x)/x\\to1$",
+        "weight": 2
+      },
+      {
+        "text": "得出极限为 $0$，说明分子是比分母高阶的无穷小",
+        "weight": 1
+      }
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第一章 综合例题 例3"
+    },
+    "tags": [
+      "函数极限",
+      "等价无穷小",
+      "计算"
+    ]
+  },
+  {
+    "id": "t1e-004",
+    "dir": "lim",
+    "topic": "等价无穷小替换",
+    "type": "calc",
+    "difficulty": 3,
+    "stem": "求 $\\lim_{x\\to0}\\frac{1-\\cos x\\cdot\\sqrt[3]{\\cos 3x}}{x^2}$。",
+    "explain": "把分子拆成 $(1-\\cos x)+\\cos x\\,(1-\\sqrt[3]{\\cos3x})$，与 $x^2$ 相比分别求极限。第二项用 $1-\\sqrt[3]{u}\\sim\\frac13(1-u)$、$1-\\cos3x\\sim\\frac{(3x)^2}{2}$，贡献 $\\frac32$，与第一项的 $\\frac12$ 相加得 2。",
+    "answerText": "当 $x\\to0$ 时，先把分子拆分：\n$$1-\\cos x\\cdot\\sqrt[3]{\\cos3x}=(1-\\cos x)+\\cos x\\left(1-\\sqrt[3]{\\cos3x}\\right).$$\n第一项：\n$$\\lim_{x\\to0}\\frac{1-\\cos x}{x^2}=\\frac12.$$\n第二项中 $\\cos x\\to1$，又由 $1-\\sqrt[3]{u}=-(u^{1/3}-1)\\sim-\\frac13(u-1)=\\frac13(1-u)$（$u\\to1$）及 $1-\\cos3x\\sim\\frac{(3x)^2}{2}=\\frac{9x^2}{2}$，得\n$$\\lim_{x\\to0}\\frac{1-\\sqrt[3]{\\cos3x}}{x^2}=\\frac13\\lim_{x\\to0}\\frac{1-\\cos3x}{x^2}=\\frac13\\cdot\\frac92=\\frac32.$$\n所以\n$$\\lim_{x\\to0}\\frac{1-\\cos x\\cdot\\sqrt[3]{\\cos3x}}{x^2}=\\frac12+1\\cdot\\frac32=2.$$",
+    "points": [
+      {
+        "text": "把分子拆分为 $(1-\\cos x)+\\cos x(1-\\sqrt[3]{\\cos3x})$",
+        "weight": 2
+      },
+      {
+        "text": "求得第一项 $\\lim\\frac{1-\\cos x}{x^2}=\\frac12$",
+        "weight": 1
+      },
+      {
+        "text": "对第二项用等价代换求得极限 $\\frac32$",
+        "weight": 2
+      },
+      {
+        "text": "两项相加得最终结果 $2$",
+        "weight": 1
+      }
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第一章 综合例题 例4"
+    },
+    "tags": [
+      "函数极限",
+      "等价无穷小",
+      "计算"
+    ]
+  },
+  {
+    "id": "t1e-005",
+    "dir": "lim",
+    "topic": "幂指函数极限",
+    "type": "calc",
+    "difficulty": 4,
+    "stem": "求极限：$$\\lim_{n\\to\\infty}\\tan^n\\left(\\frac{\\pi}{4}+\\frac{2}{n}\\right).$$",
+    "explain": "这是 $1^\\infty$ 型。用 $\\tan(\\frac\\pi4+u)=\\frac{1+\\tan u}{1-\\tan u}$ 化为 $\\left(\\frac{1+t}{1-t}\\right)^n$（$t=\\tan\\frac2n$），取对数后用 $\\ln(1+t)-\\ln(1-t)\\sim2t\\sim\\frac4n$，指数极限为 4，故原极限 $e^4$。",
+    "answerText": "记 $t_n=\\tan\\frac2n$，由两角和的正切公式\n$$\\tan\\left(\\frac\\pi4+\\frac2n\\right)=\\frac{1+t_n}{1-t_n}.$$\n于是\n$$\\ln\\tan^n\\left(\\frac\\pi4+\\frac2n\\right)=n\\left[\\ln(1+t_n)-\\ln(1-t_n)\\right].$$\n当 $n\\to\\infty$ 时 $t_n\\to0$，且 $\\ln(1+t_n)\\sim t_n$，$\\ln(1-t_n)\\sim-t_n$，故\n$$\\ln(1+t_n)-\\ln(1-t_n)\\sim 2t_n\\sim2\\cdot\\frac2n=\\frac4n,$$\n从而\n$$\\lim_{n\\to\\infty}n\\left[\\ln(1+t_n)-\\ln(1-t_n)\\right]=\\lim_{n\\to\\infty}n\\cdot\\frac4n=4.$$\n因此\n$$\\lim_{n\\to\\infty}\\tan^n\\left(\\frac\\pi4+\\frac2n\\right)=e^{\\lim_{n\\to\\infty}n\\ln\\tan\\left(\\frac\\pi4+\\frac2n\\right)}=e^4.$$",
+    "points": [
+      {
+        "text": "用两角和正切公式化为 $\\left(\\frac{1+t_n}{1-t_n}\\right)^n$",
+        "weight": 2
+      },
+      {
+        "text": "取对数化为 $n[\\ln(1+t_n)-\\ln(1-t_n)]$",
+        "weight": 1
+      },
+      {
+        "text": "利用 $t_n\\sim\\frac2n$ 求得指数部分极限为 4",
+        "weight": 2
+      },
+      {
+        "text": "得出原极限 $e^4$",
+        "weight": 1
+      }
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第一章 综合例题 例5"
+    },
+    "tags": [
+      "数列极限",
+      "幂指函数",
+      "等价无穷小"
+    ]
+  },
+  {
+    "id": "t1e-006",
+    "dir": "lim",
+    "topic": "数列极限证明",
+    "type": "short",
+    "kind": "proof",
+    "difficulty": 3,
+    "stem": "证明：$$\\lim_{n\\to\\infty}\\sqrt[n]{n}=1.$$",
+    "explain": "令 $\\sqrt[n]{n}=1+\\alpha_n$（$\\alpha_n\\gt0$），只需证 $\\alpha_n\\to0$。由二项式展开保留 $\\alpha_n^2$ 项得 $n\\ge\\frac{n(n-1)}{2}\\alpha_n^2$，从而 $0\\lt\\alpha_n\\le\\sqrt{\\frac{2}{n-1}}$，夹逼即得。",
+    "answerText": "令 $\\sqrt[n]{n}=1+\\alpha_n$，则 $\\alpha_n\\gt0$，且 $\\sqrt[n]{n}=1+\\alpha_n\\to1$ 等价于 $\\alpha_n\\to0$。\n\n当 $n\\gt1$ 时，由二项式定理及各项非负，\n$$n=(1+\\alpha_n)^n=1+n\\alpha_n+\\frac{n(n-1)}{2!}\\alpha_n^2+\\cdots+\\alpha_n^n\\ge\\frac{n(n-1)}{2}\\alpha_n^2.$$\n两边除以 $\\frac{n(n-1)}{2}$（$n\\ge2$）得\n$$\\alpha_n^2\\le\\frac{2}{n-1},\\qquad 0\\lt\\alpha_n\\le\\sqrt{\\frac{2}{n-1}}.$$\n因为 $\\lim_{n\\to\\infty}\\sqrt{\\frac{2}{n-1}}=0$，由夹逼准则 $\\lim_{n\\to\\infty}\\alpha_n=0$，所以\n$$\\lim_{n\\to\\infty}\\sqrt[n]{n}=1.$$",
+    "points": [
+      {
+        "text": "令 $\\sqrt[n]{n}=1+\\alpha_n$ 并指出 $\\alpha_n\\gt0$，问题转为证 $\\alpha_n\\to0$",
+        "weight": 1
+      },
+      {
+        "text": "二项式展开并舍去非负项，得 $n\\ge\\frac{n(n-1)}{2}\\alpha_n^2$",
+        "weight": 2
+      },
+      {
+        "text": "推出 $0\\lt\\alpha_n\\le\\sqrt{\\frac{2}{n-1}}$",
+        "weight": 2
+      },
+      {
+        "text": "用夹逼准则得 $\\alpha_n\\to0$，从而 $\\lim\\sqrt[n]{n}=1$",
+        "weight": 2
+      }
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第一章 综合例题 例6"
+    },
+    "tags": [
+      "数列极限",
+      "夹逼准则",
+      "证明"
+    ]
+  },
+  {
+    "id": "t1e-007",
+    "dir": "lim",
+    "topic": "单调有界递推数列",
+    "type": "calc",
+    "difficulty": 4,
+    "stem": "设 $a\\gt0$，$x_1=\\sqrt a$，$x_{n+1}=\\sqrt{a+x_n}$（$n=1,2,\\cdots$），求 $\\lim_{n\\to\\infty}x_n$。",
+    "explain": "用单调有界准则：归纳证 $x_n$ 单调增加，且以 $\\frac{1+\\sqrt{1+4a}}{2}$ 为上界，故极限存在。设极限为 $A$，对递推式取极限得 $A=\\sqrt{a+A}$，解方程并舍去负根。",
+    "answerText": "先证极限存在。由 $x_2=\\sqrt{a+\\sqrt a}\\gt\\sqrt a=x_1$；若 $x_n\\gt x_{n-1}$，则 $x_{n+1}=\\sqrt{a+x_n}\\gt\\sqrt{a+x_{n-1}}=x_n$，故由归纳法 $\\{x_n\\}$ 单调增加。\n\n再证有上界。令 $M=\\frac{1+\\sqrt{1+4a}}{2}$，则 $M\\gt0$ 且 $M^2=M+a$。因 $x_1=\\sqrt a\\lt M$（由 $M^2=a+M\\gt a$），若 $x_n\\lt M$，则 $x_{n+1}=\\sqrt{a+x_n}\\lt\\sqrt{a+M}=M$，故 $x_n\\le M$ 对一切 $n$ 成立。由单调有界准则，$\\lim_{n\\to\\infty}x_n=A$ 存在。\n\n对 $x_{n+1}=\\sqrt{a+x_n}$ 两边取极限，得 $A=\\sqrt{a+A}$，即 $A^2-A-a=0$，解得 $A=\\frac{1\\pm\\sqrt{1+4a}}{2}$。因 $x_n\\ge0$，故 $A\\ge0$，舍去负根得\n$$\\lim_{n\\to\\infty}x_n=\\frac{1+\\sqrt{1+4a}}{2}.$$",
+    "points": [
+      {
+        "text": "用数学归纳法证明 $\\{x_n\\}$ 单调增加",
+        "weight": 2
+      },
+      {
+        "text": "用数学归纳法证明有上界 $\\frac{1+\\sqrt{1+4a}}{2}$",
+        "weight": 2
+      },
+      {
+        "text": "由单调有界准则得极限存在",
+        "weight": 1
+      },
+      {
+        "text": "两边取极限解 $A=\\sqrt{a+A}$，得 $A=\\frac{1+\\sqrt{1+4a}}{2}$ 并舍去负根",
+        "weight": 2
+      }
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第一章 综合例题 例7"
+    },
+    "tags": [
+      "数列极限",
+      "单调有界准则",
+      "递推数列"
+    ]
+  },
+  {
+    "id": "t1e-008",
+    "dir": "lim",
+    "topic": "递推数列极限",
+    "type": "calc",
+    "difficulty": 4,
+    "stem": "设 $x_0=7$，$x_1=3$，且 $3x_n=2x_{n-1}+x_{n-2}$（$n\\ge2$），求 $\\lim_{n\\to\\infty}x_n$。",
+    "explain": "把递推式改写为 $3(x_n-x_{n-1})=-(x_{n-1}-x_{n-2})$，差分是公比 $-\\frac13$ 的等比数列，首项 $x_1-x_0=-4$。累加求出 $x_n$ 的通项（也可用特征根 $1,-\\frac13$），再令 $n\\to\\infty$。",
+    "answerText": "由 $3x_n=2x_{n-1}+x_{n-2}$ 得\n$$3(x_n-x_{n-1})=-(x_{n-1}-x_{n-2}),$$\n即 $x_n-x_{n-1}=-\\frac13(x_{n-1}-x_{n-2})$。反复使用并代入 $x_1-x_0=3-7=-4$，得\n$$x_n-x_{n-1}=\\left(-\\frac13\\right)^{n-1}(x_1-x_0)=-4\\left(-\\frac13\\right)^{n-1}.$$\n累加：\n$$x_n=x_0+\\sum_{k=1}^{n}(x_k-x_{k-1})=7-4\\sum_{k=1}^{n}\\left(-\\frac13\\right)^{k-1}=7-4\\cdot\\frac{1-\\left(-\\frac13\\right)^n}{1+\\frac13}$$\n$$=7-3\\left[1-\\left(-\\frac13\\right)^n\\right]=4+3\\left(-\\frac13\\right)^n.$$\n因为 $\\lim_{n\\to\\infty}\\left(-\\frac13\\right)^n=0$，所以\n$$\\lim_{n\\to\\infty}x_n=4.$$",
+    "points": [
+      {
+        "text": "由递推式变形得 $x_n-x_{n-1}=-\\frac13(x_{n-1}-x_{n-2})$",
+        "weight": 2
+      },
+      {
+        "text": "推出 $x_n-x_{n-1}=-4\\left(-\\frac13\\right)^{n-1}$",
+        "weight": 2
+      },
+      {
+        "text": "累加（等比求和）得 $x_n=4+3\\left(-\\frac13\\right)^n$",
+        "weight": 2
+      },
+      {
+        "text": "取极限得 $4$",
+        "weight": 1
+      }
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第一章 综合例题 例8"
+    },
+    "tags": [
+      "数列极限",
+      "递推数列",
+      "差分"
+    ]
+  },
+  {
+    "id": "t1e-009",
+    "dir": "lim",
+    "topic": "已知极限反求参数",
+    "type": "calc",
+    "difficulty": 3,
+    "stem": "已知 $\\lim_{x\\to a}\\frac{x^2+bx+3b}{x-a}=8$，求 $a,b$ 的值。",
+    "explain": "分母趋于 0 而极限存在，故分子在 $x=a$ 处为 0，得 $a^2+ab+3b=0$；此时极限等于分子在 $a$ 处的导数 $2a+b$，故 $2a+b=8$。联立消元得关于 $a$ 的二次方程，解出两组 $(a,b)$。",
+    "answerText": "因为 $x\\to a$ 时分母 $x-a\\to0$，而极限为有限值 $8$，所以分子也必须趋于 $0$：\n$$a^2+ab+3b=0.$$\n此时分子含有因式 $x-a$，由洛必达法则（或直接约分）\n$$\\lim_{x\\to a}\\frac{x^2+bx+3b}{x-a}=\\lim_{x\\to a}\\frac{2x+b}{1}=2a+b=8,$$\n故 $b=8-2a$。代入 $a^2+ab+3b=0$：\n$$a^2+a(8-2a)+3(8-2a)=0\\iff -a^2+2a+24=0\\iff a^2-2a-24=0,$$\n解得 $a=6$ 或 $a=-4$。\n当 $a=6$ 时 $b=8-12=-4$；当 $a=-4$ 时 $b=8+8=16$。\n所以 $a=6,b=-4$ 或 $a=-4,b=16$。",
+    "points": [
+      {
+        "text": "由分母趋于 0 且极限存在，得 $a^2+ab+3b=0$",
+        "weight": 2
+      },
+      {
+        "text": "求出极限得 $2a+b=8$",
+        "weight": 2
+      },
+      {
+        "text": "联立解得两组 $(a,b)=(6,-4)$ 与 $(-4,16)$",
+        "weight": 2
+      }
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第一章 综合例题 例9"
+    },
+    "tags": [
+      "函数极限",
+      "待定常数",
+      "洛必达法则"
+    ]
+  },
+  {
+    "id": "t1e-010",
+    "dir": "lim",
+    "topic": "无穷远极限反求参数",
+    "type": "calc",
+    "difficulty": 2,
+    "stem": "设 $\\lim_{x\\to\\infty}\\left(\\frac{x^2}{x+1}-ax-b\\right)=0$，求 $a,b$ 的值。",
+    "explain": "通分后分母为一次式，极限为 0 说明分子次数低于分母，于是 $x^2$ 项与 $x$ 项系数都必须为 0，得 $1-a=0$、$a+b=0$。也可先用多项式除法 $\\frac{x^2}{x+1}=x-1+\\frac{1}{x+1}$ 直接比较。",
+    "answerText": "通分：\n$$\\frac{x^2}{x+1}-ax-b=\\frac{x^2-(ax+b)(x+1)}{x+1}=\\frac{(1-a)x^2-(a+b)x-b}{x+1}.$$\n当 $x\\to\\infty$ 时该分式极限为 0，而分母是一次多项式，故分子次数必须低于 1，即 $x^2$ 与 $x$ 的系数均为 0：\n$$1-a=0,\\qquad a+b=0,$$\n解得 $a=1$，$b=-1$。\n验证：此时 $\\frac{x^2}{x+1}-x+1=\\frac{x^2-(x+1)(x-1)}{x+1}=\\frac{1}{x+1}\\to0$，符合题意。",
+    "points": [
+      {
+        "text": "通分合并为 $\\frac{(1-a)x^2-(a+b)x-b}{x+1}$",
+        "weight": 1
+      },
+      {
+        "text": "由极限为 0 判断分子次数低于分母，令 $1-a=0$、$a+b=0$",
+        "weight": 2
+      },
+      {
+        "text": "解得 $a=1,b=-1$ 并验证",
+        "weight": 2
+      }
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第一章 综合例题 例10"
+    },
+    "tags": [
+      "函数极限",
+      "待定常数",
+      "无穷远极限"
+    ]
+  },
+  {
+    "id": "t1e-011",
+    "dir": "lim",
+    "topic": "多项式极限",
+    "type": "calc",
+    "difficulty": 4,
+    "stem": "已知 $f(x)$ 是三次多项式，且 $\\lim_{x\\to2a}\\frac{f(x)}{x-2a}=\\lim_{x\\to4a}\\frac{f(x)}{x-4a}=1$（$a\\ne0$），求 $\\lim_{x\\to3a}\\frac{f(x)}{x-3a}$。",
+    "explain": "两个极限都存在，故 $2a,4a$ 是 $f$ 的根；极限值为 1 非零，说明是单根。设 $f(x)=k(x-2a)(x-4a)(x-r)$，由两个极限条件列方程定出 $r=3a$、$k=\\frac{1}{2a^2}$，再代入求 $x\\to3a$ 的极限。",
+    "answerText": "由 $\\lim_{x\\to2a}\\frac{f(x)}{x-2a}$ 与 $\\lim_{x\\to4a}\\frac{f(x)}{x-4a}$ 存在，且分母趋于 0，知 $f(2a)=f(4a)=0$。又两极限值均为 $1\\ne0$，故 $2a,4a$ 是 $f$ 的单根，可设\n$$f(x)=k(x-2a)(x-4a)(x-r).$$\n于是\n$$\\lim_{x\\to2a}\\frac{f(x)}{x-2a}=k(2a-4a)(2a-r)=-2ak(2a-r)=1,$$\n$$\\lim_{x\\to4a}\\frac{f(x)}{x-4a}=k(4a-2a)(4a-r)=2ak(4a-r)=1.$$\n两式相除消去 $2ak$（$a\\ne0$，$k\\ne0$）：\n$$-(2a-r)=4a-r\\implies r=3a.$$\n代回第二式得 $2ak\\cdot a=2a^2k=1$，即 $k=\\frac{1}{2a^2}$。因此\n$$f(x)=\\frac{1}{2a^2}(x-3a)(x-2a)(x-4a),$$\n$$\\lim_{x\\to3a}\\frac{f(x)}{x-3a}=\\frac{1}{2a^2}\\lim_{x\\to3a}(x-2a)(x-4a)=\\frac{1}{2a^2}\\cdot a\\cdot(-a)=-\\frac12.$$",
+    "points": [
+      {
+        "text": "判断 $f(2a)=f(4a)=0$ 且为单根，设 $f(x)=k(x-2a)(x-4a)(x-r)$",
+        "weight": 2
+      },
+      {
+        "text": "由两极限均为 1 列方程定出 $r=3a$、$k=\\frac{1}{2a^2}$",
+        "weight": 2
+      },
+      {
+        "text": "求出 $x\\to3a$ 的极限为 $-\\frac12$",
+        "weight": 2
+      }
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第一章 综合例题 例11"
+    },
+    "tags": [
+      "函数极限",
+      "多项式",
+      "待定系数"
+    ]
+  },
+  {
+    "id": "t1e-012",
+    "dir": "lim",
+    "topic": "分段函数连续性",
+    "type": "calc",
+    "difficulty": 3,
+    "stem": "设\n$$f(x)=\\begin{cases}\\dfrac{x^4+ax+b}{(x-1)(x+2)}, & x\\ne1,-2,\\\\ 2, & x=1.\\end{cases}$$\n若 $f(x)$ 在 $x=1$ 处连续，求 $a,b$ 的值。",
+    "explain": "连续性要求 $\\lim_{x\\to1}f(x)=f(1)=2$。分母趋于 0 而极限有限，故分子在 $x=1$ 处为 0，得 $a+b=-1$；代入后分子含因式 $x-1$，约去后得 $\\frac{3-b}{3}=2$。",
+    "answerText": "由 $f$ 在 $x=1$ 处连续及 $f(1)=2$，有\n$$\\lim_{x\\to1}\\frac{x^4+ax+b}{(x-1)(x+2)}=2.$$\n当 $x\\to1$ 时分母趋于 0，故分子必须趋于 0：$1+a+b=0$，即 $a=-b-1$。代入分子并因式分解：\n$$x^4+ax+b=x^4+(-b-1)x+b=(x^4-x)-b(x-1)$$\n$$=(x-1)\\left[x(x^2+x+1)-b\\right]=(x-1)(x^3+x^2+x-b).$$\n于是\n$$\\lim_{x\\to1}\\frac{x^4+ax+b}{(x-1)(x+2)}=\\lim_{x\\to1}\\frac{x^3+x^2+x-b}{x+2}=\\frac{3-b}{3}.$$\n令 $\\frac{3-b}{3}=2$，解得 $b=-3$，从而 $a=-(-3)-1=2$。\n故 $a=2$，$b=-3$。",
+    "points": [
+      {
+        "text": "由连续性得 $\\lim_{x\\to1}f(x)=2$，并由分母趋于 0 得 $1+a+b=0$",
+        "weight": 2
+      },
+      {
+        "text": "因式分解消去 $x-1$，得 $\\lim_{x\\to1}f(x)=\\frac{3-b}{3}$",
+        "weight": 2
+      },
+      {
+        "text": "解得 $b=-3$，$a=2$",
+        "weight": 1
+      }
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第一章 综合例题 例12"
+    },
+    "tags": [
+      "函数的连续性",
+      "待定常数",
+      "函数极限"
+    ]
+  },
+  {
+    "id": "t1e-013",
+    "dir": "lim",
+    "topic": "抽象函数连续性证明",
+    "type": "short",
+    "kind": "proof",
+    "difficulty": 3,
+    "stem": "设函数 $f(x)$ 对任意实数 $x,y$ 满足 $f(x+y)=f(x)+f(y)$，且 $f(x)$ 在 $x=0$ 处连续。证明 $f(x)$ 在 $(-\\infty,+\\infty)$ 内处处连续。",
+    "explain": "先由 $f(0)=f(0)+f(0)$ 得 $f(0)=0$。对任意 $x_0$，利用 $f(x)-f(x_0)=f(x-x_0)$（即 $f(x_0+\\Delta x)=f(x_0)+f(\\Delta x)$），把 $x\\to x_0$ 的极限归结为 $\\Delta x\\to0$ 时 $f(\\Delta x)$ 的极限，再用 $x=0$ 处连续得证。",
+    "answerText": "首先，在 $f(x+y)=f(x)+f(y)$ 中取 $x=y=0$，得 $f(0)=f(0)+f(0)$，故 $f(0)=0$。\n\n任取 $x_0\\in(-\\infty,+\\infty)$。对任意实数 $x$，由已知条件\n$$f(x)=f\\left(x_0+(x-x_0)\\right)=f(x_0)+f(x-x_0),$$\n即 $f(x)-f(x_0)=f(x-x_0)$。令 $\\Delta x=x-x_0$，则\n$$\\lim_{x\\to x_0}f(x)=\\lim_{\\Delta x\\to0}f(x_0+\\Delta x)=\\lim_{\\Delta x\\to0}\\left[f(x_0)+f(\\Delta x)\\right]=f(x_0)+\\lim_{\\Delta x\\to0}f(\\Delta x).$$\n因为 $f$ 在 $x=0$ 处连续，所以 $\\lim_{\\Delta x\\to0}f(\\Delta x)=f(0)=0$，从而\n$$\\lim_{x\\to x_0}f(x)=f(x_0)+0=f(x_0).$$\n即 $f$ 在 $x_0$ 处连续。由 $x_0$ 的任意性，$f(x)$ 在 $(-\\infty,+\\infty)$ 内处处连续。",
+    "points": [
+      {
+        "text": "由 $f(0+0)=f(0)+f(0)$ 得 $f(0)=0$",
+        "weight": 1
+      },
+      {
+        "text": "对任意 $x_0$ 写出 $f(x)-f(x_0)=f(x-x_0)$ 或 $f(x_0+\\Delta x)=f(x_0)+f(\\Delta x)$",
+        "weight": 2
+      },
+      {
+        "text": "利用 $f$ 在 $0$ 处连续得 $\\lim_{x\\to x_0}f(x)=f(x_0)$",
+        "weight": 2
+      },
+      {
+        "text": "由 $x_0$ 任意得出 $f$ 在 $(-\\infty,+\\infty)$ 内处处连续",
+        "weight": 1
+      }
+    ],
+    "source": {
+      "type": "reference",
+      "ref": "《工科数学分析（上）》（孙兵、毛京中，机械工业出版社）第一章 综合例题 例13"
+    },
+    "tags": [
+      "函数的连续性",
+      "抽象函数",
+      "证明"
+    ]
+  }
+]

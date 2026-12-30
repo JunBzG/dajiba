@@ -154,7 +154,7 @@ def main():
     args = [a for a in args if not a.startswith('--')]
     if '--all' in sys.argv:
         paths = sorted(glob.glob(os.path.join(COURSES, '*', '*.json')))
-        paths = [p for p in paths if os.path.basename(p) != 'course.json']
+        paths = [p for p in paths if os.path.basename(p) not in ('course.json', 'knowledge.json')]
     else:
         paths = args
     if not paths:

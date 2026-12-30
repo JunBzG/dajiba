@@ -1,0 +1,516 @@
+[
+  {
+    "id": "pf1-001",
+    "dir": "lim",
+    "topic": "极限证明辨析",
+    "type": "short",
+    "kind": "proof",
+    "difficulty": 4,
+    "stem": "下面是对 $\\lim_{n\\to\\infty}\\sqrt[n]{n}=1$ 的证明，判断该证明是否正确；若不正确，指出错误所在，并给出正确的证明。\n\n$\\forall\\varepsilon\\gt0$，要使 $\\sqrt[n]{n}\\lt1+\\varepsilon$，只要 $\\frac1n\\ln n\\lt\\ln(1+\\varepsilon)$，只要\n$$\\frac1n\\lt\\frac{\\ln(1+\\varepsilon)}{\\ln n}\\le\\frac{\\ln(1+\\varepsilon)}{\\ln2},$$\n取 $N=\\left[\\frac{\\ln2}{\\ln(1+\\varepsilon)}\\right]$，则当 $n\\gt N$ 时，有\n$$1-\\varepsilon\\lt1\\lt\\sqrt[n]{n}\\lt1+\\varepsilon,$$\n即 $\\lim_{n\\to\\infty}\\sqrt[n]{n}=1$。",
+    "answerText": "证明不正确。\n\n**错误所在**：要证 $\\sqrt[n]{n}\\lt1+\\varepsilon$，需要 $\\frac{\\ln n}{n}\\lt\\ln(1+\\varepsilon)$。证明中实际用到的是 $\\frac1n\\lt\\frac{\\ln(1+\\varepsilon)}{\\ln n}$，却把它换成了 $\\frac1n\\lt\\frac{\\ln(1+\\varepsilon)}{\\ln2}$：当 $n\\ge2$ 时 $\\ln n\\ge\\ln2$，故 $\\frac{\\ln(1+\\varepsilon)}{\\ln n}\\le\\frac{\\ln(1+\\varepsilon)}{\\ln2}$，由 $\\frac1n\\lt\\frac{\\ln(1+\\varepsilon)}{\\ln2}$ 推不出 $\\frac1n\\lt\\frac{\\ln(1+\\varepsilon)}{\\ln n}$（放缩方向反了，被 $n$ 控制的量不能用与 $n$ 无关的常数 $N$ 一步压死）。事实上取 $\\varepsilon=0.1$，则 $N=\\left[\\frac{\\ln2}{\\ln1.1}\\right]=[7.27]=7$，$n=8\\gt N$ 时 $\\frac18\\lt\\frac{\\ln1.1}{\\ln2}\\approx0.1375$，但 $\\sqrt[8]{8}=8^{1/8}\\approx1.297\\gt1.1$，说明这样取的 $N$ 不满足要求。\n\n**正确证明**：设 $\\delta_n=\\sqrt[n]{n}-1\\gt0$，则 $n=(1+\\delta_n)^n\\ge\\frac{n(n-1)}2\\delta_n^2$，故\n$$0\\lt\\delta_n\\le\\sqrt{\\frac2{n-1}}\\qquad(n\\ge2).$$\n对 $\\forall\\varepsilon\\gt0$，取 $N=1+\\left[\\frac2{\\varepsilon^2}\\right]$，当 $n\\gt N$ 时 $0\\lt\\sqrt[n]{n}-1\\lt\\varepsilon$，故 $\\lim_{n\\to\\infty}\\sqrt[n]{n}=1$。",
+    "points": [
+      {
+        "text": "判断证明不正确，并指出由 $\\frac1n\\lt\\frac{\\ln(1+\\varepsilon)}{\\ln2}$ 推不出 $\\frac1n\\lt\\frac{\\ln(1+\\varepsilon)}{\\ln n}$（放缩方向反了）",
+        "weight": 2
+      },
+      {
+        "text": "给出反例：$\\varepsilon=0.1$，$N=7$，取 $n=8$ 时 $\\sqrt[8]{8}\\approx1.297\\gt1.1$",
+        "weight": 1
+      },
+      {
+        "text": "正确证明中设 $\\delta_n=\\sqrt[n]{n}-1$，用二项式展开得 $n\\ge\\frac{n(n-1)}2\\delta_n^2$",
+        "weight": 2
+      },
+      {
+        "text": "由 $\\delta_n\\le\\sqrt{\\frac2{n-1}}\\to0$ 得 $\\lim_{n\\to\\infty}\\sqrt[n]{n}=1$",
+        "weight": 1
+      }
+    ],
+    "explain": "典型错误：用与 $n$ 无关的常数 $N$ 去控制随 $n$ 增长的 $\\frac{\\ln n}{n}$。正确路径是由 $n=(1+\\delta_n)^n$ 的二项式展开把 $\\delta_n$ 显式压到 $O(n^{-1/2})$；不必用夹逼以外的工具。",
+    "source": {
+      "type": "reference",
+      "ref": "《数学分析习题集》（林源渠、方企勤等编，高等教育出版社）第二章 习题2.1.14"
+    },
+    "tags": [
+      "证明",
+      "数列极限",
+      "极限定义",
+      "反例"
+    ]
+  },
+  {
+    "id": "pf1-002",
+    "dir": "lim",
+    "topic": "极限证明辨析",
+    "type": "short",
+    "kind": "proof",
+    "difficulty": 3,
+    "stem": "若 $\\lim_{n\\to\\infty}(y_n-x_n)=0$，$\\lim_{n\\to\\infty}x_n=a$。求证：$\\lim_{n\\to\\infty}y_n=a$。下面的证法是否正确？\n\n因为 $$0=\\lim_{n\\to\\infty}(y_n-x_n)=\\lim_{n\\to\\infty}y_n-\\lim_{n\\to\\infty}x_n=\\lim_{n\\to\\infty}y_n-a,$$ 所以 $\\lim_{n\\to\\infty}y_n=a$。",
+    "answerText": "证法不正确。\n\n**错误所在**：差法则 $\\lim(y_n-x_n)=\\lim y_n-\\lim x_n$ 的前提是 $\\lim y_n$ 与 $\\lim x_n$ 都存在，而 $\\lim y_n$ 存在正是待证的结论。证明中先默认 $\\lim y_n$ 存在再使用极限运算法则，是循环论证。\n\n**正确证明**：由三角不等式\n$$0\\le|y_n-a|\\le|y_n-x_n|+|x_n-a|,$$\n且 $\\lim(y_n-x_n)=0$、$\\lim(x_n-a)=0$，故右端趋于 $0$，由夹逼准则得 $|y_n-a|\\to0$，即 $\\lim y_n=a$。\n\n用 $\\varepsilon-N$ 写：对 $\\forall\\varepsilon\\gt0$，由 $y_n-x_n\\to0$，$\\exists N_1$，当 $n\\gt N_1$ 时 $|y_n-x_n|\\lt\\frac\\varepsilon2$；由 $x_n\\to a$，$\\exists N_2$，当 $n\\gt N_2$ 时 $|x_n-a|\\lt\\frac\\varepsilon2$。取 $N=\\max\\{N_1,N_2\\}$，则当 $n\\gt N$ 时\n$$|y_n-a|\\le|y_n-x_n|+|x_n-a|\\lt\\frac\\varepsilon2+\\frac\\varepsilon2=\\varepsilon,$$\n故 $\\lim_{n\\to\\infty}y_n=a$。",
+    "points": [
+      {
+        "text": "判断证法不正确，并指出错误：在 $\\lim y_n$ 存在性未知时不能把 $\\lim(y_n-x_n)$ 拆成 $\\lim y_n-\\lim x_n$（循环论证）",
+        "weight": 2
+      },
+      {
+        "text": "正确证明用三角不等式 $|y_n-a|\\le|y_n-x_n|+|x_n-a|$",
+        "weight": 2
+      },
+      {
+        "text": "对 $\\varepsilon$ 分别取 $N_1,N_2$ 并令 $N=\\max\\{N_1,N_2\\}$，得 $|y_n-a|\\lt\\varepsilon$",
+        "weight": 1
+      }
+    ],
+    "explain": "差法则要求两个极限都已存在，这是本题最常犯的逻辑错误；正确做法是把 $y_n-a$ 拆成 $(y_n-x_n)+(x_n-a)$，用三角不等式与夹逼（或定义）一步完成。",
+    "source": {
+      "type": "reference",
+      "ref": "《数学分析习题集》（林源渠、方企勤等编，高等教育出版社）第二章 习题2.2.1"
+    },
+    "tags": [
+      "证明",
+      "数列极限",
+      "极限运算",
+      "循环论证"
+    ]
+  },
+  {
+    "id": "pf1-003",
+    "dir": "lim",
+    "topic": "数列极限不存在",
+    "type": "short",
+    "kind": "proof",
+    "difficulty": 3,
+    "stem": "证明：数列 $\\{\\cos n\\}$ 的极限不存在。",
+    "answerText": "用反证法。设 $\\lim_{n\\to\\infty}\\cos n=A$，则 $\\lim_{n\\to\\infty}\\cos(n+1)=A$，$\\lim_{n\\to\\infty}\\cos(n+2)=A$。由和差化积\n$$\\cos(n+2)-\\cos n=-2\\sin(n+1)\\sin1\\to0,$$\n而左端又等于 $A-A=0$ 的极限形式，故 $\\lim_{n\\to\\infty}\\sin(n+1)=0$（这里用到 $\\sin1\\ne0$）。于是 $\\lim_{n\\to\\infty}\\sin n=0$。\n\n再由和差化积\n$$\\sin(n+2)-\\sin n=2\\cos(n+1)\\sin1\\to0,$$\n得 $\\lim_{n\\to\\infty}\\cos(n+1)=\\lim_{n\\to\\infty}\\cos n=0$，即 $A=0$，同时 $\\lim\\limits_{n\\to\\infty}\\sin n=0$。但恒等式\n$$\\cos^2n+\\sin^2n=1$$\n两边取极限得 $A^2+0^2=1$，即 $0=1$，矛盾。故 $\\{\\cos n\\}$ 的极限不存在。",
+    "points": [
+      {
+        "text": "设 $\\lim\\cos n=A$，由 $\\cos(n+2)-\\cos n=-2\\sin(n+1)\\sin1\\to0$ 得 $\\lim\\sin(n+1)=0$，进而 $\\lim\\sin n=0$",
+        "weight": 2
+      },
+      {
+        "text": "由 $\\sin(n+2)-\\sin n=2\\cos(n+1)\\sin1\\to0$ 得 $A=0$",
+        "weight": 2
+      },
+      {
+        "text": "由 $\\cos^2n+\\sin^2n=1$ 取极限得 $0=1$，矛盾，故极限不存在",
+        "weight": 2
+      }
+    ],
+    "explain": "关键是把 $\\cos n$ 与 $\\cos(n+2)$ 相减（隔 2 项，因 $\\sin1\\ne0$）造出 $\\sin(n+1)\\to0$，再回代得到 $A=0$，最后用 $\\cos^2n+\\sin^2n=1$ 导出矛盾。切忌想当然地说“$\\cos n$ 在 $[-1,1]$ 上摆动”——必须严格证明。",
+    "source": {
+      "type": "reference",
+      "ref": "《数学分析习题集》（林源渠、方企勤等编，高等教育出版社）第二章 习题2.2.4"
+    },
+    "tags": [
+      "证明",
+      "数列极限",
+      "反证法",
+      "三角恒等变换"
+    ]
+  },
+  {
+    "id": "pf1-004",
+    "dir": "lim",
+    "topic": "递推数列极限",
+    "type": "short",
+    "kind": "proof",
+    "difficulty": 3,
+    "stem": "设 $f(x)=\\frac{x+2}{x+1}$，$x_0=1$，$x_{n+1}=f(x_n)$ $(n=0,1,2,\\cdots)$。求证：$\\lim_{n\\to\\infty}x_n=\\sqrt2$。",
+    "answerText": "先证 $x_n\\gt0$：$x_0=1\\gt0$，且当 $x\\gt0$ 时 $f(x)=\\frac{x+2}{x+1}\\gt0$，由归纳法 $x_n\\gt0$ 对一切 $n$ 成立。\n\n计算\n$$x_{n+1}-\\sqrt2=\\frac{x_n+2}{x_n+1}-\\sqrt2=\\frac{(1-\\sqrt2)x_n+(2-\\sqrt2)}{x_n+1}=\\frac{(1-\\sqrt2)(x_n-\\sqrt2)}{x_n+1}.$$\n由 $x_n\\gt0$ 得 $x_n+1\\gt1$，于是\n$$|x_{n+1}-\\sqrt2|=\\frac{(\\sqrt2-1)|x_n-\\sqrt2|}{x_n+1}\\le(\\sqrt2-1)|x_n-\\sqrt2|.$$\n令 $k=\\sqrt2-1\\in(0,1)$，则 $|x_{n+1}-\\sqrt2|\\le k|x_n-\\sqrt2|$，由归纳法得\n$$|x_n-\\sqrt2|\\le k^n|x_0-\\sqrt2|=(\\sqrt2-1)^{n+1}\\to0\\qquad(n\\to\\infty).$$\n（这正是习题 2.2.7：若 $|x_{n+1}|\\le k|x_n|$，$0\\lt k\\lt1$，则 $\\lim x_n=0$，把 $x_n$ 换成 $x_n-\\sqrt2$ 即可。）故 $\\lim_{n\\to\\infty}x_n=\\sqrt2$。",
+    "points": [
+      {
+        "text": "归纳证明 $x_n\\gt0$（从而 $x_n+1\\gt1$ 可用）",
+        "weight": 1
+      },
+      {
+        "text": "化简出递推误差关系 $x_{n+1}-\\sqrt2=\\frac{(1-\\sqrt2)(x_n-\\sqrt2)}{x_n+1}$",
+        "weight": 2
+      },
+      {
+        "text": "由 $x_n+1\\gt1$ 放缩为 $|x_{n+1}-\\sqrt2|\\le(\\sqrt2-1)|x_n-\\sqrt2|$",
+        "weight": 2
+      },
+      {
+        "text": "得 $|x_n-\\sqrt2|\\le(\\sqrt2-1)^{n+1}\\to0$，故极限为 $\\sqrt2$",
+        "weight": 1
+      }
+    ],
+    "explain": "核心是把 $x_{n+1}-\\sqrt2$ 因式分解出 $x_n-\\sqrt2$：$f(\\sqrt2)=\\sqrt2$ 且 $|f'(\\sqrt2)|\\lt1$（压缩）；$x_n\\gt0$ 的作用是让分母 $x_n+1\\gt1$。不能先假设极限存在再解方程得到 $\\sqrt2$——那只是“猜”极限值，不能证明极限存在。",
+    "source": {
+      "type": "reference",
+      "ref": "《数学分析习题集》（林源渠、方企勤等编，高等教育出版社）第二章 习题2.2.8"
+    },
+    "tags": [
+      "证明",
+      "数列极限",
+      "递推数列",
+      "压缩映射"
+    ]
+  },
+  {
+    "id": "pf1-005",
+    "dir": "lim",
+    "topic": "极限的算术平均",
+    "type": "short",
+    "kind": "proof",
+    "difficulty": 4,
+    "stem": "设 $\\lim_{n\\to\\infty}a_n=a$。求证：$$\\lim_{n\\to\\infty}\\frac{a_1+a_2+\\cdots+a_n}{n}=a.$$",
+    "answerText": "对任意 $\\varepsilon\\gt0$，由 $a_n\\to a$，$\\exists N_1$，当 $k\\gt N_1$ 时 $|a_k-a|\\lt\\frac\\varepsilon2$。记\n$$M=\\max\\{|a_1-a|,|a_2-a|,\\cdots,|a_{N_1}-a|\\}$$\n（若 $N_1=0$ 则取 $M=0$）。当 $n\\gt N_1$ 时，\n$$\\left|\\frac{a_1+\\cdots+a_n}{n}-a\\right|=\\left|\\frac{(a_1-a)+\\cdots+(a_n-a)}{n}\\right|\\le\\frac{N_1M}{n}+\\frac{n-N_1}{n}\\cdot\\frac\\varepsilon2\\lt\\frac{N_1M}{n}+\\frac\\varepsilon2.$$\n因 $N_1M$ 与 $n$ 无关，取 $N=\\max\\left\\{N_1,\\left[\\frac{2N_1M}{\\varepsilon}\\right]\\right\\}$，当 $n\\gt N$ 时 $\\frac{N_1M}{n}\\lt\\frac\\varepsilon2$，从而\n$$\\left|\\frac{a_1+\\cdots+a_n}{n}-a\\right|\\lt\\frac\\varepsilon2+\\frac\\varepsilon2=\\varepsilon.$$\n故 $\\lim_{n\\to\\infty}\\frac{a_1+a_2+\\cdots+a_n}{n}=a$。",
+    "points": [
+      {
+        "text": "把 $\\frac{a_1+\\cdots+a_n}{n}-a$ 写成 $\\frac1n\\sum_{k=1}^n(a_k-a)$",
+        "weight": 1
+      },
+      {
+        "text": "对给定 $\\varepsilon$ 取 $N_1$，使 $k\\gt N_1$ 后 $|a_k-a|\\lt\\varepsilon/2$",
+        "weight": 2
+      },
+      {
+        "text": "把前 $N_1$ 项用常数 $M$ 控制，得剩余贡献 $\\le N_1M/n$",
+        "weight": 2
+      },
+      {
+        "text": "再取 $N$ 使 $N_1M/n\\lt\\varepsilon/2$，得总误差 $\\lt\\varepsilon$，结论成立",
+        "weight": 2
+      }
+    ],
+    "explain": "柯西命题（算术平均值保持极限）：先把前有限项用固定常数压住，再用 $n\\to\\infty$ 让它们所占比例 $\\to0$。关键是不必知道 $N_1$ 与 $\\varepsilon$ 的具体对应，只需它会随 $\\varepsilon$ 增大。",
+    "source": {
+      "type": "reference",
+      "ref": "《数学分析习题集》（林源渠、方企勤等编，高等教育出版社）第二章 综合题 2.2"
+    },
+    "tags": [
+      "证明",
+      "数列极限",
+      "ε-N",
+      "平均值"
+    ]
+  },
+  {
+    "id": "pf1-006",
+    "dir": "lim",
+    "topic": "算术—几何平均",
+    "type": "short",
+    "kind": "proof",
+    "difficulty": 4,
+    "stem": "设 $0\\lt a_1\\lt b_1$，令\n$$a_{n+1}=\\sqrt{a_nb_n},\\qquad b_{n+1}=\\frac{a_n+b_n}{2},\\qquad n=1,2,\\cdots.$$\n求证：数列 $\\{a_n\\}$，$\\{b_n\\}$ 极限存在且相等。",
+    "answerText": "由均值不等式，$a_{n+1}=\\sqrt{a_nb_n}\\le\\frac{a_n+b_n}{2}=b_{n+1}$。若 $0\\lt a_n\\lt b_n$，则\n$$a_{n+1}=\\sqrt{a_nb_n}\\gt\\sqrt{a_n^2}=a_n,\\qquad b_{n+1}=\\frac{a_n+b_n}{2}\\lt b_n,$$\n且 $b_{n+1}-a_{n+1}=\\frac{(\\sqrt{b_n}-\\sqrt{a_n})^2}{2}\\gt0$。于是由归纳法\n$$a_1\\lt a_2\\lt\\cdots\\lt a_n\\lt a_{n+1}\\le b_{n+1}\\lt b_n\\lt\\cdots\\lt b_1,$$\n即 $\\{a_n\\}$ 单调增加且以 $b_1$ 为上界，$\\{b_n\\}$ 单调减少且以 $a_1$ 为下界。由单调有界定理，$\\lim a_n=a$，$\\lim b_n=b$ 都存在，且 $0\\lt a_1\\le a\\le b\\le b_1$。由 $\\sqrt{\\cdot}$ 的连续性，$\\sqrt{a_n}\\to\\sqrt a$，$\\sqrt{b_n}\\to\\sqrt b$。\n\n在 $b_{n+1}-a_{n+1}=\\frac{(\\sqrt{b_n}-\\sqrt{a_n})^2}{2}$ 两边令 $n\\to\\infty$，得\n$$b-a=\\frac{(\\sqrt b-\\sqrt a)^2}{2}=\\frac{a+b-2\\sqrt{ab}}{2}\\le\\frac{a+b-2a}{2}=\\frac{b-a}{2},$$\n其中用到 $b\\ge a\\gt0$ 时的 $\\sqrt{ab}\\ge a$。故 $b-a\\le0$，而 $b-a\\ge0$，所以 $b=a$。即 $\\{a_n\\}$，$\\{b_n\\}$ 极限存在且相等。",
+    "points": [
+      {
+        "text": "用均值不等式与归纳法证 $a_n\\lt a_{n+1}\\le b_{n+1}\\lt b_n$（单调且互相夹住）",
+        "weight": 2
+      },
+      {
+        "text": "说明 $\\{a_n\\}$ 以 $b_1$ 为上界、$\\{b_n\\}$ 以 $a_1$ 为下界，用单调有界定理得两极限存在",
+        "weight": 2
+      },
+      {
+        "text": "对 $b_{n+1}-a_{n+1}=\\frac{(\\sqrt{b_n}-\\sqrt{a_n})^2}{2}$ 取极限得 $b-a=\\frac{(\\sqrt b-\\sqrt a)^2}{2}$",
+        "weight": 1
+      },
+      {
+        "text": "由 $\\frac{(\\sqrt b-\\sqrt a)^2}{2}\\le\\frac{b-a}{2}$ 推出 $b-a\\le0$，结合 $b\\ge a$ 得 $a=b$",
+        "weight": 2
+      }
+    ],
+    "explain": "高斯算术—几何平均：先证单调有界（两数列向彼此靠近），再对差 $b_{n+1}-a_{n+1}=\\frac{(\\sqrt{b_n}-\\sqrt{a_n})^2}{2}$ 取极限证公共极限。注意最后一步要借 $\\sqrt{ab}\\ge a$ 把 $(\\sqrt b-\\sqrt a)^2$ 压到 $b-a$ 的一半，不能想当然说“差趋于 0”。",
+    "source": {
+      "type": "reference",
+      "ref": "《数学分析习题集》（林源渠、方企勤等编，高等教育出版社）第二章 习题2.3.8"
+    },
+    "tags": [
+      "证明",
+      "单调有界",
+      "递推数列",
+      "数列极限"
+    ]
+  },
+  {
+    "id": "pf1-007",
+    "dir": "lim",
+    "topic": "根值判别法",
+    "type": "short",
+    "kind": "proof",
+    "difficulty": 4,
+    "stem": "设 $x_n\\gt0$，且 $\\lim_{n\\to\\infty}\\sqrt[n]{x_n}=q\\lt1$。求证：$\\lim_{n\\to\\infty}x_n=0$。",
+    "answerText": "取 $r=\\frac{1+q}{2}$，则 $q\\lt r\\lt1$。由 $\\sqrt[n]{x_n}\\to q$，对 $\\varepsilon_0=r-q\\gt0$，$\\exists N$，当 $n\\gt N$ 时\n$$\\sqrt[n]{x_n}\\lt q+\\varepsilon_0=r,$$\n即 $0\\lt x_n\\lt r^n$。因为 $0\\lt r\\lt1$，$\\lim_{n\\to\\infty}r^n=0$，由夹逼准则得 $\\lim_{n\\to\\infty}x_n=0$。",
+    "points": [
+      {
+        "text": "取 $r\\in(q,1)$（如 $r=\\frac{1+q}{2}$），利用 $\\sqrt[n]{x_n}\\to q$ 得 $n$ 充分大时 $\\sqrt[n]{x_n}\\lt r$",
+        "weight": 2
+      },
+      {
+        "text": "两边取 $n$ 次方得 $0\\lt x_n\\lt r^n$",
+        "weight": 1
+      },
+      {
+        "text": "由 $0\\lt r\\lt1$ 时 $r^n\\to0$ 及夹逼准则得 $x_n\\to0$",
+        "weight": 2
+      }
+    ],
+    "explain": "根值判别法的思想：把 $\\sqrt[n]{x_n}$ 压到一个严格小于 1 的固定常数 $r$ 之下，就得到几何型的控制 $x_n\\lt r^n$。注意不能由 $\\sqrt[n]{x_n}\\lt1$ 就下结论——必须严格小于 1 的固定常数才能用 $r^n\\to0$。",
+    "source": {
+      "type": "reference",
+      "ref": "《数学分析习题集》（林源渠、方企勤等编，高等教育出版社）第二章 习题2.2.13(1)"
+    },
+    "tags": [
+      "证明",
+      "数列极限",
+      "夹逼准则",
+      "根值判别"
+    ]
+  },
+  {
+    "id": "pf1-008",
+    "dir": "lim",
+    "topic": "连续性与间断点",
+    "type": "short",
+    "kind": "proof",
+    "difficulty": 3,
+    "stem": "设 $f(x)$ 在 $x=x_0$ 连续，$g(x)$ 在 $x=x_0$ 不连续。问 $f(x)+g(x)$ 与 $f(x)g(x)$ 在 $x=x_0$ 是否一定不连续？",
+    "answerText": "结论：$f(x)+g(x)$ 一定在 $x_0$ 不连续；$f(x)g(x)$ 不一定不连续。\n\n(1) 若 $f+g$ 在 $x_0$ 连续，则 $g=(f+g)-f$ 作为两个在 $x_0$ 连续函数的差也在 $x_0$ 连续，与 $g$ 在 $x_0$ 不连续矛盾。故 $f+g$ 在 $x_0$ 必不连续。\n\n(2) 乘积不一定不连续。例：取 $f(x)\\equiv0$，$g(x)=\\begin{cases}1,&x\\ne x_0,\\\\0,&x=x_0,\\end{cases}$ 则 $f$ 在 $x_0$ 连续，$g$ 在 $x_0$ 不连续，但 $f(x)g(x)\\equiv0$ 在 $x_0$ 连续。\n\n进一步，当 $f(x_0)\\ne0$ 时，由 $f$ 在 $x_0$ 连续知 $x_0$ 的某邻域内 $f(x)\\ne0$；若此时 $fg$ 在 $x_0$ 连续，则 $g=(fg)/f$ 也在 $x_0$ 连续，矛盾，故此时 $fg$ 必不连续。只有当 $f(x_0)=0$ 时乘积才可能连续。",
+    "points": [
+      {
+        "text": "由连续函数运算法则证明 $f+g$ 必不连续（$g=(f+g)-f$ 导出矛盾）",
+        "weight": 2
+      },
+      {
+        "text": "举出 $f(x)\\equiv0$、$g$ 在 $x_0$ 不连续的例子说明 $fg$ 不一定不连续",
+        "weight": 2
+      },
+      {
+        "text": "指出关键差别：$f(x_0)\\ne0$ 时 $fg$ 必不连续（$g=(fg)/f$），$f(x_0)=0$ 时可能连续",
+        "weight": 2
+      }
+    ],
+    "explain": "和必不连续，积则依赖 $f(x_0)$ 是否为零：$f(x_0)\\ne0$ 时可由 $g=(fg)/f$ 反推 $g$ 连续；$f(x_0)=0$ 时取 $f\\equiv0$ 即可举反例。反例要直接写出 $g$ 在 $x_0$ 不连续而 $fg$ 连续。",
+    "source": {
+      "type": "reference",
+      "ref": "《数学分析习题集》（林源渠、方企勤等编，高等教育出版社）第三章 习题3.1.4"
+    },
+    "tags": [
+      "证明",
+      "函数连续性",
+      "间断点",
+      "反例"
+    ]
+  },
+  {
+    "id": "pf1-009",
+    "dir": "lim",
+    "topic": "函数方程与连续性",
+    "type": "short",
+    "kind": "proof",
+    "difficulty": 4,
+    "stem": "设 $f(x)$ 在 $(0,+\\infty)$ 上连续，且满足 $f(x^2)=f(x)$ $(x\\gt0)$。证明：$f(x)$ 为一常数。",
+    "answerText": "对任意 $x\\gt0$，反复用 $f(t)=f(t^2)$（依次取 $t=\\sqrt x,\\sqrt[4]x,\\cdots$）得\n$$f(x)=f(x^{1/2})=f(x^{1/4})=\\cdots=f(x^{1/2^n})\\qquad(n=1,2,\\cdots).$$\n当 $n\\to\\infty$ 时 $x^{1/2^n}=\\mathrm{e}^{\\frac{\\ln x}{2^n}}\\to\\mathrm{e}^0=1$。由 $f$ 在 $(0,+\\infty)$ 上连续（特别地在 $x=1$ 连续），\n$$f(x)=\\lim_{n\\to\\infty}f(x^{1/2^n})=f(1).$$\n因此 $f$ 在 $(0,+\\infty)$ 上恒等于常数 $f(1)$。",
+    "points": [
+      {
+        "text": "迭代 $f(x)=f(x^{1/2})=f(x^{1/4})=\\cdots=f(x^{1/2^n})$",
+        "weight": 2
+      },
+      {
+        "text": "指出 $x^{1/2^n}\\to1$",
+        "weight": 1
+      },
+      {
+        "text": "由 $f$ 在 $x=1$ 连续取极限得 $f(x)=f(1)$，故为常数",
+        "weight": 2
+      }
+    ],
+    "explain": "反复“开方”把自变量推向 1，再用连续性把极限值搬到极限点。这类题的关键是找出被迭代点列的极限（这里是 1），并说明函数在该点连续。",
+    "source": {
+      "type": "reference",
+      "ref": "《数学分析习题集》（林源渠、方企勤等编，高等教育出版社）第三章 习题3.2.3"
+    },
+    "tags": [
+      "证明",
+      "函数连续性",
+      "迭代",
+      "函数方程"
+    ]
+  },
+  {
+    "id": "pf1-010",
+    "dir": "lim",
+    "topic": "介值定理",
+    "type": "short",
+    "kind": "proof",
+    "difficulty": 3,
+    "stem": "设 $f(x)$ 在 $(a,b)$ 内连续，$x_1,x_2,\\cdots,x_n\\in(a,b)$。证明：存在 $\\xi\\in(a,b)$，使\n$$f(\\xi)=\\frac1n\\sum_{i=1}^nf(x_i).$$",
+    "answerText": "记 $m=\\min\\limits_{1\\le i\\le n}f(x_i)$，$M=\\max\\limits_{1\\le i\\le n}f(x_i)$，设 $m=f(x_p)$，$M=f(x_q)$（$1\\le p,q\\le n$）。则\n$$m\\le\\frac1n\\sum_{i=1}^nf(x_i)\\le M.$$\n不妨设 $x_p\\le x_q$（否则交换 $p,q$ 的记号）。因为 $f$ 在 $(a,b)$ 内连续，所以 $f$ 在闭区间 $[x_p,x_q]\\subset(a,b)$ 上连续，且\n$$f(x_p)=m\\le\\frac1n\\sum_{i=1}^nf(x_i)\\le M=f(x_q).$$\n由介值定理，存在 $\\xi\\in[x_p,x_q]\\subset(a,b)$，使 $f(\\xi)=\\frac1n\\sum\\limits_{i=1}^nf(x_i)$。证毕。",
+    "points": [
+      {
+        "text": "取 $m=\\min_i f(x_i)=f(x_p)$，$M=\\max_i f(x_i)=f(x_q)$，指出平均值介于 $m$ 与 $M$ 之间",
+        "weight": 2
+      },
+      {
+        "text": "在闭区间 $[x_p,x_q]$（或 $[x_q,x_p]$）上应用连续函数的介值定理",
+        "weight": 2
+      },
+      {
+        "text": "由 $\\xi\\in[x_p,x_q]\\subset(a,b)$ 得 $\\xi\\in(a,b)$，结论成立",
+        "weight": 1
+      }
+    ],
+    "explain": "把 $n$ 个函数值夹在最小值与最大值之间，再用介值定理。易错点是 $x_i$ 只在开区间 $(a,b)$ 内：不能直接说“在 $(a,b)$ 上取到最值”，而要看由 $x_p,x_q$ 生成的闭子区间。",
+    "source": {
+      "type": "reference",
+      "ref": "《数学分析习题集》（林源渠、方企勤等编，高等教育出版社）第三章 习题3.3.2"
+    },
+    "tags": [
+      "证明",
+      "连续函数",
+      "介值定理",
+      "闭区间"
+    ]
+  },
+  {
+    "id": "pf1-011",
+    "dir": "lim",
+    "topic": "单调性证明",
+    "type": "short",
+    "kind": "proof",
+    "difficulty": 4,
+    "stem": "设 $f(x)\\in C[a,b]$，且 $|f(x)|$ 在 $[a,b]$ 上单调。证明：$f(x)$ 在 $[a,b]$ 上也单调。",
+    "answerText": "先设 $|f|$ 在 $[a,b]$ 上单调增加。\n\n情形 1：$f$ 在 $[a,b]$ 上不变号。若 $f\\ge0$，则 $f=|f|$ 单调增加；若 $f\\le0$，则 $f=-|f|$ 单调减少。\n\n情形 2：$f$ 在 $[a,b]$ 上变号。由连续性，存在 $c\\in(a,b)$ 使 $f(c)=0$。于是对 $x\\in[a,c]$，$|f(x)|\\le|f(c)|=0$，即 $f(x)=0$。再看 $(c,b]$：$f$ 在其上不能既取正值又取负值——若 $f(y)\\gt0$，$f(z)\\lt0$（$c\\lt y\\lt z$），则存在 $d\\in(y,z)$ 使 $f(d)=0$，而此时 $y\\lt d$ 给出 $|f(y)|\\le|f(d)|=0$，矛盾。故 $f$ 在 $(c,b]$ 上或恒非负或恒非正。若 $f\\ge0$ 于 $(c,b]$，则对 $c\\le x\\lt y\\le b$ 有 $f(x)=|f(x)|\\le|f(y)|=f(y)$，即 $f$ 在 $[c,b]$ 上单调增加，结合 $f\\equiv0$ 于 $[a,c]$ 知 $f$ 在 $[a,b]$ 上单调增加；若 $f\\le0$ 于 $(c,b]$，同理 $f=-|f|$ 在 $[c,b]$ 上单调减少，且 $f\\equiv0$ 于 $[a,c]$，故 $f$ 在 $[a,b]$ 上单调减少。\n\n若 $|f|$ 在 $[a,b]$ 上单调减少，令 $F(x)=f(a+b-x)$，则 $F\\in C[a,b]$ 且 $|F(x)|=|f(a+b-x)|$ 关于 $x$ 单调增加；由上述结论 $F$ 单调，从而 $f(x)=F(a+b-x)$ 也单调。证毕。",
+    "points": [
+      {
+        "text": "分 $|f|$ 单调增加/减少两种情形，减少情形转化为 $F(x)=f(a+b-x)$",
+        "weight": 1
+      },
+      {
+        "text": "$|f|$ 增加且 $f$ 不变号时，$f=|f|$ 或 $f=-|f|$ 单调",
+        "weight": 2
+      },
+      {
+        "text": "$f$ 变号时取 $f(c)=0$，由 $|f|$ 单调得 $f\\equiv0$ 于 $[a,c]$",
+        "weight": 2
+      },
+      {
+        "text": "证 $f$ 在 $(c,b]$ 上不变号，结合 $|f|$ 单调与连续性得 $f$ 在 $[a,b]$ 上单调",
+        "weight": 2
+      }
+    ],
+    "explain": "关键在变号情形：$f(c)=0$ 处 $|f|$ 取到最小值，于是 $[a,c]$ 上 $f\\equiv0$，而 $(c,b]$ 上不能再变号，否则又出现零点并与 $|f|$ 单调矛盾。易错点是只证“$f$ 不变号”的情形，漏掉 $|f|$ 单调减少时要用 $x\\mapsto a+b-x$ 转化。",
+    "source": {
+      "type": "reference",
+      "ref": "《数学分析习题集》（林源渠、方企勤等编，高等教育出版社）第三章 习题3.3.4"
+    },
+    "tags": [
+      "证明",
+      "连续函数",
+      "单调性",
+      "分类讨论"
+    ]
+  },
+  {
+    "id": "pf1-012",
+    "dir": "lim",
+    "topic": "最值定理与零点",
+    "type": "short",
+    "kind": "proof",
+    "difficulty": 4,
+    "stem": "设 $f(x)\\in C[a,b]$，并且 $\\forall x\\in[a,b]$，$\\exists y\\in[a,b]$，使 $|f(y)|\\le\\frac12|f(x)|$。求证：$\\exists\\xi\\in[a,b]$，使 $f(\\xi)=0$。",
+    "answerText": "由闭区间上连续函数的最值定理，$|f(x)|$ 在 $[a,b]$ 上取到最小值。记\n$$m=\\min_{x\\in[a,b]}|f(x)|\\ge0,$$\n取 $x_0\\in[a,b]$ 使 $|f(x_0)|=m$。对 $x_0$ 用题设条件，存在 $y_0\\in[a,b]$ 使\n$$|f(y_0)|\\le\\frac12|f(x_0)|=\\frac m2.$$\n另一方面由 $m$ 的最小性，$m\\le|f(y_0)|$。故\n$$m\\le|f(y_0)|\\le\\frac m2,$$\n从而 $m\\le0$，结合 $m\\ge0$ 得 $m=0$。于是取 $\\xi=x_0$，有 $f(\\xi)=0$。",
+    "points": [
+      {
+        "text": "$|f|$ 在闭区间 $[a,b]$ 上连续，取到最小值 $m\\ge0$（最值定理），设 $|f(x_0)|=m$",
+        "weight": 2
+      },
+      {
+        "text": "对 $x_0$ 用条件得 $\\exists y_0$ 使 $|f(y_0)|\\le m/2$，又由最小性 $m\\le|f(y_0)|$",
+        "weight": 2
+      },
+      {
+        "text": "推出 $m\\le m/2$ 即 $m=0$，故 $f(x_0)=0$",
+        "weight": 2
+      }
+    ],
+    "explain": "把“每点的函数值都能被另一点减半”转化为“绝对值的最大值不可能为正”：取 $|f|$ 的最小值点再用条件，立即被最小性夹死。易错点是直接说 $|f(y_0)|\\lt|f(x_0)|$ 与最小值矛盾——需写成 $m\\le|f(y_0)|\\le m/2$ 才严谨。",
+    "source": {
+      "type": "reference",
+      "ref": "《数学分析习题集》（林源渠、方企勤等编，高等教育出版社）第三章 习题3.5.8"
+    },
+    "tags": [
+      "证明",
+      "连续函数",
+      "最值定理",
+      "零点"
+    ]
+  },
+  {
+    "id": "pf1-013",
+    "dir": "lim",
+    "topic": "一致连续证明辨析",
+    "type": "short",
+    "kind": "proof",
+    "difficulty": 4,
+    "stem": "证明：函数 $f(x)$ 在闭区间 $[a,b]$ 上连续，则必在 $[a,b]$ 上一致连续。下面的证明是否正确？\n\n用反证法。若 $f(x)$ 在 $[a,b]$ 上不一致连续，则 $\\exists\\varepsilon_0\\gt0$，$\\forall\\delta_1\\gt0$，$\\exists x_1,x_2\\in[a,b]$，且 $|x_1-x_2|\\lt\\delta_1$，而\n$$|f(x_1)-f(x_2)|\\ge\\varepsilon_0.\\qquad(1)$$\n由 $f(x)$ 在 $x=x_2$ 点连续，对上述 $\\varepsilon_0\\gt0$，$\\exists\\delta\\gt0$，当 $|x-x_2|\\lt\\delta$ 时，有\n$$|f(x)-f(x_2)|\\lt\\varepsilon_0.\\qquad(2)$$\n由于 (1) 对任意 $\\delta_1\\gt0$ 成立，取 $\\delta_1=\\delta$，则 $|x_1-x_2|\\lt\\delta$ 时，有\n$$|f(x_1)-f(x_2)|\\ge\\varepsilon_0.\\qquad(3)$$\n又 (2) 中对任意满足 $|x-x_2|\\lt\\delta$ 的 $x$ 成立，取 $x=x_1$，则当 $|x_1-x_2|\\lt\\delta$ 时，有\n$$|f(x_1)-f(x_2)|\\lt\\varepsilon_0.\\qquad(4)$$\n(3) 与 (4) 矛盾，这说明反证法假设不成立，即 $f(x)$ 在 $[a,b]$ 上一致连续。",
+    "answerText": "证明不正确。\n\n**错误所在**：在 (1) 中，$x_1,x_2$ 是依赖于所取的 $\\delta_1$ 的；而 (2) 中的 $\\delta$ 又依赖于 $x_2$（以及 $\\varepsilon_0$）。接着“取 $\\delta_1=\\delta$”后，由 (1) 得到的是**另一对**点（记作 $x_1',x_2'$，一般 $x_2'\\ne x_2$），不能把在 $x_2$ 处得到的 (2) 用于这对新点，更不能把 (2)(3) 中的 $x_1,x_2$ 当成同一对点。即 $\\delta$ 所依赖的 $x_2$ 本身随 $\\delta_1$ 变化，出现循环依赖（量词顺序错误），故推理无效。结论本身正确，但需另证。\n\n**正确证明**（用致密性定理）：反证，设 $f$ 在 $[a,b]$ 上不一致连续，则 $\\exists\\varepsilon_0\\gt0$，对每个正整数 $n$ 存在 $x_n,y_n\\in[a,b]$，使\n$$|x_n-y_n|\\lt\\frac1n,\\qquad |f(x_n)-f(y_n)|\\ge\\varepsilon_0.$$\n因为 $\\{x_n\\}\\subset[a,b]$ 有界，由致密性定理可取子列 $x_{n_k}\\to\\xi\\in[a,b]$。由\n$$|y_{n_k}-\\xi|\\le|y_{n_k}-x_{n_k}|+|x_{n_k}-\\xi|\\lt\\frac1{n_k}+|x_{n_k}-\\xi|\\to0$$\n得 $y_{n_k}\\to\\xi$。由 $f$ 在 $\\xi$ 连续，$f(x_{n_k})\\to f(\\xi)$，$f(y_{n_k})\\to f(\\xi)$，故 $|f(x_{n_k})-f(y_{n_k})|\\to0$，与 $|f(x_{n_k})-f(y_{n_k})|\\ge\\varepsilon_0$ 矛盾。因此 $f$ 在 $[a,b]$ 上一致连续。\n\n（也可用有限覆盖定理：对 $\\varepsilon\\gt0$，每点 $x\\in[a,b]$ 存在 $\\eta_x\\gt0$，使 $(x-\\eta_x,x+\\eta_x)$ 内任意两点函数值之差小于 $\\varepsilon$；这些邻域覆盖 $[a,b]$，取出有限覆盖 $(x_i-\\eta_i,x_i+\\eta_i)$，令 $\\delta=\\frac12\\min_i\\eta_i$，则 $|x-y|\\lt\\delta$ 时 $x$ 落入某个 $(x_i-\\eta_i,x_i+\\eta_i)$，从而 $y$ 也落入其中，故 $|f(x)-f(y)|\\lt\\varepsilon$。）",
+    "points": [
+      {
+        "text": "判断该证明不正确，并指出错误：$\\delta$ 依赖 $x_2$，而 $x_2$ 依赖 $\\delta_1$，取 $\\delta_1=\\delta$ 后所得不是同一对点（量词顺序错误）",
+        "weight": 2
+      },
+      {
+        "text": "用反证法把不一致连续具体化：对每个 $n$ 取 $|x_n-y_n|\\lt1/n$ 而 $|f(x_n)-f(y_n)|\\ge\\varepsilon_0$",
+        "weight": 2
+      },
+      {
+        "text": "用致密性定理取子列 $x_{n_k}\\to\\xi$，并证 $y_{n_k}\\to\\xi$",
+        "weight": 2
+      },
+      {
+        "text": "由连续性得 $|f(x_{n_k})-f(y_{n_k})|\\to0$，与 $\\ge\\varepsilon_0$ 矛盾，故一致连续",
+        "weight": 1
+      }
+    ],
+    "explain": "原证法的漏洞是 $\\delta$ 与 $x_2$ 互相依赖：$\\delta=\\delta(x_2)$，而 $x_2$ 由 $\\delta_1$ 选出。正确路线是用致密性定理（或有限覆盖）固定出同一个极限点 $\\xi$ 再用连续性；注意 $\\varepsilon_0$ 必须固定、不依赖 $n$。",
+    "source": {
+      "type": "reference",
+      "ref": "《数学分析习题集》（林源渠、方企勤等编，高等教育出版社）第三章 习题3.5.21"
+    },
+    "tags": [
+      "证明",
+      "一致连续",
+      "致密性定理",
+      "反证法"
+    ]
+  },
+  {
+    "id": "pf1-014",
+    "dir": "lim",
+    "topic": "一致连续证明",
+    "type": "short",
+    "kind": "proof",
+    "difficulty": 3,
+    "stem": "证明：$y=\\sqrt[3]{x}$ 在 $[0,+\\infty)$ 上一致连续。",
+    "answerText": "设 $x,y\\in[0,+\\infty)$，记 $a=\\sqrt[3]{x}\\ge0$，$b=\\sqrt[3]{y}\\ge0$。由\n$$|x-y|=|a^3-b^3|=|a-b|(a^2+ab+b^2),$$\n及 $a^2+ab+b^2\\ge(a-b)^2$（因为 $(a^2+ab+b^2)-(a-b)^2=3ab\\ge0$），得\n$$|a-b|^3=|a-b|(a-b)^2\\le|a-b|(a^2+ab+b^2)=|x-y|,$$\n即\n$$|\\sqrt[3]{x}-\\sqrt[3]{y}|\\le|x-y|^{\\frac13}.$$\n于是对 $\\forall\\varepsilon\\gt0$，取 $\\delta=\\varepsilon^3\\gt0$，当 $x,y\\in[0,+\\infty)$ 且 $|x-y|\\lt\\delta$ 时，\n$$|\\sqrt[3]{x}-\\sqrt[3]{y}|\\le|x-y|^{\\frac13}\\lt\\varepsilon.$$\n由一致连续的定义，$y=\\sqrt[3]{x}$ 在 $[0,+\\infty)$ 上一致连续。",
+    "points": [
+      {
+        "text": "用 $a^3-b^3=(a-b)(a^2+ab+b^2)$ 建立 $|x-y|$ 与 $|a-b|$ 的联系",
+        "weight": 2
+      },
+      {
+        "text": "利用 $a,b\\ge0$ 时 $a^2+ab+b^2\\ge(a-b)^2$，推出 $|\\sqrt[3]{x}-\\sqrt[3]{y}|\\le|x-y|^{1/3}$",
+        "weight": 2
+      },
+      {
+        "text": "对给定 $\\varepsilon$ 取 $\\delta=\\varepsilon^3$，按定义验证一致连续",
+        "weight": 2
+      }
+    ],
+    "explain": "对 $x\\ge0$ 用立方差因式分解，把 $|\\sqrt[3]{x}-\\sqrt[3]{y}|$ 控制为 $|x-y|^{1/3}$；这个估计对一切 $x,y\\ge0$ 统一成立，故 $\\delta$ 与点无关。易错点：不能只证逐点连续，必须给出与 $x$ 无关的 $\\delta=\\varepsilon^3$。",
+    "source": {
+      "type": "reference",
+      "ref": "《数学分析习题集》（林源渠、方企勤等编，高等教育出版社）第三章 习题3.5.12"
+    },
+    "tags": [
+      "证明",
+      "一致连续",
+      "ε-δ",
+      "初等函数"
+    ]
+  }
+]

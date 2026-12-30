@@ -1,0 +1,661 @@
+[
+  {
+    "id": "e25-001",
+    "dir": "lim",
+    "topic": "函数概念",
+    "type": "judge",
+    "difficulty": 1,
+    "stem": "判断命题是否正确：函数 $f(x)=x$ 与 $g(x)=\\arccos(\\cos x)$ 相同。",
+    "answer": [
+      "F"
+    ],
+    "explain": "$g(x)=\\arccos(\\cos x)$ 的值域为 $[0,\\pi]$ 且以 $2\\pi$ 为周期，例如 $g\\left(\\frac{3\\pi}{2}\\right)=\\arccos 0=\\frac{\\pi}{2}\\ne\\frac{3\\pi}{2}$，说明 $g$ 与 $f$ 的对应法则不同，不是相同函数。",
+    "source": {
+      "type": "exam",
+      "ref": "2024-2025学年 工科数学分析（上）期末试题A 一、1"
+    },
+    "tags": [
+      "函数",
+      "反三角函数",
+      "判断"
+    ]
+  },
+  {
+    "id": "e25-002",
+    "dir": "int",
+    "topic": "定积分比较大小",
+    "type": "judge",
+    "difficulty": 3,
+    "stem": "判断命题是否正确：设 $I_1=\\int_0^{\\frac{\\pi}{4}}\\frac{\\tan x}{x}\\,dx$，$I_2=\\int_0^{\\frac{\\pi}{4}}\\frac{x}{\\tan x}\\,dx$，则 $I_2\\lt I_1\\lt 1$。",
+    "answer": [
+      "T"
+    ],
+    "explain": "在 $(0,\\frac{\\pi}{4})$ 内 $\\tan x\\gt x$，故 $\\frac{\\tan x}{x}\\gt1\\gt\\frac{x}{\\tan x}$，从而 $I_2\\lt\\frac{\\pi}{4}\\lt I_1$。又由拉格朗日中值定理，$\\frac{\\tan x}{x}=\\sec^2\\xi$（$0\\lt\\xi\\lt x$），而 $\\xi\\lt x\\lt\\frac{\\pi}{4}$ 时 $\\sec^2\\xi\\lt\\sec^2x$，故 $I_1\\lt\\int_0^{\\frac{\\pi}{4}}\\sec^2x\\,dx=\\tan\\frac{\\pi}{4}=1$，命题正确。",
+    "source": {
+      "type": "exam",
+      "ref": "2024-2025学年 工科数学分析（上）期末试题A 一、2"
+    },
+    "tags": [
+      "定积分",
+      "比较大小",
+      "判断"
+    ]
+  },
+  {
+    "id": "e25-003",
+    "dir": "lim",
+    "topic": "极限运算",
+    "type": "judge",
+    "difficulty": 2,
+    "stem": "判断命题是否正确：若 $\\lim_{x\\to x_0}f(x)=\\infty$，$\\lim_{x\\to x_0}g(x)=L$，则 $\\lim_{x\\to x_0}f(x)g(x)=\\infty$。",
+    "answer": [
+      "F"
+    ],
+    "explain": "当 $L=0$ 时结论不成立。反例：$f(x)=\\frac1x$，$g(x)=x^2$，当 $x\\to0$ 时 $f(x)\\to\\infty$，$g(x)\\to0$，但 $f(x)g(x)=x\\to0$，故命题不正确。",
+    "source": {
+      "type": "exam",
+      "ref": "2024-2025学年 工科数学分析（上）期末试题A 一、3"
+    },
+    "tags": [
+      "极限",
+      "无穷大",
+      "判断"
+    ]
+  },
+  {
+    "id": "e25-004",
+    "dir": "der",
+    "topic": "导数定义",
+    "type": "judge",
+    "difficulty": 3,
+    "stem": "判断命题是否正确：设 $f(x)=|x-a|\\varphi(x)$，其中 $\\varphi(a)=0$ 且 $\\varphi(x)$ 在 $a$ 点连续，则 $f(x)$ 在 $a$ 点可导。",
+    "answer": [
+      "T"
+    ],
+    "explain": "由 $\\varphi(a)=0$ 得 $f(a)=0$，于是 $\\lim_{x\\to a}\\frac{f(x)-f(a)}{x-a}=\\lim_{x\\to a}\\frac{|x-a|}{x-a}\\varphi(x)$。因 $\\frac{|x-a|}{x-a}=\\pm1$ 有界，而 $\\varphi(x)\\to\\varphi(a)=0$，故该极限为 $0$，即 $f'(a)=0$，命题正确。",
+    "source": {
+      "type": "exam",
+      "ref": "2024-2025学年 工科数学分析（上）期末试题A 一、4"
+    },
+    "tags": [
+      "导数",
+      "导数定义",
+      "判断"
+    ]
+  },
+  {
+    "id": "e25-005",
+    "dir": "int",
+    "topic": "不定积分与原函数",
+    "type": "judge",
+    "difficulty": 2,
+    "stem": "判断命题是否正确：设 $\\int f(x)\\,dx=F(x)+C$，$\\int g(x)\\,dx=G(x)+C$。若 $F(x)\\ne G(x)$，则 $f(x)\\ne g(x)$。",
+    "answer": [
+      "F"
+    ],
+    "explain": "原函数之间可以相差常数。反例：取 $f(x)=g(x)=\\frac{1}{\\sqrt{1-x^2}}$，$F(x)=\\arcsin x$，$G(x)=-\\arccos x$，则 $F-G=\\frac{\\pi}{2}$ 为非零常数，$F\\ne G$ 但 $f=g$，故命题不正确。",
+    "source": {
+      "type": "exam",
+      "ref": "2024-2025学年 工科数学分析（上）期末试题A 一、5"
+    },
+    "tags": [
+      "不定积分",
+      "原函数",
+      "判断"
+    ]
+  },
+  {
+    "id": "e25-006",
+    "dir": "lim",
+    "topic": "无穷小量",
+    "type": "judge",
+    "difficulty": 3,
+    "stem": "判断命题是否正确：若 $\\{a_n\\}$ 是无穷小量，则 $\\{\\sqrt[n]{a_n}\\}$ 也是无穷小量。",
+    "answer": [
+      "F"
+    ],
+    "explain": "反例：$a_n=\\frac{1}{2^n}$ 是无穷小量，但 $\\sqrt[n]{a_n}=\\frac12$，极限为 $\\frac12\\ne0$，不是无穷小量，故命题不正确。",
+    "source": {
+      "type": "exam",
+      "ref": "2024-2025学年 工科数学分析（上）期末试题A 一、6"
+    },
+    "tags": [
+      "极限",
+      "无穷小",
+      "判断"
+    ]
+  },
+  {
+    "id": "e25-007",
+    "dir": "der",
+    "topic": "导数与函数值大小",
+    "type": "judge",
+    "difficulty": 1,
+    "stem": "判断命题是否正确：设 $f(x)$ 和 $g(x)$ 都在 $\\mathbb{R}$ 上可导，且 $f(x)\\lt g(x)$，则 $f'(x)\\lt g'(x)$，$x\\in\\mathbb{R}$。",
+    "answer": [
+      "F"
+    ],
+    "explain": "函数值的大小关系不能推出导数的大小关系。反例：$f(x)=x$，$g(x)=x+x^2+1$，恒有 $f(x)\\lt g(x)$，但 $g'(x)=1+2x$，在 $x=-1$ 处 $g'(-1)=-1\\lt f'(-1)=1$，故命题不正确。",
+    "source": {
+      "type": "exam",
+      "ref": "2024-2025学年 工科数学分析（上）期末试题A 一、7"
+    },
+    "tags": [
+      "导数",
+      "函数不等式",
+      "判断"
+    ]
+  },
+  {
+    "id": "e25-008",
+    "dir": "lim",
+    "topic": "数列极限",
+    "type": "judge",
+    "difficulty": 2,
+    "stem": "判断命题是否正确：若 $\\lim_{n\\to\\infty}(a_{n+1}-a_n)=0$，则 $\\lim_{n\\to\\infty}a_n$ 存在。",
+    "answer": [
+      "F"
+    ],
+    "explain": "相邻两项之差趋于 $0$ 不能保证数列收敛。反例：$a_n=\\sqrt n$，$a_{n+1}-a_n=\\frac{1}{\\sqrt{n+1}+\\sqrt n}\\to0$，但 $a_n\\to+\\infty$，极限不存在。",
+    "source": {
+      "type": "exam",
+      "ref": "2024-2025学年 工科数学分析（上）期末试题A 一、8"
+    },
+    "tags": [
+      "极限",
+      "数列极限",
+      "判断"
+    ]
+  },
+  {
+    "id": "e25-009",
+    "dir": "lim",
+    "topic": "数列极限",
+    "type": "judge",
+    "difficulty": 1,
+    "stem": "判断命题是否正确：若 $\\lim_{n\\to\\infty}a_n$ 存在，则 $\\lim_{n\\to\\infty}\\frac{a_n}{n^2}=0$。",
+    "answer": [
+      "T"
+    ],
+    "explain": "设 $a_n\\to A$ 为有限数，则数列 $\\{a_n\\}$ 有界，存在 $M\\gt0$ 使 $|a_n|\\le M$，于是 $\\left|\\frac{a_n}{n^2}\\right|\\le\\frac{M}{n^2}\\to0$，故极限为 $0$，命题正确。",
+    "source": {
+      "type": "exam",
+      "ref": "2024-2025学年 工科数学分析（上）期末试题A 一、9"
+    },
+    "tags": [
+      "极限",
+      "数列极限",
+      "判断"
+    ]
+  },
+  {
+    "id": "e25-010",
+    "dir": "lim",
+    "topic": "数列极限与夹逼",
+    "type": "judge",
+    "difficulty": 2,
+    "stem": "判断命题是否正确：设 $0\\le a_n\\le b_n$（$n=1,2,\\cdots$）。若 $\\lim_{n\\to\\infty}b_n$ 存在，则 $\\lim_{n\\to\\infty}a_n$ 存在。",
+    "answer": [
+      "F"
+    ],
+    "explain": "只有上界数列收敛不能推出下界数列收敛（夹逼准则要求两端极限相同）。反例：$b_n=2$，$a_n=1-\\sin n$，满足 $0\\le a_n\\le b_n$，但 $\\{a_n\\}$ 振荡，极限不存在。",
+    "source": {
+      "type": "exam",
+      "ref": "2024-2025学年 工科数学分析（上）期末试题A 一、10"
+    },
+    "tags": [
+      "极限",
+      "数列极限",
+      "判断"
+    ]
+  },
+  {
+    "id": "e25-011",
+    "dir": "lim",
+    "topic": "重要极限（1的无穷型）",
+    "type": "calc",
+    "difficulty": 1,
+    "stem": "求极限 $$\\lim_{n\\to\\infty}\\left(1+\\frac{3}{2^n}\\right)^{2^n}.$$",
+    "answerText": "记 $u_n=\\frac{3}{2^n}$，则 $u_n\\to0$，且 $2^n=\\frac{3}{u_n}$。于是 $$\\left(1+\\frac{3}{2^n}\\right)^{2^n}=\\left(1+u_n\\right)^{\\frac{1}{u_n}\\cdot3}=\\left[\\left(1+u_n\\right)^{\\frac{1}{u_n}}\\right]^3\\to e^3.$$ 故原极限为 $e^3$。",
+    "points": [
+      {
+        "text": "把指数 $2^n$ 改写为 $3\\cdot\\frac{2^n}{3}$，凑成 $\\left[\\left(1+\\frac{3}{2^n}\\right)^{\\frac{2^n}{3}}\\right]^3$",
+        "weight": 2
+      },
+      {
+        "text": "利用重要极限 $\\lim_{u\\to0}(1+u)^{\\frac1u}=e$（或 $\\lim_{t\\to\\infty}\\left(1+\\frac{1}{t}\\right)^t=e$）",
+        "weight": 2
+      },
+      {
+        "text": "得出极限 $e^3$",
+        "weight": 1
+      }
+    ],
+    "explain": "这是 $1^\\infty$ 型极限，令 $u_n=\\frac{3}{2^n}\\to0$，则 $2^n=\\frac{3}{u_n}$，属第二重要极限的标准形式。",
+    "source": {
+      "type": "exam",
+      "ref": "2024-2025学年 工科数学分析（上）期末试题A 二、1"
+    },
+    "tags": [
+      "极限",
+      "重要极限",
+      "计算"
+    ]
+  },
+  {
+    "id": "e25-012",
+    "dir": "lim",
+    "topic": "等价无穷小",
+    "type": "calc",
+    "difficulty": 2,
+    "stem": "求极限 $$\\lim_{x\\to0}\\frac{\\tan x-\\sin x}{x^3}.$$",
+    "answerText": "$$\\lim_{x\\to0}\\frac{\\tan x-\\sin x}{x^3}=\\lim_{x\\to0}\\frac{\\tan x(1-\\cos x)}{x^3}=\\lim_{x\\to0}\\frac{x\\cdot\\frac{x^2}{2}}{x^3}=\\frac12.$$ 其中当 $x\\to0$ 时 $\\tan x\\sim x$，$1-\\cos x\\sim\\frac{x^2}{2}$，且二者作为乘除因子可以直接替换。",
+    "points": [
+      {
+        "text": "把分子变形为 $\\tan x(1-\\cos x)$",
+        "weight": 2
+      },
+      {
+        "text": "用等价无穷小 $\\tan x\\sim x$、$1-\\cos x\\sim\\frac{x^2}{2}$",
+        "weight": 2
+      },
+      {
+        "text": "求出极限 $\\frac12$",
+        "weight": 1
+      }
+    ],
+    "explain": "$\\frac00$ 型未定式。把分子提公因式写成 $\\tan x(1-\\cos x)$，再用等价无穷小 $\\tan x\\sim x$、$1-\\cos x\\sim\\frac{x^2}{2}$（也可用洛必达两次）。",
+    "source": {
+      "type": "exam",
+      "ref": "2024-2025学年 工科数学分析（上）期末试题A 二、2"
+    },
+    "tags": [
+      "极限",
+      "等价无穷小",
+      "计算"
+    ]
+  },
+  {
+    "id": "e25-013",
+    "dir": "int",
+    "topic": "定积分（变限积分与分部积分）",
+    "type": "calc",
+    "difficulty": 3,
+    "stem": "已知函数 $f(x)=x\\int_1^x\\frac{\\sin t^2}{t}\\,dt$，计算 $$\\int_0^1 f(x)\\,dx.$$",
+    "answerText": "把 $f(x)=x\\int_1^x\\frac{\\sin t^2}{t}\\,dt$ 中的 $x$ 看作 $\\left(\\frac{x^2}{2}\\right)'$，分部积分得 $$\\int_0^1 f(x)\\,dx=\\left.\\frac{x^2}{2}\\int_1^x\\frac{\\sin t^2}{t}\\,dt\\right|_0^1-\\int_0^1\\frac{x^2}{2}\\cdot\\frac{\\sin x^2}{x}\\,dx.$$ 边界项：$x=1$ 时 $\\int_1^1\\frac{\\sin t^2}{t}\\,dt=0$，$x=0$ 时 $\\frac{x^2}{2}=0$，故边界项为 $0$。于是 $$\\int_0^1 f(x)\\,dx=-\\frac12\\int_0^1 x\\sin x^2\\,dx=-\\frac14\\int_0^1\\sin x^2\\,d(x^2)=\\left.\\frac14\\cos x^2\\right|_0^1=\\frac{\\cos1-1}{4}.$$",
+    "points": [
+      {
+        "text": "对 $f(x)$ 分部积分，取 $u=\\int_1^x\\frac{\\sin t^2}{t}\\,dt$，$dv=x\\,dx$",
+        "weight": 2
+      },
+      {
+        "text": "说明边界项 $\\left.\\frac{x^2}{2}\\int_1^x\\frac{\\sin t^2}{t}\\,dt\\right|_0^1=0$，并化简得 $-\\frac12\\int_0^1 x\\sin x^2\\,dx$",
+        "weight": 2
+      },
+      {
+        "text": "换元并算出结果 $\\frac{\\cos1-1}{4}$",
+        "weight": 1
+      }
+    ],
+    "explain": "被积函数含变限积分，先对 $f(x)$ 分部积分，把变限积分求导后化为普通定积分；再利用 $\\int_1^1=0$ 知道边界项为 $0$，最后换元 $u=x^2$。",
+    "source": {
+      "type": "exam",
+      "ref": "2024-2025学年 工科数学分析（上）期末试题A 二、3"
+    },
+    "tags": [
+      "定积分",
+      "变限积分",
+      "分部积分"
+    ]
+  },
+  {
+    "id": "e25-014",
+    "dir": "int",
+    "topic": "不定积分（有理函数）",
+    "type": "calc",
+    "difficulty": 2,
+    "stem": "求不定积分 $$\\int\\frac{3x+1}{x^2+x-2}\\,dx.$$",
+    "answerText": "$x^2+x-2=(x-1)(x+2)$。设 $$\\frac{3x+1}{(x-1)(x+2)}=\\frac{A}{x-1}+\\frac{B}{x+2},$$ 去分母得 $3x+1=A(x+2)+B(x-1)$。令 $x=1$ 得 $4=3A$，$A=\\frac43$；令 $x=-2$ 得 $-5=-3B$，$B=\\frac53$。故 $$\\int\\frac{3x+1}{x^2+x-2}\\,dx=\\frac43\\int\\frac{dx}{x-1}+\\frac53\\int\\frac{dx}{x+2}=\\frac43\\ln|x-1|+\\frac53\\ln|x+2|+C.$$",
+    "points": [
+      {
+        "text": "因式分解 $x^2+x-2=(x-1)(x+2)$ 并设出部分分式",
+        "weight": 2
+      },
+      {
+        "text": "求出 $A=\\frac43$，$B=\\frac53$",
+        "weight": 2
+      },
+      {
+        "text": "积分得 $\\frac43\\ln|x-1|+\\frac53\\ln|x+2|+C$（含 $+C$ 与绝对值）",
+        "weight": 1
+      }
+    ],
+    "explain": "分母因式分解为 $(x-1)(x+2)$，用部分分式分解后逐项积分，得到两个对数项，别忘了 $+C$。",
+    "source": {
+      "type": "exam",
+      "ref": "2024-2025学年 工科数学分析（上）期末试题A 二、4"
+    },
+    "tags": [
+      "不定积分",
+      "有理函数",
+      "部分分式"
+    ]
+  },
+  {
+    "id": "e25-015",
+    "dir": "der",
+    "topic": "分段函数的连续性与导数定义",
+    "type": "short",
+    "difficulty": 4,
+    "stem": "设 $$f(x)=\\begin{cases}\\dfrac1x-\\dfrac{1}{e^x-1},&x\\ne0,\\\\[2mm]\\dfrac12,&x=0,\\end{cases}$$ 证明：$f(x)$ 在 $x=0$ 处连续且可导，并求出 $f'(0)$。",
+    "kind": "proof",
+    "answerText": "当 $x\\ne0$ 时，$$\\frac1x-\\frac{1}{e^x-1}=\\frac{e^x-1-x}{x(e^x-1)}.$$ 由 $e^x=1+x+\\frac{x^2}{2}+o(x^2)$ 得 $e^x-1-x=\\frac{x^2}{2}+o(x^2)$，又 $e^x-1=x+o(x)$，故 $$\\lim_{x\\to0}\\left(\\frac1x-\\frac1{e^x-1}\\right)=\\lim_{x\\to0}\\frac{\\frac{x^2}{2}+o(x^2)}{x^2+o(x^2)}=\\frac12=f(0),$$ 所以 $f(x)$ 在 $x=0$ 处连续。再由导数定义，$$f'(0)=\\lim_{x\\to0}\\frac{\\frac1x-\\frac1{e^x-1}-\\frac12}{x}=\\lim_{x\\to0}\\frac{2(e^x-1-x)-x(e^x-1)}{2x^2(e^x-1)}.$$ 由 $e^x-1\\sim x$ 得 $$f'(0)=\\lim_{x\\to0}\\frac{2(e^x-1-x)-x(e^x-1)}{2x^3}.$$ 展开分子到 $x^3$ 项：$2(e^x-1-x)=x^2+\\frac{x^3}{3}+o(x^3)$，$x(e^x-1)=x^2+\\frac{x^3}{2}+o(x^3)$，相减得 $-\\frac{x^3}{6}+o(x^3)$。于是 $$f'(0)=\\lim_{x\\to0}\\frac{-\\frac{x^3}{6}+o(x^3)}{2x^3}=-\\frac1{12}.$$",
+    "points": [
+      {
+        "text": "求出 $\\lim_{x\\to0}\\left(\\frac1x-\\frac1{e^x-1}\\right)=\\frac12=f(0)$，说明在 $x=0$ 连续",
+        "weight": 2
+      },
+      {
+        "text": "写出导数定义式 $f'(0)=\\lim_{x\\to0}\\frac{\\frac1x-\\frac1{e^x-1}-\\frac12}{x}$ 并通分",
+        "weight": 1
+      },
+      {
+        "text": "化简并用 $e^x-1\\sim x$ 及 Taylor 展开求得 $f'(0)=-\\frac1{12}$",
+        "weight": 2
+      }
+    ],
+    "explain": "分段点处先用极限（Taylor 展开或洛必达）验证连续性；再用导数定义求 $f'(0)$，化简时用 $e^x-1\\sim x$，分子展开到 $x^3$。",
+    "source": {
+      "type": "exam",
+      "ref": "2024-2025学年 工科数学分析（上）期末试题A 二、5"
+    },
+    "tags": [
+      "导数",
+      "导数定义",
+      "连续性",
+      "证明"
+    ]
+  },
+  {
+    "id": "e25-016",
+    "dir": "ode",
+    "topic": "一阶线性微分方程（反函数）",
+    "type": "calc",
+    "difficulty": 3,
+    "stem": "求微分方程 $$y'=\\frac{\\cos y}{\\cos y\\sin2y-x\\sin y}$$ 的通解。",
+    "answerText": "当 $\\cos y\\ne0$ 时，把 $x$ 看作 $y$ 的函数，将方程取倒数得 $$\\frac{dx}{dy}=\\frac{\\cos y\\sin2y-x\\sin y}{\\cos y}=\\sin2y-x\\tan y,$$ 即 $$\\frac{dx}{dy}+(\\tan y)\\,x=\\sin2y,$$ 这是关于 $x$ 的一阶非齐次线性微分方程。由公式 $$x=e^{-\\int\\tan y\\,dy}\\left[\\int\\sin2y\\cdot e^{\\int\\tan y\\,dy}\\,dy+C\\right]=\\cos y\\left[\\int\\sin2y\\cdot\\frac{1}{\\cos y}\\,dy+C\\right].$$ 而 $\\int\\sin2y\\cdot\\frac{1}{\\cos y}\\,dy=\\int2\\sin y\\,dy=-2\\cos y$，故通解为 $$x=\\cos y\\,(-2\\cos y+C)=C\\cos y-2\\cos^2y,$$ 其中 $C$ 为任意常数。",
+    "points": [
+      {
+        "text": "取倒数化为 $\\frac{dx}{dy}+(\\tan y)x=\\sin2y$，指出这是一阶线性方程",
+        "weight": 2
+      },
+      {
+        "text": "求积分因子 $\\sec y$ 并写出通解公式 $x=\\cos y\\left[\\int\\sin2y\\cdot\\frac1{\\cos y}dy+C\\right]$",
+        "weight": 2
+      },
+      {
+        "text": "积分并得 $x=C\\cos y-2\\cos^2y$",
+        "weight": 1
+      }
+    ],
+    "explain": "方程关于 $y$ 不是线性的，但把 $x$ 看成 $y$ 的函数取倒数后可化为一阶线性方程 $x'+(\\tan y)x=\\sin2y$，积分因子为 $\\sec y$。",
+    "source": {
+      "type": "exam",
+      "ref": "2024-2025学年 工科数学分析（上）期末试题A 二、6"
+    },
+    "tags": [
+      "常微分方程",
+      "一阶线性方程",
+      "计算"
+    ]
+  },
+  {
+    "id": "e25-017",
+    "dir": "ode",
+    "topic": "二阶常系数齐次线性方程",
+    "type": "calc",
+    "difficulty": 2,
+    "stem": "设 $y=y(x)$ 满足方程 $y''+4y'+4y=0$，且 $y(0)=0$，$y'(0)=2$，计算 $$\\int_0^{+\\infty}y(x)\\,dx.$$",
+    "answerText": "特征方程为 $r^2+4r+4=(r+2)^2=0$，得二重实根 $r=-2$，故通解为 $$y=(C_1+C_2x)e^{-2x}.$$ 由 $y(0)=0$ 得 $C_1=0$，即 $y=C_2xe^{-2x}$，$y'=C_2(1-2x)e^{-2x}$，再由 $y'(0)=2$ 得 $C_2=2$，故 $y=2xe^{-2x}$。于是 $$\\int_0^{+\\infty}y(x)\\,dx=\\int_0^{+\\infty}2xe^{-2x}\\,dx=-\\int_0^{+\\infty}x\\,d(e^{-2x})=\\left[-xe^{-2x}\\right]_0^{+\\infty}+\\int_0^{+\\infty}e^{-2x}\\,dx=\\frac12.$$",
+    "points": [
+      {
+        "text": "写出特征方程 $(r+2)^2=0$，得二重根 $r=-2$ 及通解 $(C_1+C_2x)e^{-2x}$",
+        "weight": 3
+      },
+      {
+        "text": "由 $y(0)=0$、$y'(0)=2$ 定出 $y=2xe^{-2x}$",
+        "weight": 2
+      },
+      {
+        "text": "用分部积分计算 $\\int_0^{+\\infty}2xe^{-2x}dx$",
+        "weight": 4
+      },
+      {
+        "text": "得出结果 $\\frac12$",
+        "weight": 1
+      }
+    ],
+    "explain": "特征方程有二重根 $r=-2$，通解为 $(C_1+C_2x)e^{-2x}$；由初值定出 $y=2xe^{-2x}$，再用分部积分求反常积分。",
+    "source": {
+      "type": "exam",
+      "ref": "2024-2025学年 工科数学分析（上）期末试题A 三"
+    },
+    "tags": [
+      "常微分方程",
+      "二阶线性方程",
+      "反常积分"
+    ]
+  },
+  {
+    "id": "e25-018",
+    "dir": "der",
+    "topic": "隐函数求二阶导数",
+    "type": "calc",
+    "difficulty": 3,
+    "stem": "设 $y=f(x)$ 是由方程 $y=1+xe^y$ 确定的隐函数，求 $\\dfrac{d^2y}{dx^2}$。",
+    "answerText": "方程两边对 $x$ 求导，注意 $y=y(x)$：$y'=e^y+xe^yy'$，解得 $$y'=\\frac{e^y}{1-xe^y}.$$ 再对 $x$ 求导：$y''=e^yy'+(e^y+xe^yy')y'+xe^yy''$，整理得 $$y''(1-xe^y)=2e^yy'+xe^y(y')^2,\\qquad y''=\\frac{2e^yy'+xe^y(y')^2}{1-xe^y}.$$ 代入 $y'=\\frac{e^y}{1-xe^y}$ 得 $$y''=\\frac{2e^{2y}(1-xe^y)+xe^{2y}\\cdot e^y}{(1-xe^y)^3}=\\frac{e^{2y}(2-xe^y)}{(1-xe^y)^3}.$$ 由原方程 $xe^y=y-1$，可写成 $$y''=\\frac{e^{2y}(3-y)}{(2-y)^3}.$$",
+    "points": [
+      {
+        "text": "两边对 $x$ 求导并解出 $y'=\\frac{e^y}{1-xe^y}$",
+        "weight": 3
+      },
+      {
+        "text": "再求导并整理出 $y''(1-xe^y)=2e^yy'+xe^y(y')^2$",
+        "weight": 4
+      },
+      {
+        "text": "代入 $y'$ 化简得 $y''=\\frac{e^{2y}(2-xe^y)}{(1-xe^y)^3}$（或 $\\frac{e^{2y}(3-y)}{(2-y)^3}$）",
+        "weight": 3
+      }
+    ],
+    "explain": "方程两边对 $x$ 求导时把 $y$ 看成 $x$ 的函数，解出 $y'=\\frac{e^y}{1-xe^y}$；再求导一次并代入 $y'$，可借助 $xe^y=y-1$ 化简。",
+    "source": {
+      "type": "exam",
+      "ref": "2024-2025学年 工科数学分析（上）期末试题A 四、1"
+    },
+    "tags": [
+      "导数",
+      "隐函数",
+      "二阶导数"
+    ]
+  },
+  {
+    "id": "e25-019",
+    "dir": "der",
+    "topic": "参数方程求二阶导数",
+    "type": "calc",
+    "difficulty": 2,
+    "stem": "设 $y=f(x)$ 是由参数方程 $$\\begin{cases}x=\\ln(1+t^2),\\\\ y=t-\\arctan t\\end{cases}$$ 确定的函数，求 $\\dfrac{d^2y}{dx^2}$。",
+    "answerText": "$\\frac{dx}{dt}=\\frac{2t}{1+t^2}$，$\\frac{dy}{dt}=1-\\frac{1}{1+t^2}=\\frac{t^2}{1+t^2}$，故 $$\\frac{dy}{dx}=\\frac{dy/dt}{dx/dt}=\\frac{t^2/(1+t^2)}{2t/(1+t^2)}=\\frac t2.$$ 于是 $$\\frac{d^2y}{dx^2}=\\frac{\\frac{d}{dt}\\left(\\frac t2\\right)}{dx/dt}=\\frac{\\frac12}{\\frac{2t}{1+t^2}}=\\frac{1+t^2}{4t}.$$",
+    "points": [
+      {
+        "text": "求出 $\\frac{dx}{dt}=\\frac{2t}{1+t^2}$，$\\frac{dy}{dt}=\\frac{t^2}{1+t^2}$",
+        "weight": 3
+      },
+      {
+        "text": "得 $\\frac{dy}{dx}=\\frac t2$",
+        "weight": 3
+      },
+      {
+        "text": "由 $\\frac{d^2y}{dx^2}=\\frac{(dy/dx)'_t}{x'(t)}$ 求出 $\\frac{1+t^2}{4t}$",
+        "weight": 4
+      }
+    ],
+    "explain": "先分别求 $\\frac{dx}{dt}$、$\\frac{dy}{dt}$ 得 $\\frac{dy}{dx}=\\frac t2$，再由 $\\frac{d^2y}{dx^2}=\\frac{(dy/dx)'_t}{x'(t)}$ 求得结果。",
+    "source": {
+      "type": "exam",
+      "ref": "2024-2025学年 工科数学分析（上）期末试题A 四、2"
+    },
+    "tags": [
+      "导数",
+      "参数方程",
+      "二阶导数"
+    ]
+  },
+  {
+    "id": "e25-020",
+    "dir": "app",
+    "topic": "不等式证明（二阶导与单调性）",
+    "type": "short",
+    "difficulty": 3,
+    "stem": "证明：当 $0\\lt x\\lt\\frac{\\pi}{2}$ 时，$\\tan x+\\sin x\\gt2x$。",
+    "kind": "proof",
+    "answerText": "设 $f(x)=\\tan x+\\sin x-2x$，$x\\in\\left[0,\\frac{\\pi}{2}\\right)$，则 $f(0)=0$。$f'(x)=\\sec^2x+\\cos x-2$，$f'(0)=0$。再求导得 $$f''(x)=2\\sec^2x\\tan x-\\sin x=\\frac{2\\sin x}{\\cos^3x}-\\sin x=\\sin x\\left(\\frac{2}{\\cos^3x}-1\\right).$$ 当 $0\\lt x\\lt\\frac{\\pi}{2}$ 时 $\\sin x\\gt0$，$0\\lt\\cos x\\lt1$，故 $\\frac{2}{\\cos^3x}-1\\gt1\\gt0$，从而 $f''(x)\\gt0$。于是 $f'(x)$ 在 $\\left[0,\\frac{\\pi}{2}\\right)$ 上严格单调递增，当 $x\\gt0$ 时 $f'(x)\\gt f'(0)=0$；进而 $f(x)$ 在 $\\left[0,\\frac{\\pi}{2}\\right)$ 上严格单调递增，当 $x\\gt0$ 时 $f(x)\\gt f(0)=0$，即 $\\tan x+\\sin x\\gt2x$。",
+    "points": [
+      {
+        "text": "设 $f(x)=\\tan x+\\sin x-2x$ 并算出 $f(0)=0$",
+        "weight": 2
+      },
+      {
+        "text": "求导得 $f'(x)=\\sec^2x+\\cos x-2$，$f'(0)=0$",
+        "weight": 2
+      },
+      {
+        "text": "求出 $f''(x)=\\sin x\\left(\\frac{2}{\\cos^3x}-1\\right)\\gt0$（$0\\lt x\\lt\\frac{\\pi}{2}$）",
+        "weight": 3
+      },
+      {
+        "text": "由 $f'$ 单调递增且 $f'(0)=0$ 得 $f'(x)\\gt0$",
+        "weight": 1
+      },
+      {
+        "text": "由 $f$ 单调递增且 $f(0)=0$ 得 $f(x)\\gt0$，即结论",
+        "weight": 2
+      }
+    ],
+    "explain": "构造 $f(x)=\\tan x+\\sin x-2x$，连续两次求导：$f''\\gt0$ 推出 $f'$ 严格增，结合 $f'(0)=0$ 得 $f'\\gt0$，再由 $f(0)=0$ 得 $f\\gt0$。",
+    "source": {
+      "type": "exam",
+      "ref": "2024-2025学年 工科数学分析（上）期末试题A 五"
+    },
+    "tags": [
+      "证明",
+      "导数应用",
+      "不等式"
+    ]
+  },
+  {
+    "id": "e25-021",
+    "dir": "app",
+    "topic": "导数应用（面积的最小值）",
+    "type": "calc",
+    "difficulty": 3,
+    "stem": "设曲线 $y=a(1-x^2)$（$a\\gt0$）在点 $A(1,0)$ 和 $B(-1,0)$ 处的法线与曲线所围成的封闭图形为 $D$。(1) 当 $D$ 的面积最小时，求 $a$ 的值和最小面积；",
+    "answerText": "$y'=-2ax$。曲线在 $A(1,0)$ 处切线斜率为 $-2a$，法线斜率为 $\\frac{1}{2a}$，法线方程为 $y=\\frac{1}{2a}(x-1)$；在 $B(-1,0)$ 处切线斜率为 $2a$，法线斜率为 $-\\frac{1}{2a}$，法线方程为 $y=-\\frac{1}{2a}(x+1)$。两条法线交于 $P\\left(0,-\\frac{1}{2a}\\right)$。由图形关于 $y$ 轴对称，$x\\in[0,1]$ 时曲线在法线 $y=\\frac{1}{2a}(x-1)$ 上方，故面积 $$\\begin{aligned}S(a)&=2\\int_0^1\\left[a(1-x^2)-\\frac{1}{2a}(x-1)\\right]dx=2\\left[a\\left(1-\\frac13\\right)+\\frac{1}{2a}\\cdot\\frac12\\right]\\\\&=\\frac{4a}{3}+\\frac{1}{2a}.\\end{aligned}$$ 由 $S'(a)=\\frac43-\\frac{1}{2a^2}=0$ 得 $a^2=\\frac38$，又 $a\\gt0$，故 $a=\\frac{\\sqrt6}{4}$；且 $S''(a)=\\frac{1}{a^3}\\gt0$，所以此时面积取最小值。最小面积为 $$S_{\\min}=\\frac43\\cdot\\frac{\\sqrt6}{4}+\\frac{1}{2}\\cdot\\frac{4}{\\sqrt6}=\\frac{\\sqrt6}{3}+\\frac{\\sqrt6}{3}=\\frac{2\\sqrt6}{3}.$$ （也可由均值不等式 $S(a)\\ge2\\sqrt{\\frac43\\cdot\\frac1{2a}\\cdot a}=\\frac{2\\sqrt6}{3}$，等号成立当且仅当 $\\frac{2a}{3}=\\frac{1}{4a}$，即 $a=\\frac{\\sqrt6}{4}$。）",
+    "points": [
+      {
+        "text": "求出两条法线方程 $y=\\frac{1}{2a}(x-1)$ 与 $y=-\\frac{1}{2a}(x+1)$",
+        "weight": 2
+      },
+      {
+        "text": "利用对称性写出 $S(a)=2\\int_0^1\\left[a(1-x^2)-\\frac{1}{2a}(x-1)\\right]dx=\\frac{4a}{3}+\\frac{1}{2a}$",
+        "weight": 2
+      },
+      {
+        "text": "由 $S'(a)=0$（或均值不等式）得 $a=\\frac{\\sqrt6}{4}$、最小面积 $\\frac{2\\sqrt6}{3}$",
+        "weight": 1
+      }
+    ],
+    "explain": "先写出 $A$、$B$ 两点的法线方程，利用对称性把 $D$ 的面积写成 $a$ 的函数 $S(a)=\\frac{4a}{3}+\\frac{1}{2a}$，再用导数或均值不等式求最小值。",
+    "source": {
+      "type": "exam",
+      "ref": "2024-2025学年 工科数学分析（上）期末试题A 六、1"
+    },
+    "tags": [
+      "导数应用",
+      "最值",
+      "面积"
+    ]
+  },
+  {
+    "id": "e25-022",
+    "dir": "int",
+    "topic": "定积分应用（旋转体体积）",
+    "type": "calc",
+    "difficulty": 3,
+    "stem": "设曲线 $y=a(1-x^2)$（$a\\gt0$）在点 $A(1,0)$ 和 $B(-1,0)$ 处的法线与曲线所围成的封闭图形为 $D$。(2) 当 $D$ 的面积最小时，求 $D$ 绕 $y$ 轴旋转一周所得旋转体的体积。",
+    "answerText": "由 (1) 知面积最小时 $a=\\frac{\\sqrt6}{4}$。$D$ 可分为两部分：上半部分位于 $x$ 轴上方，由曲线 $y=a(1-x^2)$（$-1\\le x\\le1$）与 $x$ 轴围成；下半部分位于 $x$ 轴下方，为两法线与 $x$ 轴围成的三角形绕 $y$ 轴所得圆锥。上半部分绕 $y$ 轴，用柱壳法得 $$V_{\\text{上}}=2\\pi\\int_0^1x\\cdot a(1-x^2)\\,dx=2\\pi a\\left(\\frac12-\\frac14\\right)=\\frac{\\pi a}{2}=\\frac{\\sqrt6\\pi}{8}.$$ 下半部分为底面半径 $1$、高 $\\frac{1}{2a}$ 的圆锥，$$V_{\\text{下}}=\\frac13\\pi\\cdot1^2\\cdot\\frac{1}{2a}=\\frac{\\pi}{6a}=\\frac{\\pi}{6\\cdot\\frac{\\sqrt6}{4}}=\\frac{\\sqrt6\\pi}{9}.$$ 故所求体积为 $$V=V_{\\text{上}}+V_{\\text{下}}=\\left(\\frac{\\sqrt6}{8}+\\frac{\\sqrt6}{9}\\right)\\pi=\\frac{17\\sqrt6}{72}\\pi.$$",
+    "points": [
+      {
+        "text": "由面积最小确定 $a=\\frac{\\sqrt6}{4}$，并将 $D$ 分为上半部分与下方圆锥",
+        "weight": 1
+      },
+      {
+        "text": "用柱壳法（或圆盘法）求上半部分体积 $V_{\\text{上}}=\\frac{\\sqrt6\\pi}{8}$",
+        "weight": 2
+      },
+      {
+        "text": "求下方圆锥体积 $V_{\\text{下}}=\\frac{\\sqrt6\\pi}{9}$，与 $V_{\\text{上}}$ 相加得 $V=\\frac{17\\sqrt6}{72}\\pi$",
+        "weight": 2
+      }
+    ],
+    "explain": "由 (1) 知面积最小时 $a=\\frac{\\sqrt6}{4}$。$D$ 在 $x$ 轴上方部分用柱壳法（或圆盘法）求体积，下方部分是底半径 $1$、高 $\\frac{1}{2a}$ 的圆锥，两部分相加。",
+    "source": {
+      "type": "exam",
+      "ref": "2024-2025学年 工科数学分析（上）期末试题A 六、2"
+    },
+    "tags": [
+      "定积分应用",
+      "旋转体体积",
+      "柱壳法"
+    ]
+  },
+  {
+    "id": "e25-023",
+    "dir": "app",
+    "topic": "微分中值定理证明（罗尔定理）",
+    "type": "short",
+    "difficulty": 4,
+    "stem": "已知 $f(x)$ 在 $[0,2]$ 上连续，在 $(0,2)$ 上二阶可导，且 $$\\lim_{x\\to\\frac12}\\frac{f(x)}{x-\\frac12}=0,\\qquad f(2)=2\\int_1^{\\frac32}f(x)\\,dx,$$ 证明：至少存在一个 $\\xi\\in(0,2)$，使得 $f''(\\xi)=0$。",
+    "kind": "proof",
+    "answerText": "由积分中值定理，存在 $\\eta\\in\\left(1,\\frac32\\right)$，使 $$f(2)=2\\int_1^{\\frac32}f(x)\\,dx=2f(\\eta)\\left(\\frac32-1\\right)=f(\\eta).$$ 因 $f$ 在 $[\\eta,2]$ 上连续、在 $(\\eta,2)$ 内可导，且 $f(\\eta)=f(2)$，由罗尔定理，存在 $\\xi_1\\in(\\eta,2)\\subset(0,2)$，使 $f'(\\xi_1)=0$。另一方面，由 $\\lim_{x\\to\\frac12}\\frac{f(x)}{x-\\frac12}=0$ 及 $x-\\frac12\\to0$ 知 $f(x)\\to0$，又 $f$ 在 $x=\\frac12$ 处连续，故 $f\\left(\\frac12\\right)=0$，于是 $$f'\\left(\\frac12\\right)=\\lim_{x\\to\\frac12}\\frac{f(x)-f\\left(\\frac12\\right)}{x-\\frac12}=0.$$ 函数 $f'$ 在 $\\left[\\frac12,\\xi_1\\right]$ 上连续（$f$ 在 $(0,2)$ 上二阶可导）、在 $\\left(\\frac12,\\xi_1\\right)$ 内可导，且 $f'\\left(\\frac12\\right)=f'(\\xi_1)=0$，对 $f'$ 在 $\\left[\\frac12,\\xi_1\\right]$ 上应用罗尔定理，存在 $\\xi\\in\\left(\\frac12,\\xi_1\\right)\\subset(0,2)$，使 $f''(\\xi)=0$。",
+    "points": [
+      {
+        "text": "由积分中值定理得 $f(2)=f(\\eta)$，$\\eta\\in\\left(1,\\frac32\\right)$",
+        "weight": 3
+      },
+      {
+        "text": "对 $f$ 在 $[\\eta,2]$ 上用罗尔定理，得 $\\xi_1\\in(\\eta,2)$ 使 $f'(\\xi_1)=0$",
+        "weight": 2
+      },
+      {
+        "text": "由极限条件及连续性得 $f\\left(\\frac12\\right)=0$，进而 $f'\\left(\\frac12\\right)=0$",
+        "weight": 3
+      },
+      {
+        "text": "对 $f'$ 在 $\\left[\\frac12,\\xi_1\\right]$ 上用罗尔定理，得 $\\xi\\in\\left(\\frac12,\\xi_1\\right)$ 使 $f''(\\xi)=0$",
+        "weight": 2
+      }
+    ],
+    "explain": "积分中值定理把积分条件化为 $f(2)=f(\\eta)$，由罗尔定理得 $f'$ 的一个零点；极限条件结合连续性说明 $f\\left(\\frac12\\right)=0$，从而 $f'\\left(\\frac12\\right)=0$；再对 $f'$ 用罗尔定理。",
+    "source": {
+      "type": "exam",
+      "ref": "2024-2025学年 工科数学分析（上）期末试题A 七"
+    },
+    "tags": [
+      "证明",
+      "罗尔定理",
+      "积分中值定理"
+    ]
+  }
+]

@@ -4,7 +4,7 @@
 import json, glob, sys
 bad=[]; n=0; num=0; expr_false=0
 for p in sorted(glob.glob('courses/*/*.json')):
-    if p.endswith('course.json'): continue
+    if p.endswith('course.json') or p.endswith('knowledge.json'): continue
     try: arr=json.load(open(p,encoding='utf-8'))
     except Exception as e: bad.append((p,'JSON',str(e))); continue
     if not isinstance(arr,list): continue
