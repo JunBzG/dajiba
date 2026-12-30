@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
-# V2.4.0 Gitee 镜像 / 发行版附件同步助手
+# V2.4.1 Gitee 镜像 / 发行版附件同步助手
 # 说明：Gitee Pages 已下线；这里只做 Git 镜像与发行版附件。无凭证时不会执行任何远程操作。
 # 用法：
 #   GITEE_REPO=git@gitee.com:JunBzG/dajiba.git bash tools/gitee_sync.sh
-# 前置：本机已有 GitHub main/tag v2.4.0；Gitee 仓库已创建且可推送（SSH key 或 token）。
+# 前置：本机已有 GitHub main/tag v2.4.1；Gitee 仓库已创建且可推送（SSH key 或 token）。
 set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
-VERSION="2.4.0"
+VERSION="2.4.1"
 TAG="v${VERSION}"
 ASSETS=(
   "dist/qimo-dajibaV${VERSION}.html"
