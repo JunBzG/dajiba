@@ -66,10 +66,12 @@ async function openPage(opts = {}){
       const u = String(url);
       window.__fetches.push(u);
       if (window.__failFetch) throw new TypeError('模拟离线');
-      if (u.endsWith('/packs/official/qmb.qmb-bank.json')) return { ok: true, status: 200, text: async () => qmbText };
-      if (u.endsWith('/packs/community/demo-course.qmb-bank.json')) return { ok: true, status: 200, text: async () => demoText };
-      if (u.endsWith('/registry.json')) return { ok: true, status: 200, text: async () => registryText };
-      if (u.endsWith('/latest.json')) return { ok: true, status: 200, text: async () => latestText };
+      const okText = (text, type) => ({ ok: true, status: 200, text: async () => text, blob: async () => new Blob([text], { type: type || 'application/json' }) });
+      if (u.endsWith('/packs/official/qmb.qmb-bank.json')) return okText(qmbText, 'application/json');
+      if (u.endsWith('/qimo-dajibaV2.4.2.html')) return okText('<!DOCTYPE html><html><head><title>App</title></head><body>app</body></html>', 'text/html');
+      if (u.endsWith('/packs/community/demo-course.qmb-bank.json')) return okText(demoText, 'application/json');
+      if (u.endsWith('/registry.json')) return okText(registryText, 'application/json');
+      if (u.endsWith('/latest.json')) return okText(latestText, 'application/json');
       return orig ? orig(u, init) : Promise.reject(new Error('no fetch'));
     };
   }, { qmbText: QMB_TEXT, demoText: DEMO_TEXT, registryText: REGISTRY_TEXT, latestText: LATEST_TEXT });
@@ -595,6 +597,49 @@ await test('手动检查更新 / 课程库刷新 / 不自动联网 / 下载直�
   includes(libErr.text, '内置课程库', '失败后仍可使用内置课程库');
   includes(await page.locator('#app').innerText(), '直接下载课程包', '课程包提供直接下载按钮');
   check(await page.locator('#app a[href*="qimo-dajibaV2.4.2.html"]').count() >= 1, '课程库提供下载全量 App 直链');
+});
+
+await test('直接下载：fetch → Blob 保存，不打开原始 JSON；失败不跳转、可重试', async () => {
+  const { page } = await openPage();
+  await page.evaluate(() => { go('library'); }); await page.waitForTimeout(650);
+  const packLink = page.locator('[data-pack-id="qmb"] a[download]').first();
+  eq(await packLink.count(), 1, '课程库提供直接下载课程包链接');
+  const before = page.url();
+  const [dl] = await Promise.all([ page.waitForEvent('download', { timeout: 15000 }), packLink.click() ]);
+  await page.waitForTimeout(350);
+  eq(page.url(), before, '点击直接下载不跳转到原始 JSON 页面');
+  eq(dl.suggestedFilename(), 'qmb.qmb-bank.json', '下载文件名保持');
+  const head = readFileSync(await dl.path(), 'utf8').slice(0, 80);
+  check(/^\{[\s\S]*"format"\s*:\s*"qmb-bank"/.test(head), '保存的是课程包 JSON 内容', head.slice(0, 40));
+  const fetched = await page.evaluate(() => window.__fetches.slice());
+  check(fetched.some(u => u.endsWith('/packs/official/qmb.qmb-bank.json')), '下载经 fetch 读取静态文件（file://→Pages CORS）', fetched.slice(-2));
+  // 全量 App 直接下载：文件名不得重复 V（qimo-dajibaV2.4.2.html）
+  const [dlApp] = await Promise.all([ page.waitForEvent('download', { timeout: 15000 }), page.locator('#app a[download][href*="qimo-dajibaV2.4.2.html"]').first().click() ]);
+  await page.waitForTimeout(300);
+  eq(dlApp.suggestedFilename(), 'qimo-dajibaV2.4.2.html', '全量 App 下载文件名不出现重复 V');
+  eq(await page.evaluate(() => location.href), before, '下载全量 App 不跳转页面');
+  const badUrls = await page.evaluate(() => [...document.querySelectorAll('#app a[download]')].map(a => ({ href: a.getAttribute('href') || '', text: (a.innerText || '').replace(/\s+/g, ' ').trim() })).filter(x => /qimo-dajibaVV|qimo-dajibaV\.html|\/qimo-dajibaVV/.test(x.href)));
+  eq(badUrls, [], '页面所有下载链接均无重复 V / 错误路径');
+  // 失败路径：网络不可用 → 弹窗提示，不导航、不下载、不打开原文件
+  await page.evaluate(() => { window.__failFetch = true; });
+  const downloads = []; page.on('download', d => downloads.push(d.suggestedFilename()));
+  await page.locator('[data-pack-id="demo-course"] a[download]').first().click();
+  await page.waitForSelector('[data-testid="download-error"]', { timeout: 8000 });
+  await page.waitForTimeout(350);
+  const fail = await page.evaluate(() => ({ modal: (document.querySelector('.download-error-modal')?.innerText || '').replace(/\s+/g, ' '), url: location.href }));
+  includes(fail.modal, '下载未开始', '下载失败显示明确弹窗');
+  includes(fail.modal, '没有跳转到原始 JSON', '失败提示说明不会打开原始文件');
+  includes(fail.modal, '重试下载', '失败弹窗提供重试');
+  includes(fail.modal, '复制下载链接', '失败弹窗提供复制链接');
+  eq(fail.url, before, '失败时页面仍留在 App，不打开原始文件');
+  eq(downloads.length, 0, '失败时没有触发下载');
+  // 重试成功
+  await page.evaluate(() => { window.__failFetch = false; });
+  const [dl2] = await Promise.all([ page.waitForEvent('download', { timeout: 15000 }), page.locator('[data-act="download-retry"]').click() ]);
+  await page.waitForTimeout(300);
+  eq(dl2.suggestedFilename(), 'demo-course.qmb-bank.json', '重试后成功保存课程包');
+  eq(page.url(), before, '重试后仍不跳转到原始 JSON');
+  // 说明：Playwright/Chromium 本身会遵守 download 属性；本用例锁定新实现为 fetch→Blob，且失败不导航。
 });
 
 await browser.close();

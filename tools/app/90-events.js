@@ -44,6 +44,10 @@ document.addEventListener('click', e => {
   const closeEl = target.closest('[data-close]');
   if (closeEl){ closeModal(); return; }
 
+  // 直接下载链接：fetch → Blob 保存，避免跨源/手机浏览器忽略 download 属性后打开原始 JSON
+  const dlAnchor = target.closest('a[download][href]');
+  if (dlAnchor && typeof interceptDownloadAnchor === 'function' && interceptDownloadAnchor(dlAnchor, e)) return;
+
   // 模式下拉：点击外部关闭
   if (state.homeMenuOpen && view === 'practice' && !target.closest('.home-mode-wrap')){
     state.homeMenuOpen = false;
@@ -128,6 +132,18 @@ document.addEventListener('click', e => {
       S.set.courseOrder = [];
       COURSES.sort(courseDefaultCompare);
       applyCourseOrder(); save(true); render(); openCourseOrderModal(); return;
+    }
+    if (act === 'download-retry'){
+      const url = actEl.getAttribute('data-url') || '';
+      const name = actEl.getAttribute('data-name') || '';
+      closeModal(true);
+      if (url) downloadRemoteToFile(url, name);
+      return;
+    }
+    if (act === 'download-copy'){
+      const url = actEl.getAttribute('data-url') || '';
+      if (url) copyDownloadUrl(url);
+      return;
     }
     if (act === 'export-full'){ exportFullBackup(); return; }
     if (act === 'go-library'){ closeAnyModal(); go('library'); return; }

@@ -408,6 +408,95 @@ function exportCoursePack(id){
   }catch(e){ notify('导出失败：' + (e && e.message ? e.message : '浏览器不支持'), 'error'); }
 }
 
+/* ---------------- 直接下载链接：fetch → Blob → 保存，不跳转到原始文件 ----------------
+   HTML download 属性在跨源（file:// 打开离线 App → GitHub Pages）或部分手机/内嵌浏览器
+   会被忽略，浏览器直接导航到 .json/.html，用户会看到原始 JSON。这里改为先 fetch
+   （Pages 提供 CORS），再生成 Blob 触发保存；失败时明确提示且不自动打开原始文件。
+   已带 Content-Disposition: attachment 的 Release 资产（zip）保持直接链接。 */
+const DOWNLOAD_INFLIGHT = new Set();
+function isAttachmentDownloadUrl(url){
+  return /^https?:\/\/github\.com\/[^/]+\/[^/]+\/releases\/download\//i.test(url) || /\.zip(?:[?#]|$)/i.test(url);
+}
+function filenameFromDownloadUrl(url){
+  try{
+    const u = new URL(url, location.href);
+    const base = decodeURIComponent(String(u.pathname || '').split('/').pop() || '');
+    return base || 'download.bin';
+  }catch(e){ return 'download.bin'; }
+}
+function copyDownloadUrl(text){
+  const ok = () => notify('已复制下载链接', 'success', { duration: 1700 });
+  const fail = () => notify('复制失败：请手动选择链接文本复制', 'warn', { duration: 2600 });
+  const fallback = () => {
+    try{
+      const ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.focus(); ta.select(); ta.setSelectionRange(0, text.length);
+      const done = document.execCommand('copy'); ta.remove();
+      if (done) ok(); else fail();
+    }catch(e){ fail(); }
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(ok, fallback);
+  } else fallback();
+}
+function openDownloadErrorDialog(url, filename, reason){
+  openModal({
+    title: '下载未开始',
+    sub: '未自动打开原始文件；可重试或复制链接',
+    cls: 'narrow download-error-modal',
+    body: `<div class="import-error" data-testid="download-error" role="alert"><span class="import-error-icon">${icon('alert')}</span><div><b>${esc(filename)} 未能直接保存</b><div class="import-error-msg">${esc(reason || '网络不可用或浏览器不允许下载')}</div><div class="tiny">没有写入任何文件，也没有跳转到原始 JSON / 网页。常见原因：当前离线、网络被拦截、跨域限制或浏览器不允许脚本保存文件。</div></div></div>
+      <div class="stack" style="margin-top:10px">
+        <button type="button" class="btn primary block" data-act="download-retry" data-url="${esc(url)}" data-name="${esc(filename)}">${icon('download')} 重试下载</button>
+        <button type="button" class="btn secondary block" data-act="download-copy" data-url="${esc(url)}">${icon('copy')} 复制下载链接</button>
+      </div>
+      <div class="source-note" style="margin-top:8px">${icon('info', 'sm')} <span>复制链接后可在联网时打开；若浏览器仍直接显示文件内容，请使用浏览器菜单「另存为」。在线时优先重试；课程包也可在课程库重新安装/下载。</span></div>`,
+    foot: `<button type="button" class="btn secondary grow" data-close="1">关闭</button>`
+  });
+}
+async function downloadRemoteToFile(url, filename){
+  filename = filename || filenameFromDownloadUrl(url);
+  if (DOWNLOAD_INFLIGHT.has(url)){ notify('正在准备下载，请稍候…', 'info', { duration: 1500 }); return false; }
+  DOWNLOAD_INFLIGHT.add(url);
+  notify('正在获取 ' + filename + ' …', 'info', { duration: 1600 });
+  let timer = null, ctrl = null;
+  try{
+    if (typeof fetch !== 'function') throw new Error('当前浏览器不支持联网下载');
+    try{ ctrl = new AbortController(); }catch(e){}
+    if (ctrl) timer = setTimeout(() => { try{ ctrl.abort(); }catch(e){} }, 45000);
+    const res = await fetch(url, { method: 'GET', cache: 'no-store', signal: ctrl ? ctrl.signal : undefined });
+    if (!res || res.ok === false) throw new Error('HTTP ' + (res && res.status || '错误'));
+    const blob = await res.blob();
+    if (!blob || !blob.size) throw new Error('文件为空');
+    const objUrl = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = objUrl; a.download = filename; a.style.display = 'none'; a.rel = 'noopener';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => { try{ URL.revokeObjectURL(objUrl); }catch(e){} }, 60000);
+    notify('已开始下载：' + filename + (navigator.userAgent && /iPhone|iPad|iPod/i.test(navigator.userAgent) ? '（若浏览器打开预览，请用分享/存储到文件）' : ''), 'success', { duration: 2400 });
+    return true;
+  }catch(e){
+    const reason = e && e.name === 'AbortError' ? '请求超时（45 秒）' : (e && e.message ? e.message : '网络不可用');
+    openDownloadErrorDialog(url, filename, reason);
+    return false;
+  }finally{
+    if (timer) clearTimeout(timer);
+    DOWNLOAD_INFLIGHT.delete(url);
+  }
+}
+function interceptDownloadAnchor(a, ev){
+  if (!a) return false;
+  const href = a.getAttribute('href') || '';
+  if (!/^https?:\/\//i.test(href)) return false;          // blob/data/本地锚点交给浏览器默认行为
+  if (isAttachmentDownloadUrl(href)) return false;        // Release zip 自带 attachment；直接链接即可
+  if (ev && (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey || ev.button !== 0)) return false;
+  ev.preventDefault();
+  downloadRemoteToFile(href, a.getAttribute('download') || filenameFromDownloadUrl(href));
+  return true;
+}
+
 /* ---------------- 重置学习数据 / 清除幽灵课程（全部在数据管理） ---------------- */
 function resetCourseData(cid, opts){
   opts = opts || {};
@@ -602,7 +691,7 @@ function collectionCardHtml(col){
     <div class="pack-card-head"><span class="icon-tile ${col.status === 'official' ? 'brand' : 'purple'}">${icon(col.status === 'official' ? 'layers' : 'sparkles')}</span><div class="grow"><div class="pack-title">${esc(col.title || title)} ${status}</div><div class="tiny">${esc(col.description || '')}</div><div class="tiny">${entries.length} 门课程 · 约 ${Math.max(1, Math.round(total / 1024))} KB · 作者：${esc(col.author || '见课程')} · 许可：${esc(col.license || '见各课程')}</div></div></div>
     <div class="btn-row" style="margin-top:8px">
       <button type="button" class="btn sm primary" data-act="install-collection" data-collection="${esc(col.id)}" ${state.library.collectionBusy === col.id ? 'disabled' : ''}>${icon('download', 'sm')} ${esc(state.library.collectionBusy === col.id ? '安装中…' : (col.id === 'all-official' ? '安装全部官方课程包' : '安装社区合集'))}</button>
-      ${col.id === 'all-official' ? `<a class="btn sm secondary" href="${esc(resolveSiteUrl('qimo-dajibaV' + APP_VERSION + '.html'))}" download="qimo-dajibaV${esc(APP_VERSION)}.html" rel="noopener noreferrer">${icon('download', 'sm')} 下载全量 App</a>` : ''}
+      ${col.id === 'all-official' ? `<a class="btn sm secondary" href="${esc(resolveSiteUrl('qimo-dajiba' + APP_LABEL + '.html'))}" download="qimo-dajiba${esc(APP_LABEL)}.html" rel="noopener noreferrer">${icon('download', 'sm')} 下载全量 App</a>` : ''}
     </div>
     <div class="pack-note tiny">${col.id === 'all-official' ? '仅安装尚未安装/可更新的官方课程包；需要联网获取，失败会回退为直接下载/本地导入；不替换当前单文件 App。' : '社区内容按作者/许可收录，未验证；安装前会再次确认；不进入预装/核心或默认课程。'}</div>
   </article>`;
@@ -626,7 +715,7 @@ function tplLibrary(){
       <div class="rail-title"><span>当前安装</span><span class="badge brand">${installedCount} 门课程</span></div>
       <div class="tiny" style="line-height:1.7">当前 App：${esc(DATA.edition === 'core' ? '核心版' : '全量版')} · 预装 ${BUILTIN.length} 门；用户课程包 ${PACK_RECORDS.length} 个（${originLabelForCourse({ origin: 'local' })}/官方/社区/本地均可安装、卸载、排序，地位等同）。${ghostCount() ? '另有 ' + ghostCount() + ' 门仅存档进度。' : ''}</div>
       <div class="btn-row" style="margin-top:8px">
-        <a class="btn sm primary" href="${esc(SITE.fullApp || resolveSiteUrl('qimo-dajibaV' + APP_VERSION + '.html'))}" download="qimo-dajibaV${esc(APP_VERSION)}.html" rel="noopener noreferrer">${icon('download', 'sm')} 下载全量 App（单文件）</a>
+        <a class="btn sm primary" href="${esc(SITE.fullApp || resolveSiteUrl('qimo-dajiba' + APP_LABEL + '.html'))}" download="qimo-dajiba${esc(APP_LABEL)}.html" rel="noopener noreferrer">${icon('download', 'sm')} 下载全量 App（单文件）</a>
         <button type="button" class="btn sm secondary" data-act="go-updates">${icon('refresh', 'sm')} 检查更新</button>
         <button type="button" class="btn sm ghost" data-act="open-import">${icon('archive', 'sm')} 导入完整备份/进度</button>
       </div>
@@ -858,7 +947,7 @@ function tplNoCourse(){
           ${hasBundled ? `<button type="button" class="btn primary" data-act="restore-all-bundled">${icon('refresh')} 恢复预装课程</button>` : ''}
           <button type="button" class="btn primary" data-act="go-library">${icon('more')} 更多课程 / 课程库</button>
           <button type="button" class="btn secondary" data-act="importbank">${icon('upload')} 导入本地课程包</button>
-          <a class="btn secondary" href="${esc(SITE.fullApp || resolveSiteUrl('qimo-dajibaV' + APP_VERSION + '.html'))}" download="qimo-dajibaV${esc(APP_VERSION)}.html" rel="noopener noreferrer">${icon('download')} 下载全量 App</a>
+          <a class="btn secondary" href="${esc(SITE.fullApp || resolveSiteUrl('qimo-dajiba' + APP_LABEL + '.html'))}" download="qimo-dajiba${esc(APP_LABEL)}.html" rel="noopener noreferrer">${icon('download')} 下载全量 App</a>
         </div>
         <div class="source-note" style="margin-top:10px">${icon('info', 'sm')} 不自动联网/不自动安装；恢复预装使用当前 bundle，课程库安装需手动点击并确认。</div>
       </div>
@@ -898,7 +987,7 @@ function openMissingCoursesDialog(list, opts){
     <div class="btn-row" style="margin-top:8px">
       <button type="button" class="btn secondary" data-act="missing-library">${icon('more', 'sm')} 去课程库找课程</button>
       <button type="button" class="btn secondary" data-act="missing-import">${icon('upload', 'sm')} 导入课程包</button>
-      <a class="btn secondary" href="${esc(SITE.fullApp || resolveSiteUrl('qimo-dajibaV' + APP_VERSION + '.html'))}" download="qimo-dajibaV${esc(APP_VERSION)}.html" rel="noopener noreferrer">${icon('download', 'sm')} 下载全量 App</a>
+      <a class="btn secondary" href="${esc(SITE.fullApp || resolveSiteUrl('qimo-dajiba' + APP_LABEL + '.html'))}" download="qimo-dajiba${esc(APP_LABEL)}.html" rel="noopener noreferrer">${icon('download', 'sm')} 下载全量 App</a>
     </div>
   </div>`, { cls: 'wide missing-modal', sub: (opts.afterImport ? '导入已完成；' : '') + '进度未丢失，安装后自动恢复', foot: `<button type="button" class="btn secondary grow" data-close="1">稍后处理</button><button type="button" class="btn primary grow" data-act="go-library">${icon('more', 'sm')} 去课程库</button>`, onClose: opts.onClose || null });
 }
