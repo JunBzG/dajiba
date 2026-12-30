@@ -7,26 +7,28 @@
 [![Code: MIT](https://img.shields.io/badge/code-MIT-blue.svg)](LICENSE)
 [![Content: CC BY-NC-SA 4.0](https://img.shields.io/badge/content-CC%20BY--NC--SA%204.0-lightgrey.svg)](LICENSE-CONTENT)
 
-- **在线版（GitHub Pages）**：<https://junbzg.github.io/dajiba/> —— 首页 `/` 是**核心版**（预装最近更新的 3 门官方课程）；`/full.html` 是**全量版**（4 门官方课程）；`/qimo-dajibaV2.4.1.html`、`/qimo-dajibaV2.4.1-core.html` 可直链下载；`/latest.json`（更新清单）、`/registry.json`（课程 Registry）、`/packs/official/*.qmb-bank.json` 与 `/packs/community/demo-course.qmb-bank.json` 随 Pages 提供。
-- **离线下载（GitHub Release）**：<https://github.com/JunBzG/dajiba/releases/tag/v2.4.1> —— 资产含 `qimo-dajibaV2.4.1.html`（全量）、`qimo-dajibaV2.4.1-core.html`（核心）、`math-analysis-author-kit-V2.4.1.zip`（作者包）。
+- **在线版（GitHub Pages）**：<https://junbzg.github.io/dajiba/> —— 首页 `/` 是**核心版**（预装最近更新的 3 门官方课程）；`/full.html` 是**全量版**（4 门官方课程）；`/qimo-dajibaV2.4.2.html`、`/qimo-dajibaV2.4.2-core.html` 可直链下载；`/latest.json`（更新清单）、`/registry.json`（课程 Registry）、`/packs/official/*.qmb-bank.json` 与 `/packs/community/demo-course.qmb-bank.json` 随 Pages 提供。
+- **离线下载（GitHub Release）**：<https://github.com/JunBzG/dajiba/releases/tag/v2.4.2> —— 资产含 `qimo-dajibaV2.4.2.html`（全量）、`qimo-dajibaV2.4.2-core.html`（核心）、`qimo-dajiba-author-kit-V2.4.2.zip`（作者包，全课程通用）。
 - **本仓库**：源码 + 题库源文件 + 测试 + 文档 + 课程包/Registry 源的单仓库（V1.3.0 起）。
 - **Gitee / 国内入口**：**尚未上线**。Gitee 镜像、Gitee 发行版附件与 EdgeOne 国内网页入口待账号/凭证/域名就绪后同步（不阻塞 GitHub 发布）；Gitee Pages 已下线、不可用。清单见 [docs/Gitee与国内入口同步清单.md](docs/Gitee与国内入口同步清单.md)，镜像推送辅助脚本为 `tools/gitee_sync.sh`（待凭证，未执行）。
 
 > **许可先说清楚**：代码是 MIT 开源；题库与文档内容按 CC BY-NC-SA 4.0 提供；其中来自睿科资料库、lamaper、居白多等第三方的内容**不在本项目再许可范围内**，请先读 [NOTICE.md](NOTICE.md)。本项目不是“全部内容均为 OSI 开源许可”的仓库。**完整备份文件含全部已安装课程包（可能含第三方/作者内容），仅用于个人迁移/备份，请勿公开分享。**
 
-![V2.4.1 首页（桌面 · 工数为默认课程，带进度与自建列表）](docs/images/v24/v24-home-desktop.png)
+![V2.4.2 首页（桌面 · 工数为默认课程，带进度与自建列表）](docs/images/v24/v24-home-desktop.png)
 
 <p align="center">
-  <img src="docs/images/v24/v24-courses.png" width="600" alt="V2.4.1 课程与更多课程弹层：预装/本地/幽灵课程与来源标识">
+  <img src="docs/images/v24/v24-courses.png" width="600" alt="V2.4.2 课程与更多课程弹层：预装/本地/幽灵课程与来源标识">
 </p>
 
-> **V2.4.1（2026-12-30）**：只修“微信文件预览回退页”视觉——材质、品牌标志、文案层级对齐默认**清爽蓝白（fresh）**主题与深色模式；`docs/images/wechat-preview.png` 同步换为新版 fresh 浅色回退页。其余功能、数据、存档、课程包、完整备份、作者包格式与 V2.4.0 完全一致；无题库/存档/课程包格式变化。详见 [V2.4.1 发布说明](docs/releases/V2.4.1.md) 与 [CHANGELOG](CHANGELOG.md) 顶部。
+> **V2.4.2（2026-12-30）**：主要改**作者包 Release 资产名**（另把 1 处测试断言改为按实际可滚动基准，防慢环境误报；不改 App 行为）——V2.2 的 `math-analysis-author-kit-*` 只服务工数、是历史遗留；V2.4 作者包已全课程通用，统一为 **`qimo-dajiba-author-kit-V2.4.2.zip`**（与 App 资产 `qimo-dajibaV2.4.2*.html` 同前缀）。`latest.json`、App 检查更新、构建/发布脚本、Gitee 清单同步；v2.4.1 的旧名资产已就地更正为 `qimo-dajiba-author-kit-V2.4.1.zip`（同内容），v2.4.0 历史旧名保留。**App 功能/格式/存档/数据与 V2.4.1 完全相同**；V2.4.1 的微信回退页 fresh/深色视觉修复保留。详见 [V2.4.2 发布说明](docs/releases/V2.4.2.md) 与 [CHANGELOG](CHANGELOG.md) 顶部。
+>
+> **V2.4.1（2026-12-30，历史）**：只修“微信文件预览回退页”视觉——材质、品牌标志、文案层级对齐默认**清爽蓝白（fresh）**主题与深色模式；`docs/images/wechat-preview.png` 同步换为新版 fresh 浅色回退页。其余功能、数据、存档、课程包、完整备份、作者包格式与 V2.4.0 完全一致；无题库/存档/课程包格式变化。作者包旧名 `math-analysis-author-kit-V2.4.1.zip` 已更正为 `qimo-dajiba-author-kit-V2.4.1.zip`（V2.2 前缀为历史遗留）；V2.4.0 历史旧名保留。详见 [V2.4.1 发布说明](docs/releases/V2.4.1.md) 与 [CHANGELOG](CHANGELOG.md) 顶部。
 >
 > **V2.4.0（2026-12-30，历史）**：课程模型去中心化——预装/官方包/社区/本地地位等同，可安装、卸载、排序、恢复，允许删空；**核心版**（预装最近更新的 3 门官方，工数/AI/习概，1960 题）与**全量版**（4 门官方，2329 题）双构建；**课程库/更多课程**、手动**检查更新**（`latest.json`）、**IndexedDB** 课程包存储与旧 `qmb_banks_v1` 迁移、官方全量/社区集合安装；默认导出改为**完整备份**（学习数据 + manifest + 全部已安装课程包），「仅导出进度」为次选项；**幽灵课程**（未安装但有存档进度）、**单课程重置**（统一在「我的 → 数据管理」）、方向设置迁入课程菜单；修复 V2.2.0 图标截断并补齐 Pages 图标/manifest（**不做 SW/PWA**）；课程/方向 icon 与来源徽标真正展示；作者包升级到 V2.4.0（`formatVersion:2` 可选元数据、校验器/预览器/模板/示例）。详见 [V2.4.0 发布说明](docs/releases/V2.4.0.md) 与 [CHANGELOG](CHANGELOG.md) 顶部。
 >
 > **更早历史**：V2.2.0（并入工科数学分析 545 题 + 15 张知识卡、知识卡公式、作者包）、V2.1.x（首页/进度重构、固定自评坞、悬浮栏、知识卡筛选、课程色点、左右滑切题、材料框、证明 kind）、V2.0.0（四入口与列表 × 模式）均已归档；发布说明见 [docs/releases/](docs/releases/)。V2.2.0 及更早使用旧课程包机制（V2.2.0 与 V2.4.0 共用 v4 学习键；V2.0.0 及更早使用旧存档键），升级与兼容口径见下文与 [存档兼容性](docs/存档兼容性.md)。
 
-V2.4.1（V2.4 系列界面；按 V2.4.1 构建重生成，文件名不变）的 12 张真实构建截图（1280×900，全量版）见 **[docs/images/v24/README.md](docs/images/v24/README.md)**：
+V2.4.2（V2.4 系列界面；按 V2.4.2 构建重生成，文件名不变）的 12 张真实构建截图（1280×900，全量版）见 **[docs/images/v24/README.md](docs/images/v24/README.md)**：
 
 | 截图 | 画面 | 截图 | 画面 |
 |---|---|---|---|
@@ -39,14 +41,14 @@ V2.4.1（V2.4 系列界面；按 V2.4.1 构建重生成，文件名不变）的 
 
 历史截图保留在 [docs/images/v21/](docs/images/v21/README.md)（V2.2.0，26 张）与 [docs/images/v2/](docs/images/v2/README.md)（V2.0.0，30 张），仅作历史对照。
 
-> **微信“文件预览”回退页**：V2.4.1 已把材质、品牌标志与文案对齐默认清爽蓝白（fresh），并处理深色模式（深色已人工验证）；见 ![微信文件预览回退页（1280×900，fresh）](docs/images/wechat-preview.png)。微信内仍不执行本地脚本，按回退页提示用系统浏览器打开或访问网页版。
+> **微信“文件预览”回退页**：V2.4.1 起已把材质、品牌标志与文案对齐默认清爽蓝白（fresh），并处理深色模式（深色已人工验证；V2.4.2 沿用）；见 ![微信文件预览回退页（1280×900，fresh）](docs/images/wechat-preview.png)。微信内仍不执行本地脚本，按回退页提示用系统浏览器打开或访问网页版。
 
 ## 这是什么
 
 - **完全离线**：单个 HTML 文件，无网络请求、无账号、无后端、无统计上报；数据只在本机浏览器。联网只发生在你主动点击「刷新官方课程列表 / 检查更新 / 安装课程包 / 下载」时。
 - **多课程**：4 门官方课程共 **2329 题**——工科数学分析（上）545 题 + 15 张知识卡、人工智能与计算科学 A（1230 题）、习近平新时代中国特色社会主义思想概论（185 题）、启明杯 · 科技百科（369 题）。默认课程 = 当前排序第一；新用户初始按内容更新日 `updatedAt` 降序（工数 2026-12-30 → AI 2026-12-29 → 习概 2026-12-29 → 启明杯 2026-12-16），同日用 `order` 兜底；`order` 仅作兜底/展示。
 - **核心版 vs 全量版**：两者只是**预装组合**，不是身份。核心版预装最近更新的 3 门官方课程（工数 + AI + 习概，**1960 题**）；全量版预装全部 4 门官方课程（**2329 题**）。Pages 首页 `/` 为核心版、`/full.html` 为全量版；Release 同时提供两份；核心版缺的启明杯可在课程库一键安装或下载全量 App。
-- **课程模型（V2.4.0 引入，V2.4.1 沿用）**：预装（`bundled`）、官方包（`official-pack`）、社区（`community`）、本地（`local`）**地位等同**——都可安装/卸载/排序/恢复、都可导出；允许把课程删空，删空后显示空状态（恢复预装 / 课程库 / 导入 / 下载全量）。卸载只移除课程包，**保留**进度、错题、收藏、笔记、列表、模考与日志；重新安装同 id 后按 `课程id/题号` 自动恢复。默认 = 排序第一；新安装课程追加末尾、不抢当前；删除当前课程自动切到下一门；已有用户升级保留当前课程、顺序、进度、列表与偏好。
+- **课程模型（V2.4.0 引入，V2.4.1/V2.4.2 沿用）**：预装（`bundled`）、官方包（`official-pack`）、社区（`community`）、本地（`local`）**地位等同**——都可安装/卸载/排序/恢复、都可导出；允许把课程删空，删空后显示空状态（恢复预装 / 课程库 / 导入 / 下载全量）。卸载只移除课程包，**保留**进度、错题、收藏、笔记、列表、模考与日志；重新安装同 id 后按 `课程id/题号` 自动恢复。默认 = 排序第一；新安装课程追加末尾、不抢当前；删除当前课程自动切到下一门；已有用户升级保留当前课程、顺序、进度、列表与偏好。
 - **来源与信任**：来源按**安装渠道**判定——App bundle（预装）、官方 Registry 在线安装（官方包）、社区集合（社区）、离线手工导入/本地文件/完整备份恢复（本地/未验证）；与预装完全一致的包按预装恢复。**不信任包内 `origin`/`official` 自声明**；SHA-256 只做完整性/清单/去重/缺包提示，**不做签名、不钉死哈希、不用于官方认证**；不做防篡改承诺。`minAppVersion` 不满足、`packFormatVersion > 2` 会被拒绝；`formatVersion 1/2` 兼容。
 - **存储**：用户课程包（官方/社区/本地/覆盖包）存入 **IndexedDB `qmb_packs_v1`**；旧 `qmb_banks_v1` 首次启动迁移并保留旧键 + 备份键 `qmb_banks_v1_backup`；IndexedDB 不可用/写入失败时回退 localStorage 并提示；预装课程来自 bundle，不占用户包存储。学习数据仍在 `qmb_v21_*` 存档键（V2.1.0 起）；V2.1/V2.2 的 v4 数据、v1/v2/v3 旧存档与 QMB1–QMB4 继续兼容。
 - **完整备份（默认导出）**：`我的 → 导出完整备份` 一键下载学习数据 + manifest + **所有已安装课程包**（含预装/官方/社区/本地，含知识卡）；文件含第三方/作者内容，**仅个人迁移/备份，请勿公开分享**。「仅导出进度」是次选项（学习数据 + manifest，不含题库正文）；QMB4 存档码仍只含学习数据 + 清单。恢复完整备份可同时恢复课程包 + 进度 +（覆盖模式下）备份时的当前课程；同 id 冲突在预览中确认；包按本地/未验证恢复，与预装一致的按预装恢复；未知本地包不伪造来源。
@@ -56,7 +58,8 @@ V2.4.1（V2.4 系列界面；按 V2.4.1 构建重生成，文件名不变）的 
 - **幽灵课程**：存档里有进度/相关自建列表（自动生成的默认列表不算进度）但课程包已卸载时，在课程列表灰色显示；点击给出恢复预装 / 从官方或社区渠道安装 / 下载课程包 / 导入本地包 / 去数据管理引导；安装后自动按题号恢复；**不自动联网/安装**。核心版启动时若存在仅存档进度的课程（如未预装的启明杯），会提示可在「更多课程」安装/恢复或下载全量，不自动安装。
 - **课程/方向 icon**：课程徽标优先用 `course.icon`（∫ / 🤖 / 📕 / 🏛️，最多 4 字符）否则首字；方向 icon 在知识卡方向芯片/章节、列表构建器方向筛选、方向设置/已屏蔽提示显示；旧 SVG UI sprite 保留。
 - **图标与 manifest**：单文件内只保留 32×32 favicon（约 2.6 KB PNG）；192/512/maskable/apple-touch/favicon.ico 作为 Pages 静态文件 + `site.webmanifest`（`display: standalone`）。**不做 Service Worker / 完整 PWA**；「添加到主屏幕/桌面快捷方式」以浏览器能力为准，不承诺与原生 App 相同体验。V2.2.0 的图标截断问题在 V2.4.0 修复（未热修 V2.2.0）。
-- **作者包 V2.4 系列（当前资产 V2.4.1）**：`formatVersion 2`（V2.4.0 引入，旧 v1 继续可导入）；可选新元数据 `packVersion/updatedAt/author/authorUrl/license/homepage/credits/changelog/minAppVersion/packFormatVersion/sha256`；`course` 可含 `updatedAt/version/.../idAliases`；校验器/预览器/模板/示例/README 已更新（源码在 [docs/handoff/题库作者包/](docs/handoff/题库作者包/README.md)）；完整 zip 是 Release 资产 [math-analysis-author-kit-V2.4.1.zip](https://github.com/JunBzG/dajiba/releases/download/v2.4.1/math-analysis-author-kit-V2.4.1.zip)、不入库；作者包格式/元数据口径不变（`formatVersion 2`、`minAppVersion 2.4.0` 保留）。单包 ≤3 MB / ≤3000 题；只收 JSON/文本/LaTeX，禁 HTML/脚本/图片/SVG/PDF。
+- **作者包 V2.4 系列（当前资产 V2.4.2；全课程通用）**：`formatVersion 2`（V2.4.0 引入，旧 v1 继续可导入）；可选新元数据 `packVersion/updatedAt/author/authorUrl/license/homepage/credits/changelog/minAppVersion/packFormatVersion/sha256`；`course` 可含 `updatedAt/version/.../idAliases`；校验器/预览器/模板/示例/README 已更新（源码在 [docs/handoff/题库作者包/](docs/handoff/题库作者包/README.md)）；完整 zip 是 Release 资产 [qimo-dajiba-author-kit-V2.4.2.zip](https://github.com/JunBzG/dajiba/releases/download/v2.4.2/qimo-dajiba-author-kit-V2.4.2.zip)、不入库；作者包内容覆盖模板/校验器/预览器/示例/`pack_meta.md`/接口文档，**全课程通用**；格式/元数据口径不变（`formatVersion 2`、`minAppVersion 2.4.0` 保留）。
+  - **命名说明**：`math-analysis-author-kit-*` 是 V2.2“只服务工数”的旧名，只适用当时；V2.4.1 历史旧名已更正为 `qimo-dajiba-author-kit-V2.4.1.zip`（同内容）；V2.4.0 历史旧名保留；**V2.4.2 起统一 `qimo-dajiba-author-kit-V2.4.2.zip`**。单包 ≤3 MB / ≤3000 题；只收 JSON/文本/LaTeX，禁 HTML/脚本/图片/SVG/PDF。
 - **社区**：同一仓库不同目录——`packs/official/`（由 `courses/` 生成，带 SHA-256）与 `packs/community/`（当前仅示例 `demo-course`：原创 7 题 + 知识卡，作者 JunBzG，CC BY-NC-SA 4.0；**未验证**，不进预装/核心/默认）；`packs/registry.json` 由构建生成（4 官方 + 1 社区，集合 `all-official` / `community`）。社区“全量”= 社区集合安装进同一 App，**不做社区 App**；举报/下架走 Issues；作者必须明确许可。
 - **为备考保留的细节**：章节知识卡 / 易错提醒、例题集中练、错题连对 3 次移出、填空类型与算术符号条、人工认可、答题日志、笔记、全屏专注、KaTeX、方向屏蔽、选项乱序（内容/字母/解析区间重映射）、材料框、左右滑切题、证明题 `short+kind:"proof"`。
 - **进度模型（V2.1.0 起）**：`progress[key] = { done, mastery, right, wrong, attempts, wrongBook, streak, due, lastAt, lastResult, sec }`，跨列表/跨模式共享；`mastery = clamp(净答对×5, 0, 100)`；闪记只写 done/mastery/due/历史，不进正确率/错题本/连对；速览只读不写；错→次日、对→清除、闪记→1/3/7 天。
@@ -77,9 +80,9 @@ V2.4.1（V2.4 系列界面；按 V2.4.1 构建重生成，文件名不变）的 
 
 ### 用现成文件（推荐给使用者）
 
-1. 打开在线版 <https://junbzg.github.io/dajiba/>（核心版）或 <https://junbzg.github.io/dajiba/full.html>（全量版）；也可从 [Releases](https://github.com/JunBzG/dajiba/releases/tag/v2.4.1) 下载 `qimo-dajibaV2.4.1.html`（全量）或 `qimo-dajibaV2.4.1-core.html`（核心）。
+1. 打开在线版 <https://junbzg.github.io/dajiba/>（核心版）或 <https://junbzg.github.io/dajiba/full.html>（全量版）；也可从 [Releases](https://github.com/JunBzG/dajiba/releases/tag/v2.4.2) 下载 `qimo-dajibaV2.4.2.html`（全量）或 `qimo-dajibaV2.4.2-core.html`（核心）。
 2. 用系统浏览器打开；手机可“添加到主屏幕/桌面快捷方式”（以浏览器能力为准，不做 PWA/SW，不承诺原生体验）。
-3. 微信“文件预览”不执行本地 HTML 脚本；请用系统浏览器打开。V2.4.1 的回退页已对齐默认清爽蓝白（fresh）与深色模式，见 [微信打开提示](docs/images/wechat-preview.png) 与 [使用说明](docs/使用与原理说明.md)。
+3. 微信“文件预览”不执行本地 HTML 脚本；请用系统浏览器打开。V2.4.1 起回退页已对齐默认清爽蓝白（fresh）与深色模式（V2.4.2 沿用），见 [微信打开提示](docs/images/wechat-preview.png) 与 [使用说明](docs/使用与原理说明.md)。
 4. 升级 App 前请先「导出完整备份」：单文件换文件后 `file://` 可能不共享浏览器存储；同源 Pages 通常保留。课程包可在「更多课程」单独安装/更新，不需要换 App。
 
 ### 从源码构建
@@ -88,13 +91,13 @@ V2.4.1（V2.4 系列界面；按 V2.4.1 构建重生成，文件名不变）的 
 
 ```bash
 python3 tools/build.py
-# -> dist/期末大绩霸V2.4.1.html      全量版（4 门官方，2329 题）
-# -> dist/期末大绩霸V2.4.1-core.html 核心版（最近 3 门官方，1960 题）
-# 同时生成 qimo-dajibaV2.4.1*.html、Pages 入口 index.html/full.html、图标/manifest、
+# -> dist/期末大绩霸V2.4.2.html      全量版（4 门官方，2329 题）
+# -> dist/期末大绩霸V2.4.2-core.html 核心版（最近 3 门官方，1960 题）
+# 同时生成 qimo-dajibaV2.4.2*.html、Pages 入口 index.html/full.html、图标/manifest、
 # packs/、registry.json、latest.json
 ```
 
-打开 `dist/期末大绩霸V2.4.1.html` 即可（当前构建：全量 4,950,476 B ≈ 4.95 MB；核心 4,592,798 B ≈ 4.59 MB）。`dist/` 与 `packs/` 由构建生成（`packs/` 与 `latest.json` 当前已入库；`dist/` 不入库）；Release 附件由 CI 生成。只想要单文件时，记住 `full` 与 `core` 是同一份源码的两个预装组合；`/full.html` 不是另一套代码。
+打开 `dist/期末大绩霸V2.4.2.html` 即可（当前构建约 4.95 MB / 核心约 4.59 MB；精确字节以 Release 实测为准）。`dist/` 与 `packs/` 由构建生成（`packs/` 与 `latest.json` 当前已入库；`dist/` 不入库）；Release 附件由 CI 生成。只想要单文件时，记住 `full` 与 `core` 是同一份源码的两个预装组合；`/full.html` 不是另一套代码。
 
 ## 仓库结构
 
@@ -129,8 +132,8 @@ python3 tools/build.py
 │   └── fixtures/legacy/   # 旧版构建快照，仅用于兼容性回归
 ├── docs/                  # 使用手册、题库格式、设计记录、发布说明、来源调研
 │   ├── design/            # 设计记录（V2.4.0 需求大对齐、V2.1.0、V2.0.0 等）
-│   ├── releases/          # 版本发布说明（V2.4.1、V2.4.0、V2.2.0、V2.1.x、V2.0.0）
-│   ├── images/v24/        # V2.4.1 真实构建截图（12 张，V2.4 系列）+ README.md 清单
+│   ├── releases/          # 版本发布说明（V2.4.2、V2.4.1、V2.4.0、V2.2.0、V2.1.x、V2.0.0）
+│   ├── images/v24/        # V2.4.2 真实构建截图（12 张，V2.4 系列）+ README.md 清单
 │   ├── images/v21/        # V2.2.0 历史截图（26 张）
 │   └── images/v2/         # V2.0.0 历史截图（30 张 + compare-before-after.png）
 ├── .github/               # CI、Pages、Release 工作流与 Issue/PR 模板
@@ -150,12 +153,12 @@ python3 tools/build.py
 python3 tools/validate_course.py --all
 python3 tools/validate_blank_kinds.py
 python3 tools/build.py
-python3 tools/verify_html.py dist/期末大绩霸V2.4.1.html          # 结构：全量
-python3 tools/verify_html.py dist/期末大绩霸V2.4.1-core.html     # 结构：核心
-node tools/check_view.mjs dist/期末大绩霸V2.4.1.html              # 视图静态
+python3 tools/verify_html.py dist/期末大绩霸V2.4.2.html          # 结构：全量
+python3 tools/verify_html.py dist/期末大绩霸V2.4.2-core.html     # 结构：核心
+node tools/check_view.mjs dist/期末大绩霸V2.4.2.html              # 视图静态
 python3 tools/check_icons.py dist/index.html --site dist --pages  # 图标/manifest
 python3 tools/check_packs.py                                     # 课程包/Registry/latest 一致性
-node tools/smoke2.mjs dist/期末大绩霸V2.4.1.html                  # 功能烟测
+node tools/smoke2.mjs dist/期末大绩霸V2.4.2.html                  # 功能烟测
 ```
 
 当前静态基线（本分支验证时）：结构 **220**（全量）/ **202**（核心，含 2 项微信回退页回归）；视图 **86**；课程包/Registry/latest 一致性 **26**；烟测 **71**；图标检查通过（5 张 PNG + favicon.ico，合计约 97.4 KiB；单文件 favicon base64 3,576 字符）。实际数字以 CI / `preflight` 为准。
@@ -173,12 +176,12 @@ cd ../..
 运行：
 
 ```bash
-node tests/browser/run.mjs      # 27 个用例 / 464 条断言：首页/悬浮栏、自评坞、闪记/速览/极速、模考、隔离存档、下拉统一、知识卡、滑动、材料框等
+node tests/browser/run.mjs      # 27 个用例 / 465 条断言：首页/悬浮栏、自评坞、闪记/速览/极速、模考、隔离存档、下拉统一、知识卡、滑动、材料框等
 node tests/browser/compat.mjs   # 95 条断言：旧存档兼容（v1/v2/v3、QMB1/QMB2/QMB3 → V2.1.x 映射、QMB4 往返与旧键隔离）
-node tests/browser/v24.mjs      # V2.4/V2.4.1 专项 9 个用例 / 191 条断言：排序/核心全量/来源/IndexedDB/幽灵/完整备份/数据管理/空状态/更新/图标
+node tests/browser/v24.mjs      # V2.4/V2.4.1/V2.4.2 专项 9 个用例 / 191 条断言：排序/核心全量/来源/IndexedDB/幽灵/完整备份/数据管理/空状态/更新/图标
 ```
 
-> 本轮验证：主测试 **27 个用例 / 464 条断言**、`compat.mjs` **95 条**、`v24.mjs` **9 个用例 / 191 条**均通过；完整 `preflight --browser` **14/14 通过**（323.2s，含构建/双结构/图标/包校验/烟测/三套浏览器测试）；最终以 CI / `preflight` 日志及 `tests/artifacts/` 为准。
+> 本轮验证：主测试 **27 个用例 / 465 条断言**、`compat.mjs` **95 条**、`v24.mjs` **9 个用例 / 191 条**均通过；完整 `preflight --browser` **14/14 通过**（含构建/双结构/图标/包校验/烟测/三套浏览器测试；时间以 CI/preflight 日志为准）；最终以 CI / `preflight` 日志及 `tests/artifacts/` 为准。
 
 ### 一键发布前检查
 
@@ -186,7 +189,7 @@ node tests/browser/v24.mjs      # V2.4/V2.4.1 专项 9 个用例 / 191 条断言
 node tools/preflight.mjs --python python3 --browser
 ```
 
-非浏览器 11 步：题库校验 → 填空类型校验 → 构建（全量 + 核心 + Pages 资产）→ 结构检查（全量）→ 结构检查（核心）→ 视图检查（全量）→ 视图检查（核心）→ 图标/manifest（离线单文件）→ 图标/manifest（Pages 入口）→ 课程包/Registry/latest 一致性 → 功能烟测；加 `--browser` 再跑 `run.mjs`、`compat.mjs`、`v24.mjs`（共 14 步）。默认读取 `dist/期末大绩霸V2.4.1.html` 与 `dist/期末大绩霸V2.4.1-core.html`，支持 `--no-build` / `--html` / `--core`。CI 运行同一套检查（`.github/workflows/ci.yml` 使用 `--browser`）。测试数量与最终结果见 [V2.4.1 发布说明](docs/releases/V2.4.1.md) 与 CI。
+非浏览器 11 步：题库校验 → 填空类型校验 → 构建（全量 + 核心 + Pages 资产）→ 结构检查（全量）→ 结构检查（核心）→ 视图检查（全量）→ 视图检查（核心）→ 图标/manifest（离线单文件）→ 图标/manifest（Pages 入口）→ 课程包/Registry/latest 一致性 → 功能烟测；加 `--browser` 再跑 `run.mjs`、`compat.mjs`、`v24.mjs`（共 14 步）。默认读取 `dist/期末大绩霸V2.4.2.html` 与 `dist/期末大绩霸V2.4.2-core.html`，支持 `--no-build` / `--html` / `--core`。CI 运行同一套检查（`.github/workflows/ci.yml` 使用 `--browser`）。测试数量与最终结果见 [V2.4.2 发布说明](docs/releases/V2.4.2.md) 与 CI。
 
 更多：本仓库自带 [CONTRIBUTING.md](CONTRIBUTING.md)（开发/题库贡献流程）、[SECURITY.md](SECURITY.md)（安全问题报告）、[CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)（社区行为准则）、[docs/MAINTAINING.md](docs/MAINTAINING.md)（发布与维护）、[docs/Gitee与国内入口同步清单.md](docs/Gitee与国内入口同步清单.md)（Gitee/EdgeOne 待办）。
 
