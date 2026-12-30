@@ -740,7 +740,7 @@ await test('旧版存档导入：v1/v2/v3、旧今日列表与旧键隔离', asy
 await test('新增回归：横滑渐隐/仅点击滚入、禁用引导、IME、导入原位刷新', async () => {
   // 横滑：隐藏滚动条、溢出侧渐隐、仅点击时滚入选中项
   {
-    const { page } = await fresh({}, { width: 320, height: 760 });
+    const { page } = await fresh({}, { width: 280, height: 760 });
     await page.evaluate(() => {
       const singles = curCourse().qs.filter(q => q.type === 'single').slice(0, 8);
       for (let i = 0; i < 8; i++) createListFromKeys([singles[i].key], '很长很长的自建列表名称' + (i + 1), { source: 'manual', switchTo: true, mode: 'seq' });
@@ -755,7 +755,7 @@ await test('新增回归：横滑渐隐/仅点击滚入、禁用引导、IME、�
     check(!/transparent 0/.test(initMask), '初始最左端只做右侧渐隐（左侧「全部」不被虚化）', initMask);
     eq(rows.scrollbar, 'none', '最近列表滚动条已隐藏');
     eq(rows.dynScrollbar, 'none', '动态范围滚动条已隐藏');
-    check(rows.dynOverflow, '320 宽动态范围溢出');
+    check(rows.dynOverflow, '280 宽动态范围溢出（窄屏渐隐回归）');
     // 点击最右的动态胶囊（未刷）：选中后应自动滚入可见
     await page.locator('.home-scope-chip').last().click(); await page.waitForTimeout(900);
     const afterClick = await page.evaluate(() => { const r = document.querySelector('[data-testid="dynamic-row"]'); const c = r.querySelector('.home-scope-chip.on'); const rr = r.getBoundingClientRect(), cr = c.getBoundingClientRect(); return { visible: cr.left >= rr.left - 1 && cr.right <= rr.right + 1, fadeL: r.classList.contains('fade-left'), fadeR: r.classList.contains('fade-right'), scrollLeft: Math.round(r.scrollLeft) }; });
