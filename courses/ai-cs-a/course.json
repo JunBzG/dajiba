@@ -6,6 +6,13 @@
   "color": "#0f766e",
   "desc": "北京理工大学《人工智能与计算科学 A》期末复习 · 按考试大纲九章组织 · 含参考资料、文档补充与 Office 补充",
   "order": 1,
+  "updatedAt": "2026-12-29",
+  "version": "1.0.0",
+  "author": "JunBzG、居白多",
+  "authorUrl": "https://github.com/JunBzG/dajiba",
+  "license": "CC BY-NC-SA 4.0",
+  "homepage": "https://github.com/JunBzG/dajiba",
+  "changelog": "V2.4.0 课程包：人工智能与计算科学 A 题库与知识卡。",
   "exam": {
     "minutes": 120,
     "note": "按期末试卷结构组卷：选择题 20×2 + 填空题 10×2 + 判断题 10×1 + 计算题 2×10 + 综合题 2×5 = 100 分",
@@ -1824,5 +1831,7 @@
         }
       ]
     }
-  }
+  },
+  "minAppVersion": "2.4.0",
+  "packFormatVersion": 2
 }

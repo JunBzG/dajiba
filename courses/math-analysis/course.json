@@ -6,6 +6,13 @@
   "color": "#6d4ce0",
   "desc": "工科数学分析（上）课程题库（历年期末真题、2026 模拟卷、教材综合例题与习题、串讲例题、习题集证明题）",
   "order": 0,
+  "updatedAt": "2026-12-30",
+  "version": "1.0.0",
+  "author": "刘一凡",
+  "authorUrl": "https://github.com/Liuyifan616161",
+  "license": "CC BY-NC-SA 4.0",
+  "homepage": "https://github.com/JunBzG/dajiba",
+  "changelog": "V2.4.0 课程包：工科数学分析（上）题库与知识卡。",
   "exam": {
     "minutes": 120,
     "revealMode": "immediate",
@@ -337,6 +344,6 @@
     }
   },
   "credits": "本题库由刘一凡整理（https://github.com/Liuyifan616161）",
-  "author": "刘一凡",
-  "authorUrl": "https://github.com/Liuyifan616161"
+  "minAppVersion": "2.4.0",
+  "packFormatVersion": 2
 }

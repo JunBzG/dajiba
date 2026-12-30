@@ -126,8 +126,73 @@ document.addEventListener('click', e => {
     if (act === 'courseorder'){ openCourseOrderModal(); return; }
     if (act === 'courseorder-reset'){
       S.set.courseOrder = [];
-      COURSES.sort((a, b) => (a.order ?? 50) - (b.order ?? 50) || String(a.name).localeCompare(String(b.name)));
+      COURSES.sort(courseDefaultCompare);
       applyCourseOrder(); save(true); render(); openCourseOrderModal(); return;
+    }
+    if (act === 'export-full'){ exportFullBackup(); return; }
+    if (act === 'go-library'){ closeAnyModal(); go('library'); return; }
+    if (act === 'go-updates'){ closeAnyModal(); go('updates'); return; }
+    if (act === 'go-data-manage'){
+      const cid = actEl.getAttribute('data-course');
+      closeAnyModal();
+      if (view !== 'me') go('me'); else render();
+      setTimeout(() => {
+        try{
+          const el = document.getElementById('dataManageCard');
+          if (el && el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          if (cid){
+            const row = document.querySelector('[data-reset-course="' + cid + '"]');
+            if (row){ row.classList.add('hot'); setTimeout(() => row.classList.remove('hot'), 2400); }
+          }
+        }catch(e){}
+      }, 60);
+      return;
+    }
+    if (act === 'open-dir-settings'){ openCourseDirSettings(actEl.getAttribute('data-course') || S.course); return; }
+    if (act === 'course-menu'){ openCourseMenu(actEl.getAttribute('data-course')); return; }
+    if (act === 'course-export'){ exportCoursePack(actEl.getAttribute('data-course') || actEl.getAttribute('data-bank-export')); return; }
+    if (act === 'course-uninstall'){ confirmUninstallFlow(actEl.getAttribute('data-course')); return; }
+    if (act === 'restore-preinstall'){ restoreBundledFlow(actEl.getAttribute('data-course')); return; }
+    if (act === 'restore-all-bundled'){ restoreAllBundledFlow(); return; }
+    if (act === 'ghost-guide'){ openGhostGuide(actEl.getAttribute('data-course')); return; }
+    if (act === 'reset-course'){ resetCourseDataFlow(actEl.getAttribute('data-course'), actEl.getAttribute('data-ghost') === '1'); return; }
+    if (act === 'registry-refresh'){ refreshRegistryManual(); return; }
+    if (act === 'registry-install'){
+      const cid = actEl.getAttribute('data-course');
+      installRegistryPack(cid).then(r => {
+        if (r && r.ok){
+          const c = COURSE_MAP[cid];
+          notify(r.restoredBundled ? '已恢复预装：' + ((c && c.short) || cid) : (r.skipped ? (r.message || '已安装') : '已安装课程包：' + ((c && c.name) || cid)), 'success', { duration: 2200 });
+          if (view === 'library') render();
+        } else if (r && r.error){ /* fallback modal 已展示；若静默失败仅提示 */ }
+      });
+      return;
+    }
+    if (act === 'install-collection'){ openCollectionConfirm(findRegistryCollection(actEl.getAttribute('data-collection'))); return; }
+    if (act === 'check-update'){ checkUpdateManual(); return; }
+    if (act === 'missing-library'){ closeModal(true); go('library'); return; }
+    if (act === 'missing-import'){ closeModal(true); openBankImport(); return; }
+    if (act === 'missing-install'){
+      const cid = actEl.getAttribute('data-course');
+      closeModal(true);
+      installRegistryPack(cid).then(r => {
+        if (r && r.ok){
+          const c = COURSE_MAP[cid];
+          notify('已安装：' + ((c && c.name) || cid) + '；存档进度已按题号恢复', 'success', { duration: 2400 });
+          render();
+          const left = ghostCourses();
+          if (left.length) setTimeout(() => openMissingCoursesDialog(left, { afterImport: true }), 240);
+        } else if (r && r.error){
+          render();
+        }
+      });
+      return;
+    }
+    if (act === 'fallback-import-local'){
+      closeModal(true);
+      openBankImport();
+      setTimeout(() => { try{ pickBankFile(); }catch(e){} }, 180);
+      return;
     }
     if (act === 'feedback'){ openFeedback(); return; }
     if (act === 'open-knowledge'){ openKnowledge(actEl.getAttribute('data-dir') || ''); return; }
@@ -308,9 +373,9 @@ document.addEventListener('click', e => {
 
   // 课程顺序上下移
   const upEl = target.closest('[data-course-up]');
-  if (upEl){ moveCourse(upEl.getAttribute('data-course-up'), -1); return; }
+  if (upEl){ const id = upEl.getAttribute('data-course-up'); moveCourse(id, -1); refreshCourseMenu(id); return; }
   const downEl = target.closest('[data-course-down]');
-  if (downEl){ moveCourse(downEl.getAttribute('data-course-down'), 1); return; }
+  if (downEl){ const id = downEl.getAttribute('data-course-down'); moveCourse(id, 1); refreshCourseMenu(id); return; }
 
   // 开关 / 设置
   const toggleEl = target.closest('[data-toggle]');
@@ -327,9 +392,15 @@ document.addEventListener('click', e => {
   const dirToggle = target.closest('[data-toggle-dir]');
   if (dirToggle){
     const dk = dirToggle.getAttribute('data-toggle-dir');
-    const ok = toggleHiddenDir(S.course, dk);
+    const cid = dirToggle.getAttribute('data-course') || S.course;
+    const inModal = !!dirToggle.closest('#courseDirModal');
+    const ok = toggleHiddenDir(cid, dk);
     if (!ok) notify('至少保留一个方向参与练习', 'warn');
-    else { render(); notify(isDirHidden(S.course, dk) ? '已屏蔽该方向' : '已恢复该方向', 'info', { duration: 1400 }); }
+    else {
+      render();
+      notify(isDirHidden(cid, dk) ? '已屏蔽该方向' : '已恢复该方向', 'info', { duration: 1400 });
+      if (inModal) openCourseDirSettings(cid);
+    }
     return;
   }
 
@@ -474,8 +545,8 @@ function openExamplesList(dir){
 function resetAllFlow(){
   confirmDialog({
     title: '清空全部进度？',
-    sub: '此操作不可撤销，建议先导出存档',
-    body: '<div class="confirm-warn">' + icon('alert') + ' 删除作答统计、错题、收藏、笔记、列表、模考、日志与偏好；题库包保留，并恢复默认列表。</div>',
+    sub: '此操作不可撤销，建议先导出完整备份',
+    body: '<div class="confirm-warn">' + icon('alert') + ' 删除作答统计、错题、收藏、笔记、列表、模考与日志，并恢复默认列表；保留已安装课程、课程包、课程顺序、主题与方向设置；其他课程不受影响。</div>',
     okLabel: '清空全部进度',
     danger: true,
     onOk: () => {
@@ -1059,11 +1130,14 @@ document.addEventListener('scroll', e => {
   if (row && typeof updateHomeRowFades === 'function') updateHomeRowFades();
 }, true);
 
-/* ---- 启动 ---- */
-(function initApp(){
+/* ---- 启动（先加载 IndexedDB 课程包，再构建课程目录与读存档） ---- */
+(async function initApp(){
+  try{ await initPackStore(); }catch(e){ console.warn('课程包存储初始化失败', e); }
+  buildCatalog();
   loadStore();
-  if (ensureDefaultLists()) save(true);
+  buildCatalog();
   applyCourseOrder();
+  if (ensureDefaultLists()) save(true);
   ensureExamState();
   state.mode = currentMode();
   state.focus = false;
@@ -1071,6 +1145,16 @@ document.addEventListener('scroll', e => {
   state.overviewOpen = false;
   state.homeMenuOpen = false;
   view = 'practice';
+  // 核心版未预装启明杯等官方课；若本机有仅存进度/核心版缺课的课程，给出明确提示（不自动安装）
+  if (DATA && DATA.edition === 'core' && COURSES.length && typeof ghostCourses === 'function'){
+    const gs = ghostCourses();
+    if (gs.length){
+      state.flash = {
+        msg: '当前是核心版：有 ' + gs.length + ' 门课程仅有存档进度（核心版仅预装最近 3 门官方，或课程已卸载）。进度未丢失；可在「更多课程」安装/恢复，或下载全量 App。',
+        type: 'warn'
+      };
+    }
+  }
   applyTheme();
   render();
   if (typeof maybeShowLegacyGuide === 'function') setTimeout(() => maybeShowLegacyGuide(), 120);

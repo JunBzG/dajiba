@@ -19,14 +19,14 @@ function tplMe(){
   const meta = saveMetaInfo();
   const style = currentThemeStyle();
   const pref = currentThemePref();
-  const pkgs = loadBankPackages();
+  const pkgs = PACK_RECORDS.slice();
   const persistentLists = S.lists.filter(l => !l.ephemeral);
-  const roundN = MODE_KEYS.filter(m => !!getRound(m)).length;
+  const roundN = MODE_KEYS.filter(k => !!getRound(k)).length;
   const wrongN = Object.keys(S.progress || {}).filter(k => BY_KEY[k] && S.progress[k].wrongBook).length;
   const favN = Object.keys(S.fav).filter(k => BY_KEY[k]).length;
   const hCount = (S.history || []).length;
   const exCount = (S.exam || []).length;
-  const dirs = (c.dirs || []).filter(d => !d.pseudo);
+  const ghosts = ghostCourses();
   const themeCards = THEME_STYLES.map(t => `<button type="button" class="theme-option ${style === t.k ? 'on' : ''}" data-act="theme-style" data-style="${t.k}" aria-pressed="${style === t.k}">
       <span class="theme-swatch swatch-${t.k}" aria-hidden="true"><i></i><i></i><i></i></span>
       <span class="theme-option-main"><b>${t.name}</b><small>${t.desc}</small></span>
@@ -36,17 +36,21 @@ function tplMe(){
     <header class="page-head">
       <div class="page-head-main">
         <h1 class="page-title">我的</h1>
-        <p class="page-sub">课程、主题与数据管理。</p>
+        <p class="page-sub">课程、备份与数据管理。完整备份默认包含学习数据与全部已安装课程包。</p>
       </div>
-      <div class="page-actions"><button type="button" class="btn secondary" data-act="open-import">${icon('upload')} 导入存档</button><button type="button" class="btn primary" data-act="open-export">${icon('download')} 导出存档</button></div>
+      <div class="page-actions">
+        <button type="button" class="btn primary" data-act="export-full">${icon('download')} 导出完整备份</button>
+        <button type="button" class="btn secondary" data-act="open-export">${icon('copy')} 仅导出进度</button>
+        <button type="button" class="btn secondary" data-act="open-import">${icon('upload')} 导入存档</button>
+      </div>
     </header>
 
     <section class="card profile-card">
       <div class="profile-head">
         <div class="profile-avatar" aria-hidden="true">绩</div>
         <div class="profile-main">
-          <div class="profile-title">期末大绩霸 <span class="badge brand">${APP_VERSION}</span> <span class="badge neutral">单文件离线</span></div>
-          <div class="profile-meta">${COURSES.length} 门课程 · ${fmtInt(ALLQ.length)} 题</div>
+          <div class="profile-title">期末大绩霸 <span class="badge brand">${APP_VERSION}</span> <span class="badge neutral">${esc(DATA.edition === 'core' ? '核心版' : '全量版')} · 单文件离线</span></div>
+          <div class="profile-meta">${COURSES.length} 门已安装课程${ghosts.length ? ' · ' + ghosts.length + ' 门仅存档进度' : ''} · ${fmtInt(ALLQ.length)} 题 · ${PACK_RECORDS.length} 个用户课程包</div>
         </div>
       </div>
       <div class="stat-grid cols-4 profile-stats">
@@ -64,48 +68,51 @@ function tplMe(){
     <div class="me-layout">
       <div class="me-col">
         <section class="section">
-          <div class="section-head"><div><div class="section-title">课程</div><div class="section-sub">切换后回到该课程上次的范围</div></div><button type="button" class="btn sm secondary" data-act="courseorder">${icon('sliders', 'sm')} 调整顺序</button></div>
-          <div class="card course-list">
-            ${COURSES.map(x => {
-              const o = overall(x.id);
-              const on = x.id === c.id;
-              return `<button type="button" class="course-row ${on ? 'on' : ''}" data-act="course-pick" data-course="${esc(x.id)}">
-                ${courseBadge(x)}
-                <span class="course-info"><span class="course-name">${esc(x.name)}${x.imported ? ' <span class="badge neutral">导入</span>' : ''}</span><span class="course-meta">可练 ${o.pracTotal} · 已练 ${o.seen} · 正确率 ${o.right + o.wrong ? Math.round(o.acc * 100) + '%' : '—'}</span></span>
-                ${on ? badge('当前', 'brand') : badge('切换', 'neutral')}
-              </button>`;
-            }).join('')}
+          <div class="section-head"><div><div class="section-title">课程与课程库</div><div class="section-sub">全部课程地位等同：切换 / 排序 / 卸载 / 恢复；课程设置中导出包与方向设置</div></div><button type="button" class="btn sm primary" data-act="go-library">${icon('more', 'sm')} 更多课程</button></div>
+          <div class="card course-list" data-testid="me-course-list">${courseSwitcherRows()}</div>
+          ${DATA.edition === 'core' ? `<div class="banner info compact" style="margin-top:8px"><span class="banner-icon">${icon('info', 'sm')}</span><div class="banner-body"><div class="banner-text">当前是<b>核心版</b>，仅预装最近更新的 3 门官方课程；缺少的官方课程可在「更多课程」安装，或下载全量 App。未预装但有进度的官方课程会以灰色显示。</div></div></div>` : ''}
+          <div class="btn-row" style="margin-top:8px">
+            <button type="button" class="btn sm secondary" data-act="courseorder">${icon('sliders', 'sm')} 调整课程顺序</button>
+            <button type="button" class="btn sm secondary" data-act="importbank">${icon('upload', 'sm')} 导入课程包</button>
+            <button type="button" class="btn sm ghost" data-act="restore-all-bundled">${icon('refresh', 'sm')} 恢复预装</button>
           </div>
+          <div class="source-note" style="margin-top:8px">${icon('info', 'sm')} 灰色课程＝未安装但有存档进度：点击可按 Registry/本地导入/恢复预装处理，进度不会丢。来源由安装渠道/Registry 判定；离线手工导入=本地/未验证；SHA-256 只做完整性，不做官方认证。</div>
         </section>
 
         <section class="section">
-          <div class="section-head"><div><div class="section-title">存档与迁移</div></div></div>
-          <section class="card save-card" data-testid="save-card">
+          <div class="section-head"><div><div class="section-title">数据管理</div><div class="section-sub">完整备份、导入、按课程重置/清除与清空全部进度；不负责课程安装</div></div></div>
+          <section class="card save-card" id="dataManageCard" data-testid="save-card">
             <div class="save-actions">
-              <button type="button" class="btn primary" data-act="open-export">${icon('download')} 导出存档</button>
-              <button type="button" class="btn secondary" data-act="open-import">${icon('upload')} 导入存档</button>
+              <button type="button" class="btn primary" data-act="export-full">${icon('download')} 导出完整备份（默认）</button>
+              <button type="button" class="btn secondary" data-act="open-export">${icon('copy')} 仅导出进度</button>
+              <button type="button" class="btn secondary" data-act="open-import">${icon('upload')} 导入存档 / 完整备份</button>
             </div>
+            <div class="save-note">${icon('shield', 'sm')} <span><b>完整备份</b> = 学习数据 + manifest + 所有已安装课程包（预装/官方包/社区/本地）。含第三方/作者内容，<b>仅个人迁移/备份，请勿公开分享</b>。<b>仅导出进度</b>不含题目正文；QMB4 存档码仍只带学习数据。</span></div>
             <div class="save-meta-grid">
-              <div><span>存档格式</span><b>v${S.v}</b></div>
+              <div><span>存档格式</span><b>v${S.v} · 完整备份 v1</b></div>
               <div><span>App 版本</span><b>${esc(S.app || APP_VERSION)}</b></div>
               <div><span>最近保存</span><b>${fmtDateTime(S.updated)}</b></div>
-              <div><span>存档大小</span><b>约 ${meta.sizeKB} KB</b></div>
+              <div><span>进度存档大小</span><b>约 ${meta.sizeKB} KB</b></div>
             </div>
             <div class="save-status ${meta.orphan ? 'warn' : 'ok'}">
               ${icon(meta.orphan ? 'alert' : 'check-circle', 'sm')}
-              <span>${meta.orphan ? '有 ' + meta.orphan + ' 条记录未匹配当前题库，已保留' : '存档与当前题库匹配'}</span>
+              <span>${meta.orphan ? '有 ' + meta.orphan + ' 条记录未匹配当前题库，已保留，安装后恢复' : '学习数据与当前已安装课程匹配'}</span>
             </div>
-            ${meta.uninstalled ? `<div class="tiny" style="margin-top:6px">另有 ${meta.uninstalled} 条记录来自已移除的题库包，重新导入同 id 题库后恢复。</div>` : ''}
-            <details class="acc"><summary>存档兼容性说明</summary><div class="in">
-              <b>旧版存档能导入吗？</b>能。V1.x（v1 / v2 与 QMB1-/QMB2-）和 V2.0.0（v3 与 QMB3-）存档都可导入并映射到 V2.1.0 的进度与轮次；V2.1.0 使用独立新存储键，旧版键只读不动、不会自动带入。<br><br>
-              <b>合并与覆盖有什么区别？</b>合并保留本机主题、偏好、当前课程与范围，同题取作答更多者，同 id 列表合并题目并集；本机无该模式轮次且范围一致时继承存档轮次；日志与模考去重。覆盖用存档完整替换本机（含主题、范围与轮次）。<br><br>
-              <b>旧版还能打开吗？</b>能。旧版仍读写它自己的旧键；新版改动不会回写旧版，反向不兼容。若旧版里又有新进度，请从旧版重新导出再导入新版。<br><br>
-              <b>损坏的存档会怎样？</b>存档码校验和不符、JSON 损坏、版本高于 v4 或缺少数据字段时，解析阶段会直接拒绝并显示原因，不会写入本机。
-            </div></details>
+            ${ghosts.length ? `<div class="save-status warn">${icon('archive', 'sm')}<span>有 ${ghosts.length} 门课程仅剩存档进度（未安装）：可在下方清除，或到课程库安装后自动恢复。</span></div>` : ''}
+            <div class="rail-title" style="margin-top:2px"><span>按课程重置 / 清除</span><span class="badge neutral">${COURSES.length + ghosts.length} 门</span></div>
+            <div class="tiny" style="line-height:1.6">已安装课程：只清该课程作答/错题/收藏/笔记/当前轮/模考/日志，<b>保留列表、课程包、偏好与其他课程</b>。未安装课程（灰色）：清除其存档进度及相关列表，清除后灰色项消失。所有重置都在此处，课程菜单不放重置。</div>
+            ${resetRowsHtml()}
             <div class="danger-zone">
-              <div><b>清空全部进度</b><div class="tiny">删除作答统计、错题、笔记、列表、模考与日志；题库包保留</div></div>
+              <div><b>清空全部进度</b><div class="tiny">删除作答统计、错题、收藏、笔记、列表、模考、日志并恢复默认列表；保留已安装课程、课程包、排序、主题与方向设置</div></div>
               <button type="button" class="btn sm danger" data-act="reset-all">${icon('trash', 'sm')} 清空全部进度</button>
             </div>
+            <details class="acc"><summary>存档兼容性与完整备份说明</summary><div class="in">
+              <b>完整备份与仅导出进度有什么区别？</b>完整备份含全部已安装课程包正文，可一键还原课程与进度；仅导出进度只带学习数据 + 课程清单（manifest），文件小、可分享进度但不含题库。<br><br>
+              <b>QMB4 存档码是什么？</b>仍只含学习数据（+课程清单），不含题库正文；旧 QMB3 / QMB2 / QMB1 存档码与 V1.x / V2.0.0 / v3 存档可导入并映射。<br><br>
+              <b>合并与覆盖有什么区别？</b>合并保留本机主题、偏好、当前课程与范围，同题取作答更多者，同 id 列表合并题目并集；日志与模考去重；完整备份中的课程包会安装/更新，同 id 不同内容会覆盖（按预览确认）。覆盖用存档完整替换本机（含主题、范围与轮次），并安装备份中课程包。<br><br>
+              <b>缺课程怎么办？</b>进度、列表、日志都保留；导入后会弹出缺课程提示，到课程库安装对应包或导入本地文件即可按题号恢复；也可在数据管理清除。<br><br>
+              <b>损坏的存档会怎样？</b>存档码校验和不符、JSON 损坏、版本高于支持范围或缺少数据字段时，解析阶段直接拒绝并显示原因，不会写入本机。
+            </div></details>
           </section>
         </section>
 
@@ -115,17 +122,18 @@ function tplMe(){
             <button type="button" class="me-link-row" data-go="history">${icon('chart')}<span class="me-link-main"><b>答题日志</b><small>${fmtInt(hCount)} 次作答</small></span>${icon('chevron-right', 'sm')}</button>
             <button type="button" class="me-link-row" data-act="practice-search">${icon('search')}<span class="me-link-main"><b>题库检索</b><small>共 ${fmtInt(ALLQ.length)} 题</small></span>${icon('chevron-right', 'sm')}</button>
             <button type="button" class="me-link-row" data-act="open-knowledge" data-dir="">${icon('book')}<span class="me-link-main"><b>章节知识卡</b></span>${icon('chevron-right', 'sm')}</button>
-            <button type="button" class="me-link-row" data-act="importbank">${icon('folder')}<span class="me-link-main"><b>导入自定义题库包</b><small>JSON 题库包</small></span>${icon('plus', 'sm')}</button>
-            <button type="button" class="me-link-row" data-go="bankdoc">${icon('file')}<span class="me-link-main"><b>题库格式说明</b><small>字段与示例</small></span>${icon('chevron-right', 'sm')}</button>
+            <button type="button" class="me-link-row" data-act="go-library">${icon('layers')}<span class="me-link-main"><b>更多课程 / 课程库</b><small>官方包、社区集合、全量安装与本地导入</small></span>${icon('chevron-right', 'sm')}</button>
+            <button type="button" class="me-link-row" data-act="go-updates">${icon('download')}<span class="me-link-main"><b>检查更新</b><small>手动读取 latest.json；不自动下载/安装</small></span>${icon('chevron-right', 'sm')}</button>
+            <button type="button" class="me-link-row" data-go="bankdoc">${icon('file')}<span class="me-link-main"><b>课程包格式说明</b><small>字段、示例、作者与许可</small></span>${icon('chevron-right', 'sm')}</button>
           </div>
-          ${pkgs.length ? `<div class="card bank-list"><div class="rail-title"><span>已导入题库包</span><span class="badge neutral">${pkgs.length} 个</span></div>
-            ${pkgs.map(p => { const cc = p.course || {}; return `<div class="bank-row">
-              ${courseBadge(cc)}
-              <div class="grow"><b>${esc(cc.name || cc.id)}</b><div class="tiny">${(p.questions || []).length} 题 · 导入于 ${fmtDate(p.importedAt || Date.now())}</div></div>
-              <button type="button" class="btn sm secondary" data-bank-export="${esc(cc.id)}">${icon('download', 'sm')} 导出</button>
-              <button type="button" class="btn sm danger" data-bank-remove="${esc(cc.id)}">${icon('trash', 'sm')} 移除</button>
+          ${pkgs.length ? `<div class="card bank-list"><div class="rail-title"><span>已安装用户课程包</span><span class="badge neutral">${pkgs.length} 个</span></div>
+            ${pkgs.map(rec => { const cc = rec.course || {}; const cur = COURSE_MAP[rec.id] || cc; return `<div class="bank-row">
+              ${courseBadge({ id: rec.id, name: cur.name || rec.id, short: cur.short || rec.id, icon: cur.icon || '📦', color: cur.color || '#0f766e' })}
+              <div class="grow"><b>${esc(cur.name || rec.id)}</b><div class="tiny">v${esc(rec.packVersion || '1.0.0')} · 来源 ${esc(originLabelForCourse(COURSE_MAP[rec.id] || {}))} · ${rec.updatedAt ? '更新 ' + esc(rec.updatedAt) : ''} · ${(rec.size ? Math.max(1, Math.round(rec.size / 1024)) + ' KB' : '大小未知')}</div></div>
+              <button type="button" class="btn sm secondary" data-act="course-export" data-bank-export="${esc(rec.id)}">${icon('download', 'sm')} 导出</button>
+              <button type="button" class="btn sm ghost" data-act="course-menu" data-course="${esc(rec.id)}">${icon('settings', 'sm')} 设置</button>
             </div>`; }).join('')}
-            <div class="tiny" style="margin-top:8px">移除后保留课程进度；重新导入同 id 题库包可恢复。</div>
+            <div class="tiny" style="margin-top:8px">卸载/覆盖课程保留进度；移除外层安装包后可在课程设置恢复预装，或重新安装同 id 课程包。预装课程不占用户包存储。</div>
           </div>` : ''}
         </section>
       </div>
@@ -145,26 +153,14 @@ function tplMe(){
         <section class="section">
           <div class="section-head"><div><div class="section-title">学习偏好</div><div class="setting-sub"></div></div></div>
           <div class="card settings-list">
+            <div class="setting-desc" style="padding:2px 2px 8px">偏好与主题只保存在本机；不会随存档覆盖本机偏好（合并时），也不会自动联网。</div>
             <div class="setting-row"><div class="setting-main"><div class="setting-title">选项乱序</div><div class="setting-sub">打乱选项顺序，解析同步重映射</div></div><div class="setting-control"><button type="button" class="switch ${set.shuffleOpts ? 'on' : ''}" role="switch" aria-checked="${set.shuffleOpts}" aria-label="选项乱序" data-toggle="shuffleOpts"></button></div></div>
             <div class="setting-row"><div class="setting-main"><div class="setting-title">答对后自动下一题</div></div><div class="setting-control"><button type="button" class="switch ${set.autoNext ? 'on' : ''}" role="switch" aria-checked="${set.autoNext}" aria-label="答对后自动下一题" data-toggle="autoNext"></button></div></div>
             <div class="setting-row"><div class="setting-main"><div class="setting-title">自动跳转延迟</div></div><div class="setting-control"><select class="select sm" data-set="autoDelay" aria-label="自动跳转延迟">${[500, 700, 900, 1400, 2000].map(v => `<option value="${v}" ${set.autoDelay == v ? 'selected' : ''}>${v / 1000} 秒</option>`).join('')}</select></div></div>
             <div class="setting-row"><div class="setting-main"><div class="setting-title">大字号</div></div><div class="setting-control"><button type="button" class="switch ${set.bigFont ? 'on' : ''}" role="switch" aria-checked="${set.bigFont}" aria-label="大字号" data-toggle="bigFont"></button></div></div>
             <div class="setting-row"><div class="setting-main"><div class="setting-title">答对提示音</div></div><div class="setting-control"><button type="button" class="switch ${set.sound ? 'on' : ''}" role="switch" aria-checked="${set.sound}" aria-label="答对提示音" data-toggle="sound"></button></div></div>
-          </div>
-        </section>
-
-        <section class="section">
-          <div class="section-head"><div><div class="section-title">方向屏蔽</div><div class="section-sub">${esc(c.short)}</div></div></div>
-          <div class="card">
-            <div class="setting-desc" style="margin-bottom:9px">屏蔽后不进入练习、默认列表与模考；至少保留一个方向。</div>
-            <div class="dirshield">
-              ${dirs.map(d => {
-                const hidden = isDirHidden(c.id, d.k);
-                const n = c.qs.filter(q => q.dir === d.k).length;
-                return `<div class="dirshield-row"><span class="dir-dot" style="background:${d.color}"></span><div class="grow"><b>${esc(d.name)}</b><div class="tiny">${n} 题</div></div><button type="button" class="switch ${hidden ? '' : 'on'}" role="switch" aria-checked="${!hidden}" aria-label="${hidden ? '恢复' : '屏蔽'} ${esc(d.short || d.name)}" data-toggle-dir="${esc(d.k)}"></button></div>`;
-              }).join('')}
-            </div>
-            <details class="acc"><summary>屏蔽范围说明</summary><div class="in">屏蔽影响：顺序 / 随机 / 闪记 / 速览 / 极速抢答（通过默认列表与可练池）、多学科混刷、模考组卷与「未刷题」来源。手动从「全部题目 / 方向 / 题型 / 手动勾选」建列表时仍可显式选择被屏蔽方向的题。错题本、收藏、检索、答题日志、知识卡不受影响。</div></details>
+            <div class="setting-row"><div class="setting-main"><div class="setting-title">方向屏蔽 / 方向设置</div><div class="setting-sub">${c ? esc(c.short) + ' · ' + esc(c.name) : '未安装课程'} · 已迁入课程菜单/课程设置</div></div><div class="setting-control"><button type="button" class="btn sm secondary" data-act="open-dir-settings" ${c ? '' : 'disabled'}>${icon('sliders', 'sm')} 打开课程设置</button></div></div>
+            <div class="source-note" style="margin:6px 0 0">${icon('shield', 'sm')} 方向屏蔽仍按课程隐藏方向，至少保留 1 个可见方向；影响可练池、默认列表与模考，手动列表仍可选；旧 <code class="inl">hiddenDirs</code> 状态保留。学习偏好不再重复维护入口。</div>
           </div>
         </section>
 
@@ -177,10 +173,10 @@ function tplMe(){
             </div>
             <div class="about-credits">
               <div><b>题目与资料鸣谢</b>：部分题目与考点整理参考了 <a href="https://ruik.xin/" target="_blank" rel="noopener noreferrer">睿科资料库（ruik.xin）</a> 提供的课程资料与真题回忆版；其中《2024 复习手册》由 <b>lamaper</b> 编著，采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-SA 4.0</a> 许可。人工智能 A 的参考资料补充题库由 <b>居白多</b> 整理提供（<a href="https://github.com/laodakebi380" target="_blank" rel="noopener noreferrer">GitHub</a>）。习概题库依据课程材料与公开资料整理。<b>工科数学分析（上）题库与知识卡由刘一凡整理</b>（<a href="https://github.com/Liuyifan616161" target="_blank" rel="noopener noreferrer">GitHub</a>），来源与署名见课程 CREDITS/NOTICE。</div>
-              <div><b>© 2026 期末大绩霸 / JunBzG and contributors</b>。本项目仅作个人学习交流：代码以 MIT 许可开源；原创题库、知识卡与文档按 CC BY-NC-SA 4.0 提供；第三方内容按原条款（详见仓库 LICENSE、LICENSE-CONTENT、NOTICE）。题目、答案与解析的版权归原出处/原命题人所有；原始 PDF/课件/扫描页不入库，App 不内置图片/SVG。</div>
+              <div><b>© 2026 期末大绩霸 / JunBzG and contributors</b>。本项目仅作个人学习交流：代码以 MIT 许可开源；原创题库、知识卡与文档按 CC BY-NC-SA 4.0 提供；第三方内容按原条款（详见仓库 LICENSE、LICENSE-CONTENT、NOTICE）。题目、答案与解析的版权归原出处/原命题人所有；原始 PDF/课件/扫描页不入库，App 不内置图片/SVG。社区/本地课程包版权归各作者，App 仅按安装渠道记录来源。</div>
               <div>作者：<b>${AUTHOR}</b> · <a href="${REPO_URL}" target="_blank" rel="noopener noreferrer">github.com/JunBzG/dajiba</a> · 反馈邮箱：<a href="mailto:${FEEDBACK_EMAIL}">${FEEDBACK_EMAIL}</a></div>
             </div>
-            <div class="footer-note">期末大绩霸 ${APP_VERSION} · 单文件离线版<br>题库：工科数学分析（上）· 人工智能与计算科学 A · 习概 · 启明杯 · 仅供学习使用</div>
+            <div class="footer-note">期末大绩霸 ${APP_VERSION} · ${esc(DATA.edition === 'core' ? '核心版' : '全量版')} · 单文件离线版<br>预装课程以 App bundle 为准；更多课程/社区课程需在课程库安装。<br>仅供学习使用。</div>
           </div>
         </section>
       </div>
@@ -196,8 +192,8 @@ function openExportDialog(){
   const counts = storeCounts(exportSnapshot());
   const sizeKB = (code.length / 1024).toFixed(1);
   openModal({
-    title: '导出存档',
-    sub: '两种方式内容一致，任选一种。',
+    title: '仅导出进度',
+    sub: '只含学习数据 + 课程清单（manifest），不含题目/知识卡正文；QMB4 存档码与 .json 内容一致。需要连同课程包一起备份时，请用「导出完整备份」。',
     cls: 'wide export-modal',
     body: `<div class="export-grid">
       <section class="export-block">
@@ -216,9 +212,9 @@ function openExportDialog(){
     <div class="export-summary">
       <div class="rail-title"><span>本次导出内容</span>${badge('格式 v' + STORE_VER, 'brand')}</div>
       <div class="export-counts"><span>已练题目 <b>${counts.q}</b></span><span>列表 <b>${counts.lists}</b></span><span>当前轮次 <b>${counts.rounds}</b></span><span>错题 <b>${counts.wrong}</b></span><span>收藏 <b>${counts.fav}</b></span><span>模考 <b>${counts.exam}</b></span><span>日志 <b>${counts.history}</b></span></div>
-      <div class="tiny" style="margin-top:6px">题库包不随存档；旧版存档可在导入时映射到新字段。</div>
+      <div class="tiny" style="margin-top:6px">本文件不含题目/知识卡正文；缺少的课程会在导入时提示并按存档清单保留进度。完整备份请用「导出完整备份」。</div>
     </div>
-    <div class="source-note">${icon('shield', 'sm')} 仅含学习数据，无账号或联网信息；旧版 V1.x / V2.0.0 存档在导入时映射。</div>`,
+    <div class="source-note">${icon('shield', 'sm')} 仅含学习数据、课程清单（id/版本/来源/许可/sha）与设置，无账号或联网信息；旧版 V1.x / V2.0.0 存档在导入时映射。</div>`,
     foot: `<button type="button" class="btn secondary grow" data-close="1">关闭</button>`
   });
 }
@@ -251,10 +247,40 @@ function exportDownload(){
 }
 
 /* ---------------------------------------------------------------
+   2.5 完整备份（Q17B）：默认导出 = 学习数据 + manifest + 全部已安装课程包
+   --------------------------------------------------------------- */
+function fullBackupPayload(){
+  const data = exportSnapshot();
+  const packs = [];
+  COURSES.forEach(c => {
+    const p = packObjectForCourse(c);
+    if (p) packs.push(p);
+  });
+  return { format: 'qmb-full-backup', formatVersion: 1, app: APP_VERSION, at: Date.now(), data, packs };
+}
+function exportFullBackup(){
+  try{
+    const payload = fullBackupPayload();
+    download('期末大绩霸完整备份-' + todayStr() + '.json', JSON.stringify(payload), 'application/json;charset=utf-8');
+    notify('已开始下载完整备份：' + COURSES.length + ' 门课程包 + 学习数据（仅个人迁移，请勿公开分享）', 'success', { duration: 2800 });
+    return true;
+  }catch(e){
+    notify('完整备份下载失败：' + (e && e.message ? e.message : '浏览器不支持'), 'error', { duration: 3200 });
+    return false;
+  }
+}
+function fullBackupPackList(packs){
+  return (Array.isArray(packs) ? packs : []).map(p => {
+    const c = p && p.course || {};
+    return { id: c.id || '', title: c.name || c.id || '未知课程', version: p.packVersion || c.version || '', updatedAt: p.updatedAt || c.updatedAt || '', author: p.author || c.author || '', license: p.license || c.license || '', size: p._size || packSizeOf(p || {}) };
+  });
+}
+
+/* ---------------------------------------------------------------
    3. 导入存档：解析 → 预览 → 确认（解析前不写本机）
    --------------------------------------------------------------- */
 function freshImportState(token){
-  return { step: 'input', mode: 'merge', text: '', fileName: '', parsed: null, incoming: null, meta: null, preview: null, error: '', busy: false, token: token || 1, drag: false };
+  return { step: 'input', mode: 'merge', text: '', fileName: '', parsed: null, incoming: null, meta: null, preview: null, error: '', busy: false, token: token || 1, drag: false, fullPacks: [], fullPackChecks: [] };
 }
 function openImportDialog(){
   const token = ((state.import && state.import.token) || 0) + 1;
@@ -267,8 +293,9 @@ function legacyGuidePreview(res){
   const token = ((state.import && state.import.token) || 0) + 1;
   const st = freshImportState(token);
   st.parsed = res; st.incoming = res.incoming; st.meta = res.meta;
+  st.fullPacks = []; st.fullPackChecks = [];
   st.mode = 'merge'; st.fromGuide = true; st.step = 'preview';
-  try{ st.preview = computeImportPreview(res.incoming, 'merge'); }
+  try{ st.preview = computeImportPreview(res.incoming, 'merge', res.fullPacks || []); }
   catch(e){ st.error = '生成导入预览失败：' + (e && e.message ? e.message : '数据结构异常'); st.step = 'input'; }
   state.import = st;
   paintImportDialog();
@@ -356,6 +383,16 @@ function importPreviewHtml(s, p){
       <div class="preview-lists"><div class="preview-lists-title">存档中的列表 <span>${p.incLists.length}</span></div><div class="preview-list-chips">${chips(p.incLists) || '<span class="tiny">存档里没有持久列表</span>'}</div></div>
       <div class="preview-lists"><div class="preview-lists-title">导入后的列表 <span>${p.nextLists.length}</span></div><div class="preview-list-chips">${chips(p.nextLists) || '<span class="tiny">导入后暂无列表</span>'}</div></div>
     </div>
+    ${(p.packList && p.packList.length) ? `<div class="preview-packs" data-testid="preview-packs">
+      <div class="preview-lists-title">${(p.fullPacks && p.fullPacks.length) ? '完整备份中的课程包' : '存档课程清单（manifest）'} <span>${p.packList.length}</span></div>
+      <div class="preview-list-chips">${p.packList.map(x => `<span class="preview-list-chip pack-chip"><b>${esc(x.title)}${x.version ? ' · v' + esc(x.version) : ''}</b><small>${esc(x.id)} · ${x.author ? esc(x.author) : '作者未标注'} · ${x.license ? esc(x.license) : '许可见课程'}${x.size ? ' · ' + Math.round(x.size / 1024) + ' KB' : ''}</small></span>`).join('')}</div>
+      <div class="tiny" style="margin-top:6px">${(p.fullPacks && p.fullPacks.length) ? '恢复后课程包按“本地/未验证”记录；与预装内容完全一致的按预装恢复。SHA 只做完整性校验。' : '仅课程清单，不含题库正文；缺失课程安装后按题号自动恢复进度。'}</div>
+    </div>` : ''}
+    ${(p.missing && p.missing.length) ? `<div class="preview-missing" data-testid="preview-missing">
+      <div class="rail-title"><span>缺课程提示</span><span class="badge warn">${p.missing.length} 门</span></div>
+      <div class="preview-list-chips">${p.missing.map(x => `<span class="preview-list-chip miss-chip"><b>${esc(x.title || x.id)}</b><small>${esc(x.id)} · 已练 ${x.counts && x.counts.done || 0} · 错题 ${x.counts && x.counts.wrong || 0} · 列表 ${x.counts && x.counts.lists || 0}</small></span>`).join('')}</div>
+      <div class="tiny" style="margin-top:6px">进度会保留；导入后可到「更多课程/课程库」安装，或在「我的 → 数据管理」清除。</div>
+    </div>` : ''}
     <div class="import-notes" data-testid="import-notes">
       <div class="import-notes-title">${s.mode === 'merge' ? '合并说明' : '覆盖说明'}</div>
       <ul>${p.notes.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
@@ -374,7 +411,7 @@ function paintImportDialog(){
       ${s.error ? importErrorHtml(s.error) : ''}
       <label class="dropzone ${s.fileName ? 'has-file' : ''}" for="importFile" data-import-dropzone="1">
         <span class="dropzone-icon">${icon(s.fileName ? 'file' : 'upload')}</span>
-        <span class="dropzone-main"><b>${s.fileName ? '已选择文件：' + esc(s.fileName) : '选择存档文件'}</b><span class="tiny">点击选择 .json / .txt 存档文件，或把文件拖到这里（上限 8 MB）</span></span>
+        <span class="dropzone-main"><b>${s.fileName ? '已选择文件：' + esc(s.fileName) : '选择存档文件'}</b><span class="tiny">点击选择 .json / .txt 存档文件、完整备份或进度存档，或把文件拖到这里（上限 16 MB）</span></span>
         <span class="btn sm secondary">${icon('folder', 'sm')} 选择文件</span>
         <input type="file" id="importFile" class="visually-hidden" accept=".json,.txt,application/json,text/plain" aria-label="选择存档文件">
       </label>
@@ -382,7 +419,7 @@ function paintImportDialog(){
       <div class="field">
         <label class="field-label" for="importText">粘贴存档码 / JSON 内容</label>
         <textarea class="code-textarea" id="importText" spellcheck="false" placeholder="QMB4-xxxxxxxx-... 或 {&quot;v&quot;:4,&quot;data&quot;:{...}}" aria-label="粘贴存档码或 JSON">${esc(s.text || '')}</textarea>
-        <div class="field-hint">支持 QMB4 / QMB3 / QMB2 / QMB1 存档码与 .json 文件。</div>
+        <div class="field-hint">支持完整备份 .json、进度 .json、QMB4 / QMB3 / QMB2 / QMB1 存档码。完整备份会先校验其中课程包，确认后才安装。</div>
       </div>
       ${s.busy ? `<div class="import-loading" data-testid="import-loading" role="status"><span class="spinner"></span><div><b>正在解析存档…</b><div class="tiny">校验完整性、迁移旧版本并计算列表与进度；暂未写入本机。</div></div></div>` : ''}
       <div class="source-note">${icon('shield', 'sm')} 解析后先看预览，确认导入才写入本机。</div>
@@ -413,16 +450,16 @@ function importParse(textArg, opts){
   const txt = textArg != null ? String(textArg) : String((($('#importText') || {}).value) != null ? $('#importText').value : (s.text || ''));
   s.text = txt;
   s.error = '';
-  s.preview = null; s.parsed = null; s.incoming = null; s.meta = null; s.step = 'input';
+  s.preview = null; s.parsed = null; s.incoming = null; s.meta = null; s.fullPacks = []; s.fullPackChecks = []; s.step = 'input';
   if (!txt.trim()){
     s.busy = false;
     s.error = '还没有可解析的内容。请粘贴存档码 / JSON，或先选择一个存档文件。';
     paintImportDialog();
     return;
   }
-  if (txt.length > 8 * 1024 * 1024){
+  if (txt.length > 16 * 1024 * 1024){
     s.busy = false;
-    s.error = '内容过大（上限 8 MB），无法解析。请确认选择的是存档文件，而不是题库包或其他文件。';
+    s.error = '内容过大（上限 16 MB），无法解析。请确认选择的是完整备份/进度存档，而不是无关文件。';
     paintImportDialog();
     return;
   }
@@ -443,8 +480,10 @@ function importParse(textArg, opts){
       return;
     }
     s2.parsed = res; s2.incoming = res.incoming; s2.meta = res.meta;
+    s2.fullPacks = Array.isArray(res.fullPacks) ? res.fullPacks : [];
+    s2.fullPackChecks = Array.isArray(res.fullPackChecks) ? res.fullPackChecks : [];
     s2.mode = s2.mode === 'replace' ? 'replace' : 'merge';
-    try{ s2.preview = computeImportPreview(res.incoming, s2.mode); }
+    try{ s2.preview = computeImportPreview(res.incoming, s2.mode, res.fullPacks || []); }
     catch(e){ s2.error = '生成导入预览失败：' + (e && e.message ? e.message : '数据结构异常'); s2.step = 'input'; paintImportDialog(); return; }
     s2.step = 'preview';
     paintImportDialog();
@@ -453,9 +492,9 @@ function importParse(textArg, opts){
 function importHandleFile(file){
   if (!file) return;
   const s = state.import || (state.import = freshImportState(1));
-  if (file.size > 8 * 1024 * 1024){
+  if (file.size > 16 * 1024 * 1024){
     s.busy = false; s.fileName = file.name;
-    s.error = '文件过大（' + (file.size / 1024 / 1024).toFixed(1) + ' MB，上限 8 MB）。请确认选择的是存档文件，而不是题库包或无关文件。';
+    s.error = '文件过大（' + (file.size / 1024 / 1024).toFixed(1) + ' MB，上限 16 MB）。请确认选择的是完整备份或进度存档，而不是无关文件。';
     s.step = 'input'; paintImportDialog();
     return;
   }
@@ -491,7 +530,7 @@ function importModeChanged(mode){
   const m = mode === 'replace' ? 'replace' : 'merge';
   if (s.mode === m) return;
   s.mode = m;
-  try{ s.preview = computeImportPreview(s.incoming, m); }
+  try{ s.preview = computeImportPreview(s.incoming, m, s.fullPacks || []); }
   catch(e){ s.error = '计算导入预览失败：' + (e && e.message ? e.message : '数据结构异常'); }
   // 只在原弹层内刷新预览与按钮：不重新 openModal、不重播入场动画、不重置滚动位置
   const wrap = document.querySelector('#modalRoot .import-preview-wrap');
@@ -512,11 +551,25 @@ function importModeChanged(mode){
   const radio = document.querySelector('#modalRoot input[name="importMode"]:checked');
   if (radio){ try{ radio.focus({ preventScroll: true }); }catch(e){} }
 }
+function applyFullBackupPacks(packs){
+  const out = { installed: 0, skipped: [] };
+  (Array.isArray(packs) ? packs : []).forEach(p => {
+    const c = p && p.course || {};
+    try{
+      const r = installPackObject(p, { origin: 'local', sourceUrl: '', registryId: '' });
+      if (r && r.ok) out.installed++;
+      else out.skipped.push({ id: c.id || '未知', title: c.name || c.id || '未知', errors: (r && r.errors) || ['导入失败'] });
+    }catch(e){
+      out.skipped.push({ id: c.id || '未知', title: c.name || c.id || '未知', errors: [e && e.message ? e.message : '导入异常'] });
+    }
+  });
+  return out;
+}
 function importConfirm(){
   const s = state.import;
   if (!s || s.step !== 'preview' || !s.incoming || s.busy) return;
   let preview;
-  try{ preview = computeImportPreview(s.incoming, s.mode); }
+  try{ preview = computeImportPreview(s.incoming, s.mode, s.fullPacks || []); }
   catch(e){
     s.error = '导入失败：' + (e && e.message ? e.message : '数据结构异常');
     paintImportDialog();
@@ -524,9 +577,24 @@ function importConfirm(){
   }
   const successText = preview.successText;
   const mode = s.mode;
+  const fullPacks = Array.isArray(s.fullPacks) ? s.fullPacks : [];
+  const backup = !!s.meta && !!s.meta.backup;
+  const backupCurrent = s.incoming && s.incoming.course ? s.incoming.course : '';
   let ok = false;
   try{ ok = applyImportResult(preview); }catch(e){ ok = false; s.error = '写入本机失败：' + (e && e.message ? e.message : '存储空间不足或数据异常'); paintImportDialog(); return; }
   if (!ok){ s.error = '写入本机失败，请检查浏览器存储空间后重试。'; paintImportDialog(); return; }
+  let packResult = { installed: 0, skipped: [] };
+  if (fullPacks.length){
+    try{ packResult = applyFullBackupPacks(fullPacks); }
+    catch(e){ packResult = { installed: 0, skipped: [{ id: '未知', title: '课程包', errors: [e && e.message ? e.message : '安装异常'] }] }; }
+    // 完整备份恢复：全量包安装完成后，覆盖模式恢复备份时的当前课程；合并模式若本机当前课程丢失且备份当前已安装则采用
+    if (backupCurrent && COURSE_MAP[backupCurrent] && (mode === 'replace' || !S.course)) S.course = backupCurrent;
+    S = normalizeStore(S);
+    ensureDefaultLists();
+    syncCurrentCourse();
+    save(true);
+  }
+  const missing = (typeof missingCoursesForStore === 'function') ? missingCoursesForStore(S) : [];
   const fromGuide = !!s.fromGuide;
   if (s.meta && s.meta.legacy) markLegacyGuideSeen();
   state.import = freshImportState((s.token || 0) + 1);
@@ -536,8 +604,13 @@ function importConfirm(){
   state.overviewOpen = false;
   closeModal(true);
   if (fromGuide) markLegacyGuideSeen();
-  go(fromGuide ? 'practice' : 'me', { flash: successText });
-  notify(mode === 'replace' ? '覆盖导入完成' : '合并导入完成', 'success', { duration: 2000 });
+  let flash = successText;
+  if (backup || fullPacks.length) flash += ' 课程包恢复 ' + packResult.installed + '/' + fullPacks.length + ' 个' + (packResult.skipped.length ? '，跳过 ' + packResult.skipped.length + ' 个（详见缺课程提示）' : '') + '。';
+  go(fromGuide ? 'practice' : 'me', { flash, flashType: packResult.skipped.length ? 'warn' : 'success' });
+  notify(mode === 'replace' ? (backup ? '完整备份恢复完成' : '覆盖导入完成') : (backup ? '完整备份恢复完成' : '合并导入完成'), packResult.skipped.length ? 'warn' : 'success', { duration: 2200 });
+  if (missing.length && typeof openMissingCoursesDialog === 'function'){
+    setTimeout(() => { if (missing.length && COURSES.length >= 0) openMissingCoursesDialog(missing, { afterImport: true }); }, 360);
+  }
 }
 
 /* ---------------------------------------------------------------
@@ -690,7 +763,19 @@ function clearHistoryFlow(){
    5. 题库包：校验 / 导入 / 移除 / 示例 / 格式说明
    --------------------------------------------------------------- */
 const BANK_FORMAT = 'qmb-bank';
-const BANK_FORMAT_VERSION = 1;
+const BANK_FORMAT_VERSION = 2;
+const BANK_MIN_FORMAT = 1;
+const PACK_VER_RE = /^\d+\.\d+(?:\.\d+)?(?:[-+][0-9A-Za-z.-]+)?$/;
+const PACK_DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+function compareVersionStr(a, b){
+  const norm = v => String(v || '').replace(/^[vV]/, '').split(/[-+]/)[0].split('.').map(x => Number(x) || 0);
+  const x = norm(a), y = norm(b);
+  for (let i = 0; i < Math.max(x.length, y.length); i++){
+    const d = (x[i] || 0) - (y[i] || 0);
+    if (d) return d > 0 ? 1 : -1;
+  }
+  return 0;
+}
 const MAX_BANK_BYTES = 3 * 1024 * 1024;
 const OPT_LETTERS = 'ABCDEF';
 
@@ -702,12 +787,32 @@ function validateBankPackage(obj){
     return { ok: false, errors: ['顶层必须是一个 JSON 对象（题库包），不能是数组'], warnings, stats };
   }
   if (obj.format !== BANK_FORMAT) add('缺少或错误的 "format"，应为 "' + BANK_FORMAT + '"');
-  if (obj.formatVersion !== BANK_FORMAT_VERSION) add('"formatVersion" 必须为 1');
+  if (![1, 2].includes(obj.formatVersion)) add('"formatVersion" 必须为 1（旧包）或 2（V2.4.0 新包）');
   const c = obj.course;
   if (!c || typeof c !== 'object' || Array.isArray(c)){
     add('缺少 course 对象（课程信息）');
     return { ok: false, errors, warnings, stats };
   }
+  // 新包元数据：均可选，缺省时回退到 course 字段/旧包语义；来源由安装渠道判定，不信任包内自声明
+  const metaSrc = {};
+  ['packVersion','updatedAt','author','authorUrl','license','homepage','credits','changelog','minAppVersion','packFormatVersion','sha256'].forEach(k => { metaSrc[k] = obj[k]; });
+  ['version','updatedAt','author','authorUrl','license','homepage','credits','changelog','minAppVersion','packFormatVersion'].forEach(k => { if (metaSrc[k] == null && c[k] != null) metaSrc[k] = c[k]; });
+  ['packVersion','version','minAppVersion'].forEach(k => {
+    if (metaSrc[k] != null && !PACK_VER_RE.test(String(metaSrc[k]))) add('"' + k + '" 需为 1.0.0 形式的版本号');
+  });
+  if (metaSrc.updatedAt != null && !PACK_DATE_RE.test(String(metaSrc.updatedAt))) add('"updatedAt" 需为 YYYY-MM-DD 日期');
+  ['author','license','credits','changelog'].forEach(k => {
+    if (metaSrc[k] != null && String(metaSrc[k]).length > 2000) add('"' + k + '" 过长（上限 2000 字）');
+  });
+  ['authorUrl','homepage'].forEach(k => {
+    if (metaSrc[k] && !/^https?:\/\//i.test(String(metaSrc[k]))) add('"' + k + '" 只允许 http/https 链接');
+  });
+  if (metaSrc.packFormatVersion != null && Number(metaSrc.packFormatVersion) > 2) add('"packFormatVersion" 高于当前支持（最高 2），请升级 App 后再导入');
+  if (metaSrc.packFormatVersion != null && ![1, 2].includes(Number(metaSrc.packFormatVersion))) add('"packFormatVersion" 必须为 1 或 2');
+  if (metaSrc.sha256 != null && !/^[0-9a-fA-F]{64}$/.test(String(metaSrc.sha256))) add('"sha256" 需为 64 位十六进制字符串');
+  if (metaSrc.minAppVersion && compareVersionStr(APP_VERSION, metaSrc.minAppVersion) < 0) add('该课程包要求 App ≥ ' + metaSrc.minAppVersion + '，当前 ' + APP_VERSION + ' 无法安装；请升级 App');
+  if (metaSrc.updatedAt && !c.updatedAt) c.updatedAt = metaSrc.updatedAt;
+  // 旧格式兼容：formatVersion 1 的包可带也可不带新元数据；旧 course.version 缺失按 1.0.0 处理
   const cid = String(c.id || '');
   if (!/^[a-z][a-z0-9-]{1,23}$/.test(cid)) add('course.id 需为 2–24 位小写字母/数字/连字符，且以字母开头');
   if (!c.name) add('course.name 不能为空');
@@ -726,6 +831,13 @@ function validateBankPackage(obj){
     if (!d.name) add('dirs[' + i + '] 缺 name');
     if (d.color && !/^#[0-9a-fA-F]{3,8}$/.test(String(d.color))) add('dirs[' + i + '].color 需为 #RRGGBB 形式');
   });
+  if (c.idAliases != null){
+    if (!c.idAliases || typeof c.idAliases !== 'object' || Array.isArray(c.idAliases)) add('course.idAliases 必须是对象（旧题号 → 新题号）');
+    else Object.keys(c.idAliases).forEach(old => {
+      if (!/^[a-z][a-z0-9]{0,5}-\d{3,4}$/.test(old)) add('course.idAliases 旧题号格式非法：' + old);
+      if (!/^[a-z][a-z0-9]{0,5}-\d{3,4}$/.test(String(c.idAliases[old]))) add('course.idAliases 目标题号格式非法：' + old);
+    });
+  }
   if (c.knowledge != null){
     if (!c.knowledge || typeof c.knowledge !== 'object' || Array.isArray(c.knowledge)) add('course.knowledge 必须是对象（key 为方向，value 为知识卡章节）');
     else Object.keys(c.knowledge).forEach(k => {
@@ -794,38 +906,40 @@ function validateBankPackage(obj){
     stats.byType[q.type] = (stats.byType[q.type] || 0) + 1;
     stats.byDir[q.dir] = (stats.byDir[q.dir] || 0) + 1;
   });
+  if (metaSrc.sha256 && /^[0-9a-fA-F]{64}$/.test(String(metaSrc.sha256))){
+    const actual = packSha256(obj);
+    if (actual !== String(metaSrc.sha256).toLowerCase()) warnings.push('包内声明的 sha256 与内容不一致：实际按内容重新计算；SHA 只作完整性记录，不代表官方认证');
+  }
   return { ok: errors.length === 0, errors, warnings, stats, courseId: cid, courseName: c.name || cid };
 }
-function importBankPackage(obj){
-  const v = validateBankPackage(obj);
-  if (!v.ok) return v;
-  const pkg = { format: BANK_FORMAT, formatVersion: 1, course: obj.course, questions: obj.questions, importedAt: Date.now() };
-  const next = loadBankPackages().filter(p => p && p.course && p.course.id !== v.courseId).concat([pkg]);
-  const ok = writeBankPackages(next);
-  if (!ok) return Object.assign({}, v, { ok: false, errors: ['浏览器本地存储空间不足，题库未导入'] });
-  buildCatalog();
-  applyCourseOrder();
-  ensureDefaultLists();
-  v.imported = true;
-  v.replacedBuiltin = BUILTIN.some(c => c.id === v.courseId);
-  return v;
+function importBankPackage(obj, opts){
+  opts = opts || {};
+  const r = installPackObject(obj, Object.assign({ origin: 'local', sourceUrl: '' }, opts));
+  if (r.ok){
+    r.imported = true;
+    r.replacedBuiltin = BUILTIN.some(c => c.id === r.courseId);
+  }
+  return r;
 }
 function removeBankPackage(id){
-  const next = loadBankPackages().filter(p => p && p.course && p.course.id !== id);
-  if (!writeBankPackages(next)) return false;
-  buildCatalog();
-  applyCourseOrder();
-  if (!COURSE_MAP[S.course]){ S.course = COURSES[0].id; clearRoundsOnScopeChange(); }
-  ensureDefaultLists();
-  save(true);
-  return true;
+  // V2.4.0：移除=卸载课程包；进度保留为幽灵课程；重新安装可恢复
+  return uninstallCourse(id);
 }
 function sampleBankPackage(){
-  return {
-    format: BANK_FORMAT, formatVersion: 1,
+  const pack = {
+    format: BANK_FORMAT, formatVersion: 2,
+    packVersion: '1.0.0', updatedAt: '2026-12-30',
+    author: 'JunBzG', authorUrl: 'https://github.com/JunBzG/dajiba',
+    license: 'CC BY-NC-SA 4.0', homepage: 'https://github.com/JunBzG/dajiba',
+    credits: '示例课程：六种题型 + 证明 + 知识卡示例（原创示例内容）。',
+    changelog: 'V2.4.0 示例课程包；用于演示课程库/本地导入与完整备份。',
+    minAppVersion: '2.4.0', packFormatVersion: 2,
     course: {
-      id: 'demo-course', name: '示例课程', short: '示例', icon: '', color: '#0891b2',
+      id: 'demo-course', name: '示例课程', short: '示例', icon: '🧪', color: '#0891b2',
       desc: '六种题型 + 证明 + 知识卡示例，导入后可随时移除', order: 90,
+      updatedAt: '2026-12-30', version: '1.0.0', author: 'JunBzG',
+      authorUrl: 'https://github.com/JunBzG/dajiba', license: 'CC BY-NC-SA 4.0',
+      homepage: 'https://github.com/JunBzG/dajiba',
       dirs: [{ k: 'd1', name: '示例章节', short: '示例', icon: '', color: '#2563eb', desc: '演示用' }],
       knowledge: {
         d1: {
@@ -844,6 +958,8 @@ function sampleBankPackage(){
       { id: 'd1-007', dir: 'd1', topic: '示例证明', type: 'short', kind: 'proof', difficulty: 2, stem: '示例证明：若整数 $n$ 是偶数，则 $n^2$ 是偶数。', answerText: '设 $n=2k$（$k$ 为整数），则 $n^2=4k^2=2(2k^2)$，是 2 的倍数，所以 $n^2$ 是偶数。', points: [{ text: '写出 $n=2k$', weight: 1 }, { text: '推出 $n^2=2(2k^2)$ 并下结论', weight: 2 }], explain: '**用偶数定义设 $n=2k$，再证明 $n^2$ 也是偶数。** 证明题用 `short + kind:"proof"`。', source: { type: 'original', ref: '示例', url: '' }, tags: ['示例', '证明'] }
     ]
   };
+  pack.sha256 = packSha256(pack);
+  return pack;
 }
 function bankResultHtml(res){
   const bits = [];
@@ -857,7 +973,7 @@ function openBankImport(){
     title: '导入题库包',
     sub: '题库包是课程与题目的 JSON；校验通过后才写入。',
     cls: 'wide bank-import-modal',
-    body: `<div class="field"><label class="field-label" for="bankCode">粘贴题库包 JSON</label><textarea class="code-textarea" id="bankCode" style="min-height:170px" spellcheck="false" placeholder='{"format":"qmb-bank","formatVersion":1,"course":{...},"questions":[...]}'></textarea></div>
+    body: `<div class="field"><label class="field-label" for="bankCode">粘贴题库包 JSON</label><textarea class="code-textarea" id="bankCode" style="min-height:170px" spellcheck="false" placeholder='{"format":"qmb-bank","formatVersion":2,"packVersion":"1.0.0","author":"…","license":"…","course":{...},"questions":[...]}'></textarea></div>
       <div class="btn-row" style="margin-top:10px">
         <button type="button" class="btn secondary" data-act="bankfile">${icon('folder')} 选择 .json 文件</button>
         <button type="button" class="btn secondary" data-act="banksample">${icon('download')} 下载示例题库</button>
@@ -882,28 +998,27 @@ function doBankImport(){
   if (box) box.innerHTML = bankResultHtml(res);
   if (!res.ok) return;
   const builtin = BUILTIN.some(c => c.id === res.courseId);
+  const cur = COURSE_MAP[res.courseId] || null;
   confirmDialog({
     title: '导入「' + res.courseName + '」？',
-    sub: res.stats.count + ' 题 · ' + (builtin ? '将覆盖内置课程的同 id 题库' : '新增课程'),
-    body: builtin ? '将覆盖内置课程的同 id 题库；已做过的题按题号保留进度，移除后恢复内置题库。' : '导入后课程立即可用；题库包不随存档导出。',
-    okLabel: '导入题库',
+    sub: res.stats.count + ' 题 · ' + (builtin ? '将作为本地包覆盖内置课程' : '新增本地课程包'),
+    body: '离线手工导入 = <b>本地 / 未验证</b>（来源按安装渠道判定，不因包内自称官方而改变）。' + (builtin ? ' 将覆盖内置课程的同 id 题库；保留内置原始副本，可在课程设置中恢复预装；已做过的题按题号保留。' : ' 导入后课程追加到列表末尾，不自动切换当前课程；已做过的题按题号保留；进度/列表不随题库删除。') + (cur ? ' 当前已安装同 id 包，将被覆盖。' : ''),
+    okLabel: '导入本地课程包',
     onOk: () => {
       const r = importBankPackage(obj);
       const rbox = $('#bankResult');
       if (!r.ok){ if (rbox) rbox.innerHTML = bankResultHtml(r); return; }
       if (!S.scopeByCourse[r.courseId]) S.scopeByCourse[r.courseId] = { kind: 'dynamic', id: 'all' };
-      S.course = r.courseId;
-      clearRoundsOnScopeChange();
       state.mode = currentMode();
       const cc = COURSE_MAP[r.courseId] || {};
-      const ex = ensureExamState();
-      ex.minutes = (cc.exam && cc.exam.minutes) || 120;
-      ex.count = (cc.exam && cc.exam.count) || 35;
-      state.examReport = null;
+      if (S.course === r.courseId){
+        const ex = ensureExamState(); ex.minutes = (cc.exam && cc.exam.minutes) || 120; ex.count = (cc.exam && cc.exam.count) || 35;
+        state.examReport = null;
+      }
       save(true);
       closeModal(true);
-      go('practice', { flash: '已导入题库「' + r.courseName + '」（' + r.stats.count + ' 题）并切换到该课程。' });
-      notify('题库导入成功', 'success', { duration: 2000 });
+      go('practice', { flash: '已安装本地课程包「' + r.courseName + '」（' + r.stats.count + ' 题，来源：本地/未验证）。可在课程列表中切换。' });
+      notify('课程包导入成功', 'success', { duration: 2000 });
     }
   });
 }
@@ -927,16 +1042,17 @@ function tplWelcome(){
   return `<div class="welcome-page" data-view-root="welcome">
     <div class="editor-topbar"><button type="button" class="text-link" data-go="me">${icon('chevron-left', 'sm')} 返回我的</button></div>
     <section class="welcome-hero">
-      <h1 class="page-title">选好范围，再开始这一轮</h1>
-      <p class="page-sub">单文件、完全离线的多课程刷题工具。</p>
+      <h1 class="page-title">课程可装可卸，选好范围再开始</h1>
+      <p class="page-sub">核心/全量双入口、完整备份带课程包的离线学习台。</p>
       <div class="welcome-stats"><span><b>${COURSES.length}</b> 门课程</span><span><b>${fmtInt(ALLQ.length)}</b> 道题</span><span><b>4</b> 个主导航</span><span><b>5</b> 种刷法</span><span><b>3</b> 套主题</span></div>
     </section>
     <div class="welcome-steps">
-      <div class="welcome-step"><span class="step-num">1</span><div><b>四个入口：刷题 / 选题 / 模考 / 我的</b><p>默认进入刷题；课程切换、检索与主题在顶栏，「我的」管理存档、偏好与数据。</p></div></div>
+      <div class="welcome-step"><span class="step-num">1</span><div><b>四个入口：刷题 / 选题 / 模考 / 我的</b><p>默认进入刷题；顶栏切换课程，课程弹层与「我的」都有「更多课程」；默认=排序第一，新用户按内容更新时间排序，已有用户保留原当前课程/顺序。</p></div></div>
       <div class="welcome-step"><span class="step-num">2</span><div><b>首页选范围，选题页管列表</b><p>首页第一行是全部 / 错题 / 收藏 / 薄弱 / 未刷（实时数量）；第二行是最近使用的自建列表与被用过的默认列表。选题页可从 8 种来源新建、编辑、合并和批量管理列表（多学科混刷旧列表保留、不再新建）。</p></div></div>
       <div class="welcome-step"><span class="step-num">3</span><div><b>五种刷法 + 每模式独立轮次</b><p>顺序、乱序、闪记、速览、极速抢答；题量默认 20，可设 10 / 20 / 30 / 50 / 100。每个模式各自保留当前轮，切换模式暂停/恢复，换列表结束所有轮次。</p></div></div>
       <div class="welcome-step"><span class="step-num">4</span><div><b>共享进度与只刷未刷题</b><p>「是否做过 / 熟练度 / 错题本 / 到期复习」跨列表、跨模式共享；只刷未刷题默认开启（对错题、收藏、薄弱与速览不生效）。列表轮次只对当前范围生效。</p></div></div>
-      <div class="welcome-step"><span class="step-num">5</span><div><b>模考与隔离存档</b><p>模考独立入口，支持大纲卷型、自定义卷型与模板。V2.1.0 起使用全新存储键，与旧版隔离；可导入 V1.x 与 V2.0.0 存档，导出提供 QMB4 存档码与 .json 文件。</p></div></div>
+      <div class="welcome-step"><span class="step-num">5</span><div><b>模考与存档兼容</b><p>模考独立入口，支持大纲卷型、自定义卷型与模板。学习数据沿用 V2.1 存档键（v4/QMB4），与 V1.x/V2.0.0 旧键隔离；旧存档与 QMB1–QMB3 仍可导入映射；旧键只读。</p></div></div>
+      <div class="welcome-step"><span class="step-num">6</span><div><b>课程库、完整备份与数据管理</b><p>课程可卸载/恢复/排序，也可删空后从课程库/预装/本地包恢复；核心版预装最近 3 门官方，全量版预装全部官方，App 内可再装官方包/社区集合/本地包。默认「导出完整备份」= 学习数据 + 清单 + 所有已安装课程包；「仅导出进度」/QMB4 不含题库正文。单课程重置统一在「我的 → 数据管理」，保留列表/偏好/课程包；卸载但有进度的课程以灰色幽灵显示，安装后按题号恢复。</p></div></div>
     </div>
     <div class="card welcome-extras">
       <div class="rail-title"><span>更多细节</span></div>
@@ -946,7 +1062,7 @@ function tplWelcome(){
         <div>${icon('flag', 'sm')} <span><b>错题 / 收藏 / 薄弱</b>：首页动态范围实时更新；答错进错题本，连对 3 次移出。</span></div>
         <div>${icon('book', 'sm')} <span><b>知识卡 / 例题</b>：首页大卡片中的入口；例题会生成「例题集中练」自建列表。</span></div>
         <div>${icon('target', 'sm')} <span><b>答题卡与导航</b>：顺序 / 乱序 / 极速按未作答题锁前沿；闪记、速览可自由跳题；键盘 1–5 / A–E、← →、Enter、F、S 可用。</span></div>
-        <div>${icon('shield', 'sm')} <span><b>数据与隐私</b>：保存在本机，不联网；方向屏蔽、题库包与日志导出仍可用；旧版键只读。</span></div>
+        <div>${icon('shield', 'sm')} <span><b>数据与隐私</b>：学习数据在 localStorage、课程包在 IndexedDB（旧包首次升级迁移）；启动不联网，只有点击「安装课程/刷新列表/检查更新」才请求静态文件；来源按安装渠道判定（离线手工导入=本地/未验证），SHA-256 仅完整性、不是官方认证；完整备份仅个人迁移，请勿公开分享。</span></div>
       </div>
     </div>
     <div class="welcome-credits">资料鸣谢：<a href="https://ruik.xin/" target="_blank" rel="noopener noreferrer">睿科资料库（ruik.xin）</a> · 《2024 复习手册》lamaper（CC BY-NC-SA 4.0） · 人工智能 A 参考资料由居白多整理提供（<a href="https://github.com/laodakebi380" target="_blank" rel="noopener noreferrer">GitHub</a>）。工科数学分析（上）题库由 <b>刘一凡</b> 整理（<a href="https://github.com/Liuyifan616161" target="_blank" rel="noopener noreferrer">GitHub</a>）。题目、答案与解析版权归原出处/原命题人所有，本项目仅作个人学习交流。<br>© 2026 期末大绩霸 / JunBzG and contributors · 代码 MIT；原创内容 CC BY-NC-SA 4.0；第三方内容按原条款（详见仓库 NOTICE）。</div>
@@ -962,33 +1078,38 @@ function tplBankDoc(){
   const sample = JSON.stringify(sampleBankPackage(), null, 2);
   return `<div class="bankdoc-page" data-view-root="bankdoc">
     <div class="editor-topbar"><button type="button" class="text-link" data-go="me">${icon('chevron-left', 'sm')} 返回我的</button></div>
-    <header class="page-head"><div class="page-head-main"><h1 class="page-title">格式说明</h1><p class="page-sub">题库包 UTF-8 JSON；导入时逐项校验，错误会指出位置。知识卡写在 course.json 的 knowledge 字段。</p></div></header>
+    <header class="page-head"><div class="page-head-main"><h1 class="page-title">课程包格式说明</h1><p class="page-sub">qmb-bank UTF-8 JSON；formatVersion 1（旧）或 2（V2.4.0 新包）。导入时逐项校验，错误会指出位置；来源由安装渠道判定，不信任包内自声明。</p></div></header>
     <div class="stack">
       <section class="card">
-        <div class="rail-title"><span>顶层结构</span></div>
+        <div class="rail-title"><span>顶层结构</span><span class="badge brand">V2.4.0</span></div>
         <table class="doc-table"><thead><tr><th>字段</th><th>必填</th><th>说明</th></tr></thead><tbody>
           <tr><td>format</td><td>✓</td><td>固定为 <code class="inl">qmb-bank</code></td></tr>
-          <tr><td>formatVersion</td><td>✓</td><td>固定为 <code class="inl">1</code></td></tr>
-          <tr><td>course</td><td>✓</td><td>课程信息：id、name、short、icon、color、dirs；可选 desc、order、exam、knowledge</td></tr>
-          <tr><td>questions</td><td>✓</td><td>题目数组，1–3000 题；整个文件 ≤ 3 MB</td></tr>
+          <tr><td>formatVersion</td><td>✓</td><td><code class="inl">1</code>（旧包，继续可导入）或 <code class="inl">2</code>（V2.4.0 新包，推荐）</td></tr>
+          <tr><td>packVersion / updatedAt</td><td></td><td>包版本（如 <code class="inl">1.0.0</code>）与内容更新日（YYYY-MM-DD）；缺省回退 <code class="inl">course.version/updatedAt</code></td></tr>
+          <tr><td>author / authorUrl / license / homepage / credits / changelog</td><td></td><td>作者、链接（http/https）、许可、来源页、署名/致谢、变更说明；作者与许可请务必填写</td></tr>
+          <tr><td>minAppVersion / packFormatVersion</td><td></td><td>最低 App 版本（如 <code class="inl">2.4.0</code>）与包格式版本（1/2；高于 2 将拒绝）；minApp 高于当前 App 会拒绝安装</td></tr>
+          <tr><td>sha256</td><td></td><td>可选 64 位十六进制。算法：去掉顶层 <code class="inl">sha256</code> 后，按 key 排序、紧凑 JSON、UTF-8 字节做 SHA-256；不一致只警告、不拒绝。仅完整性记录，不是官方认证</td></tr>
+          <tr><td>course</td><td>✓</td><td>课程信息：id、name、dirs；可选 short、icon、color、desc、order、exam、knowledge、author/license 等</td></tr>
+          <tr><td>questions</td><td>✓</td><td>题目数组，1–3000 题；整个文件 ≤ 3 MB；只允许 JSON/文本/LaTeX</td></tr>
         </tbody></table>
-        <div class="tiny" style="margin-top:8px">course.id 为 2–24 位小写字母/数字/连字符（以字母开头）；与内置课程同 id 时会覆盖内置题库（进度按题号保留）。<br>知识卡写在 <code class="inl">course.knowledge</code>（key 为方向，见下）；导入课程与预览均支持。</div>
+        <div class="tiny" style="margin-top:8px">course.id 为 2–24 位小写字母/数字/连字符（以字母开头）。同 id 会覆盖内置/已装课程：离线手工导入按<b>本地/未验证</b>记录，覆盖内置时课程设置可「移除覆盖并恢复预装」；进度按课程 id/题号保留。</div>
       </section>
       <section class="card">
         <div class="rail-title"><span>course 字段</span></div>
         <table class="doc-table"><thead><tr><th>字段</th><th>说明</th></tr></thead><tbody>
-          <tr><td>name</td><td>必填，≤ 40 字</td></tr>
-          <tr><td>short / icon / color / desc / order</td><td>短名、emoji/符号、颜色、说明、排序；建议填写</td></tr>
-          <tr><td>dirs</td><td>必填，1–40 个方向：<code class="inl">{"k":"d1","name":"…","short":"…","color":"#…","desc":"…"}</code>；k 为 1–12 位小写字母/数字且不重复</td></tr>
+          <tr><td>name / short / icon / color / desc / order</td><td>name 必填 ≤ 40 字；short 短名；icon 最多 4 字符（课程徽标优先用它）；color 为 #RRGGBB；desc 简介；order 仅排序兜底</td></tr>
+          <tr><td>updatedAt / version / author / authorUrl / license / homepage / credits</td><td>内容更新日、课程版本、作者/许可/来源；V2.4.0 课程目录也使用同一组字段</td></tr>
+          <tr><td>dirs</td><td>必填，1–40 个方向：<code class="inl">{"k":"d1","name":"…","short":"…","icon":"📘","color":"#…","desc":"…"}</code>；k 为 1–12 位小写字母/数字且不重复</td></tr>
           <tr><td>exam</td><td>可选：<code class="inl">{"minutes":120,"revealMode":"immediate|after","blueprint":[{"type":"single","n":10,"pts":2,"sectionName":"…"}]}</code>；type 为六种题型，kind 可指定 short 子类（proof/material/essay）；n、pts 为正数</td></tr>
-          <tr><td>knowledge</td><td>可选：按方向 key 映射 <code class="inl">{"c1":{"title":"…","subtitle":"…","cards":[{"title":"…","points":["…"],"mistakes":["…"]}]}}</code>；支持 <code class="inl">$...$</code>/<code class="inl">$$...$$</code> 公式、粗体、行内代码；不支持 HTML/图片；字面美元符号写全角 <code class="inl">＄</code>。旧版独立 <code class="inl">knowledge.json</code> 仍兼容读取（course.json 优先）。</td></tr>
+          <tr><td>knowledge</td><td>可选：按方向 key 映射 <code class="inl">{"c1":{"title":"…","subtitle":"…","cards":[{"title":"…","points":["…"],"mistakes":["…"]}]}}</code>；支持 <code class="inl">$...$</code>/<code class="inl">$$...$$</code> 公式、粗体、行内代码；不支持 HTML/图片；字面美元符号写全角 <code class="inl">＄</code>。旧版独立 <code class="inl">knowledge.json</code> 仅内置兼容，课程包请写 <code class="inl">course.knowledge</code>。</td></tr>
+          <tr><td>idAliases</td><td>可选：<code class="inl">{"旧题号":"新题号"}</code>；旧号必须不在题库、目标存在、不能自指/链式。旧 idAliases 的迁移语义以官方课程为准</td></tr>
         </tbody></table>
       </section>
       <section class="card">
         <div class="rail-title"><span>题目字段</span></div>
         <table class="doc-table"><thead><tr><th>字段</th><th>说明</th></tr></thead><tbody>
-          <tr><td>id / dir / type / difficulty</td><td>id 形如 <code class="inl">d1-001</code>（示例；同包唯一）；dir 必须在 course.dirs 中；type 为 six 种；difficulty 1–5 整数</td></tr>
-          <tr><td>topic / stem / explain / source / tags</td><td>topic 知识点；stem 题干；explain 解析必填（建议第一句加粗结论）；source <code class="inl">{"type":"original|exam|web|course","ref":"","url":""}</code>（url 仅 http/https）；tags 至少 1 个</td></tr>
+          <tr><td>id / dir / type / difficulty</td><td>id 形如 <code class="inl">d1-001</code>（导入允许 3–4 位数字；同包唯一）；dir 必须在 course.dirs 中；type 为六种；difficulty 1–5 整数</td></tr>
+          <tr><td>topic / stem / explain / source / tags</td><td>topic 知识点；stem 题干；explain 解析必填（建议第一句加粗结论）；source <code class="inl">{"type":"original|exam|web|course","ref":"","url":""}</code>（url 仅 http/https；exam 显示真题徽标）；tags 至少 1 个</td></tr>
           <tr><td>single / multi</td><td><code class="inl">options</code> 2–6 项（内置课程校验更严，为 4–5 项）；<code class="inl">answer</code> 为字母数组（single 1 个，multi ≥2 个且不重复）；选项会乱序</td></tr>
           <tr><td>judge</td><td><code class="inl">answer: ["T"]</code> 或 <code class="inl">["F"]</code>；不需要 options；界面为“正确/错误”按钮</td></tr>
           <tr><td>fill</td><td><code class="inl">blanks:[{"accept":["…"],"kind":"auto|number|text","expr":true}]</code>；题干用 <code class="inl">{{1}}</code>…；只支持精确文本/数值/简单数值表达式，不做符号判分；符号答案请改用 calc/short</td></tr>
@@ -997,36 +1118,48 @@ function tplBankDoc(){
         </tbody></table>
       </section>
       <section class="card">
+        <div class="rail-title"><span>来源、信任与备份（V2.4.0）</span></div>
+        <ul class="doc-list">
+          <li><b>来源按安装渠道判定</b>：预装=bundle；官方包=从官方 Registry 安装；社区包=从社区渠道/集合安装；本地包=离线手工导入或完整备份恢复。包内自写 <code class="inl">origin/official</code> 不作为依据。</li>
+          <li><b>SHA-256 只做完整性/清单/去重</b>：不签名、不在 App 钉死版本哈希；Registry 的 sha 校验下载完整性，手工包声明 sha 不一致只警告；不因“哈希与旧版不同”拒绝新版本。</li>
+          <li><b>不做防篡改承诺</b>：纯前端 App 可被修改；来源标签与 SHA 不是数字签名/官方认证；社区/本地包均可能未验证。</li>
+          <li><b>卸载与恢复</b>：卸载课程只移除安装包/隐藏课程，进度、错题、收藏、笔记、列表、模考与日志保留；重装同 id 或恢复预装后按题号自动恢复；未安装但有进度的课程以灰色幽灵显示。</li>
+          <li><b>备份</b>：默认「导出完整备份」= 学习数据 + manifest + 所有已安装课程包（含预装）；含第三方内容，<b>仅个人迁移/勿公开分享</b>；「仅导出进度」只含学习数据 + 课程清单，QMB4 码仍不含题库正文；完整备份恢复按本地/未验证记录，与预装一致按预装恢复。</li>
+          <li><b>存储</b>：用户课程包在 IndexedDB（<code class="inl">qmb_packs_v1</code>）；旧 <code class="inl">qmb_banks_v1</code> 首次启动迁移并保留旧键备份；学习数据仍在 localStorage；二者都受浏览器配额影响。</li>
+        </ul>
+      </section>
+      <section class="card">
         <div class="rail-title"><span>能力边界（编写前必读）</span></div>
         <ul class="doc-list">
-          <li><b>不做图片</b>：不支持位图/PNG/扫描页、base64、<code class="inl">&lt;img&gt;</code>；首版暂无 SVG 字段；必须图的题跳过并记录。</li>
+          <li><b>不做图片</b>：不支持位图/PNG/扫描页、base64、<code class="inl">&lt;img&gt;</code>；无 SVG 字段；必须图的题跳过并记录。</li>
           <li><b>不做符号填空</b>：fill 只判精确文本/数值/简单表达式，无 CAS；极限/积分/ODE 等符号答案用 calc/short 自评。</li>
           <li><b>证明题</b>：统一 <code class="inl">type:"short", kind:"proof"</code>，没有独立 proof 顶层类型；题头/检索/模考显示“证明”。</li>
           <li><b>无自定义顶层题型/阈值</b>：仅六种题型；60% 阈值全站统一；知识卡不参与计分。</li>
           <li><b>答案与要点必须分开</b>：answerText 写完整解答/参考答案；points 写独立可评要点，不要把多个编号步骤合并成一个 point。</li>
           <li><b>公式</b>：允许完整 LaTeX（<code class="inl">$...$</code>/<code class="inl">$$...$$</code>，KaTeX）；不支持 HTML/外链资源/自定义宏包；正文中 <code class="inl">&lt;</code>/<code class="inl">&gt;</code> 请用 <code class="inl">\lt</code>/<code class="inl">\gt</code> 或文字。知识卡与题干/解析/答案均支持公式与粗体/代码。</li>
           <li><b>知识卡</b>：建议按方向/章节增量补；标题/要点/易错提醒都支持 <code class="inl">$...$</code> 公式；不写 HTML/图片。</li>
-          <li><b>版权</b>：导入者需自行确保题库内容来源与授权；本 App 不主张导入内容版权；不得导入扫描页、未授权真题/资料。代码 MIT；内置内容 CC BY-NC-SA 4.0 及第三方原条款，详见仓库 NOTICE。</li>
+          <li><b>版权</b>：导入者需自行确保题库内容来源与授权；本 App 不主张导入内容版权；不得导入扫描页、未授权真题/资料。代码 MIT；内置内容 CC BY-NC-SA 4.0 及第三方原条款，详见仓库 NOTICE。社区包需作者明确许可；维护者可依举报下架。</li>
         </ul>
       </section>
       <section class="card">
-        <div class="rail-title"><span>最小示例</span></div>
+        <div class="rail-title"><span>最小示例（formatVersion 2，含 sha256）</span></div>
         <pre style="max-height:360px;overflow:auto">${esc(sample)}</pre>
       </section>
       <section class="card">
         <div class="rail-title"><span>校验会检查什么</span></div>
         <ul class="doc-list">
-          <li>format / formatVersion / course / questions 是否存在；course id、name、dirs、方向 k 是否合法且不重复；</li>
+          <li>format / formatVersion（1/2）/ course / questions 是否存在；course id、name、dirs、方向 k 是否合法且不重复；</li>
+          <li>新元数据：版本/日期/URL/许可长度、sha 格式、minAppVersion、packFormatVersion（>2 拒绝）；</li>
           <li>题目 id 格式与唯一性、dir 是否在课程中、题干是否重复；</li>
           <li>题型字段：单选/多选选项与答案（2–6 项）、判断 T/F、填空 blanks 与空位数、计算/综合 answerText；</li>
-          <li>difficulty 1–5；tags 非空；source.url 协议；course.exam / knowledge 结构；</li>
-          <li>单个题库包 ≤ 3 MB、≤ 3000 题；超限会被拒绝。</li>
-          <li>校验通过后你会看到确认弹窗（同 id 覆盖内置/旧题库会特别说明），确认后才写入；校验错误会逐条指出题号/字段。</li>
+          <li>difficulty 1–5；tags 非空；source.url 协议；course.exam / knowledge / idAliases 结构；</li>
+          <li>单个课程包 ≤ 3 MB、≤ 3000 题；超限会被拒绝。</li>
+          <li>校验通过后确认弹窗说明“本地/未验证”与是否覆盖内置/同 id 包；确认后才写入；校验错误逐条指出题号/字段。</li>
         </ul>
       </section>
       <div class="btn-row">
-        <button type="button" class="btn primary grow" data-act="importbank">${icon('upload')} 去导入题库包</button>
-        <button type="button" class="btn secondary grow" data-act="banksample">${icon('download')} 下载示例题库</button>
+        <button type="button" class="btn primary grow" data-act="importbank">${icon('upload')} 去导入本地课程包</button>
+        <button type="button" class="btn secondary grow" data-act="banksample">${icon('download')} 下载示例课程包</button>
         <button type="button" class="btn ghost grow" data-go="me">${icon('chevron-left', 'sm')} 返回我的</button>
       </div>
     </div>

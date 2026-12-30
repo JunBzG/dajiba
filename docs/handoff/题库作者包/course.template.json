@@ -1,53 +1,217 @@
 {
-  "id": "math-analysis",
-  "name": "工科数学分析（上）",
-  "short": "工数上",
-  "icon": "∫",
-  "color": "#6d4ce0",
-  "desc": "工科数学分析（上）课程题库",
-  "order": 4,
-  "exam": {
-    "minutes": 120,
-    "revealMode": "immediate",
-    "note": "默认模考卷型/蓝图由题库负责人按实际资料确定；示例为空，填写后请核对题量与 100 分",
-    "blueprint": []
-  },
-  "dirs": [
-    {
-      "k": "lim",
-      "name": "极限与连续",
-      "short": "极限",
-      "color": "#2563eb",
-      "desc": "极限、连续与无穷小"
+  "format": "qmb-bank",
+  "formatVersion": 2,
+  "packVersion": "1.0.0",
+  "updatedAt": "2026-12-30",
+  "author": "作者名（请替换）",
+  "authorUrl": "https://example.com/author",
+  "license": "CC BY-NC-SA 4.0",
+  "homepage": "https://example.com/course",
+  "credits": "请填写资料来源、整理者、校对者与授权说明。",
+  "changelog": "首次创建：V2.4.0 课程包模板（请替换为你的更新摘要）。",
+  "minAppVersion": "2.4.0",
+  "packFormatVersion": 2,
+  "course": {
+    "id": "my-course",
+    "name": "新课程（示例，请替换）",
+    "short": "新课程",
+    "icon": "📘",
+    "color": "#6d4ce0",
+    "desc": "一句话说明课程范围（请替换）",
+    "order": 50,
+    "updatedAt": "2026-12-30",
+    "version": "1.0.0",
+    "author": "作者名（请替换）",
+    "authorUrl": "https://example.com/author",
+    "license": "CC BY-NC-SA 4.0",
+    "homepage": "https://example.com/course",
+    "credits": "请填写资料来源、整理者、校对者与授权说明。",
+    "idAliases": {},
+    "exam": {
+      "minutes": 120,
+      "revealMode": "immediate",
+      "note": "默认模考蓝图由作者按实际资料填写；模板留空，填写后请核对题量与 100 分。",
+      "blueprint": []
     },
-    {
-      "k": "der",
-      "name": "导数与微分",
-      "short": "导数",
-      "color": "#0f766e",
-      "desc": "导数、微分、隐函数与参数方程求导"
-    },
-    {
-      "k": "app",
-      "name": "中值定理与导数应用",
-      "short": "导数应用",
-      "color": "#7c3aed",
-      "desc": "中值定理、单调性、极值与最值"
-    },
-    {
-      "k": "int",
-      "name": "定积分与反常积分",
-      "short": "积分",
-      "color": "#b45309",
-      "desc": "不定积分、定积分、反常积分"
-    },
-    {
-      "k": "ode",
-      "name": "常微分方程",
-      "short": "ODE",
-      "color": "#be123c",
-      "desc": "一阶与二阶常微分方程"
+    "dirs": [
+      {
+        "k": "lim",
+        "name": "极限与连续",
+        "short": "极限",
+        "color": "#2563eb",
+        "desc": "极限、连续与无穷小"
+      },
+      {
+        "k": "der",
+        "name": "导数与微分",
+        "short": "导数",
+        "color": "#0f766e",
+        "desc": "导数、微分、隐函数与参数方程求导"
+      },
+      {
+        "k": "app",
+        "name": "中值定理与导数应用",
+        "short": "导数应用",
+        "color": "#7c3aed",
+        "desc": "中值定理、单调性、极值与最值"
+      },
+      {
+        "k": "int",
+        "name": "定积分与反常积分",
+        "short": "积分",
+        "color": "#b45309",
+        "desc": "不定积分、定积分、反常积分"
+      },
+      {
+        "k": "ode",
+        "name": "常微分方程",
+        "short": "ODE",
+        "color": "#be123c",
+        "desc": "一阶与二阶常微分方程"
+      }
+    ],
+    "knowledge": {
+      "lim": {
+        "title": "极限与连续",
+        "subtitle": "示例知识卡（可删改）",
+        "cards": [
+          {
+            "title": "重要极限",
+            "points": [
+              "$\\lim_{x\\to 0}\\frac{\\sin x}{x}=1$。",
+              "$\\lim_{x\\to\\infty}(1+\\frac1x)^x=e$。"
+            ],
+            "mistakes": [
+              "使用重要极限前先确认自变量趋势与结构是否匹配。"
+            ]
+          }
+        ]
+      },
+      "der": {
+        "title": "导数与微分",
+        "subtitle": "示例知识卡（可删改）",
+        "cards": [
+          {
+            "title": "导数定义",
+            "points": [
+              "$f'(x_0)=\\lim_{\\Delta x\\to 0}\\frac{f(x_0+\\Delta x)-f(x_0)}{\\Delta x}$。"
+            ],
+            "mistakes": [
+              "先确认函数在 $x_0$ 处有定义且该极限存在。"
+            ]
+          }
+        ]
+      },
+      "app": {
+        "title": "中值定理与导数应用",
+        "subtitle": "示例知识卡（可删改）",
+        "cards": [
+          {
+            "title": "拉格朗日中值定理",
+            "points": [
+              "若 $f$ 在 $[a,b]$ 上连续、在 $(a,b)$ 内可导，则存在 $\\xi\\in(a,b)$，使 $f(b)-f(a)=f'(\\xi)(b-a)$。"
+            ],
+            "mistakes": [
+              "不要漏写连续与可导条件。"
+            ]
+          }
+        ]
+      },
+      "int": {
+        "title": "定积分与反常积分",
+        "subtitle": "示例知识卡（可删改）",
+        "cards": [
+          {
+            "title": "牛顿—莱布尼茨公式",
+            "points": [
+              "若 $F'(x)=f(x)$，则 $\\int_a^b f(x)\\,dx=F(b)-F(a)$。"
+            ],
+            "mistakes": [
+              "使用前确认 $F$ 在积分区间上连续。"
+            ]
+          }
+        ]
+      },
+      "ode": {
+        "title": "常微分方程",
+        "subtitle": "示例知识卡（可删改）",
+        "cards": [
+          {
+            "title": "一阶线性方程",
+            "points": [
+              "$y'+P(x)y=Q(x)$ 的通解为 $y=e^{-\\int P\\,dx}\\left(\\int Qe^{\\int P\\,dx}\\,dx+C\\right)$。"
+            ],
+            "mistakes": [
+              "积分因子为 $e^{\\int P(x)\\,dx}$，注意符号与积分变量。"
+            ]
+          }
+        ]
+      }
     }
-  ],
-  "knowledge": {}
+  },
+  "questions": [
+    {
+      "id": "tpl-001",
+      "dir": "lim",
+      "topic": "示例单选",
+      "type": "single",
+      "difficulty": 1,
+      "stem": "示例单选题（请替换或删除）：下列极限等于 $1$ 的是（ ）。",
+      "options": [
+        "$\\lim_{x\\to 0}\\frac{\\sin x}{x}$",
+        "$\\lim_{x\\to 0}\\frac{1-\\cos x}{x}$",
+        "$\\lim_{x\\to\\infty}(1+\\frac1x)^x$",
+        "$\\lim_{x\\to 0}\\frac{\\tan x}{x^2}$"
+      ],
+      "answer": [
+        "A"
+      ],
+      "explain": "**A 正确。** 这是重要极限 $\\lim_{x\\to 0}\\frac{\\sin x}{x}=1$；其余选项的极限分别为 $0$、$e$ 与无穷大。",
+      "source": {
+        "type": "original",
+        "ref": "模板占位（请替换/删除）",
+        "url": ""
+      },
+      "tags": [
+        "模板",
+        "示例",
+        "单选"
+      ]
+    },
+    {
+      "id": "tpl-002",
+      "dir": "app",
+      "topic": "示例证明",
+      "type": "short",
+      "kind": "proof",
+      "difficulty": 2,
+      "stem": "示例证明题（请替换或删除）：设 $f(x)$ 在 $[a,b]$ 上连续、在 $(a,b)$ 内可导，且 $f'(x)\\gt 0$。证明：$f$ 在 $[a,b]$ 上严格单调递增。",
+      "answerText": "任取 $a\\le x_1\\lt x_2\\le b$。由拉格朗日中值定理，存在 $\\xi\\in(x_1,x_2)$，使 $f(x_2)-f(x_1)=f'(\\xi)(x_2-x_1)$。因为 $f'(\\xi)\\gt 0$ 且 $x_2-x_1\\gt 0$，所以 $f(x_2)\\gt f(x_1)$；由 $x_1,x_2$ 的任意性，$f$ 在 $[a,b]$ 上严格单调递增。",
+      "points": [
+        {
+          "text": "任取 $x_1\\lt x_2$ 并说明使用拉格朗日中值定理的条件",
+          "weight": 1
+        },
+        {
+          "text": "写出 $f(x_2)-f(x_1)=f'(\\xi)(x_2-x_1)$",
+          "weight": 2
+        },
+        {
+          "text": "由 $f'(\\xi)\\gt 0$ 推出 $f(x_2)\\gt f(x_1)$，得到严格递增",
+          "weight": 2
+        }
+      ],
+      "explain": "**用拉格朗日中值定理连接函数差与导数符号。** 注意先验证连续/可导条件，再取任意两点；不能只对某个特殊区间讨论。",
+      "source": {
+        "type": "original",
+        "ref": "模板占位（请替换/删除）",
+        "url": ""
+      },
+      "tags": [
+        "模板",
+        "示例",
+        "证明"
+      ]
+    }
+  ]
 }

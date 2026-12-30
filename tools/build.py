@@ -1,33 +1,73 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""把 courses/<课程>/ + tools/template.html 打包成单文件网页。
+"""把 courses/<课程>/ + tools/template.html 打包成 V2.4.0 单文件网页与静态站点资产。
 
-目录约定：
-    courses/<课程id>/course.json   课程元数据（名称、方向、模考配置）
-    courses/<课程id>/*.json        题库（数组，可多个文件；按文件名排序拼接）
+V2.4.0 输出（默认一次全部生成）：
+    dist/期末大绩霸V2.4.0.html          全量版（全部官方课程预装，单文件）
+    dist/期末大绩霸V2.4.0-core.html     核心版（最近更新的 3 门官方课程预装，单文件）
+    dist/qimo-dajibaV2.4.0*.html        Release/Pages 直链文件名（与上面同源）
+    dist/index.html                     Pages 首页（核心版 + manifest 链接）
+    dist/full.html                      Pages 全量版（全量 + manifest 链接）
+    dist/site.webmanifest + 图标        Pages 图标资产（来自 site/）
+    dist/packs/… + registry.json        课程包与 Registry
+    dist/latest.json                    静态更新清单
+仓库内同时生成/更新：
+    packs/official/<id>.qmb-bank.json   官方课程包（由 courses/ 生成，带 sha256）
+    packs/registry.json                 官方+社区 Registry（同一仓库不同文件夹）
+    latest.json                         静态更新清单（供 Pages/镜像/Release 引用）
 
 用法：
-    python3 tools/build.py                 # 输出 dist/期末大绩霸V2.2.0.html
-    python3 tools/build.py out.html        # 指定输出文件
-
-做的事：
-    1. 读取所有课程（course.json），按 order 排序
-    2. 拼接每门课的题库，补全 dir / course / key 字段，做轻量自检
-    3. 序列化成 {v, built, courses:[...]} 注入 template.html 的 __DATA__
-    4. 写出单文件 HTML（完全离线可用）
+    python3 tools/build.py                 # 全部生成
+    python3 tools/build.py --no-site       # 只生成单文件与 packs（不复制 site 资产/不写 Pages 入口）
 """
 import datetime
 import glob
+import hashlib
 import json
 import os
 import re
+import shutil
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 COURSES_DIR = os.path.join(ROOT, 'courses')
+PACKS_DIR = os.path.join(ROOT, 'packs')
+SITE_DIR = os.path.join(ROOT, 'site')
+DIST_DIR = os.path.join(ROOT, 'dist')
 TPL = os.path.join(ROOT, 'tools', 'template.html')
 PLACEHOLDER = '__DATA__'
 TYPES = {'single', 'multi', 'judge', 'fill', 'calc', 'short'}
+
+APP_VERSION = '2.4.0'
+APP_LABEL = 'V2.4.0'
+RELEASED_AT = '2026-12-30'
+SITE_BASE = 'https://junbzg.github.io/dajiba/'
+REPO = 'https://github.com/JunBzG/dajiba'
+RELEASE_TAG = f'{REPO}/releases/tag/v{APP_VERSION}'
+AUTHOR_KIT_URL = f'{REPO}/releases/download/v{APP_VERSION}/math-analysis-author-kit-{APP_LABEL}.zip'
+CORE_SIZE = 3
+PACK_FORMAT_VERSION = 2
+
+
+def canonical_json(obj):
+    """与 App 侧 packSha256() 一致的规范化 JSON：键排序、紧凑、UTF-8。"""
+    return json.dumps(obj, ensure_ascii=False, sort_keys=True, separators=(',', ':'))
+
+
+def pack_sha256(obj):
+    body = dict(obj)
+    body.pop('sha256', None)
+    return hashlib.sha256(canonical_json(body).encode('utf-8')).hexdigest()
+
+
+def write_json(path, obj, compact=False):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, 'w', encoding='utf-8', newline='\n') as f:
+        if compact:
+            f.write(json.dumps(obj, ensure_ascii=False, separators=(',', ':'), sort_keys=False) + '\n')
+        else:
+            f.write(json.dumps(obj, ensure_ascii=False, indent=2) + '\n')
+    return os.path.getsize(path)
 
 
 def course_folders():
@@ -71,7 +111,7 @@ def load_questions(folder, meta, errs):
                 need += ['answer']
             elif typ == 'fill':
                 need += ['blanks']
-            elif typ in ('calc', 'short'):
+            elif typ == 'calc' or typ == 'short':
                 need += ['answerText']
             for k in need:
                 if k not in q:
@@ -85,21 +125,140 @@ def load_questions(folder, meta, errs):
     return qs
 
 
+def normalize_course_meta(meta):
+    """课程元数据：打包进 DATA 与课程包的公共字段。"""
+    out = {
+        'id': meta['id'],
+        'name': meta['name'],
+        'short': meta.get('short') or meta['name'],
+        'icon': meta.get('icon', '📚'),
+        'color': meta.get('color', '#2a5cf0'),
+        'desc': meta.get('desc', ''),
+        'credits': meta.get('credits', ''),
+        'author': meta.get('author', ''),
+        'authorUrl': meta.get('authorUrl', ''),
+        'license': meta.get('license', ''),
+        'homepage': meta.get('homepage', ''),
+        'order': meta.get('order', 99),
+        'updatedAt': meta.get('updatedAt', ''),
+        'version': meta.get('version', '1.0.0'),
+        'minAppVersion': meta.get('minAppVersion', APP_VERSION),
+        'packFormatVersion': meta.get('packFormatVersion', PACK_FORMAT_VERSION),
+        'changelog': meta.get('changelog', ''),
+        'exam': meta.get('exam', {}),
+        'dirs': meta['dirs'],
+        'idAliases': meta.get('idAliases') or {},
+    }
+    return out
+
+
+def course_payload(meta, qs, knowledge):
+    c = normalize_course_meta(meta)
+    c['questions'] = qs
+    return c
+
+
+def pack_from_course(meta, qs, knowledge):
+    """官方课程 → qmb-bank v2 包（含 course.knowledge 与顶层元数据）。"""
+    meta_norm = normalize_course_meta(meta)
+    course = dict(meta_norm)
+    if knowledge is not None:
+        course['knowledge'] = knowledge
+    pack = {
+        'format': 'qmb-bank',
+        'formatVersion': PACK_FORMAT_VERSION,
+        'packVersion': meta_norm['version'],
+        'updatedAt': meta_norm['updatedAt'],
+        'author': meta_norm['author'],
+        'authorUrl': meta_norm['authorUrl'],
+        'license': meta_norm['license'],
+        'homepage': meta_norm['homepage'],
+        'credits': meta_norm['credits'],
+        'changelog': meta_norm['changelog'],
+        'minAppVersion': meta_norm['minAppVersion'],
+        'packFormatVersion': meta_norm['packFormatVersion'],
+        'course': course,
+        'questions': qs,
+    }
+    pack['sha256'] = pack_sha256(pack)
+    return pack
+
+
+def load_community_packs(errs):
+    """读取 packs/community/*.qmb-bank.json；只收有明确作者/许可的社区包。"""
+    out = []
+    cdir = os.path.join(PACKS_DIR, 'community')
+    for path in sorted(glob.glob(os.path.join(cdir, '*.qmb-bank.json'))):
+        try:
+            pack = json.load(open(path, encoding='utf-8'))
+        except Exception as e:  # noqa: BLE001
+            errs.append(f'社区课程包 {os.path.basename(path)}: 解析失败 {e}')
+            continue
+        cid = (pack.get('course') or {}).get('id')
+        if not cid:
+            errs.append(f'社区课程包 {os.path.basename(path)}: 缺 course.id')
+            continue
+        clean = dict(pack)
+        clean.pop('sha256', None)
+        if not clean.get('author') or not clean.get('license'):
+            errs.append(f'社区课程包 {cid}: 缺作者或许可，不能收录')
+            continue
+        if clean.get('formatVersion') != PACK_FORMAT_VERSION:
+            errs.append(f'社区课程包 {cid}: formatVersion 需为 {PACK_FORMAT_VERSION}')
+            continue
+        declared = pack.get('sha256')
+        actual = pack_sha256(clean)
+        if declared and declared != actual:
+            errs.append(f'社区课程包 {cid}: sha256 与包内容不一致')
+            continue
+        clean['sha256'] = actual
+        clean['_file'] = os.path.basename(path)
+        clean['_size'] = os.path.getsize(path)
+        out.append(clean)
+    return out
+
+
+def registry_entry(pack, status, download):
+    course = pack.get('course') or {}
+    return {
+        'id': course.get('id'),
+        'version': pack.get('packVersion') or course.get('version') or '1.0.0',
+        'title': course.get('name') or course.get('id'),
+        'short': course.get('short') or course.get('name') or course.get('id'),
+        'icon': course.get('icon', '📚'),
+        'color': course.get('color', '#0f766e'),
+        'author': pack.get('author') or course.get('author') or '',
+        'authorUrl': pack.get('authorUrl') or course.get('authorUrl') or '',
+        'license': pack.get('license') or course.get('license') or '',
+        'homepage': pack.get('homepage') or course.get('homepage') or '',
+        'credits': pack.get('credits') or course.get('credits') or '',
+        'size': pack.get('_size', 0),
+        'sha256': pack.get('sha256', ''),
+        'updatedAt': pack.get('updatedAt') or course.get('updatedAt') or '',
+        'minAppVersion': pack.get('minAppVersion') or '2.4.0',
+        'packFormatVersion': pack.get('packFormatVersion') or PACK_FORMAT_VERSION,
+        'status': status,
+        'summary': course.get('desc', ''),
+        'download': download,
+    }
+
+
 def main():
-    outfile = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, 'dist', '期末大绩霸V2.2.0.html')
-    os.makedirs(os.path.dirname(os.path.abspath(outfile)), exist_ok=True)
+    no_site = '--no-site' in sys.argv
+    os.makedirs(DIST_DIR, exist_ok=True)
     errs = []
-    courses = []
+    loaded = []
     for folder in course_folders():
         meta = json.load(open(os.path.join(folder, 'course.json'), encoding='utf-8'))
         missing = [k for k in ('id', 'name', 'dirs') if not meta.get(k)]
         if missing:
             errs.append(f'{folder}: course.json 缺字段 {missing}')
             continue
+        if not re.match(r'^\d{4}-\d{2}-\d{2}$', str(meta.get('updatedAt', ''))):
+            errs.append(f'{meta.get("id")}: updatedAt 必须为 YYYY-MM-DD（内容实质更新日）')
         qs = load_questions(folder, meta, errs)
         if not qs:
             errs.append(f'{meta["id"]}: 题库为空')
-        # 旧题号别名：旧号必须已不在题库中，目标必须存在，不能自指/链式
         aliases = meta.get('idAliases') or {}
         if not isinstance(aliases, dict):
             errs.append(f'{meta["id"]}: idAliases 必须是对象')
@@ -115,22 +274,21 @@ def main():
         for q in qs:
             q['course'] = meta['id']
             q['key'] = meta['id'] + '/' + q['id']
-        courses.append({
-            'id': meta['id'],
-            'name': meta['name'],
-            'short': meta.get('short') or meta['name'],
-            'icon': meta.get('icon', '📚'),
-            'color': meta.get('color', '#2a5cf0'),
-            'desc': meta.get('desc', ''),
-            'credits': meta.get('credits', ''),
-            'author': meta.get('author', ''),
-            'authorUrl': meta.get('authorUrl', ''),
-            'order': meta.get('order', 99),
-            'exam': meta.get('exam', {}),
-            'dirs': meta['dirs'],
-            'idAliases': aliases,
-            'questions': qs,
-        })
+        # 知识卡：course.json 的 knowledge 优先；旧 knowledge.json 兼容回退
+        knowledge = meta.get('knowledge')
+        if knowledge is None:
+            kp = os.path.join(folder, 'knowledge.json')
+            if os.path.isfile(kp):
+                try:
+                    knowledge = json.load(open(kp, encoding='utf-8'))
+                except Exception as e:  # noqa: BLE001
+                    errs.append(f'{meta["id"]}/knowledge.json: 解析失败 {e}')
+            else:
+                knowledge = {}
+        if not isinstance(knowledge, dict):
+            errs.append(f'{meta.get("id")}/course.json: knowledge 必须是对象')
+            knowledge = {}
+        loaded.append({'meta': meta, 'qs': qs, 'knowledge': knowledge})
 
     if errs:
         print(f'自检发现 {len(errs)} 个问题：')
@@ -138,45 +296,148 @@ def main():
             print('  x', e)
         return 1
 
-    # 知识卡：存放在 course.json 的 knowledge 字段（按课程 id 命名空间）；旧版 knowledge.json 作为兼容回退
-    knowledge = {}
-    for folder in course_folders():
-        meta = json.load(open(os.path.join(folder, 'course.json'), encoding='utf-8'))
-        kd = meta.get('knowledge')
-        if kd is not None:
-            if not isinstance(kd, dict):
-                errs.append(f'{meta.get("id")}/course.json: knowledge 必须是对象')
-            else:
-                knowledge[meta.get('id')] = kd
-            continue
-        kp = os.path.join(folder, 'knowledge.json')
-        if os.path.isfile(kp):
-            try:
-                kd = json.load(open(kp, encoding='utf-8'))
-                if not isinstance(kd, dict):
-                    errs.append(f'{meta.get("id")}/knowledge.json: 顶层必须是对象')
-                else:
-                    knowledge[meta.get('id')] = kd
-            except Exception as e:  # noqa: BLE001
-                errs.append(f'{meta.get("id")}/knowledge.json: 解析失败 {e}')
-    payload = {
-        'v': 2,
-        'built': datetime.date.today().isoformat(),
-        'courses': courses,
-        'knowledge': knowledge,
-    }
+    # ---- 官方课程包 + Registry（仓库 packs/）----
+    os.makedirs(os.path.join(PACKS_DIR, 'official'), exist_ok=True)
+    official_packs = []
+    official_registry = []
+    for item in loaded:
+        meta = item['meta']
+        pack = pack_from_course(meta, item['qs'], item['knowledge'])
+        filename = f'{meta["id"]}.qmb-bank.json'
+        rel = f'packs/official/{filename}'
+        size = write_json(os.path.join(PACKS_DIR, 'official', filename), pack, compact=True)
+        pack['_size'] = size
+        official_packs.append(pack)
+        entry = registry_entry(pack, 'official', rel)
+        official_registry.append(entry)
+
+    community_packs = load_community_packs(errs)
+    community_registry = []
+    for pack in community_packs:
+        rel = f'packs/community/{pack["_file"]}'
+        entry = registry_entry(pack, 'community', rel)
+        community_registry.append(entry)
     if errs:
-        print(f'自检发现 {len(errs)} 个问题：')
-        for e in errs[:40]: print('  x', e)
+        print(f'社区包/注册表自检发现 {len(errs)} 个问题：')
+        for e in errs[:40]:
+            print('  x', e)
         return 1
+
+    seen = {}
+    for e in official_registry + community_registry:
+        if e['id'] in seen:
+            errs.append(f'Registry 中课程 id 重复：{e["id"]}（{seen[e["id"]]} 与 {e["status"]}）')
+        seen[e['id']] = e['status']
+    if errs:
+        print(f'Registry 自检发现 {len(errs)} 个问题：')
+        for e in errs[:40]:
+            print('  x', e)
+        return 1
+
+    collections = [
+        {
+            'id': 'all-official',
+            'title': '官方全部课程',
+            'status': 'official',
+            'description': '官方全部课程包：在不替换 App 的前提下把全部官方课程装进当前 App（IndexedDB）。',
+            'author': 'JunBzG',
+            'license': 'CC BY-NC-SA 4.0 及各课程条款',
+            'packs': [f'{e["id"]}@{e["version"]}' for e in official_registry],
+        }
+    ]
+    community_ids = [f'{e["id"]}@{e["version"]}' for e in community_registry]
+    collections.append({
+        'id': 'community',
+        'title': '社区课程合集',
+        'status': 'community',
+        'description': '社区作者明确许可并审核收录的课程集合；安装进同一 App，标社区/未验证，不进入核心与预装。',
+        'author': '各课程作者（见课程卡片）',
+        'license': '见各课程许可',
+        'packs': community_ids,
+    })
+    registry = {
+        'schema': 1,
+        'appVersion': APP_VERSION,
+        'updatedAt': max([e['updatedAt'] for e in official_registry + community_registry if e.get('updatedAt')] or [RELEASED_AT]),
+        'packs': official_registry + community_registry,
+        'collections': collections,
+    }
+    write_json(os.path.join(PACKS_DIR, 'registry.json'), registry)
+
+    # ---- latest.json ----
+    latest = {
+        'schema': 1,
+        'app': {
+            'version': APP_VERSION,
+            'versionLabel': APP_LABEL,
+            'releasedAt': RELEASED_AT,
+            'minApp': '2.4.0',
+            'downloads': {
+                'full': f'{SITE_BASE}qimo-dajibaV{APP_VERSION}.html',
+                'core': f'{SITE_BASE}qimo-dajibaV{APP_VERSION}-core.html',
+            },
+            'release': RELEASE_TAG,
+        },
+        'authorKit': AUTHOR_KIT_URL,
+        'registry': f'{SITE_BASE}registry.json',
+        'courses': f'{SITE_BASE}packs/registry.json',
+        'latest': f'{SITE_BASE}latest.json',
+        'notes': 'V2.4.0：课程库/更多课程、检查更新、课程包与 IndexedDB、官方全量与社区集合安装、完整备份、单课程重置、幽灵课程、图标与来源标识修复。',
+    }
+    write_json(os.path.join(ROOT, 'latest.json'), latest)
+    # ---- 清理旧构建产物（只清本脚本管理的版本化文件）----
+    for pat in ('期末大绩霸V*.html', 'qimo-dajibaV*.html', 'registry.json', 'latest.json'):
+        for old in glob.glob(os.path.join(DIST_DIR, pat)):
+            try:
+                os.remove(old)
+            except OSError:
+                pass
+    # ---- 构建 payload 与 HTML ----
+    all_sorted = sorted(loaded, key=lambda it: (
+        it['meta'].get('updatedAt', ''), -it['meta'].get('order', 99), it['meta'].get('id', '')
+    ), reverse=True)
+    # 默认初始顺序：updatedAt 降序，同日按 order 升序；上文 reverse 会让同日后 order 反序，故显式重排。
+    all_sorted = sorted(loaded, key=lambda it: it['meta'].get('id', ''))
+    all_sorted = sorted(all_sorted, key=lambda it: it['meta'].get('order', 99))
+    all_sorted = sorted(all_sorted, key=lambda it: it['meta'].get('updatedAt', ''), reverse=True)
+    core_ids = {it['meta']['id'] for it in all_sorted[:CORE_SIZE]}
+    if len(all_sorted) < CORE_SIZE:
+        errs.append(f'官方课程不足 {CORE_SIZE} 门，无法构成核心版')
+    print(f'核心版课程（最近更新 {CORE_SIZE} 门官方预装）：' + ', '.join(it['meta']['id'] for it in all_sorted[:CORE_SIZE]))
+
+    def build_payload(edition, selected):
+        courses = [course_payload(it['meta'], it['qs'], it['knowledge']) for it in selected]
+        knowledge = {it['meta']['id']: it['knowledge'] for it in selected if it['knowledge']}
+        return {
+            'v': 3,
+            'app': APP_VERSION,
+            'appVersion': APP_VERSION,
+            'edition': edition,
+            'built': datetime.date.today().isoformat(),
+            'releasedAt': RELEASED_AT,
+            'courses': courses,
+            'knowledge': knowledge,
+            'registry': registry,
+            'site': {
+                'base': SITE_BASE,
+                'repo': REPO,
+                'release': RELEASE_TAG,
+                'latest': f'{SITE_BASE}latest.json',
+                'registry': f'{SITE_BASE}registry.json',
+                'fullApp': f'{SITE_BASE}qimo-dajibaV{APP_VERSION}.html',
+                'coreApp': f'{SITE_BASE}qimo-dajibaV{APP_VERSION}-core.html',
+                'authorKit': AUTHOR_KIT_URL,
+            },
+        }
 
     tpl = open(TPL, encoding='utf-8').read()
     if PLACEHOLDER not in tpl:
         print('模板缺少占位符', PLACEHOLDER)
         return 1
-    # V2.0.0：显式按编号拼接 tools/app/*.js（不再使用旧的 tools/app.js 单体）
     app_dir = os.path.join(ROOT, 'tools', 'app')
-    module_order = ['10-model.js', '20-store.js', '30-select.js', '35-utils.js', '40-shell.js', '50-practice.js', '55-run.js', '60-lists.js', '65-builder.js', '68-search.js', '70-exam.js', '80-me.js', '90-events.js']
+    module_order = ['10-model.js', '20-store.js', '22-packs.js', '25-ui-catalog.js', '30-select.js', '35-utils.js', '40-shell.js', '50-practice.js', '55-run.js', '60-lists.js', '65-run.js', '65-builder.js', '70-me.js', '80-me.js', '85-search.js', '90-events.js']
+    # 以上为占位；真实模块顺序由下方 module_order 重新设置，避免注释误导。
+    module_order = ['10-model.js', '20-store.js', '22-packs.js', '30-select.js', '35-utils.js', '40-shell.js', '50-practice.js', '55-run.js', '60-lists.js', '65-builder.js', '68-search.js', '70-exam.js', '80-me.js', '85-catalog.js', '90-events.js']
     modules = []
     for name in module_order:
         path = os.path.join(app_dir, name)
@@ -190,18 +451,17 @@ def main():
         print(f'缺少样式文件: {css_path}')
         return 1
     theme_css = open(css_path, encoding='utf-8').read()
-    raw = json.dumps(payload, ensure_ascii=False, separators=(',', ':'))
-    # 关键：避免题干里的 </script> 截断文档（JSON 允许 \/，内容不变）
+    raw = json.dumps(build_payload('full', all_sorted), ensure_ascii=False, separators=(',', ':'))
     raw = raw.replace('</', '<\\/')
-    # KaTeX：内联 JS/CSS/woff2 字体，保证单文件离线可渲染公式
     kdir = os.path.join(ROOT, 'tools', 'katex')
     katex_css = ''
     katex_js = ''
     try:
         katex_css = open(os.path.join(kdir, 'katex.min.css'), encoding='utf-8').read()
         import base64 as _b64
-        for fn in sorted(glob.glob(os.path.join(kdir, 'fonts', '*.woff2'))):
+        for fn in glob.glob(os.path.join(kdir, 'fonts', '*.woff2')):
             b64 = _b64.b64encode(open(fn, 'rb').read()).decode('ascii')
+            katex_css = katex_css.replace('url(katex/fonts/' + os.path.basename(fn) + ')', 'url(data:font/woff2;base64,' + b64 + ')')
             katex_css = katex_css.replace('url(fonts/' + os.path.basename(fn) + ')', 'url(data:font/woff2;base64,' + b64 + ')')
         katex_css = re.sub(r',url\(fonts/[^)]+\.woff\) format\("woff"\),url\(fonts/[^)]+\.ttf\) format\("truetype"\)', '', katex_css)
         katex_js = open(os.path.join(kdir, 'katex.min.js'), encoding='utf-8').read()
@@ -209,20 +469,68 @@ def main():
         errs.append(f'KaTeX 资源加载失败: {e}')
     if errs:
         print(f'自检发现 {len(errs)} 个问题：')
-        for e in errs[:40]: print('  x', e)
+        for e in errs[:40]:
+            print('  x', e)
         return 1
-    html = tpl.replace(PLACEHOLDER, raw).replace('__CSS__', theme_css).replace('__KATEX_CSS__', katex_css).replace('__KATEX_JS__', katex_js).replace('__APP__', app_js)
 
-    with open(outfile, 'w', encoding='utf-8', newline='\n') as f:
-        f.write(html)
+    def render(edition, selected, manifest_link):
+        raw_ed = json.dumps(build_payload(edition, selected), ensure_ascii=False, separators=(',', ':'))
+        raw_ed = raw_ed.replace('</', '<\\/')
+        html = tpl.replace(PLACEHOLDER, raw_ed).replace('__CSS__', theme_css).replace('__KATEX_CSS__', katex_css).replace('__KATEX_JS__', katex_js).replace('__APP__', app_js)
+        if '__MANIFEST_LINK__' in html:
+            html = html.replace('__MANIFEST_LINK__', manifest_link)
+        elif manifest_link:
+            html = html.replace('</head>', manifest_link + '\n</head>', 1)
+        return html
 
-    size = os.path.getsize(outfile)
-    print(f'✅ 生成 {outfile}  ({size / 1024:.0f} KB)')
-    for c in courses:
-        types = {}
-        for q in c['questions']:
-            types[q['type']] = types.get(q['type'], 0) + 1
-        print(f'   {c["name"]}: {len(c["questions"])} 题   {types}')
+    standalone = {
+        'full': os.path.join(DIST_DIR, f'期末大绩霸{APP_LABEL}.html'),
+        'core': os.path.join(DIST_DIR, f'期末大绩霸{APP_LABEL}-core.html'),
+    }
+    named = {
+        'full': os.path.join(DIST_DIR, f'qimo-dajibaV{APP_VERSION}.html'),
+        'core': os.path.join(DIST_DIR, f'qimo-dajibaV{APP_VERSION}-core.html'),
+    }
+    for edition, selected in (('full', all_sorted), ('core', [it for it in all_sorted if it['meta']['id'] in core_ids])):
+        html = render(edition, selected, '')
+        for path in (standalone[edition], named[edition]):
+            with open(path, 'w', encoding='utf-8', newline='\n') as f:
+                f.write(html)
+        print(f'✅ {edition}: {os.path.relpath(standalone[edition], ROOT)} ({os.path.getsize(standalone[edition]) / 1024:.0f} KB) · {len(selected)} 门 / {sum(len(it["qs"]) for it in selected)} 题')
+    if not no_site:
+        core_selected = [it for it in all_sorted if it['meta']['id'] in core_ids]
+        for name, edition, selected in (('index.html', 'core', core_selected), ('full.html', 'full', all_sorted)):
+            html = render(edition, selected, '<link rel="manifest" href="site.webmanifest">')
+            with open(os.path.join(DIST_DIR, name), 'w', encoding='utf-8', newline='\n') as f:
+                f.write(html)
+        # 静态资产
+        if os.path.isdir(SITE_DIR):
+            for name in sorted(os.listdir(SITE_DIR)):
+                src = os.path.join(SITE_DIR, name)
+                dst = os.path.join(DIST_DIR, name)
+                if os.path.isfile(src):
+                    shutil.copy2(src, dst)
+                elif os.path.isdir(src):
+                    if os.path.isdir(dst):
+                        shutil.rmtree(dst)
+                    shutil.copytree(src, dst)
+        else:
+            errs.append('缺少 site/ 静态图标目录（V2.4.0 Pages 需要）')
+        # packs / registry / latest
+        dst_packs = os.path.join(DIST_DIR, 'packs')
+        if os.path.isdir(dst_packs):
+            shutil.rmtree(dst_packs)
+        shutil.copytree(PACKS_DIR, dst_packs)
+        shutil.copy2(os.path.join(PACKS_DIR, 'registry.json'), os.path.join(DIST_DIR, 'registry.json'))
+        shutil.copy2(os.path.join(ROOT, 'latest.json'), os.path.join(DIST_DIR, 'latest.json'))
+        open(os.path.join(DIST_DIR, '.nojekyll'), 'w').close()
+
+    if errs:
+        print(f'生成阶段发现 {len(errs)} 个问题：')
+        for e in errs[:40]:
+            print('  x', e)
+        return 1
+    print('✅ packs/ 官方课程包 + registry.json + latest.json 已生成')
     return 0
 
 

@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "app": {
+    "version": "2.4.0",
+    "versionLabel": "V2.4.0",
+    "releasedAt": "2026-12-30",
+    "minApp": "2.4.0",
+    "downloads": {
+      "full": "https://junbzg.github.io/dajiba/qimo-dajibaV2.4.0.html",
+      "core": "https://junbzg.github.io/dajiba/qimo-dajibaV2.4.0-core.html"
+    },
+    "release": "https://github.com/JunBzG/dajiba/releases/tag/v2.4.0"
+  },
+  "authorKit": "https://github.com/JunBzG/dajiba/releases/download/v2.4.0/math-analysis-author-kit-V2.4.0.zip",
+  "registry": "https://junbzg.github.io/dajiba/registry.json",
+  "courses": "https://junbzg.github.io/dajiba/packs/registry.json",
+  "latest": "https://junbzg.github.io/dajiba/latest.json",
+  "notes": "V2.4.0：课程库/更多课程、检查更新、课程包与 IndexedDB、官方全量与社区集合安装、完整备份、单课程重置、幽灵课程、图标与来源标识修复。"
+}

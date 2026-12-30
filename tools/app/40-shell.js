@@ -21,7 +21,7 @@ function typeLabelFor(q){
 }
 function typeBadgeFor(q){ return typeBadge(q && q.type, typeLabelFor(q)); }
 function courseBadge(c, cls){
-  return '<span class="course-badge ' + (cls || '') + '" style="--cc:' + (c && c.color || '#2a5cf0') + '">' + esc(courseInitial(c)) + '</span>';
+  return '<span class="course-badge ' + (cls || '') + '" style="--cc:' + (c && c.color || '#2a5cf0') + '" aria-hidden="true">' + esc(courseInitial(c)) + '</span>';
 }
 function emptyState(opts){
   opts = opts || {};
@@ -361,7 +361,7 @@ function knowledgeFilterHtml(c, selected){
   const dirs = knowledgeDirs(c);
   return `<div class="kn-filter" role="group" aria-label="按章节筛选知识卡">
     <button type="button" class="kn-chip ${selected ? '' : 'on'}" data-act="knowledge-dir" data-dir="" aria-pressed="${selected ? 'false' : 'true'}">全部</button>
-    ${dirs.map(d => `<button type="button" class="kn-chip ${selected === d.k ? 'on' : ''}" data-act="knowledge-dir" data-dir="${esc(d.k)}" aria-pressed="${selected === d.k ? 'true' : 'false'}">${esc(d.short || d.name || d.k)}</button>`).join('')}
+    ${dirs.map(d => `<button type="button" class="kn-chip ${selected === d.k ? 'on' : ''}" data-act="knowledge-dir" data-dir="${esc(d.k)}" aria-pressed="${selected === d.k ? 'true' : 'false'}">${esc((d.icon ? d.icon + ' ' : '') + (d.short || d.name || d.k))}</button>`).join('')}
   </div>`;
 }
 function filterKnowledge(dir){
@@ -402,7 +402,7 @@ function openKnowledge(dir){
       ${exs.slice(0, 6).map(q => `<div class="kn-exrow"><span class="grow">${esc(String(q.stem || '').replace(/\n/g, ' ').slice(0, 80))}${String(q.stem || '').length > 80 ? '…' : ''}</span><button class="btn sm" data-act="open-question" data-key="${esc(q.key)}">看解析</button></div>`).join('')}
       ${exs.length > 6 ? `<div class="tiny">还有 ${exs.length - 6} 道例题，点「先刷例题」可看全部。</div>` : ''}
     </div>` : '';
-    return `<div class="kn-chapter" data-kn-dir="${esc(k)}" ${selected && selected !== k ? 'hidden' : ''}><h3>${rich(info.title || d.name)}${info.subtitle ? '<span class="tiny"> · ' + rich(info.subtitle) + '</span>' : ''}</h3>${cards}${exHtml}</div>`;
+    return `<div class="kn-chapter" data-kn-dir="${esc(k)}" ${selected && selected !== k ? 'hidden' : ''}><h3>${rich((d.icon ? d.icon + ' ' : '') + (info.title || d.name))}${info.subtitle ? '<span class="tiny"> · ' + rich(info.subtitle) + '</span>' : ''}</h3>${cards}${exHtml}</div>`;
   }).join('');
   modal(selected ? '本章知识卡' : '各章知识卡', `<div class="kn-wrap">${knowledgeFilterHtml(c, selected)}${html}</div><div class="tiny" style="margin-top:10px">依据课程知识点与本地解析整理，用于考前快速回顾。</div>`, {
     foot: `<button type="button" class="btn primary grow" data-close="1">看完了</button>`,
@@ -478,12 +478,14 @@ const VIEW_NAV = {
   practice: 'practice', summary: 'practice', run: 'practice',
   lists: 'lists', editor: 'lists', builder: 'lists', search: 'lists',
   exam: 'exam', examreport: 'exam',
-  me: 'me', history: 'me', welcome: 'me', bankdoc: 'me'
+  me: 'me', history: 'me', welcome: 'me', bankdoc: 'me',
+  library: 'me', updates: 'me', data: 'me'
 };
 const VIEW_TITLE = {
   practice: '刷题', lists: '选题', exam: '模考', me: '我的',
   editor: '编辑列表', builder: '新建列表', search: '题库检索', history: '答题日志',
   summary: '本轮小结', examreport: '模考报告', welcome: '使用帮助', bankdoc: '题库格式',
+  library: '更多课程', updates: '检查更新', data: '数据管理', 'no-course': '还没有课程',
   run: '刷题'
 };
 function navForView(){
@@ -503,9 +505,9 @@ function chrome(){
   });
   const c = curCourse();
   const sc = $('#sideCourseMain');
-  if (sc) sc.innerHTML = `<span class="course-dot" style="background:${c ? c.color : '#2a5cf0'}"></span><strong>${esc(c ? c.short : '')}</strong><span class="side-course-meta">${practiceQuestionCount(c)} 题可练</span>`;
+  if (sc) sc.innerHTML = c ? `<span class="course-dot" style="background:${c.color}"></span><strong>${esc((c.icon ? c.icon + ' ' : '') + c.short)}</strong><span class="side-course-meta">${practiceQuestionCount(c)} 题可练</span>` : `<span class="course-dot" style="background:#94a3b8"></span><strong>未选择课程</strong><span class="side-course-meta">去课程库安装</span>`;
   const cp = $('#coursePill');
-  if (cp) cp.innerHTML = `<span class="course-dot" style="background:${c ? c.color : '#2a5cf0'}"></span><span class="course-pill-name">${esc(c ? c.short : '')}</span><span class="course-pill-meta">${practiceQuestionCount(c)}</span>${icon('chevron-down', 'sm')}`;
+  if (cp) cp.innerHTML = c ? `<span class="course-dot" style="background:${c.color}"></span><span class="course-pill-name">${esc((c.icon ? c.icon + ' ' : '') + c.short)}</span><span class="course-pill-meta">${practiceQuestionCount(c)}</span>${icon('chevron-down', 'sm')}` : `<span class="course-dot" style="background:#94a3b8"></span><span class="course-pill-name">未选择课程</span>${icon('chevron-down', 'sm')}`;
   const isRun = view === 'run';
   const hasRunSess = !!(isRun && sess && sess.list && sess.list.length);
   let promptNow = false;
@@ -553,13 +555,16 @@ function chrome(){
   const fh = $('#focusHandle'); if (fh) fh.hidden = !state.focus;
   document.body.classList.toggle('focus-mode', !!state.focus && isRun);
   // 页面标题
-  const cshort = c ? c.short : '';
+  const cshort = c ? c.short : '未选择课程';
   let title = '期末大绩霸';
   if (view === 'run' && sess) title = (sess.mode === 'exam' ? '模拟考' : runModeName(sess.mode)) + ' · ' + (sess.listName || cshort);
   else if (view === 'practice') title = '刷题 · ' + cshort;
   else if (view === 'lists') title = '选题 · ' + cshort;
   else if (view === 'exam') title = '模考 · ' + cshort;
   else if (view === 'me') title = '我的';
+  else if (view === 'library') title = '更多课程';
+  else if (view === 'updates') title = '检查更新';
+  else if (view === 'data') title = '数据管理';
   else if (view === 'editor' && state.editor && listById(state.editor.listId)) title = '编辑 · ' + listById(state.editor.listId).name;
   else if (view === 'builder') title = state.builder && state.builder.mode === 'add' ? '添加题目' : '新建列表';
   else title = (VIEW_TITLE[view] || '刷题');
@@ -621,29 +626,7 @@ function refreshChromeOnly(){ chrome(); }
    7. 课程切换
    --------------------------------------------------------------- */
 function openCourseModal(){
-  const cur = curCourse();
-  openModal({
-    title: '切换课程',
-    sub: '切换后回到该课程上次的范围。',
-    cls: 'wide course-modal',
-    body: `<div class="course-list">
-      ${COURSES.map(c => {
-        const o = overall(c.id);
-        const active = c.id === S.course;
-        return `<button type="button" class="course-row ${active ? 'on' : ''}" data-act="course-pick" data-course="${esc(c.id)}">
-          ${courseBadge(c)}
-          <span class="course-info"><span class="course-name">${esc(c.name)}${c.imported ? ' <span class="badge neutral">导入</span>' : ''}</span>
-            <span class="course-meta">${c.qs.length} 题 · 可练 ${o.pracTotal} · 已练 ${o.seen} · 正确率 ${o.right + o.wrong ? Math.round(o.acc * 100) + '%' : '—'}</span></span>
-          ${active ? badge('当前', 'brand') : badge('切换', 'neutral')}
-        </button>`;
-      }).join('')}
-    </div>
-    <div class="row" style="margin-top:12px;justify-content:space-between">
-      <button type="button" class="btn sm secondary" data-act="courseorder">${icon('sliders', 'sm')} 调整课程顺序</button>
-      <span class="tiny">当前：${esc(cur.name)}</span>
-    </div>`,
-    foot: `<button type="button" class="btn secondary grow" data-close="1">关闭</button>`
-  });
+  if (typeof openCourseSwitcher === 'function'){ openCourseSwitcher(); return; }
 }
 function setCourse(id, opts){
   opts = opts || {};

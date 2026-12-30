@@ -16,7 +16,7 @@ const BUILTIN = (DATA.courses || []).slice().sort((a, b) => (a.order ?? 99) - (b
 const KNOWLEDGE = DATA.knowledge || {};
 const BUILTIN_KNOWLEDGE = Object.assign({}, KNOWLEDGE);
 
-const APP_VERSION = 'V2.2.0';
+const APP_VERSION = 'V2.4.0';
 const BANK_VERSION = '多学科';
 const AUTHOR = 'JunBzG';
 const REPO_URL = 'https://github.com/JunBzG/dajiba';
@@ -58,7 +58,7 @@ const THEME_STYLES = [
 ];
 const THEME_STYLE_KEYS = THEME_STYLES.map(x => x.k);
 
-/** 当前生效的课程目录 = 内置课程 + 用户导入的题库包（同 id 时导入的覆盖内置） */
+/** 当前生效的课程目录 = 预装 bundle 中未卸载的 + 已安装用户包（同 id 用户包覆盖内置） */
 let COURSES = [];
 let COURSE_MAP = {};
 let ALLQ = [];
@@ -69,16 +69,21 @@ const SAFE_COLOR = /^#[0-9a-fA-F]{3,8}$/;
 function safeColor(v){ return SAFE_COLOR.test(String(v || '')) ? String(v) : '#2a5cf0'; }
 function safeIcon(v){ return String(v || '').replace(/[<>&"']/g, '').slice(0, 4); }
 
-function normalizeCourse(c, imported){
+function normalizeCourse(c, meta){
   c = Object.assign({}, c);
+  meta = (meta && typeof meta === 'object') ? meta : { origin: meta ? 'local' : 'bundled', bundled: !meta };
   c.dirs = Array.isArray(c.dirs) ? c.dirs.map(d => Object.assign({}, d)) : [];
-  c.qs = Array.isArray(c.questions) ? c.questions : [];
+  c.qs = Array.isArray(c.questions) ? c.questions.map(q => Object.assign({}, q)) : [];
   c.color = safeColor(c.color);
   c.icon = safeIcon(c.icon);
+  c.origin = meta.origin || 'bundled';
+  c.bundled = !!meta.bundled;
+  c.overridden = !!meta.overridden;
+  c.installed = true;
   c.dirMap = {};
   c.dirs.forEach(d => {
     d.color = safeColor(d.color);
-    d.icon = safeIcon(d.icon);
+    if ('icon' in d) d.icon = safeIcon(d.icon);
     c.dirMap[d.k] = d;
   });
   c.qs.forEach(q => {
@@ -90,7 +95,8 @@ function normalizeCourse(c, imported){
     q.isCode = /```|\$[^$\n]+\$/.test(q.stem || '');
   });
   c.idAliases = (c.idAliases && typeof c.idAliases === 'object') ? c.idAliases : {};
-  c.imported = !!imported;
+  c.imported = c.origin !== 'bundled' || c.overridden;
+  c.evidence = 'installed';
   return c;
 }
 
@@ -109,21 +115,81 @@ function aliasKeyMap(){
   });
   return map;
 }
+function courseDefaultCompare(a, b){
+  const ua = String(a.updatedAt || ''), ub = String(b.updatedAt || '');
+  if (ua !== ub) return ua < ub ? 1 : -1;
+  return (a.order ?? 99) - (b.order ?? 99) || String(a.name).localeCompare(String(b.name), 'zh-CN');
+}
+function rebuildCatalogIndexes(){
+  COURSE_MAP = {};
+  COURSES.forEach(c => { COURSE_MAP[c.id] = c; });
+  ALLQ = [].concat.apply([], COURSES.map(c => c.qs));
+  BY_KEY = {};
+  ALLQ.forEach(q => { BY_KEY[q.key] = q; });
+  DIRMAP = {};
+  COURSES.forEach(c => (c.dirs || []).forEach(d => {
+    DIRMAP[c.id + ':' + d.id] = d;
+    DIRMAP[c.id + ':' + d.k] = d;
+    if (!DIRMAP[d.k]) DIRMAP[d.k] = d;
+  }));
+}
+function activeBundledIds(){
+  return new Set(BUILTIN.map(b => b.id));
+}
 function buildCatalog(){
+  const packById = {};
+  if (typeof PACK_RECORDS !== 'undefined' && Array.isArray(PACK_RECORDS)) PACK_RECORDS.forEach(r => { packById[r.id] = r; });
+  const removed = new Set((typeof S !== 'undefined' && S && S.set && Array.isArray(S.set.removedBundled)) ? S.set.removedBundled : []);
   const byId = {};
-  BUILTIN.forEach(c => { byId[c.id] = normalizeCourse(c, false); });
-  // 知识卡：内置来自 DATA.knowledge；导入题库包可带 course.knowledge 覆盖/补充，移除后恢复内置
-  Object.keys(KNOWLEDGE).forEach(k => { delete KNOWLEDGE[k]; });
-  Object.keys(BUILTIN_KNOWLEDGE).forEach(k => { KNOWLEDGE[k] = BUILTIN_KNOWLEDGE[k]; });
-  loadBankPackages().forEach(p => {
-    const c = Object.assign({}, p.course);
-    c.questions = p.questions;
-    byId[c.id] = normalizeCourse(c, true);
-    if (c.knowledge && typeof c.knowledge === 'object' && !Array.isArray(c.knowledge)) KNOWLEDGE[c.id] = c.knowledge;
-    else if (BUILTIN.some(b => b.id === c.id)) delete KNOWLEDGE[c.id];
+  BUILTIN.forEach(b => {
+    const pack = packById[b.id];
+    if (pack){
+      const c = Object.assign({}, pack.course);
+      c.questions = pack.questions;
+      if (!c.knowledge) c.knowledge = pack.knowledge;
+      byId[b.id] = normalizeCourse(c, { origin: pack.origin, bundled: true, overridden: true });
+    } else if (!removed.has(b.id)){
+      byId[b.id] = normalizeCourse(b, { origin: 'bundled', bundled: true });
+    }
   });
-  COURSES = Object.keys(byId).map(k => byId[k])
-    .sort((a, b) => (a.order ?? 50) - (b.order ?? 50) || String(a.name).localeCompare(String(b.name)));
+  Object.keys(packById).forEach(id => {
+    if (byId[id]) return;
+    const pack = packById[id];
+    const c = Object.assign({}, pack.course);
+    c.questions = pack.questions;
+    if (!c.knowledge) c.knowledge = pack.knowledge;
+    byId[id] = normalizeCourse(c, { origin: pack.origin, bundled: false });
+  });
+  const list = Object.keys(byId).map(k => byId[k]);
+  const saved = (typeof S !== 'undefined' && S && S.set && Array.isArray(S.set.courseOrder)) ? S.set.courseOrder : [];
+  if (saved.length){
+    const rank = {};
+    saved.forEach((id, i) => { if (!Object.prototype.hasOwnProperty.call(rank, id)) rank[id] = i; });
+    list.sort((a, b) => {
+      const ra = Object.prototype.hasOwnProperty.call(rank, a.id) ? rank[a.id] : 1e9;
+      const rb = Object.prototype.hasOwnProperty.call(rank, b.id) ? rank[b.id] : 1e9;
+      if (ra !== rb) return ra - rb;
+      return courseDefaultCompare(a, b);
+    });
+  } else {
+    list.sort(courseDefaultCompare);
+  }
+  COURSES = list;
+  // 知识卡：预装取 bundle；用户覆盖/导入包取安装记录；社区/本地不继承内置
+  Object.keys(KNOWLEDGE).forEach(k => { delete KNOWLEDGE[k]; });
+  COURSES.forEach(c => {
+    let kn = null;
+    if (c.overridden){
+      const p = packById[c.id];
+      kn = p ? (p.knowledge || {}) : {};
+    } else if (c.origin === 'bundled'){
+      kn = BUILTIN_KNOWLEDGE[c.id] || {};
+    } else {
+      const p = packById[c.id];
+      kn = p ? (p.knowledge || {}) : {};
+    }
+    if (kn && typeof kn === 'object' && !Array.isArray(kn)) KNOWLEDGE[c.id] = kn;
+  });
   COURSE_MAP = {};
   COURSES.forEach(c => { COURSE_MAP[c.id] = c; });
   ALLQ = [].concat.apply([], COURSES.map(c => c.qs));
@@ -135,29 +201,32 @@ function buildCatalog(){
     if (!DIRMAP[d.k]) DIRMAP[d.k] = d;
   }));
 }
-
 function applyCourseOrder(){
   if (typeof S === 'undefined' || !S || !S.set) return;
   const saved = Array.isArray(S.set.courseOrder) ? S.set.courseOrder : [];
-  const rank = {};
-  saved.forEach((id, i) => { rank[id] = i; });
-  COURSES.sort((a, b) => {
-    const ra = Object.prototype.hasOwnProperty.call(rank, a.id) ? rank[a.id] : 1e9;
-    const rb = Object.prototype.hasOwnProperty.call(rank, b.id) ? rank[b.id] : 1e9;
-    if (ra !== rb) return ra - rb;
-    return (a.order ?? 50) - (b.order ?? 50) || String(a.name).localeCompare(String(b.name));
-  });
+  if (saved.length){
+    const rank = {};
+    saved.forEach((id, i) => { if (!Object.prototype.hasOwnProperty.call(rank, id)) rank[id] = i; });
+    COURSES.sort((a, b) => {
+      const ra = Object.prototype.hasOwnProperty.call(rank, a.id) ? rank[a.id] : 1e9;
+      const rb = Object.prototype.hasOwnProperty.call(rank, b.id) ? rank[b.id] : 1e9;
+      if (ra !== rb) return ra - rb;
+      return courseDefaultCompare(a, b);
+    });
+  }
   S.set.courseOrder = COURSES.map(c => c.id);
-  ALLQ = [].concat.apply([], COURSES.map(c => c.qs));
-  BY_KEY = {};
-  ALLQ.forEach(q => { BY_KEY[q.key] = q; });
-  DIRMAP = {};
-  COURSES.forEach(c => (c.dirs || []).forEach(d => {
-    DIRMAP[c.id + ':' + d.k] = d;
-    if (!DIRMAP[d.k]) DIRMAP[d.k] = d;
-  }));
+  rebuildCatalogIndexes();
 }
-
+function syncCurrentCourse(){
+  let changed = false;
+  if (!COURSES.length){
+    if (S.course !== ''){ S.course = ''; changed = true; }
+  } else if (!COURSE_MAP[S.course]){
+    S.course = COURSES[0].id;
+    changed = true;
+  }
+  return changed;
+}
 function moveCourse(id, delta){
   const i = COURSES.findIndex(c => c.id === id);
   const j = i + delta;
@@ -184,13 +253,14 @@ function courseOrderRows(){
 
 function openCourseOrderModal(){
   modal('调整课程顺序', `<div class="list" id="courseOrderList">${courseOrderRows()}</div>`,
-    { sub: '调整课程切换、默认列表与混刷列表的排列顺序；拖动或使用上下箭头，顺序保存在本机', foot: `<button type="button" class="btn secondary grow" data-act="courseorder-reset">恢复默认顺序</button><button type="button" class="btn primary grow" data-close="1">完成</button>` });
+    { sub: '第一门为默认课程；新安装课程追加末尾，不自动抢默认；拖动或使用上下箭头，顺序保存在本机', foot: `<button type="button" class="btn secondary grow" data-act="courseorder-reset">恢复默认顺序</button><button type="button" class="btn primary grow" data-close="1">完成</button>` });
 }
 
 function dirOf(q) { return DIRMAP[q.course + ':' + q.dir] || DIRMAP[q.dir] || DIR_OTHER; }
 function courseOf(q) { return COURSE_MAP[q.course] || COURSES[0]; }
 function courseInitial(c){
   if (!c) return '?';
+  if (c.icon) return c.icon;
   if (c.id === 'ai-cs-a') return 'AI';
   if (c.id === 'xigai') return '习';
   if (c.id === 'qmb') return '启';
@@ -328,6 +398,7 @@ function defaultSettings(){
     examRevealMode: {},
     examTemplates: {},
     courseOrder: [],
+    removedBundled: [],
     searchHistory: [],
     welcomed: true
   };
@@ -367,7 +438,7 @@ function blankStore(){
     bank: BANK_VERSION,
     created: Date.now(),
     updated: Date.now(),
-    course: (COURSES[0] && COURSES[0].id) || (BUILTIN[0] && BUILTIN[0].id) || 'qmb',
+    course: (COURSES[0] && COURSES[0].id) || '',
     progress: {},                 // 题目级进度（全局共享）
     fav: {}, notes: {},
     exam: [], history: [],        // 模考报告 / 事件日志
@@ -397,7 +468,7 @@ function normalizeListRecord(l){
   if (!id) return null;
   const name = String(l.name || '未命名列表').trim().slice(0, 40) || '未命名列表';
   const keys = unique((Array.isArray(l.keys) ? l.keys : []).filter(k => typeof k === 'string'));
-  const courseId = (l.courseId === '__mix__' || COURSE_MAP[l.courseId]) ? l.courseId : (keys.length ? (keys.every(k => BY_KEY[k] && BY_KEY[k].course === (BY_KEY[keys[0]] || {}).course) ? BY_KEY[keys[0]].course : '__mix__') : (COURSES[0] ? COURSES[0].id : 'qmb'));
+  const courseId = (l.courseId === '__mix__' || COURSE_MAP[l.courseId]) ? l.courseId : (keys.length ? (keys.every(k => BY_KEY[k] && BY_KEY[k].course === (BY_KEY[keys[0]] || {}).course) ? BY_KEY[keys[0]].course : '__mix__') : ((COURSES[0] && COURSES[0].id) || ''));
   let source = String(l.source || (l.default ? 'default' : 'saved'));
   const legacyDaily = !!(l.legacyDaily || source === 'daily');
   if (source === 'daily' && !l.ephemeral) source = 'saved'; // 旧已存今日列表按普通列表保留
@@ -497,7 +568,7 @@ function touchRecentList(listId){
 }
 function recentLists(){
   const ids = Array.isArray(S.recentListIds) ? S.recentListIds : [];
-  const arr = ids.map(id => listById(id)).filter(l => !!(l && !l.ephemeral && !isLegacyDailyList(l) && !isMixedList(l)));
+  const arr = ids.map(id => listById(id)).filter(l => !!(l && !l.ephemeral && !isLegacyDailyList(l) && !isMixedList(l) && (l.courseId === '__mix__' || COURSE_MAP[l.courseId])));
   const curId = S.course;
   const cur = arr.filter(l => l.courseId === curId);
   const other = arr.filter(l => l.courseId !== curId);
@@ -601,14 +672,7 @@ function ensureDefaultLists(){
   // 去重
   const seen = new Set();
   S.lists = S.lists.filter(l => { if (seen.has(l.id)) return false; seen.add(l.id); return true; });
-  // 清理已卸载题库包留下的默认列表（自建保留）
-  const orphanDefaults = S.lists.filter(l => l.default && l.courseId !== '__mix__' && !COURSE_MAP[l.courseId]);
-  if (orphanDefaults.length){
-    const oids = new Set(orphanDefaults.map(l => l.id));
-    S.lists = S.lists.filter(l => !oids.has(l.id));
-    S.recentListIds = S.recentListIds.filter(id => !oids.has(id));
-    changed = true;
-  }
+  // 卸载课程保留列表与进度（含默认列表）；重新安装同 id 后按题号恢复。
   // 每门课至少一个默认列表；未手动改过的随题库/方向屏蔽更新
   COURSES.forEach(c => {
     if (!c.qs || !c.qs.length) return;
@@ -639,7 +703,7 @@ function ensureDefaultLists(){
   COURSES.forEach(c => {
     if (!scopes[c.id]){ scopes[c.id] = { kind: 'dynamic', id: 'all' }; changed = true; }
   });
-  if (!COURSE_MAP[S.course]){ S.course = COURSES[0] ? COURSES[0].id : 'qmb'; changed = true; }
+  if (syncCurrentCourse()) changed = true;
   // 模式设置 / 题量
   MODE_KEYS.forEach(m => {
     if (!S.modeOpts[m]){ S.modeOpts[m] = defaultModeOpts(m); changed = true; }
@@ -1118,7 +1182,7 @@ function dirStats(cid){
   });
 }
 /** 本课程进度：以可练池为口径；统计/正确率从 progress 汇总 */
-function curCourse(){ return COURSE_MAP[S.course] || COURSES[0]; }
+function curCourse(){ return COURSE_MAP[S.course] || COURSES[0] || null; }
 function overall(cid){
   const c = COURSE_MAP[cid || S.course] || COURSES[0];
   const keys = defaultKeysForCourse(c);
@@ -1183,9 +1247,16 @@ function writeStore(){
   safeSet(LS_BACKUP, raw);
 }
 function resetAll(){
+  const keepSet = deepClone(S.set || {});
+  const keepCourse = S.course;
   S = blankStore();
+  S.set = Object.assign(defaultSettings(), keepSet, { welcomed: true });
+  S.course = COURSE_MAP[keepCourse] ? keepCourse : ((COURSES[0] && COURSES[0].id) || '');
   clearExamSession();
   safeRemove(LS_BACKUP);
+  buildCatalog();
+  S = normalizeStore(S);
+  applyCourseOrder();
   S = normalizeStore(S);
   save(true);
 }
@@ -1227,6 +1298,7 @@ function normalizeStore(input){
   st.set.theme = ['auto', 'light', 'dark'].indexOf(st.set.theme) >= 0 ? st.set.theme : 'auto';
   st.set.themeStyle = THEME_STYLE_KEYS.indexOf(st.set.themeStyle) >= 0 ? st.set.themeStyle : 'fresh';
   if (!st.set.hiddenDirs || typeof st.set.hiddenDirs !== 'object' || Array.isArray(st.set.hiddenDirs)) st.set.hiddenDirs = { 'ai-cs-a': ['c12'] };
+  st.set.removedBundled = unique(Array.isArray(st.set.removedBundled) ? st.set.removedBundled : []).filter(id => BUILTIN.some(b => b.id === id));
   Object.keys(st.set.hiddenDirs).forEach(k => { if (Array.isArray(st.set.hiddenDirs[k]) === false) st.set.hiddenDirs[k] = []; });
   delete st.set.dailyEnabled;
   st.set.welcomed = true;
@@ -1269,10 +1341,9 @@ function normalizeStore(input){
       d.keys = defaultKeysForCourse(c);
     }
   });
-  // 清理无主默认
-  st.lists = st.lists.filter(l => !(l.default && l.courseId !== '__mix__' && !COURSE_MAP[l.courseId]));
+  // 卸载课程不删除默认列表；进度与列表按课程 id 保留，重装恢复。
   // 课程 / 范围
-  if (!COURSE_MAP[st.course]) st.course = COURSES[0] ? COURSES[0].id : 'qmb';
+  if (!COURSE_MAP[st.course]) st.course = (COURSES[0] && COURSES[0].id) || '';
   const scopes = {};
   Object.keys(st.scopeByCourse && typeof st.scopeByCourse === 'object' ? st.scopeByCourse : {}).forEach(cid => {
     if (!COURSE_MAP[cid]) return;
@@ -1312,6 +1383,20 @@ function normalizeStore(input){
   st.exam = Array.isArray(st.exam) ? st.exam.filter(e => e && e.at) : [];
   if (st.exam.length > EXAM_REPORT_MAX) st.exam.length = EXAM_REPORT_MAX;
   st.exam.sort((a, b) => b.at - a.at);
+  // 幽灵课程/存档 manifest：只保留元数据，不存题库正文；旧存档无此字段则空
+  st.packs = (Array.isArray(st.packs) ? st.packs : []).filter(p => p && p.id).map(p => ({
+    id: String(p.id),
+    title: String(p.title || p.id),
+    version: String(p.version || p.packVersion || ''),
+    origin: String(p.origin || 'unknown'),
+    sha256: String(p.sha256 || ''),
+    updatedAt: String(p.updatedAt || ''),
+    author: String(p.author || ''),
+    authorUrl: String(p.authorUrl || ''),
+    license: String(p.license || ''),
+    download: String(p.download || ''),
+  }));
+  for (const k of ['permission', 'previousStore', 'backupFormat']) { if (k in st) delete st[k]; }
   return st;
 }
 
@@ -1340,7 +1425,7 @@ function convertLegacyStore(raw){
   out.created = Number(o.created) || Date.now();
   out.updated = Number(o.updated) || Date.now();
   const legacyVer = Number(o.v) || 0;
-  out.course = COURSE_MAP[o.course] ? o.course : (legacyVer === 1 ? 'qmb' : ((COURSES[0] && COURSES[0].id) || 'qmb'));
+  out.course = COURSE_MAP[o.course] ? o.course : (legacyVer === 1 && COURSE_MAP.qmb ? 'qmb' : ((COURSES[0] && COURSES[0].id) || ''));
   out.bank = o.bank || BANK_VERSION;
   const oldQ = (o.q && typeof o.q === 'object' && !Array.isArray(o.q)) ? o.q : {};
   const oldWrong = Array.isArray(o.wrong)
@@ -1565,6 +1650,8 @@ function exportSnapshot(){
     if (sc && sc.kind === 'list' && !keep.has(sc.id)) snap.scopeByCourse[cid] = { kind: 'dynamic', id: 'all' };
   });
   // 轮次只保留当前范围（normalizeStore 已保证）
+  // 存档 manifest：所有已安装课程 + 有进度的幽灵课程元数据（不含题库正文）
+  if (typeof buildArchiveManifest === 'function') snap.packs = buildArchiveManifest();
   return snap;
 }
 function archivePayload(){
@@ -1628,6 +1715,42 @@ function parseSavePayload(txt){
     label = 'JSON 文件';
     from = 'JSON 文件' + (j && (j.app || j.v) ? ' · ' + (j.app || ('v' + j.v)) : '') + (j && j.bank ? ' · ' + j.bank : '');
   }
+  // Q17B 完整备份：data=学习数据+manifest，packs=完整课程包；只解析，不安装/不写本机
+  if (j && typeof j === 'object' && !Array.isArray(j) && j.format === 'qmb-full-backup'){
+    if (j.formatVersion != null && Number(j.formatVersion) > 1) return { ok: false, code: 'version', error: '完整备份格式版本高于当前支持（v' + j.formatVersion + '），请升级 App 后再导入。' };
+    if (!j.data || typeof j.data !== 'object' || Array.isArray(j.data)) return { ok: false, code: 'format', error: '完整备份缺少 data（学习数据）；本次不写入。' };
+    const packs = Array.isArray(j.packs) ? j.packs : [];
+    // 允许 packs 为空：用户可能已卸载全部课程；仍按完整备份恢复学习数据与存档清单
+    let incoming, warnings = [];
+    const wantedCourse = j.data && typeof j.data.course === 'string' ? j.data.course : '';
+    try{ incoming = normalizeStore(deepClone(j.data)); }
+    catch(e){ return { ok: false, code: 'migrate', error: '完整备份的学习数据迁移失败：' + (e && e.message ? e.message : '数据结构异常') }; }
+    // 当前课程可能对应的包在本机尚未安装（完整备份会随后安装）；保留备份里的当前课程，安装后再恢复
+    if (wantedCourse) incoming.course = wantedCourse;
+    const checks = packs.map(p => {
+      const v = validateBankPackage(p);
+      return { id: (p && p.course && p.course.id) || '', title: (p && p.course && p.course.name) || '', ok: !!v.ok, errors: v.errors || [], warnings: v.warnings || [] };
+    });
+    const goodIds = new Set(checks.filter(x => x.ok).map(x => x.id));
+    const invalid = checks.filter(x => !x.ok);
+    if (invalid.length) warnings.push('备份中有 ' + invalid.length + ' 个课程包未通过校验，将跳过并保留其进度待安装：' + invalid.map(x => x.id || '未知').join('、') + '。');
+    const installedIds = new Set(Object.keys(COURSE_MAP).concat(Array.from(goodIds)));
+    let missing = [];
+    if (typeof missingCoursesForStore === 'function') missing = missingCoursesForStore(incoming, installedIds);
+    if (missing.length) warnings.push('有 ' + missing.length + ' 门课程在备份中有进度但没有可用课程包；已保留，安装后自动恢复。');
+    const meta = {
+      label: '完整备份（含课程包）', from: '完整备份 · ' + (j.app || '未知版本') + (j.at ? ' · ' + fmtDateTime(j.at) : ''),
+      legacy: false, backup: true,
+      version: '备份 v' + (j.formatVersion || 1), app: j.app || '', at: j.at || 0,
+      counts: storeCounts(incoming),
+      listNames: (incoming.lists || []).filter(l => !l.ephemeral).map(l => ({ name: l.name, n: l.keys.length, course: listCourseLabel(l), id: l.id })),
+      warnings,
+      packs: fullBackupPackList(packs), packChecks: checks, missing,
+      packCount: packs.length, packBytes: packs.reduce((a, p) => a + (packSizeOf(p) || 0), 0),
+    };
+    return { ok: true, incoming, meta, fullPacks: packs, fullPackChecks: checks, fullBackup: true };
+  }
+
   // 解包
   let o = j;
   if (j && !Array.isArray(j) && j.data && typeof j.data === 'object' && !j.q && !j.wrong && !j.lists && !j.progress) o = j.data;
@@ -1671,16 +1794,26 @@ function parseSavePayload(txt){
     at: (j && j.at) || o.at || 0,
     counts: storeCounts(incoming),
     listNames: (incoming.lists || []).filter(l => !l.ephemeral).map(l => ({ name: l.name, n: l.keys.length, course: listCourseLabel(l), id: l.id })),
-    warnings
+    warnings,
+    missing: (typeof missingCoursesForStore === 'function') ? missingCoursesForStore(incoming) : []
   };
-  return { ok: true, incoming, meta };
+  return { ok: true, incoming, meta, fullPacks: [] };
 }
 
 /** 合并两份新模型存档（base 本机；inc 存档） */
 function mergeStores(baseIn, incIn){
+  const localRemoved = Array.isArray(baseIn && baseIn.set && baseIn.set.removedBundled) ? unique(baseIn.set.removedBundled).filter(id => BUILTIN.some(b => b.id === id)) : [];
   const base = normalizeStore(deepClone(baseIn));
   const inc = normalizeStore(deepClone(incIn));
   const report = { notesConflict: 0, listsAdded: 0, listsMerged: 0, progressAdopted: 0, roundsAdopted: 0 };
+  // 存档 manifest（幽灵课程元数据）：按 id 合并，本机已有优先；不安装课程、不改已安装集合
+  base.packs = Array.isArray(base.packs) ? base.packs : [];
+  const packSeen = new Set(base.packs.map(p => p.id));
+  (inc.packs || []).forEach(p => {
+    if (!p || !p.id || packSeen.has(p.id)) return;
+    base.packs.push(deepClone(p));
+    packSeen.add(p.id);
+  });
   // 本机是否为空壳（首次导入/新手用户）：空壳合并应继承存档的当前范围、最近列表与各模式轮次
   const pristine = !Object.keys(base.progress || {}).length && !Object.keys(base.fav || {}).length
     && !Object.keys(base.notes || {}).length && !(base.history || []).length && !(base.exam || []).length
@@ -1730,6 +1863,10 @@ function mergeStores(baseIn, incIn){
     base.roundSizes = deepClone(inc.roundSizes || {});
     // 空壳首次导入：继承存档的主题/偏好（新用户默认清爽蓝白，但旧档作者原有外观应保留）
     base.set = Object.assign(defaultSettings(), deepClone(inc.set || {}));
+    base.set.courseOrder = Array.isArray(inc.set.courseOrder) ? inc.set.courseOrder.slice() : [];
+    // 不继承存档的 removedBundled：进度存档不应隐式改变本机已安装/已卸载的预装课程；
+    // 完整备份通过 packs 显式安装/恢复，且覆盖模式直接采用存档状态。
+    base.set.removedBundled = localRemoved;
     base.history = base.history || [];
   } else {
     // 最近列表：保留本机；若本机为空，继承存档；其余追加至 8 个
@@ -1815,8 +1952,23 @@ function previewRows(local, incoming, next, mode){
 function previewListsFor(store){
   return (store.lists || []).filter(l => !l.ephemeral).map(l => ({ name: l.name, n: l.keys.length, course: listCourseLabel(l), id: l.id }));
 }
-function computeImportPreview(incoming, mode){
+function packCollisionsForImport(fullPacks){
+  const out = [];
+  (Array.isArray(fullPacks) ? fullPacks : []).forEach(p => {
+    const cid = p && p.course && p.course.id;
+    if (!cid || !COURSE_MAP[cid]) return;
+    const cur = COURSE_MAP[cid];
+    const curPack = packObjectForCourse(cur);
+    const newSha = packSha256(p);
+    if (curPack && curPack.sha256 !== newSha){
+      out.push({ id: cid, title: cur.name, currentOrigin: cur.origin, currentVersion: cur.version || '', newVersion: p.packVersion || (p.course && p.course.version) || '' });
+    }
+  });
+  return out;
+}
+function computeImportPreview(incoming, mode, fullPacks){
   const m = mode === 'replace' ? 'replace' : 'merge';
+  const packs = Array.isArray(fullPacks) ? fullPacks : [];
   let next, report = null;
   if (m === 'replace'){
     next = normalizeStore(deepClone(incoming));
@@ -1826,6 +1978,11 @@ function computeImportPreview(incoming, mode){
   }
   const local = exportSnapshot();
   const incSnap = normalizeStore(deepClone(incoming));
+  const wantedCourse = incoming && typeof incoming.course === 'string' ? incoming.course : '';
+  if (wantedCourse){
+    incSnap.course = wantedCourse;
+    if (m === 'replace') next.course = wantedCourse;
+  }
   const rows = previewRows(local, incSnap, next, m);
   const localLists = previewListsFor(local);
   const incLists = previewListsFor(incSnap);
@@ -1840,15 +1997,27 @@ function computeImportPreview(incoming, mode){
     : [
         '用存档替换本机进度、列表、轮次、日志、模考与偏好；当前课程与范围随存档。',
         '本机原数据将被覆盖且不可恢复；如需保留请先导出。',
-        '题库包不随存档，需另行安装。'
+        packs.length ? '备份内的课程包会安装/更新；同 id 不同内容的课程包将被覆盖（备份恢复按本地/未验证处理，与预装完全一致的按预装恢复）。' : '仅进度存档，不含题库包；缺少的课程可稍后从课程库/本地导入安装。'
       ];
+  if (packs.length) notes.push('完整备份含 ' + packs.length + ' 个课程包；恢复后课程包按本地/未验证记录，SHA 校验仅用于完整性。');
   const warnings = [];
   if (incoming && incoming.set && local.set && (incoming.set.theme !== local.set.theme || incoming.set.themeStyle !== local.set.themeStyle) && m === 'merge'){
     warnings.push('存档主题与本机不同：合并保留本机主题，覆盖使用存档主题。');
   }
-  const unknownLocal = (next.lists || []).reduce((a, l) => a + l.keys.filter(k => !BY_KEY[k]).length, 0);
-  if (unknownLocal) warnings.push('导入后 ' + unknownLocal + ' 个列表题号需安装对应题库包才能恢复。');
+  const installingIds = new Set(packs.map(p => p && p.course && p.course.id).filter(Boolean));
+  // 列表缺题警告由 parseSavePayload 与 missingCoursesForStore 给出，避免重复刷屏
   if (report && report.notesConflict) warnings.push(report.notesConflict + ' 道题笔记内容不同：合并保留本机，覆盖使用存档。');
+  // 恢复后缺失课程：当前已安装 + 备份中可安装的课程包；替换时考虑已卸载预装
+  const installedIds = new Set(Object.keys(COURSE_MAP));
+  packs.forEach(p => { if (p && p.course && p.course.id) installedIds.add(p.course.id); });
+  if (m === 'replace'){
+    (next.set.removedBundled || []).forEach(id => { if (!packs.some(p => p && p.course && p.course.id === id)) installedIds.delete(id); });
+  }
+  const missing = (typeof missingCoursesForStore === 'function') ? missingCoursesForStore(next, installedIds) : [];
+  if (missing.length) warnings.push('导入后有 ' + missing.length + ' 门课程的进度缺少课程包（已保留，安装后自动恢复）：' + missing.map(x => x.title || x.id).join('、') + '。');
+  const collisions = packCollisionsForImport(packs);
+  if (collisions.length) warnings.push('备份中有 ' + collisions.length + ' 个同 id 课程包与本机内容不同，恢复时将覆盖：' + collisions.map(x => x.title).join('、') + '。');
+  const packList = fullBackupPackList(packs.length ? packs : ((incSnap.packs || []).map(p => ({ course: { id: p.id, name: p.title }, packVersion: p.version, updatedAt: p.updatedAt, author: p.author, license: p.license }))));
   let successText = '';
   if (m === 'merge'){
     const parts = [];
@@ -1861,18 +2030,22 @@ function computeImportPreview(incoming, mode){
   } else {
     successText = '已覆盖：题目记录 ' + rows.find(r => r.key === 'q').after + ' 条，列表 ' + rows.find(r => r.key === 'lists').after + ' 个。';
   }
+  if (packs.length) successText += ' 恢复课程包 ' + packs.length + ' 个。';
   return {
     mode: m, next, incoming: incSnap, local,
     rows, localLists, incLists, nextLists,
     notes, warnings, successText,
-    report: report || null
+    report: report || null,
+    fullPacks: packs, packList, collisions, missing
   };
 }
 function applyImportResult(preview){
   if (!preview || !preview.next) return false;
   S = normalizeStore(deepClone(preview.next));
+  buildCatalog();
   applyCourseOrder();
   S = normalizeStore(S);
+  syncCurrentCourse();
   applyIdAliases(S);
   ensureDefaultLists();
   save(true);
@@ -1919,9 +2092,10 @@ function parseLegacyLocalSave(){
     app: o.app || '', bank: o.bank || '', at: o.at || o.updated || 0,
     counts: storeCounts(incoming),
     listNames: (incoming.lists || []).filter(l => !l.ephemeral).map(l => ({ name: l.name, n: l.keys.length, course: listCourseLabel(l), id: l.id })),
-    warnings
+    warnings,
+    missing: (typeof missingCoursesForStore === 'function') ? missingCoursesForStore(incoming) : []
   };
-  return { ok: true, incoming, meta };
+  return { ok: true, incoming, meta, fullPacks: [] };
 }
 
 /* ---------------------------------------------------------------
@@ -1995,6 +2169,9 @@ function writeBankPackages(list){
   try{ return safeSet(LS_BANKS, JSON.stringify({ v: 1, packages: list || [] })); }
   catch(e){ return false; }
 }
-function bankPackageOf(id){ return loadBankPackages().find(p => p && p.course && p.course.id === id) || null; }
-
-buildCatalog();
+function bankPackageOf(id){
+  const rec = packRecordOf(id);
+  if (rec) return packRecordToObject(rec);
+  const c = COURSE_MAP[id];
+  return c ? packObjectForCourse(c) : null;
+}

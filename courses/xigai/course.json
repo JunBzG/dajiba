@@ -6,6 +6,13 @@
   "color": "#b91c1c",
   "desc": "北京理工大学《习近平新时代中国特色社会主义思想概论》期末复习 · 按周组织 · 简答/材料/论述",
   "order": 2,
+  "updatedAt": "2026-12-29",
+  "version": "1.0.0",
+  "author": "JunBzG",
+  "authorUrl": "https://github.com/JunBzG/dajiba",
+  "license": "CC BY-NC-SA 4.0",
+  "homepage": "https://github.com/JunBzG/dajiba",
+  "changelog": "V2.4.0 课程包：习近平新时代中国特色社会主义思想概论题库。",
   "exam": {
     "minutes": 120,
     "note": "2 道简答（真实卷面 4 选 2，此处抽 2 道，20 分）+ 1 道材料分析（20 分）+ 1 道论述（20 分）= 60 分",
@@ -159,5 +166,7 @@
       "desc": "坚持党的全面领导和全面从严治党",
       "order": 13
     }
-  ]
+  ],
+  "minAppVersion": "2.4.0",
+  "packFormatVersion": 2
 }

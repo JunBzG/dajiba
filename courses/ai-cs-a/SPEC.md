@@ -1,5 +1,8 @@
 # 《人工智能与计算科学A》题库编写规范
 
+> **V2.4.0 课程元数据**：`id: ai-cs-a` · `version: 1.0.0` · `updatedAt: 2026-12-29` · `author: JunBzG、居白多` · `license: CC BY-NC-SA 4.0` · `credits: 参考资料由居白多整理提供（https://github.com/laodakebi380）` · `minAppVersion: 2.4.0` · `packFormatVersion: 2`。
+> 归属：**核心版 + 全量版**；核心版预装最近更新的 3 门官方。来源/许可/完整备份再分发边界见 [NOTICE.md](../../NOTICE.md) 与 [courses/LICENSE.md](../LICENSE.md)：完整备份含第三方/作者内容，仅个人迁移、请勿公开分享。编写接口与 V2.4 课程包规则另见 [题库编写接口与能力限制](../../docs/design/题库编写接口与能力限制.md) 与 [作者包 README](../../docs/handoff/题库作者包/README.md)。
+
 本课程题库用于单文件刷题网页。所有题目必须**以课件原文为依据**，不得凭印象编造数据、公式或结论。
 
 ## 0. 输入资料与出处

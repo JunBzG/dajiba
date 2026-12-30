@@ -36,37 +36,30 @@ jobs:
       - name: Build and sanity-check
         run: |
           set -euo pipefail
-          # 动态取唯一构建产物，避免版本号写死导致 Pages 失败。
-          python3 tools/validate_course.py --all
-          python3 tools/validate_blank_kinds.py
-          python3 tools/build.py
-          mapfile -t BUILT_FILES < <(ls dist/期末大绩霸V*.html)
-          if [ "${#BUILT_FILES[@]}" -ne 1 ]; then
-            echo "dist/ 下应恰好有一个 期末大绩霸V*.html，实际：${BUILT_FILES[*]:-无}" >&2
-            exit 1
-          fi
-          BUILT="${BUILT_FILES[0]}"
-          python3 tools/verify_html.py "$BUILT"
-          node tools/check_view.mjs "$BUILT"
-          node tools/smoke2.mjs "$BUILT"
+          # preflight 会构建 full/core + Pages 入口，检查两版结构、视图、图标/manifest 与烟测。
+          node tools/preflight.mjs --python python3
 
       - name: Prepare Pages artifact
         run: |
           set -euo pipefail
-          # 动态取构建产物版本，保证 index.html 与 qimo-dajibaV<版本>.html 永远同源；
-          # 若 dist/ 里出现多个版本（例如残留旧产物），直接失败而不是随机挑一个。
-          mapfile -t BUILT_FILES < <(ls dist/期末大绩霸V*.html)
-          if [ "${#BUILT_FILES[@]}" -ne 1 ]; then
-            echo "dist/ 下应恰好有一个 期末大绩霸V*.html，实际：${BUILT_FILES[*]:-无}" >&2
-            exit 1
-          fi
-          BUILT="${BUILT_FILES[0]}"
-          VERSION="$(basename "$BUILT" .html | sed 's/^期末大绩霸//')"
-          echo "Publishing ${BUILT} as index.html + qimo-dajiba${VERSION}.html"
+          # dist/ 即完整静态站：index.html=核心版、full.html=全量版、命名单文件、图标/manifest、
+          # packs/、registry.json、latest.json、.nojekyll。不要只挑一个 HTML，否则 manifest/图标 404。
+          test -f dist/index.html
+          test -f dist/full.html
+          test -f dist/site.webmanifest
+          test -f dist/icon-192.png
+          test -f dist/icon-512.png
+          test -f dist/icon-512-maskable.png
+          test -f dist/latest.json
+          test -f dist/registry.json
+          rm -rf _site
           mkdir -p _site
-          cp "$BUILT" _site/index.html
-          cp "$BUILT" "_site/qimo-dajiba${VERSION}.html"
+          cp -a dist/. _site/
           touch _site/.nojekyll
+          python3 tools/check_icons.py _site/index.html --site _site --pages
+          python3 tools/verify_html.py _site/index.html
+          python3 tools/verify_html.py _site/full.html
+          echo "Pages artifact: index=core, full=full, plus icons/packs/registry/latest."
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v5

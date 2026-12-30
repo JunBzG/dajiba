@@ -11,7 +11,7 @@ permissions:
 jobs:
   release:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
 
@@ -29,26 +29,24 @@ jobs:
         run: bash tests/browser/setup-browser.sh
 
       - name: Validate, build, and test
-        # preflight 按当前 APP_VERSION 构建/校验；随后 Prepare release asset 会用 tag 版本
-        # 再次核对构建文件名，tag 与 APP_VERSION 不一致时直接失败，避免错发版本。
+        # preflight 按当前 APP_VERSION 构建 full+core 并跑完整测试；随后 Prepare release assets
+        # 用 tag 版本核对两个构建文件名，tag 与 APP_VERSION 不一致时直接失败。
         run: node tools/preflight.mjs --python python3 --browser
 
-      - name: Prepare release asset
+      - name: Prepare release assets
         run: |
           set -euo pipefail
           VERSION="${GITHUB_REF_NAME#v}"
-          EXPECTED="dist/期末大绩霸V${VERSION}.html"
-          if [ ! -f "$EXPECTED" ]; then
-            echo "Tag ${GITHUB_REF_NAME} does not match built file ${EXPECTED}" >&2
-            exit 1
-          fi
-          # 生成 qimo-dajibaV<tag>.html（Release 上传 App 单文件；作者包由维护者追加为 Release 资产）
-          cp "$EXPECTED" "dist/qimo-dajibaV${VERSION}.html"
-          ls -l "dist/qimo-dajibaV${VERSION}.html"
+          FULL="dist/qimo-dajibaV${VERSION}.html"
+          CORE="dist/qimo-dajibaV${VERSION}-core.html"
+          KIT="dist/math-analysis-author-kit-V${VERSION}.zip"
+          test -f "$FULL"
+          test -f "$CORE"
+          # 作者包完整 zip 作为 Release 资产；仓库只留源文件，不入库 zip/App。
+          (cd docs/handoff/题库作者包 && zip -qr "$GITHUB_WORKSPACE/$KIT" .)
+          ls -lh "$FULL" "$CORE" "$KIT"
 
       - name: Check curated release notes
-        # 人工发布说明随仓库维护（docs/releases/VX.Y.Z.md，当前 V2.2.0.md）；
-        # 缺失时只告警、不阻塞发布，兼容补丁 tag 尚未补说明的情况。
         run: |
           VERSION="${GITHUB_REF_NAME#v}"
           NOTES="docs/releases/V${VERSION}.md"
@@ -63,5 +61,18 @@ jobs:
         with:
           generate_release_notes: true
           prerelease: ${{ contains(github.ref_name, '-') }}
-          files: dist/qimo-dajibaV*.html
+          files: |
+            dist/qimo-dajibaV*.html
+            dist/math-analysis-author-kit-V*.zip
           fail_on_unmatched_files: true
+
+      - name: Verify release assets (post-create)
+        run: |
+          set -euo pipefail
+          VERSION="${GITHUB_REF_NAME#v}"
+          for f in "qimo-dajibaV${VERSION}.html" "qimo-dajibaV${VERSION}-core.html" "math-analysis-author-kit-V${VERSION}.zip"; do
+            url="https://github.com/JunBzG/dajiba/releases/download/${GITHUB_REF_NAME}/${f}"
+            code="$(curl -L -s -o /dev/null -w '%{http_code}' "$url")"
+            echo "$f -> HTTP $code"
+            test "$code" = "200"
+          done

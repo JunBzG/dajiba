@@ -12,7 +12,7 @@
   [主题视觉]   editorial/fresh/zine × light/dark、移动端 safe-area、44px 点击区、reduced-motion
   [关键前端]   判分/作答/答题卡/键盘/模考/题库包/检索/日志/欢迎页等关键函数与标记
 
-用法：python3 tools/verify_html.py [dist/期末大绩霸V2.2.0.html]
+用法：python3 tools/verify_html.py [dist/期末大绩霸V2.4.0.html]
 退出码：0 全通过；1 有失败项。
 """
 import json
@@ -23,7 +23,7 @@ from collections import Counter
 
 TYPES = {'single', 'multi', 'judge', 'fill', 'calc', 'short'}
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DEFAULT_HTML = os.path.join(ROOT, 'dist', '期末大绩霸V2.2.0.html')
+DEFAULT_HTML = os.path.join(ROOT, 'dist', '期末大绩霸V2.4.0.html')
 
 
 def main():
@@ -60,8 +60,8 @@ def main():
     chk('以 <!DOCTYPE html> 开头', html.lstrip().startswith('<!DOCTYPE html>'))
     chk('以 </html> 结尾', html.rstrip().endswith('</html>'))
     chk('html lang="zh-CN"', '<html lang="zh-CN"' in html)
-    chk('标题为 期末大绩霸 V2.2.0', '<title>期末大绩霸 V2.2.0</title>' in html, re.search(r'<title>([^<]*)</title>', html).group(1) if re.search(r'<title>([^<]*)</title>', html) else '')
-    chk('meta description 标注 V2.2.0 与新 IA', 'V2.2.0' in html and '范围与轮次' in html and '五种刷法' in html)
+    chk('标题为 期末大绩霸 V2.4.0', '<title>期末大绩霸 V2.4.0</title>' in html, re.search(r'<title>([^<]*)</title>', html).group(1) if re.search(r'<title>([^<]*)</title>', html) else '')
+    chk('meta description 标注 V2.4.0 与新 IA', 'V2.4.0' in html and '范围与轮次' in html and '五种刷法' in html)
     chk('无旧版本标题 V1.3.1 残留', 'V1.3.1' not in html)
     chk('script 开闭标签配对', (html.count('<script') == html.count('</script>')), f"{html.count('<script')} vs {html.count('</script>')}")
     chk('style 开闭标签配对', (html.count('<style') == html.count('</style>')), f"{html.count('<style')} vs {html.count('</style>')}")
@@ -95,12 +95,19 @@ def main():
     chk('DATA 中 </ 已转义（避免截断脚本）', '</' not in data_m.group(1) if data_m else False)
 
     # ------------------------------------------------------------------
-    print('\n[题库数据 v2]')
+    print('\n[题库数据 v3 / 核心版 & 全量版]')
     chk('找到 DATA 数据块', bool(data_m))
-    chk('数据版本为 v2', payload.get('v') == 2, payload.get('v'))
-    chk('含构建日期 built', bool(re.match(r'^\d{4}-\d{2}-\d{2}$', str(payload.get('built', '')))), payload.get('built'))
+    chk('数据版本为 v3', payload.get('v') == 3, payload.get('v'))
+    chk('含构建日期 built 与版本 app', bool(re.match(r'^\d{4}-\d{2}-\d{2}$', str(payload.get('built', '')))) and payload.get('app') == '2.4.0', [payload.get('built'), payload.get('app')])
+    edition = payload.get('edition') or 'full'
+    chk('edition 为 full 或 core', edition in ('full', 'core'), edition)
     courses = payload.get('courses') or []
-    chk('恰好 4 门课程：math-analysis / ai-cs-a / xigai / qmb（工数默认首选）', [c.get('id') for c in courses] == ['math-analysis', 'ai-cs-a', 'xigai', 'qmb'], [c.get('id') for c in courses])
+    exp_ids = ['math-analysis', 'ai-cs-a', 'xigai', 'qmb'] if edition == 'full' else ['math-analysis', 'ai-cs-a', 'xigai']
+    exp_counts = {'math-analysis': 545, 'ai-cs-a': 1230, 'xigai': 185, 'qmb': 369}
+    exp_total = sum(exp_counts[i] for i in exp_ids)
+    chk(('全量版 4 门官方课程' if edition == 'full' else '核心版 3 门官方预装（最近更新）') + '，工数排第一', [c.get('id') for c in courses] == exp_ids, [c.get('id') for c in courses])
+    chk('每门课程带 updatedAt / author / license / version 等 V2.4 元数据', all(str(c.get('updatedAt') or '') and str(c.get('version') or '') and c.get('license') for c in courses), [(c.get('id'), c.get('updatedAt'), c.get('license')) for c in courses])
+    chk('核心版不预装 qmb，全量版含 qmb', ('qmb' in exp_ids) == (edition == 'full'))
     kn = payload.get('knowledge') or {}
     chk('知识卡按课程存放（工数 5 章、AI 10 章）', len(kn.get('math-analysis') or {}) == 5 and len(kn.get('ai-cs-a') or {}) == 10, {k: len(v or {}) for k, v in kn.items()})
     total = 0
@@ -130,9 +137,9 @@ def main():
         chk(f'  {c["id"]} 旧题号别名合法（不在题库、目标存在、无链式）',
             all(o != n and o not in idset and n in idset and n not in aliases for o, n in aliases.items()))
     print(f'  合计 {total} 题')
-    chk('总题量 2329 题（工数 545）', total == 2329, total)
-    chk('课程题量：math 545 / qmb 369 / ai-cs-a 1230 / xigai 185',
-        {c['id']: len(c['questions']) for c in courses} == {'math-analysis': 545, 'qmb': 369, 'ai-cs-a': 1230, 'xigai': 185},
+    exp_dict = {i: exp_counts[i] for i in exp_ids}
+    chk(f'总题量 {exp_total} 题（{edition}）', total == exp_total, total)
+    chk(f'课程题量与 {edition} 预期一致', {c['id']: len(c['questions']) for c in courses} == exp_dict,
         {c['id']: len(c['questions']) for c in courses})
 
     qmb = next((c for c in courses if c['id'] == 'qmb'), None)
@@ -215,15 +222,15 @@ def main():
         all(x in app_js for x in ['function searchAll', 'function tplSearch', 'id="searchInput"', 'data-act="search-new-list"', 'data-act="search-add-current"', 'data-act="search-add-one"', 'search-tag-mode']))
     chk('答题日志：筛选/分页/导出 JSON / CSV / 清空',
         all(x in app_js for x in ['function tplHistory', 'function historyFiltered', 'data-act="exportlogjson"', 'data-act="exportlogcsv"', 'data-act="clearhistory"']))
-    chk('使用帮助含新 IA 说明', '4</b> 个主导航' in app_js and '5</b> 种刷法' in app_js and '3</b> 套主题' in app_js and '每模式独立轮次' in app_js and 'QMB4' in app_js and 'V1.x 与 V2.0.0 存档' in app_js)
-    chk('模板页脚标注 V2.2.0 单文件离线版', 'V2.2.0 · 单文件离线版' in body_html and 'V2.2.0' in body_html)
+    chk('使用帮助含 V2.4 说明', all(x in app_js for x in ['4</b> 个主导航', '5</b> 种刷法', '3</b> 套主题', '每模式独立轮次', 'QMB4', 'V1.x/V2.0.0', '课程库、完整备份与数据管理', '仅导出进度', '灰色幽灵', 'IndexedDB']))
+    chk('模板页脚标注 V2.4.0 单文件离线版', 'V2.4.0 · 单文件离线版' in body_html and 'V2.4.0' in body_html)
 
     # ------------------------------------------------------------------
     print('\n[存档 v3 与兼容]')
     chk('主存档键 qmb_v21_bank / 备份 qmb_v21_backup', "const LS_KEY = 'qmb_v21_bank';" in app_js and "const LS_BACKUP = 'qmb_v21_backup';" in app_js)
     chk('旧存档键仅用于检测/导入（qmb_bank_v3 / v2 / v1）', "const LEGACY_SAVE_KEYS = ['qmb_bank_v3', 'qmb_bank_v2', 'qmb_bank_v1'" in app_js)
     chk('旧备份键仅用于读取旧存档', "'qmb_backup_v3', 'qmb_backup_v1'" in app_js)
-    chk('存档版本 STORE_VER = 4 / APP_VERSION = V2.2.0', "const STORE_VER = 4;" in app_js and "const APP_VERSION = 'V2.2.0';" in app_js)
+    chk('存档版本 STORE_VER = 4 / APP_VERSION = V2.4.0', "const STORE_VER = 4;" in app_js and "const APP_VERSION = 'V2.4.0';" in app_js)
     chk('题库包独立存储键 qmb_banks_v1', "const LS_BANKS = 'qmb_banks_v1';" in app_js)
     chk('模考场次键 qmb_v21_exam_session', "const LS_EXAM = 'qmb_v21_exam_session';" in app_js)
     chk('旧练习会话键仅检测/读取', "LEGACY_PRACTICE_KEYS = ['qmb_practice_session_v1'" in app_js)
@@ -241,7 +248,9 @@ def main():
         all(x in app_js for x in ["code: 'checksum'", "code: 'json'", "code: 'version'", "code: 'empty'", '校验失败', '更高版本']))
     chk('旧版解析后给出迁移提醒', '旧版 v1 存档：已映射到 V2.1.0' in app_js and 'v2 存档：已映射到 V2.1.0' in app_js and '旧版 v3 存档：已映射到 V2.1.0' in app_js)
     chk('导出弹层同时提供存档码与 .json 下载', 'function openExportDialog' in app_js and 'data-act="export-copy"' in app_js and 'data-act="export-download"' in app_js and 'archiveFileText' in app_js)
-    chk('存档不包含题库原文/联网（导出摘要说明）', '仅含学习数据，无账号或联网信息' in app_js)
+    chk('进度存档不含题库正文（完整备份另含课程包）', '本文件不含题目/知识卡正文' in app_js and '仅含学习数据、课程清单' in app_js and '完整备份' in app_js)
+    chk('Q17B 完整备份：默认导出含全部已安装课程包 + manifest + 学习数据', all(x in app_js for x in ['qmb-full-backup', 'function fullBackupPayload', 'function exportFullBackup', 'QMB4-', 'packs,']))
+    chk('完整备份明确警告仅个人迁移/勿公开分享', '仅个人迁移' in app_js and '请勿公开分享' in app_js)
 
     # ------------------------------------------------------------------
     print('\n[导入预览与写盘时机]')
@@ -255,12 +264,12 @@ def main():
     chk('合并 / 覆盖两种模式（merge / replace）', "mode === 'replace' ? 'replace' : 'merge'" in app_js and '合并到本机' in app_js and '覆盖本机' in app_js)
     chk('合并规则文案（保留本机范围/列表并集/轮次继承/笔记告警）',
         all(x in app_js for x in ['保留本机主题、偏好、当前课程与当前范围', '同 id 列表合并题目', '当前轮次保留本机', '笔记内容不同', '合并保留本机']))
-    chk('覆盖规则文案（完整替换/不可恢复/题库包不随存档）',
-        all(x in app_js for x in ['用存档替换本机进度、列表、轮次、日志、模考与偏好', '覆盖且不可恢复', '题库包不随存档']))
+    chk('覆盖规则文案（完整替换/不可恢复/进度存档不含题库）',
+        all(x in app_js for x in ['用存档替换本机进度、列表、轮次、日志、模考与偏好', '本机原数据将被覆盖且不可恢复', '仅进度存档，不含题库包', '备份内的课程包会安装/更新']))
     chk('解析与预览阶段不写盘（importParse 只调纯函数）',
-        'function importParse' in app_js and 's2.preview = computeImportPreview(res.incoming, s2.mode);' in app_js and 'applyImportResult' not in app_js[app_js.find('function importParse'):app_js.find('function importHandleFile')])
+        'function importParse' in app_js and 's2.preview = computeImportPreview(res.incoming, s2.mode, res.fullPacks || []);' in app_js and 'applyImportResult' not in app_js[app_js.find('function importParse'):app_js.find('function importHandleFile')])
     chk('只有确认导入才调用 applyImportResult', 'function importConfirm' in app_js and 'applyImportResult(preview)' in app_js and 'data-act="import-confirm"' in app_js)
-    chk('切换合并/覆盖实时重算预览（importModeChanged）', 'function importModeChanged' in app_js and 'computeImportPreview(s.incoming, m)' in app_js and 'data-import-mode' in app_js)
+    chk('切换合并/覆盖实时重算预览（importModeChanged）', 'function importModeChanged' in app_js and 'computeImportPreview(s.incoming, m, s.fullPacks || [])' in app_js and 'data-import-mode' in app_js)
     chk('导入错误内联展示（解析失败，本次未写入）',
         'data-testid="import-error"' in app_js and '解析失败' in app_js and '未写入本机' in app_js)
     chk('解析中 loading 状态', 'data-testid="import-loading"' in app_js and '正在解析存档' in app_js)
@@ -303,7 +312,7 @@ def main():
         ('极速抢答：限时/连击/只取客观题', ['function startQuickTimer', 'SEQ_OBJ_TYPES', 'comboBest', 'quick-no-objective']),
         ('模考：组卷/蓝图/上限/交卷/自评/报告', ['function buildExam', 'function tplExam', 'function finalizeExam', 'function examGradeHtml', 'function gradeSelf', 'function tplExamReport', 'function examSessionRemaining', 'function resumeExam']),
         ('模考自定义卷型与模板', ['function openCustomExam', 'function saveCustomExam', 'function openSaveTemplateModal', 'function saveTemplateNow', 'examTemplates']),
-        ('题库包：校验/导入/移除/示例', ['function validateBankPackage', 'function importBankPackage', 'function removeBankPackage', 'function sampleBankPackage', "const BANK_FORMAT = 'qmb-bank'", 'formatVersion', 'data-act="dobankimport"']),
+        ('题库包：校验/导入/卸载/示例', ['function validateBankPackage', 'function importBankPackage', 'function removeBankPackage', 'function sampleBankPackage', "const BANK_FORMAT = 'qmb-bank'", 'formatVersion', 'data-act="dobankimport"', 'function installPackObject']),
         ('题库包校验规则（答案越界/重复/URL/填空/题型/难度）', ['答案超出选项范围', 'id 重复', '只允许 http/https 链接', '题干有 ', 'type 非法', 'difficulty 必须是 1–5']),
         ('课程切换 / 排序 / 方向屏蔽', ['function setCourse', 'function moveCourse', 'data-course="${esc(c.id)}"', 'function toggleHiddenDir', 'data-toggle-dir', 'hiddenDirs']),
         ('旧多学科混刷列表兼容（仍保留配额/权重函数）', ['function mixQuotas', 'function mixWeight', 'function pickMix', 'data-builder-mix-weight', 'data-builder-mix-preset']),
@@ -317,17 +326,38 @@ def main():
         ('今日练习入口已隐藏', ['LEGACY_SAVE_KEYS']),
         ('无数据空状态与错误/加载/空列表提示', ['function emptyState', 'class="empty-state"', '这个列表还没有题目', '还没有薄弱点数据', '没有找到匹配的题目']),
         ('移动端底部导航 / 桌面侧栏 / 专注模式', ['class="bottom-nav"', 'class="sidenav"', 'class="side-nav"', 'function enterFocus', 'function exitFocus', 'data-act="focus-exit"', 'body.focus-mode']),
-        ('题库包不随存档导出（存档只带学习数据）', ['仅含学习数据', '题库包保留']),
+        ('V2.4 课程包/来源/完整备份关键逻辑', ['function installPackObject', 'function uninstallCourse', 'function restoreBundledCourse', 'function ghostCourses', 'function openMissingCoursesDialog', 'function exportFullBackup', 'function parseSavePayload', 'packSha256']),
     ]
     for name, pats in key_checks:
         missing = [p for p in pats if p not in app_js and p not in theme_css and p not in body_html]
         chk(name, len(missing) == 0, ('未找到: ' + ', '.join(missing[:4])) if missing else '')
 
     # ------------------------------------------------------------------
+    print('\n[V2.4 课程模型 / 存储 / 资料]')
+    v24 = [
+        ('默认=排序第一；新用户按 updatedAt 降序、order 兜底', ['function courseDefaultCompare', 'removedBundled', 'courseOrder']),
+        ('所有课程可卸载/恢复/排序；允许删空', ['function uninstallCourse', 'function restoreBundledCourse', 'function restoreAllBundledCourses', 'function tplNoCourse', 'function syncCurrentCourse']),
+        ("预装/官方包/社区/本地来源由渠道判定，不信任自声明", ['official-pack', 'community', 'originBadgeForCourse', "origin: 'local'"]),
+        ('IndexedDB 课程包存储与旧 qmb_banks_v1 迁移', ['qmb_packs_v1', "indexedDB.open(PACKS_DB", 'function initPackStore', 'qmb_banks_v1_backup', 'function flushPacks']),
+        ('SHA 只做完整性/去重；不做签名/不钉死哈希', ['function packSha256', '完整性校验', '不做签名', '不钉死']),
+        ('更多课程/课程库：官方/社区/全量/本地导入', ['function tplLibrary', 'function registryState', 'function installRegistryPack', 'function openCollectionConfirm', 'function refreshRegistryManual']),
+        ('检查更新：手动 latest.json；不自动检查/下载/安装', ['function checkUpdateManual', 'function tplUpdates', '更新前请先导出完整备份', 'latest.json']),
+        ('完整备份含所有已安装课程包；仅导出进度为次选项；QMB4 仅进度', ['function fullBackupPayload', 'qmb-full-backup', 'data-testid="preview-packs"', '仅导出进度']),
+        ('幽灵课程：灰色/安装引导/恢复预装/数据管理清除', ['function ghostCourses', 'ghost-row', 'function openMissingCoursesDialog', 'function openGhostGuide', 'clearLists']),
+        ('单课程重置仅在数据管理；保留列表/偏好/课程包', ['function resetCourseData', 'function resetCourseDataFlow', '保留：课程包与安装状态', 'data-testid="reset-list"']),
+        ('方向屏蔽迁入课程菜单/课程设置；保留旧 hiddenDirs', ['function openCourseDirSettings', 'data-course="${esc(cid)}"', 'hiddenDirs']),
+        ('核心/全量构建：core 3 门最近更新，full 全部官方', ['核心版', '全量版', '最近更新 3 门']),
+        ('课程/方向 icon 展示与回退', ['courseInitial', 'd.icon ? d.icon', 'origin-badge']),
+        ('课程包导出/校验器/作者包 V2.4 元数据', ['function exportCoursePack', 'packVersion', 'minAppVersion', 'packFormatVersion']),
+    ]
+    for name, pats in v24:
+        missing = [x for x in pats if x not in app_js and x not in theme_css and x not in body_html and x not in html]
+        chk(name, len(missing) == 0, ('未找到: ' + ', '.join(missing[:4])) if missing else '')
+
     print('\n[V2 版本一致性]')
-    chk('模板/脚本/文档版本均为 V2.2.0', '<title>期末大绩霸 V2.2.0</title>' in html and "const APP_VERSION = 'V2.2.0';" in app_js and 'V2.2.0 · 单文件离线版' in body_html)
+    chk('模板/脚本/版本标题均为 V2.4.0', '<title>期末大绩霸 V2.4.0</title>' in html and "const APP_VERSION = 'V2.4.0';" in app_js and 'V2.4.0 · 单文件离线版' in body_html)
     chk('无 V1.3.1 构建名残留', 'V1.3.1' not in html)
-    chk('欢迎页/关于页声明 V2.2.0', '期末大绩霸 ${APP_VERSION}' in app_js and 'APP_VERSION' in app_js)
+    chk('欢迎页/关于页声明 V2.4.0', '期末大绩霸 ${APP_VERSION}' in app_js and 'APP_VERSION' in app_js)
 
     # ------------------------------------------------------------------
     print()

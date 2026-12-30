@@ -1,24 +1,58 @@
 {
   "format": "qmb-bank",
-  "formatVersion": 1,
+  "formatVersion": 2,
+  "packVersion": "1.0.0",
+  "updatedAt": "2026-12-30",
+  "author": "JunBzG",
+  "authorUrl": "https://github.com/JunBzG/dajiba",
+  "license": "CC BY-NC-SA 4.0",
+  "homepage": "https://github.com/JunBzG/dajiba",
+  "credits": "社区示例课程：原创示例内容，用于演示社区课程集合与本地导入。",
+  "changelog": "V2.4.0 社区示例包：7 题（六种题型 + 证明）+ 知识卡；仅作演示。",
+  "minAppVersion": "2.4.0",
+  "packFormatVersion": 2,
   "course": {
     "id": "demo-course",
     "name": "示例课程",
     "short": "示例",
     "icon": "🧪",
     "color": "#0891b2",
-    "desc": "六种题型各一道的示例题库，导入后可随时移除",
+    "desc": "六种题型 + 证明 + 知识卡示例，导入后可随时移除",
     "order": 90,
+    "updatedAt": "2026-12-30",
+    "version": "1.0.0",
+    "author": "JunBzG",
+    "authorUrl": "https://github.com/JunBzG/dajiba",
+    "license": "CC BY-NC-SA 4.0",
+    "homepage": "https://github.com/JunBzG/dajiba",
     "dirs": [
       {
         "k": "d1",
         "name": "示例章节",
         "short": "示例",
-        "icon": "📘",
+        "icon": "",
         "color": "#2563eb",
         "desc": "演示用"
       }
-    ]
+    ],
+    "knowledge": {
+      "d1": {
+        "title": "示例章节",
+        "subtitle": "知识卡（支持公式）",
+        "cards": [
+          {
+            "title": "勾股定理",
+            "points": [
+              "直角三角形中 $a^2+b^2=c^2$。"
+            ],
+            "mistakes": [
+              "注意区分直角边与斜边。"
+            ]
+          }
+        ]
+      }
+    },
+    "credits": "社区示例课程：原创示例内容，用于演示社区课程集合与本地导入。"
   },
   "questions": [
     {
@@ -28,11 +62,25 @@
       "type": "single",
       "difficulty": 1,
       "stem": "示例单选：下列哪个数是偶数？",
-      "options": ["3", "5", "8", "9"],
-      "answer": ["C"],
+      "options": [
+        "3",
+        "5",
+        "8",
+        "9"
+      ],
+      "answer": [
+        "C"
+      ],
       "explain": "**8 是偶数。** 偶数能被 2 整除，3、5、9 都是奇数。",
-      "source": { "type": "original", "ref": "示例", "url": "" },
-      "tags": ["示例", "单选"]
+      "source": {
+        "type": "original",
+        "ref": "示例",
+        "url": ""
+      },
+      "tags": [
+        "示例",
+        "单选"
+      ]
     },
     {
       "id": "d1-002",
@@ -41,11 +89,27 @@
       "type": "multi",
       "difficulty": 1,
       "stem": "示例多选：下列哪些是质数？",
-      "options": ["2", "3", "4", "5"],
-      "answer": ["A", "B", "D"],
+      "options": [
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "answer": [
+        "A",
+        "B",
+        "D"
+      ],
       "explain": "**2、3、5 是质数。** 4 = 2×2 是合数；质数是只有 1 和自身两个因数的正整数。",
-      "source": { "type": "original", "ref": "示例", "url": "" },
-      "tags": ["示例", "多选"]
+      "source": {
+        "type": "original",
+        "ref": "示例",
+        "url": ""
+      },
+      "tags": [
+        "示例",
+        "多选"
+      ]
     },
     {
       "id": "d1-003",
@@ -54,10 +118,19 @@
       "type": "judge",
       "difficulty": 1,
       "stem": "示例判断：0 是偶数。",
-      "answer": ["T"],
+      "answer": [
+        "T"
+      ],
       "explain": "**正确。** 0 能被 2 整除，所以 0 是偶数。",
-      "source": { "type": "original", "ref": "示例", "url": "" },
-      "tags": ["示例", "判断"]
+      "source": {
+        "type": "original",
+        "ref": "示例",
+        "url": ""
+      },
+      "tags": [
+        "示例",
+        "判断"
+      ]
     },
     {
       "id": "d1-004",
@@ -66,10 +139,28 @@
       "type": "fill",
       "difficulty": 1,
       "stem": "1 + 1 = {{1}}，2 的 3 次方 = {{2}}。",
-      "blanks": [{ "accept": ["2"] }, { "accept": ["8"] }],
-      "explain": "**第一空 2，第二空 8。** 填空题按空给分，支持多个等价答案。",
-      "source": { "type": "original", "ref": "示例", "url": "" },
-      "tags": ["示例", "填空"]
+      "blanks": [
+        {
+          "accept": [
+            "2"
+          ]
+        },
+        {
+          "accept": [
+            "8"
+          ]
+        }
+      ],
+      "explain": "**第一空 2，第二空 8。** 填空题按空给分，支持多个等价答案；符号答案不要用填空。",
+      "source": {
+        "type": "original",
+        "ref": "示例",
+        "url": ""
+      },
+      "tags": [
+        "示例",
+        "填空"
+      ]
     },
     {
       "id": "d1-005",
@@ -79,9 +170,26 @@
       "difficulty": 2,
       "stem": "示例计算：求 $1 + 2 + … + 10$ 的和，写出计算过程。",
       "answerText": "**解：** 这是首项 1、末项 10、项数 10 的等差数列。\n\n$S = (1 + 10) × 10 ÷ 2 = 55$\n\n**答案：55。** 常见错误是只算到 9，得 45。",
+      "points": [
+        {
+          "text": "识别等差数列并写出求和公式",
+          "weight": 1
+        },
+        {
+          "text": "正确代入并得到 55",
+          "weight": 2
+        }
+      ],
       "explain": "**等差数列求和 =（首项 + 末项）× 项数 ÷ 2。** 本题 (1+10)×10÷2 = 55。",
-      "source": { "type": "original", "ref": "示例", "url": "" },
-      "tags": ["示例", "计算"]
+      "source": {
+        "type": "original",
+        "ref": "示例",
+        "url": ""
+      },
+      "tags": [
+        "示例",
+        "计算"
+      ]
     },
     {
       "id": "d1-006",
@@ -90,10 +198,62 @@
       "type": "short",
       "difficulty": 2,
       "stem": "示例综合：简述“导入题库”后，为什么移除题库不会立刻丢掉该课程的进度。",
-      "answerText": "1. **进度按「课程 id / 题号」记录**，与题库文件分开存放。\n2. **移除题库只是不再显示课程**，记录仍在存档里。\n3. **重新导入同 id 的题库**，题号对得上，进度就恢复了。\n4. 只有“课程还在、题号被删”的记录才会被当成孤儿清理。",
-      "explain": "**要点：进度与题库分离、按题号寻址、移除只是隐藏、重新导入即恢复。** 回答出前三点即可得大部分分。",
-      "source": { "type": "original", "ref": "示例", "url": "" },
-      "tags": ["示例", "综合"]
+      "answerText": "1. **进度按「课程 id / 题号」记录**，与题库文件分开存放。\n2. **移除题库只是不再显示课程**，记录仍在存档里。\n3. **重新导入同 id 的题库**，题号对得上，进度就恢复了。",
+      "points": [
+        {
+          "text": "进度按课程/题号记录",
+          "weight": 1
+        },
+        {
+          "text": "移除只是隐藏，记录仍在",
+          "weight": 1
+        },
+        {
+          "text": "重新导入同 id 即可恢复",
+          "weight": 1
+        }
+      ],
+      "explain": "**要点：进度与题库分离、按题号寻址、移除只是隐藏、重新导入即恢复。**",
+      "source": {
+        "type": "original",
+        "ref": "示例",
+        "url": ""
+      },
+      "tags": [
+        "示例",
+        "综合"
+      ]
+    },
+    {
+      "id": "d1-007",
+      "dir": "d1",
+      "topic": "示例证明",
+      "type": "short",
+      "kind": "proof",
+      "difficulty": 2,
+      "stem": "示例证明：若整数 $n$ 是偶数，则 $n^2$ 是偶数。",
+      "answerText": "设 $n=2k$（$k$ 为整数），则 $n^2=4k^2=2(2k^2)$，是 2 的倍数，所以 $n^2$ 是偶数。",
+      "points": [
+        {
+          "text": "写出 $n=2k$",
+          "weight": 1
+        },
+        {
+          "text": "推出 $n^2=2(2k^2)$ 并下结论",
+          "weight": 2
+        }
+      ],
+      "explain": "**用偶数定义设 $n=2k$，再证明 $n^2$ 也是偶数。** 证明题用 `short + kind:\"proof\"`。",
+      "source": {
+        "type": "original",
+        "ref": "示例",
+        "url": ""
+      },
+      "tags": [
+        "示例",
+        "证明"
+      ]
     }
-  ]
+  ],
+  "sha256": "3cdf215950213734725a05b05d61852da0f25d8bce73cf14e100e4eeaee5a1a8"
 }
