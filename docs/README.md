@@ -1,15 +1,15 @@
 # 文档索引
 
-> 当前版本 **V2.4.0**（2026-12-30）。历史发布说明、旧设计记录与旧截图保留作历史，不删除；阅读时请看标题/文首的版本标注。当前行为以 [使用与原理说明](使用与原理说明.md)、[题库包格式](题库包格式.md)、[存档兼容性](存档兼容性.md) 与代码为准。
+> 当前版本 **V2.4.1**（2026-12-30；仅修微信文件预览回退页视觉，其余同 V2.4.0）。历史发布说明、旧设计记录与旧截图保留作历史，不删除；阅读时请看标题/文首的版本标注。当前行为以 [使用与原理说明](使用与原理说明.md)、[题库包格式](题库包格式.md)、[存档兼容性](存档兼容性.md) 与代码为准。
 
 ## 当前文档
 
 | 文档 | 内容 |
 |---|---|
-| [使用与原理说明.md](使用与原理说明.md) | V2.4.0 使用方法：四入口、列表与模式、课程库/检查更新、完整备份、幽灵/缺课、数据管理与单课程重置、方向设置、存储、题库、JS 入门与构建 |
+| [使用与原理说明.md](使用与原理说明.md) | V2.4.1 使用方法：四入口、列表与模式、课程库/检查更新、完整备份、幽灵/缺课、数据管理与单课程重置、方向设置、存储、题库、JS 入门与构建 |
 | [题库包格式.md](题库包格式.md) | `qmb-bank` V2.4：`formatVersion 1/2`、新元数据、`sha256` 计算、Registry/collection、来源/信任边界、兼容、本地/官方/社区、备份口径、示例 |
 | [存档兼容性.md](存档兼容性.md) | 存储键（`qmb_v21_*` + IndexedDB `qmb_packs_v1`）、v4 结构、v1–v3 迁移、旧 `qmb_banks_v1` 迁移、QMB1–QMB4、完整备份与合并/覆盖语义 |
-| [已知问题.md](已知问题.md) | 当前已知限制（V2.4.0）、IndexedDB/浏览器边界、SW/PWA 未做、Gitee 待办、已修复问题（含 V2.4.0 图标截断与 dead icon） |
+| [已知问题.md](已知问题.md) | 当前已知限制（V2.4.1）、IndexedDB/浏览器边界、SW/PWA 未做、Gitee 待办、已修复问题（含 V2.4.1 回退页视觉、V2.4.0 图标截断与 dead icon） |
 | [design/题库编写接口与能力限制.md](design/题库编写接口与能力限制.md) | 通用题库编写接口、能力边界（证明/符号填空/图片/知识卡/模考/导入/课程包元数据）与验收；课程编写者先读 |
 | [handoff/题库作者包/README.md](handoff/题库作者包/README.md) | 作者包 V2.4：模板/校验器/预览器/示例/`pack_meta.md`/许可与信任边界；模板与示例源 |
 | [handoff/题库编写接口与能力限制-单文件版.md](handoff/题库编写接口与能力限制-单文件版.md) | 可直接转发的接口文档（含工科数学分析附录）；与作者包配套，由 author-kit 维护 |
@@ -18,7 +18,7 @@
 | [依赖升级与发版检查.md](依赖升级与发版检查.md) | Dependabot 关闭后的发版前依赖升级清单、Actions/测试依赖基线与升级原则 |
 | [question-bank-sources.md](question-bank-sources.md) | 建库早期公开题库资源调研、许可探测与来源记录（历史调研，复用前核对原站条款） |
 | [../README.md](../README.md) | 项目主页：版本/下载/功能/数据/许可/贡献 |
-| [../CHANGELOG.md](../CHANGELOG.md) | 版本更新日志（V2.4.0 顶部） |
+| [../CHANGELOG.md](../CHANGELOG.md) | 版本更新日志（V2.4.1 顶部） |
 | [../NOTICE.md](../NOTICE.md) | 第三方来源、社区/本地包、完整备份与图标权利/使用边界 |
 | [../CONTRIBUTING.md](../CONTRIBUTING.md) / [../SECURITY.md](../SECURITY.md) / [../CODE_OF_CONDUCT.md](../CODE_OF_CONDUCT.md) | 贡献流程 / 安全问题报告与威胁模型 / 社区行为准则 |
 | [../LICENSE](../LICENSE) / [../LICENSE-CONTENT](../LICENSE-CONTENT) | 代码（MIT）与内容（CC BY-NC-SA 4.0）许可 |
@@ -27,10 +27,11 @@
 
 **当前：**
 
-- [V2.4.0](releases/V2.4.0.md) — 课程库与去中心化课程模型、核心/全量双构建、IndexedDB、完整备份、幽灵/单课程重置、方向迁移、图标修复、来源/信任、作者包与社区（可直接作为 Release 正文）
+- [V2.4.1](releases/V2.4.1.md) — 只修微信文件预览回退页视觉（对齐默认 fresh 清爽蓝白 + 品牌标志/文案/深色）；其余功能、数据、存档、课程包、作者包格式同 V2.4.0；资产 V2.4.1（可直接作为 Release 正文）
 
 **历史（保留，不删除）：**
 
+- [V2.4.0](releases/V2.4.0.md) — 课程库与去中心化课程模型、核心/全量双构建、IndexedDB、完整备份、幽灵/单课程重置、方向迁移、图标修复、来源/信任、作者包与社区（V2.4 系列首个大版本）
 - [V2.2.0](releases/V2.2.0.md) — 工科数学分析（上）并入、默认首选、知识卡公式、作者包、审计；截图 [images/v21](images/v21/README.md)
 - [V2.1.4](releases/V2.1.4.md) — 工数并入 / 知识卡公式 / 作者包增量 / 格式与版权审计
 - [V2.1.3](releases/V2.1.3.md) — 题库修订、材料框、动画、证明 kind
@@ -43,10 +44,10 @@
 
 这些文档记录“为什么这样设计”，不是使用说明；实现可能已随版本变化，以代码/CHANGELOG/当前发布说明为准。
 
-**V2.4.0：**
+**V2.4 系列（V2.4.0 为历史设计基线；当前 V2.4.1 仅回退页视觉）：**
 
 - [V2.4.0 需求大对齐与待办清单](design/V2.4.0需求大对齐与待办清单.md) — 开发前唯一需求基线（M1–M5、8A/Q17B/E2A 等最终口径）；**已实现**，保留作历史设计记录；实际实现以 [V2.4.0 发布说明](releases/V2.4.0.md) 为准
-- [V2.4.0 发布说明](releases/V2.4.0.md) — 最终实现/验收/资产/限制（见上）
+- [V2.4.0 发布说明](releases/V2.4.0.md) — V2.4.0 最终实现/验收/资产/限制（历史；当前见 [V2.4.1](releases/V2.4.1.md)）
 
 **V2.1.x / V2.0.0（历史）：**
 
@@ -74,18 +75,18 @@
 
 | 目录 | 版本 | 说明 |
 |---|---|---|
-| [images/v24/](images/v24/README.md) | **V2.4.0（当前）** | 12 张真实构建截图：首页、课程与幽灵、课程设置、课程库、检查更新、完整备份预览、幽灵引导、数据管理、空状态、方向设置、重置确认、缺课提示；由 `tests/browser/v24-shots.mjs` 生成 |
+| [images/v24/](images/v24/README.md) | **V2.4.1（当前；V2.4 系列）** | 12 张真实构建截图：首页、课程与幽灵、课程设置、课程库、检查更新、完整备份预览、幽灵引导、数据管理、空状态、方向设置、重置确认、缺课提示；按 V2.4.1 构建重生成，文件名不变；由 `tests/browser/v24-shots.mjs` 生成 |
 | [images/v21/](images/v21/README.md) | V2.2.0（历史） | 26 张；保留作历史对照 |
 | [images/v2/](images/v2/README.md) | V2.0.0（历史） | 30 张 + `compare-before-after.png`；保留作历史对照 |
-| [images/wechat-preview.png](images/wechat-preview.png) | 通用 | 微信文件预览提示（历史截图，说明仍适用） |
+| [images/wechat-preview.png](images/wechat-preview.png) | **V2.4.1（当前）** | 微信文件预览回退页：材质/品牌标志/文案已对齐默认 fresh 清爽蓝白（1280×900）；深色模式已人工验证；由维护者更新 |
 | `images/home-desktop.png` / `home-mobile.png` | V1.x（历史） | 旧首页截图；仅归档 |
 
-> 截图均由真实 Chromium 从当前/对应版本构建渲染；桌面 1280×900；V2.4.0 截图为全量版。旧版本截图不删除。
+> 截图均由真实 Chromium 从当前/对应版本构建渲染；桌面 1280×900；V2.4.1（v24）截图为全量版；`wechat-preview.png` 为 V2.4.1 回退页示意（由维护者提供）。旧版本截图不删除。
 
 ## 作者包 / 课程包
 
 - 源码与说明：[handoff/题库作者包/README.md](handoff/题库作者包/README.md)、[pack_meta.md](handoff/题库作者包/pack_meta.md)；模板 `course.template.json` / `course.meta.template.json`；示例 `sample-bank.json`；校验器 `validate_bank.py`、预览器 `pack_preview.py`。
-- 完整 zip 作为 Release 资产 `math-analysis-author-kit-V2.4.0.zip`，**不入库**；仓库只保留脚本/模板/文档源。
+- 完整 zip 作为 Release 资产 `math-analysis-author-kit-V2.4.1.zip`，**不入库**；仓库只保留脚本/模板/文档源；作者包格式/元数据口径同 V2.4.0（`formatVersion 2`、`minAppVersion 2.4.0` 保留）。
 - 官方课程包与 Registry 在仓库根 `packs/`（`packs/official/`、`packs/community/`、`packs/registry.json`）；由 `tools/build.py` 生成；`latest.json` 供检查更新。社区投稿/下架规则见 [packs/community/README.md](../packs/community/README.md) 与 [NOTICE.md](../NOTICE.md)。
 
 > 原始问卷、课件、用户笔记、内部排查记录、发布草稿与审核清单不随仓库公开；需要时请向维护者说明用途。题库来源与许可边界见 [NOTICE.md](../NOTICE.md)。

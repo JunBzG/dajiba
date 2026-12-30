@@ -20,13 +20,13 @@
 ```bash
 # 构建（全量 + 核心 + Pages 资产 + packs/registry/latest）
 python3 tools/build.py
-# -> dist/期末大绩霸V2.4.0.html（全量）/ dist/期末大绩霸V2.4.0-core.html（核心）
+# -> dist/期末大绩霸V2.4.1.html（全量）/ dist/期末大绩霸V2.4.1-core.html（核心）
 
 # 快速校验
 python3 tools/validate_course.py --all
 python3 tools/validate_blank_kinds.py
-node tools/smoke2.mjs dist/期末大绩霸V2.4.0.html
-node tools/check_view.mjs dist/期末大绩霸V2.4.0.html
+node tools/smoke2.mjs dist/期末大绩霸V2.4.1.html
+node tools/check_view.mjs dist/期末大绩霸V2.4.1.html
 python3 tools/check_packs.py
 node tests/browser/run.mjs
 node tests/browser/compat.mjs
@@ -54,7 +54,7 @@ node tools/preflight.mjs --python python3 --browser
    - 涉及功能/数据/界面 → 更新 `tests/browser/run.mjs` 与 `tools/smoke2.mjs`；
    - 涉及存档格式/迁移/导入导出 → 更新 `tests/browser/compat.mjs`（旧版夹具见 `tests/fixtures/legacy/`）与 `tools/smoke2.mjs` 的预览/合并/校验用例；
    - 涉及课程模型/来源/IndexedDB/完整备份/幽灵/重置/更新/图标 → 更新 `tests/browser/v24.mjs`；
-   - 运行 `python3 tools/validate_course.py --all`、`python3 tools/check_packs.py`、`node tools/smoke2.mjs dist/期末大绩霸V2.4.0.html` 与浏览器测试（`run.mjs`、`compat.mjs`、`v24.mjs`）。
+   - 运行 `python3 tools/validate_course.py --all`、`python3 tools/check_packs.py`、`node tools/smoke2.mjs dist/期末大绩霸V2.4.1.html` 与浏览器测试（`run.mjs`、`compat.mjs`、`v24.mjs`）。
 8. 更新文档：功能/数据/接口变化时同步 `docs/`（使用说明、题库包格式、存档兼容性、已知问题等）；用户可见变化写入 `CHANGELOG.md`；当前版本/测试/截图数字不要写旧值；历史发布/截图保留并标注历史。
 9. 提交信息建议采用 Conventional Commits：`fix: ...`、`feat: ...`、`docs: ...`、`test: ...`、`chore: ...`。PR 中写清 `Fixes #N`、测试结果、影响范围与截图（UI 改动）。
 
@@ -71,7 +71,7 @@ node tools/preflight.mjs --python python3 --browser
 python3 tools/validate_course.py --all
 python3 tools/build.py
 python3 tools/check_packs.py
-node tools/smoke2.mjs dist/期末大绩霸V2.4.0.html
+node tools/smoke2.mjs dist/期末大绩霸V2.4.1.html
 ```
 
 - 如果题目可能引发版权/事实争议，请在 PR 中单独说明，便于人工复核。

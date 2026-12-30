@@ -12,7 +12,7 @@
   [主题视觉]   editorial/fresh/zine × light/dark、移动端 safe-area、44px 点击区、reduced-motion
   [关键前端]   判分/作答/答题卡/键盘/模考/题库包/检索/日志/欢迎页等关键函数与标记
 
-用法：python3 tools/verify_html.py [dist/期末大绩霸V2.4.0.html]
+用法：python3 tools/verify_html.py [dist/期末大绩霸V2.4.1.html]
 退出码：0 全通过；1 有失败项。
 """
 import json
@@ -23,7 +23,7 @@ from collections import Counter
 
 TYPES = {'single', 'multi', 'judge', 'fill', 'calc', 'short'}
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DEFAULT_HTML = os.path.join(ROOT, 'dist', '期末大绩霸V2.4.0.html')
+DEFAULT_HTML = os.path.join(ROOT, 'dist', '期末大绩霸V2.4.1.html')
 
 
 def main():
@@ -60,8 +60,8 @@ def main():
     chk('以 <!DOCTYPE html> 开头', html.lstrip().startswith('<!DOCTYPE html>'))
     chk('以 </html> 结尾', html.rstrip().endswith('</html>'))
     chk('html lang="zh-CN"', '<html lang="zh-CN"' in html)
-    chk('标题为 期末大绩霸 V2.4.0', '<title>期末大绩霸 V2.4.0</title>' in html, re.search(r'<title>([^<]*)</title>', html).group(1) if re.search(r'<title>([^<]*)</title>', html) else '')
-    chk('meta description 标注 V2.4.0 与新 IA', 'V2.4.0' in html and '范围与轮次' in html and '五种刷法' in html)
+    chk('标题为 期末大绩霸 V2.4.1', '<title>期末大绩霸 V2.4.1</title>' in html, re.search(r'<title>([^<]*)</title>', html).group(1) if re.search(r'<title>([^<]*)</title>', html) else '')
+    chk('meta description 标注 V2.4.1 与新 IA', 'V2.4.1' in html and '范围与轮次' in html and '五种刷法' in html)
     chk('无旧版本标题 V1.3.1 残留', 'V1.3.1' not in html)
     chk('script 开闭标签配对', (html.count('<script') == html.count('</script>')), f"{html.count('<script')} vs {html.count('</script>')}")
     chk('style 开闭标签配对', (html.count('<style') == html.count('</style>')), f"{html.count('<style')} vs {html.count('</style>')}")
@@ -90,6 +90,17 @@ def main():
     bad_links = [u for u in ext_links if not u.startswith(tuple('https://' + h for h in allowed_link_hosts))]
     chk('外部 <a href> 仅指向鸣谢/仓库/网页版白名单', len(bad_links) == 0 and len(ext_links) >= 3, bad_links[:3])
     chk('favicon 以 data URI 内联', 'rel="icon"' in html and 'href="data:image/png;base64,' in html)
+    # 微信/无 JS 回退页：必须与最新默认 fresh 材质/品牌对齐，且不得回到旧暖纸+金色“绩”样式
+    nojs_start = html.find('<div id="noJsFallback"')
+    nojs_end = html.find('<script>try{var x=document.getElementById', nojs_start)
+    nojs_block = html[nojs_start:nojs_end] if nojs_start >= 0 and nojs_end > nojs_start else ''
+    chk('微信回退页存在且品牌标志/文案为 V2.4 新版', all(x in nojs_block for x in ['class="nojs-brand"', '离线题库 · 单文件', '<svg viewBox="0 0 40 40"', '打开后可在浏览器菜单中添加到主屏幕/桌面快捷方式']))
+    nojs_css_begin = theme_css.find('14 · NO-JS FALLBACK')
+    nojs_css_end = theme_css.find('15 · THEME SIGNATURES', nojs_css_begin)
+    nojs_css = theme_css[nojs_css_begin:nojs_css_end] if nojs_css_begin >= 0 and nojs_css_end > nojs_css_begin else ''
+    chk('微信回退页对齐默认 fresh 材质（浅色/深色），无旧暖纸金“绩”样式',
+        all(x in nojs_css for x in ['#f5f7fb', '#f4f7ff', '#e7ebf2', 'prefers-color-scheme: dark', '#1c2333'])
+        and '#fffdf9' not in nojs_css and '#f6c276' not in nojs_css and '>绩<' not in nojs_block)
     chk('主题 CSS 无字面量 </style> 截断', '</style' not in theme_css.lower())
     chk('app 脚本无字面量 </script> 截断', '</script' not in app_js.lower())
     chk('DATA 中 </ 已转义（避免截断脚本）', '</' not in data_m.group(1) if data_m else False)
@@ -98,7 +109,7 @@ def main():
     print('\n[题库数据 v3 / 核心版 & 全量版]')
     chk('找到 DATA 数据块', bool(data_m))
     chk('数据版本为 v3', payload.get('v') == 3, payload.get('v'))
-    chk('含构建日期 built 与版本 app', bool(re.match(r'^\d{4}-\d{2}-\d{2}$', str(payload.get('built', '')))) and payload.get('app') == '2.4.0', [payload.get('built'), payload.get('app')])
+    chk('含构建日期 built 与版本 app', bool(re.match(r'^\d{4}-\d{2}-\d{2}$', str(payload.get('built', '')))) and payload.get('app') == '2.4.1', [payload.get('built'), payload.get('app')])
     edition = payload.get('edition') or 'full'
     chk('edition 为 full 或 core', edition in ('full', 'core'), edition)
     courses = payload.get('courses') or []
@@ -223,14 +234,14 @@ def main():
     chk('答题日志：筛选/分页/导出 JSON / CSV / 清空',
         all(x in app_js for x in ['function tplHistory', 'function historyFiltered', 'data-act="exportlogjson"', 'data-act="exportlogcsv"', 'data-act="clearhistory"']))
     chk('使用帮助含 V2.4 说明', all(x in app_js for x in ['4</b> 个主导航', '5</b> 种刷法', '3</b> 套主题', '每模式独立轮次', 'QMB4', 'V1.x/V2.0.0', '课程库、完整备份与数据管理', '仅导出进度', '灰色幽灵', 'IndexedDB']))
-    chk('模板页脚标注 V2.4.0 单文件离线版', 'V2.4.0 · 单文件离线版' in body_html and 'V2.4.0' in body_html)
+    chk('模板页脚标注 V2.4.1 单文件离线版', 'V2.4.1 · 单文件离线版' in body_html and 'V2.4.1' in body_html)
 
     # ------------------------------------------------------------------
     print('\n[存档 v3 与兼容]')
     chk('主存档键 qmb_v21_bank / 备份 qmb_v21_backup', "const LS_KEY = 'qmb_v21_bank';" in app_js and "const LS_BACKUP = 'qmb_v21_backup';" in app_js)
     chk('旧存档键仅用于检测/导入（qmb_bank_v3 / v2 / v1）', "const LEGACY_SAVE_KEYS = ['qmb_bank_v3', 'qmb_bank_v2', 'qmb_bank_v1'" in app_js)
     chk('旧备份键仅用于读取旧存档', "'qmb_backup_v3', 'qmb_backup_v1'" in app_js)
-    chk('存档版本 STORE_VER = 4 / APP_VERSION = V2.4.0', "const STORE_VER = 4;" in app_js and "const APP_VERSION = 'V2.4.0';" in app_js)
+    chk('存档版本 STORE_VER = 4 / APP_VERSION = V2.4.1', "const STORE_VER = 4;" in app_js and "const APP_VERSION = 'V2.4.1';" in app_js)
     chk('题库包独立存储键 qmb_banks_v1', "const LS_BANKS = 'qmb_banks_v1';" in app_js)
     chk('模考场次键 qmb_v21_exam_session', "const LS_EXAM = 'qmb_v21_exam_session';" in app_js)
     chk('旧练习会话键仅检测/读取', "LEGACY_PRACTICE_KEYS = ['qmb_practice_session_v1'" in app_js)
@@ -355,9 +366,9 @@ def main():
         chk(name, len(missing) == 0, ('未找到: ' + ', '.join(missing[:4])) if missing else '')
 
     print('\n[V2 版本一致性]')
-    chk('模板/脚本/版本标题均为 V2.4.0', '<title>期末大绩霸 V2.4.0</title>' in html and "const APP_VERSION = 'V2.4.0';" in app_js and 'V2.4.0 · 单文件离线版' in body_html)
+    chk('模板/脚本/版本标题均为 V2.4.1', '<title>期末大绩霸 V2.4.1</title>' in html and "const APP_VERSION = 'V2.4.1';" in app_js and 'V2.4.1 · 单文件离线版' in body_html)
     chk('无 V1.3.1 构建名残留', 'V1.3.1' not in html)
-    chk('欢迎页/关于页声明 V2.4.0', '期末大绩霸 ${APP_VERSION}' in app_js and 'APP_VERSION' in app_js)
+    chk('欢迎页/关于页声明 V2.4.1', '期末大绩霸 ${APP_VERSION}' in app_js and 'APP_VERSION' in app_js)
 
     # ------------------------------------------------------------------
     print()

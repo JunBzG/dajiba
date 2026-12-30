@@ -1,5 +1,13 @@
 # 更新日志
 
+## V2.4.1 — 微信文件预览回退页对齐默认主题（2026-12-30）
+
+- **修复/视觉**：微信内直接打开离线 HTML 时的“文件预览回退页”（`noJsFallback`）材质、品牌标志、文案层级对齐默认 **fresh（清爽蓝白）** 主题；`<html>` 默认 `data-theme-style="fresh"`，`theme-color` 与浅/深色背景一致；深色模式（`prefers-color-scheme: dark`）同步调整。**其余功能、数据、存档、课程包、完整备份、作者包格式与 V2.4.0 完全一致**；无题库/存档/课程包格式变化；V2.4.0 不单独热修。
+- **验证**：结构 **220**（全量）/ **202**（核心，新增 2 项“回退页品牌/材质对齐 fresh”回归）；视图 86；课程包/Registry/latest 26；烟测 71；兼容 95；浏览器主 27 用例 / 464 断言；V2.4/V2.4.1 专项 9 用例 / 191 断言；完整 `preflight --browser` **14/14 通过（323.2s）**（以 CI 为准）。构建 `dist/期末大绩霸V2.4.1.html` **4,950,476 B（约 4.95 MB）** / `-core.html` **4,592,798 B（约 4.59 MB）**（以实测为准）。
+- **资产/页面**：Release 提供 `qimo-dajibaV2.4.1.html`、`qimo-dajibaV2.4.1-core.html`、`math-analysis-author-kit-V2.4.1.zip`；Pages 首页=核心、`/full.html`=全量、`/latest.json`、`/registry.json`、`/packs/` 均为 V2.4.1；`docs/images/wechat-preview.png` 换为新版 fresh 浅色回退页；`docs/images/v24/` 界面截图按 V2.4.1 重生成（文件名不变）。
+- **Gitee**：镜像/发行版附件与 EdgeOne 国内入口仍未上线（待凭证）；Gitee Pages 已下线不可用；不阻塞 GitHub 发布。
+- 详见 [V2.4.1 发布说明](docs/releases/V2.4.1.md)。
+
 ## V2.4.0 — 课程库与去中心化课程模型 / 核心与全量双构建 / 完整备份 / 单课程重置 / 图标修复（2026-12-30）
 
 > 一次发版，不再发 V2.3.0；按需求基线 [M1–M5](docs/design/V2.4.0需求大对齐与待办清单.md) 推进。存档格式仍为 v4 / `qmb_v21_*`，QMB4 仍只含学习数据 + 清单；旧存档、旧 `qmb_banks_v1` 课程包与 v1 作者包继续兼容。详见 [V2.4.0 发布说明](docs/releases/V2.4.0.md)。
@@ -41,7 +49,7 @@
 ### M5 测试 · 文档 · 作者包 · 发布
 
 - **图标修复（E2A/H2）**：V2.2.0 三个 `<link>` 图标被截断为无效 HTML（`... (line truncated to 2000 chars)` → 实际可用图标为 0）。V2.4.0 从历史素材恢复真实图标：单文件仅保留 32×32 favicon（约 2.6 KB PNG / 3,576 base64 字符）；192/512/maskable/apple-touch/favicon.ico 作为 Pages 静态文件 + `site.webmanifest`；`tools/check_icons.py` 检查截断/base64/闭合/尺寸/预算/manifest；**不做 SW/PWA**；V2.2.0 不热修。
-- **测试**：新增 `tests/browser/v24.mjs`（9 个用例 / 191 条断言）；结构 218（全量）/ 200（核心）；视图 86；课程包/Registry/latest 一致性 26；烟测 71；兼容 95；浏览器主测试 27 个用例 / 464 条断言；preflight 含 validate×2、build、verify full/core、check_view full/core、check_icons 离线/Pages、check_packs、smoke2，加 `--browser` 再跑 run/compat/v24（共 14 步；本轮完整 `preflight --browser` 14/14 通过、326.2s，含构建/烟测/三套浏览器测试）；`check_icons.py`、`check_packs.py`、`gitee_sync.sh` 与 `v24-shots.mjs` 新增；构建 `dist/期末大绩霸V2.4.0.html` 4.95 MB（约 4.7 MiB）/ `dist/期末大绩霸V2.4.0-core.html` 4.59 MB（构建后大小以实测为准）。
+- **测试**：新增 `tests/browser/v24.mjs`（9 个用例 / 191 条断言）；结构 218（全量）/ 200（核心）；视图 86；课程包/Registry/latest 一致性 26；烟测 71；兼容 95；浏览器主测试 27 个用例 / 464 条断言；preflight 含 validate×2、build、verify full/core、check_view full/core、check_icons 离线/Pages、check_packs、smoke2，加 `--browser` 再跑 run/compat/v24（共 14 步；本轮完整 `preflight --browser` 14/14 通过、353.0s，含构建/烟测/三套浏览器测试）；`check_icons.py`、`check_packs.py`、`gitee_sync.sh` 与 `v24-shots.mjs` 新增；构建 `dist/期末大绩霸V2.4.0.html` 4.94 MB（约 4.7 MiB）/ `dist/期末大绩霸V2.4.0-core.html` 4.59 MB（构建后大小以实测为准）。
 - **文档**：README、CHANGELOG、`docs/releases/V2.4.0.md`、`docs/使用与原理说明.md`、`docs/题库包格式.md`、`docs/存档兼容性.md`、`docs/已知问题.md`、`docs/README.md`、`docs/MAINTAINING.md`、`NOTICE.md`、`courses/README` 与各课程 README/SPEC、`LICENSE-CONTENT`/`courses/LICENSE.md`、Gitee 同步清单；历史发布与 v2/v21 截图保留并标注历史；新增 12 张 V2.4.0 截图（`docs/images/v24/`）。
 - **未完成外部项**：Gitee 镜像/发行版附件与 EdgeOne 国内入口**尚未做**（无账号/凭证/域名，12B 先 GitHub）；文档写“待凭证后同步，不阻塞 GitHub 发布”，不宣称已上线；Gitee Pages 已下线不可用。
 

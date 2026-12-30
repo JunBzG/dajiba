@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""把 courses/<课程>/ + tools/template.html 打包成 V2.4.0 单文件网页与静态站点资产。
+"""把 courses/<课程>/ + tools/template.html 打包成 V2.4.1 单文件网页与静态站点资产。
 
-V2.4.0 输出（默认一次全部生成）：
-    dist/期末大绩霸V2.4.0.html          全量版（全部官方课程预装，单文件）
-    dist/期末大绩霸V2.4.0-core.html     核心版（最近更新的 3 门官方课程预装，单文件）
-    dist/qimo-dajibaV2.4.0*.html        Release/Pages 直链文件名（与上面同源）
+V2.4.1 输出（默认一次全部生成）：
+    dist/期末大绩霸V2.4.1.html          全量版（全部官方课程预装，单文件）
+    dist/期末大绩霸V2.4.1-core.html     核心版（最近更新的 3 门官方课程预装，单文件）
+    dist/qimo-dajibaV2.4.1*.html        Release/Pages 直链文件名（与上面同源）
     dist/index.html                     Pages 首页（核心版 + manifest 链接）
     dist/full.html                      Pages 全量版（全量 + manifest 链接）
     dist/site.webmanifest + 图标        Pages 图标资产（来自 site/）
@@ -38,8 +38,8 @@ TPL = os.path.join(ROOT, 'tools', 'template.html')
 PLACEHOLDER = '__DATA__'
 TYPES = {'single', 'multi', 'judge', 'fill', 'calc', 'short'}
 
-APP_VERSION = '2.4.0'
-APP_LABEL = 'V2.4.0'
+APP_VERSION = '2.4.1'
+APP_LABEL = 'V2.4.1'
 RELEASED_AT = '2026-12-30'
 SITE_BASE = 'https://junbzg.github.io/dajiba/'
 REPO = 'https://github.com/JunBzG/dajiba'
@@ -382,7 +382,7 @@ def main():
         'registry': f'{SITE_BASE}registry.json',
         'courses': f'{SITE_BASE}packs/registry.json',
         'latest': f'{SITE_BASE}latest.json',
-        'notes': 'V2.4.0：课程库/更多课程、检查更新、课程包与 IndexedDB、官方全量与社区集合安装、完整备份、单课程重置、幽灵课程、图标与来源标识修复。',
+        'notes': 'V2.4.1：微信文件预览提示页材质/品牌风格对齐默认清爽蓝白主题（含深色模式）；其余功能与 V2.4.0 一致。',
     }
     write_json(os.path.join(ROOT, 'latest.json'), latest)
     # ---- 清理旧构建产物（只清本脚本管理的版本化文件）----
@@ -515,7 +515,7 @@ def main():
                         shutil.rmtree(dst)
                     shutil.copytree(src, dst)
         else:
-            errs.append('缺少 site/ 静态图标目录（V2.4.0 Pages 需要）')
+            errs.append('缺少 site/ 静态图标目录（V2.4.1 Pages 需要）')
         # packs / registry / latest
         dst_packs = os.path.join(DIST_DIR, 'packs')
         if os.path.isdir(dst_packs):

@@ -1,19 +1,19 @@
 {
   "schema": 1,
   "app": {
-    "version": "2.4.0",
-    "versionLabel": "V2.4.0",
+    "version": "2.4.1",
+    "versionLabel": "V2.4.1",
     "releasedAt": "2026-12-30",
     "minApp": "2.4.0",
     "downloads": {
-      "full": "https://junbzg.github.io/dajiba/qimo-dajibaV2.4.0.html",
-      "core": "https://junbzg.github.io/dajiba/qimo-dajibaV2.4.0-core.html"
+      "full": "https://junbzg.github.io/dajiba/qimo-dajibaV2.4.1.html",
+      "core": "https://junbzg.github.io/dajiba/qimo-dajibaV2.4.1-core.html"
     },
-    "release": "https://github.com/JunBzG/dajiba/releases/tag/v2.4.0"
+    "release": "https://github.com/JunBzG/dajiba/releases/tag/v2.4.1"
   },
-  "authorKit": "https://github.com/JunBzG/dajiba/releases/download/v2.4.0/math-analysis-author-kit-V2.4.0.zip",
+  "authorKit": "https://github.com/JunBzG/dajiba/releases/download/v2.4.1/math-analysis-author-kit-V2.4.1.zip",
   "registry": "https://junbzg.github.io/dajiba/registry.json",
   "courses": "https://junbzg.github.io/dajiba/packs/registry.json",
   "latest": "https://junbzg.github.io/dajiba/latest.json",
-  "notes": "V2.4.0：课程库/更多课程、检查更新、课程包与 IndexedDB、官方全量与社区集合安装、完整备份、单课程重置、幽灵课程、图标与来源标识修复。"
+  "notes": "V2.4.1：微信文件预览提示页材质/品牌风格对齐默认清爽蓝白主题（含深色模式）；其余功能与 V2.4.0 一致。"
 }
