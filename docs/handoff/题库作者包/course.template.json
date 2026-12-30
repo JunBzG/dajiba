@@ -1,0 +1,53 @@
+{
+  "id": "math-analysis",
+  "name": "工科数学分析（上）",
+  "short": "工数上",
+  "icon": "∫",
+  "color": "#6d4ce0",
+  "desc": "工科数学分析（上）课程题库",
+  "order": 4,
+  "exam": {
+    "minutes": 120,
+    "revealMode": "immediate",
+    "note": "默认模考卷型/蓝图由题库负责人按实际资料确定；示例为空，填写后请核对题量与 100 分",
+    "blueprint": []
+  },
+  "dirs": [
+    {
+      "k": "lim",
+      "name": "极限与连续",
+      "short": "极限",
+      "color": "#2563eb",
+      "desc": "极限、连续与无穷小"
+    },
+    {
+      "k": "der",
+      "name": "导数与微分",
+      "short": "导数",
+      "color": "#0f766e",
+      "desc": "导数、微分、隐函数与参数方程求导"
+    },
+    {
+      "k": "app",
+      "name": "中值定理与导数应用",
+      "short": "导数应用",
+      "color": "#7c3aed",
+      "desc": "中值定理、单调性、极值与最值"
+    },
+    {
+      "k": "int",
+      "name": "定积分与反常积分",
+      "short": "积分",
+      "color": "#b45309",
+      "desc": "不定积分、定积分、反常积分"
+    },
+    {
+      "k": "ode",
+      "name": "常微分方程",
+      "short": "ODE",
+      "color": "#be123c",
+      "desc": "一阶与二阶常微分方程"
+    }
+  ],
+  "knowledge": {}
+}

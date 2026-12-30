@@ -8,7 +8,7 @@ Copyright (c) 2026 JunBzG and contributors (for original content only)
 This repository contains content as well as code. To the extent that the
 project authors hold the rights, the original content authored or compiled by
 the project — including original questions and explanations, the selection and
-arrangement of question banks, knowledge cards (`tools/knowledge-cards.json`),
+arrangement of question banks, knowledge cards (the `knowledge` field of each `course.json`, and legacy `knowledge.json`),
 documentation under `docs/`, `README.md` (text), and the project-specific
 artwork not otherwise credited — is licensed under the Creative Commons
 Attribution-NonCommercial-ShareAlike 4.0 International License.

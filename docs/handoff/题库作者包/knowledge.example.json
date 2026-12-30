@@ -1,0 +1,18 @@
+{
+  "lim": {
+    "title": "极限与连续",
+    "subtitle": "示例知识卡（纯文本，可删除）",
+    "cards": [
+      {
+        "title": "重要极限",
+        "points": [
+          "$\\lim_{x\\to 0}\\frac{\\sin x}{x}=1$。",
+          "$\\lim_{x\\to\\infty}(1+\\frac1x)^x=e$。"
+        ],
+        "mistakes": [
+          "使用重要极限前先确认自变量趋势与结构是否匹配。"
+        ]
+      }
+    ]
+  }
+}

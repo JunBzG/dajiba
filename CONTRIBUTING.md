@@ -19,13 +19,13 @@
 ```bash
 # 构建
 python3 tools/build.py
-# -> dist/期末大绩霸V1.3.1.html
+# -> dist/期末大绩霸V2.0.0.html
 
 # 快速校验
 python3 tools/validate_course.py --all
 python3 tools/validate_blank_kinds.py
-node tools/smoke2.mjs dist/期末大绩霸V1.3.1.html
-node tools/check_view.mjs dist/期末大绩霸V1.3.1.html
+node tools/smoke2.mjs dist/期末大绩霸V2.0.0.html
+node tools/check_view.mjs dist/期末大绩霸V2.0.0.html
 node tests/browser/run.mjs
 node tests/browser/compat.mjs
 # 或一键：
@@ -36,17 +36,18 @@ node tools/preflight.mjs --python python3 --browser
 
 1. 先开 Issue（或认领已有 Issue），说明问题与方案；小修复可直接提 PR。
 2. Fork / 建分支：`fix/<issue>-<short>`、`feat/<short>`、`docs/<short>`。
-3. **改源码，不改构建产物**：核心逻辑在 `tools/app.js`；模型/会话在 `tools/app/*.js`；样式/结构在 `tools/template.html`；构建在 `tools/build.py`。`dist/`、`tests/artifacts/` 不入库。
+3. **改源码，不改构建产物**：V2.0.0 起 App 逻辑在 `tools/app/*.js`（`10-model` → `90-events`，职责见 [tools/README.md](tools/README.md)）；主题/样式在 `tools/app/theme.css`；页面骨架在 `tools/template.html`；构建在 `tools/build.py`（按显式 `module_order` 拼接模块）。`dist/`、`tests/artifacts/` 不入库。
 4. 保持**单文件离线**：不引入 CDN、远程字体/图片/音频、后端依赖；不得增加联网请求或数据上报。
 5. 改 UI 时同时检查：
-   - 360px 窄屏、深色/浅色、大字号；
-   - 不破坏键盘操作、对比度、触控尺寸；
-   - 不改变现有学习数据的语义与存档兼容（除非有迁移方案与测试）。
+   - 360px 窄屏、深色/浅色、大字号与桌面宽屏（≥1024px）；
+   - 不破坏键盘操作、对比度、触控尺寸、空/加载/错误状态；
+   - 不改变现有学习数据的语义与存档兼容（除非有迁移方案与测试）；
+   - 涉及列表/模式时，确认「列表 × 模式」进度保存/恢复与切换行为。
 6. 安全相关：所有用户内容输出必须正确转义；公式用 `rich()`/KaTeX（`trust:false`）；新增链接遵循现有 URL 校验；导入题库必须走 `validateBankPackage`。
 7. 测试：
-   - 涉及功能/数据/界面 → 更新 `tests/browser/run.mjs`；
-   - 涉及存档格式 → 更新 `tests/browser/compat.mjs`（旧版夹具见 `tests/fixtures/legacy/`）；
-   - 运行 `python3 tools/validate_course.py --all`、`node tools/smoke2.mjs dist/期末大绩霸V1.3.1.html` 与浏览器测试。
+   - 涉及功能/数据/界面 → 更新 `tests/browser/run.mjs` 与 `tools/smoke2.mjs`；
+   - 涉及存档格式/迁移/导入导出 → 更新 `tests/browser/compat.mjs`（旧版夹具见 `tests/fixtures/legacy/`）与 `tools/smoke2.mjs` 的预览/合并/校验用例；
+   - 运行 `python3 tools/validate_course.py --all`、`node tools/smoke2.mjs dist/期末大绩霸V2.0.0.html` 与浏览器测试。
 8. 更新文档：功能/数据/接口变化时同步 `docs/`；用户可见变化写入 `CHANGELOG.md`。
 9. 提交信息建议采用 Conventional Commits：`fix: ...`、`feat: ...`、`docs: ...`、`test: ...`、`chore: ...`。PR 中写清 `Fixes #N`、测试结果、影响范围与截图（UI 改动）。
 
@@ -60,7 +61,7 @@ node tools/preflight.mjs --python python3 --browser
 
 ```bash
 python3 tools/validate_course.py --all
-node tools/smoke2.mjs dist/期末大绩霸V1.3.1.html
+node tools/smoke2.mjs dist/期末大绩霸V2.0.0.html
 ```
 
 - 如果题目可能引发版权/事实争议，请在 PR 中单独说明，便于人工复核。
