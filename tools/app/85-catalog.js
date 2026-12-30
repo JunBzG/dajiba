@@ -8,16 +8,16 @@
    ================================================================== */
 'use strict';
 
-const APP_LABEL = 'V' + String(APP_VERSION || '2.4.1').replace(/^V/, '');
+const APP_LABEL = 'V' + String(APP_VERSION || '2.4.2').replace(/^V/, '');
 const SITE = (DATA && DATA.site && typeof DATA.site === 'object') ? DATA.site : {
   base: 'https://junbzg.github.io/dajiba/',
   repo: 'https://github.com/JunBzG/dajiba',
-  release: 'https://github.com/JunBzG/dajiba/releases/tag/v2.4.1',
+  release: 'https://github.com/JunBzG/dajiba/releases/tag/v2.4.2',
   latest: 'https://junbzg.github.io/dajiba/latest.json',
   registry: 'https://junbzg.github.io/dajiba/registry.json',
-  fullApp: 'https://junbzg.github.io/dajiba/qimo-dajibaV2.4.1.html',
-  coreApp: 'https://junbzg.github.io/dajiba/qimo-dajibaV2.4.1-core.html',
-  authorApp: 'https://github.com/JunBzG/dajiba/releases/download/v2.4.1/math-analysis-author-kit-V2.4.1.zip'
+  fullApp: 'https://junbzg.github.io/dajiba/qimo-dajibaV2.4.2.html',
+  coreApp: 'https://junbzg.github.io/dajiba/qimo-dajibaV2.4.2-core.html',
+  authorApp: 'https://github.com/JunBzG/dajiba/releases/download/v2.4.2/qimo-dajiba-author-kit-V2.4.2.zip'
 };
 let REGISTRY_LIVE = null;
 let REGISTRY_FETCHED_AT = 0;
@@ -828,7 +828,7 @@ function tplUpdates(){
           <a class="btn secondary" href="${esc(app.downloads.core)}" download="qimo-dajibaV${esc(app.version)}-core.html" rel="noopener noreferrer">${icon('download')} 下载核心 App</a>
         </div>
         <div class="btn-row" style="margin-top:6px">
-          ${latest.authorKit ? `<a class="btn sm secondary" href="${esc(latest.authorKit)}" download="math-analysis-author-kit-${esc(APP_LABEL)}.zip" rel="noopener noreferrer">${icon('download', 'sm')} 作者包（Release 资产）</a>` : ''}
+          ${latest.authorKit ? `<a class="btn sm secondary" href="${esc(latest.authorKit)}" download="qimo-dajiba-author-kit-${esc(APP_LABEL)}.zip" rel="noopener noreferrer">${icon('download', 'sm')} 作者包（Release 资产）</a>` : ''}
           ${latest.courses ? `<a class="btn sm secondary" href="${esc(latest.courses)}" target="_blank" rel="noopener noreferrer">${icon('external', 'sm')} 课程 Registry</a>` : ''}
           <a class="btn sm ghost" href="${esc(app.release || SITE.release || SITE.repo)}" target="_blank" rel="noopener noreferrer">${icon('external', 'sm')} Release 页面</a>
         </div>

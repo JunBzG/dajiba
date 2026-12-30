@@ -1,10 +1,20 @@
 # 更新日志
 
+## V2.4.2 — 作者包资产更名（全课程通用）（2026-12-30）
+
+- **更名**：`math-analysis-author-kit-*` 为 V2.2“只服务工科数学分析”时期的历史遗留；V2.4 作者包已全课程通用。V2.4.2 起统一为 **`qimo-dajiba-author-kit-V2.4.2.zip`**（与 App 资产 `qimo-dajibaV2.4.2*.html` 同前缀）。`latest.json`、App 检查更新下载链接/属性、`tools/build.py`、Release 工作流、`tools/gitee_sync.sh`、Gitee 清单与文档同步。
+- **兼容**：V2.4.1 Release 的旧名资产已替换为同内容 `qimo-dajiba-author-kit-V2.4.1.zip`（旧 `math-analysis` 前缀为 V2.2 历史遗留）；V2.4.0 历史旧名保留不改。作者包内容/格式不变（`formatVersion 2`、`minAppVersion 2.4.0`）。
+- **未变**：App 功能、题库/课程、数据、存档、课程包、完整备份、来源/信任与 V2.4.1 完全相同；V2.4.1 的微信回退页 fresh/深色视觉修复保留。
+- **验证**：结构 220（全量）/ 202（核心）；视图 86；课程包/Registry/latest 26；烟测 71；兼容 95；浏览器主 27 用例 / 465 断言；V2.4/V2.4.1/V2.4.2 专项 9 用例 / 191 断言；导入预览“滚动位置保持”测试改为按实际可滚动高度取基准，避免慢环境误报（主测试 27/465）；完整 `preflight --browser` 14/14 通过（时间以 CI/preflight 日志为准）；构建约 4.95 MB / 4.59 MB（精确字节以 Release 实测为准）。
+- **资产/页面**：Release 提供 `qimo-dajibaV2.4.2.html`、`qimo-dajibaV2.4.2-core.html`、`qimo-dajiba-author-kit-V2.4.2.zip`；Pages 首页=核心、`/full.html`=全量、`/latest.json`、`/registry.json`、`/packs/` 均为 V2.4.2；v24 截图按 V2.4.2 重生成（文件名不变）。
+- **Gitee**：镜像/发行版附件与 EdgeOne 国内入口仍未上线（待凭证）；Gitee Pages 已下线不可用。
+- 详见 [V2.4.2 发布说明](docs/releases/V2.4.2.md)。
+
 ## V2.4.1 — 微信文件预览回退页对齐默认主题（2026-12-30）
 
 - **修复/视觉**：微信内直接打开离线 HTML 时的“文件预览回退页”（`noJsFallback`）材质、品牌标志、文案层级对齐默认 **fresh（清爽蓝白）** 主题；`<html>` 默认 `data-theme-style="fresh"`，`theme-color` 与浅/深色背景一致；深色模式（`prefers-color-scheme: dark`）同步调整。**其余功能、数据、存档、课程包、完整备份、作者包格式与 V2.4.0 完全一致**；无题库/存档/课程包格式变化；V2.4.0 不单独热修。
 - **验证**：结构 **220**（全量）/ **202**（核心，新增 2 项“回退页品牌/材质对齐 fresh”回归）；视图 86；课程包/Registry/latest 26；烟测 71；兼容 95；浏览器主 27 用例 / 464 断言；V2.4/V2.4.1 专项 9 用例 / 191 断言；完整 `preflight --browser` **14/14 通过（323.2s）**（以 CI 为准）。构建 `dist/期末大绩霸V2.4.1.html` **4,950,476 B（约 4.95 MB）** / `-core.html` **4,592,798 B（约 4.59 MB）**（以实测为准）。
-- **资产/页面**：Release 提供 `qimo-dajibaV2.4.1.html`、`qimo-dajibaV2.4.1-core.html`、`math-analysis-author-kit-V2.4.1.zip`；Pages 首页=核心、`/full.html`=全量、`/latest.json`、`/registry.json`、`/packs/` 均为 V2.4.1；`docs/images/wechat-preview.png` 换为新版 fresh 浅色回退页；`docs/images/v24/` 界面截图按 V2.4.1 重生成（文件名不变）。
+- **资产/页面**：Release 提供 `qimo-dajibaV2.4.1.html`、`qimo-dajibaV2.4.1-core.html`、`qimo-dajiba-author-kit-V2.4.1.zip`（发布后由旧名 `math-analysis-author-kit-V2.4.1.zip` 更正，同内容；旧 `math-analysis` 前缀为 V2.2 历史遗留）；Pages 首页=核心、`/full.html`=全量、`/latest.json`、`/registry.json`、`/packs/` 均为 V2.4.1；`docs/images/wechat-preview.png` 换为新版 fresh 浅色回退页；`docs/images/v24/` 界面截图按 V2.4.1 重生成（文件名不变）。
 - **Gitee**：镜像/发行版附件与 EdgeOne 国内入口仍未上线（待凭证）；Gitee Pages 已下线不可用；不阻塞 GitHub 发布。
 - 详见 [V2.4.1 发布说明](docs/releases/V2.4.1.md)。
 
