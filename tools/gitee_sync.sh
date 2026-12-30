@@ -1,18 +1,18 @@
 #!/usr/bin/env bash
-# V2.4.1 Gitee 镜像 / 发行版附件同步助手
+# V2.4.2 Gitee 镜像 / 发行版附件同步助手
 # 说明：Gitee Pages 已下线；这里只做 Git 镜像与发行版附件。无凭证时不会执行任何远程操作。
 # 用法：
 #   GITEE_REPO=git@gitee.com:JunBzG/dajiba.git bash tools/gitee_sync.sh
-# 前置：本机已有 GitHub main/tag v2.4.1；Gitee 仓库已创建且可推送（SSH key 或 token）。
+# 前置：本机已有 GitHub main/tag v2.4.2；Gitee 仓库已创建且可推送（SSH key 或 token）。
 set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
-VERSION="2.4.1"
+VERSION="2.4.2"
 TAG="v${VERSION}"
 ASSETS=(
   "dist/qimo-dajibaV${VERSION}.html"
   "dist/qimo-dajibaV${VERSION}-core.html"
-  "dist/math-analysis-author-kit-V${VERSION}.zip"
+  "dist/qimo-dajiba-author-kit-V${VERSION}.zip"
   "latest.json"
   "packs/registry.json"
   "registry.json"
@@ -27,7 +27,7 @@ echo "== 1) 检查工作树与发布资产 =="
 git status --short
 for f in "${ASSETS[@]}"; do
   if [ ! -f "$f" ]; then
-    if [ "$f" = "dist/math-analysis-author-kit-V${VERSION}.zip" ]; then
+    if [ "$f" = "dist/qimo-dajiba-author-kit-V${VERSION}.zip" ]; then
       echo "缺少作者包 zip（发布资产）。请先执行："
       echo "  (cd docs/handoff/题库作者包 && zip -qr \"$ROOT/$f\" .)"
     elif [ "$f" = "dist/qimo-dajibaV${VERSION}.html" ] || [ "$f" = "dist/qimo-dajibaV${VERSION}-core.html" ]; then

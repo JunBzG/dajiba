@@ -1,4 +1,4 @@
-/* V2.4.1 界面截图：首页、课程与幽灵、课程设置、课程库、检查更新、完整备份预览、
+/* V2.4.2 界面截图：首页、课程与幽灵、课程设置、课程库、检查更新、完整备份预览、
    幽灵引导、数据管理、空状态、方向设置、重置确认、缺课提示。
    输出：tests/screenshots/v24/ + docs/images/v24/ + README 清单 + manifest.json
    用法：node tests/browser/v24-shots.mjs */
@@ -8,7 +8,7 @@ import { mkdirSync, writeFileSync, copyFileSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 const ROOT = fileURLToPath(new URL('../../', import.meta.url));
-const HTML = pathToFileURL(join(ROOT, 'dist/期末大绩霸V2.4.1.html')).href;
+const HTML = pathToFileURL(join(ROOT, 'dist/期末大绩霸V2.4.2.html')).href;
 const OUT = join(ROOT, 'tests/screenshots/v24/');
 const DOCS = join(ROOT, 'docs/images/v24/');
 mkdirSync(OUT, { recursive: true }); mkdirSync(DOCS, { recursive: true });
@@ -213,7 +213,7 @@ async function prepQmbProgress(p){
 }
 
 await browser.close();
-writeFileSync(join(OUT, 'manifest.json'), JSON.stringify({ version: 'V2.4.1', generated: new Date().toISOString(), shots }, null, 2));
+writeFileSync(join(OUT, 'manifest.json'), JSON.stringify({ version: 'V2.4.2', generated: new Date().toISOString(), shots }, null, 2));
 const labels = {
   'v24-home-desktop': '首页（工数为默认课程，带进度与自建列表）',
   'v24-courses': '课程与更多课程弹层（预装/本地/幽灵课程）',
@@ -229,8 +229,8 @@ const labels = {
   'v24-missing': '进度存档缺课提示（进度保留，恢复预装/直接下载/课程库/导入）',
 };
 const lines = [
-  '# 期末大绩霸 V2.4.1 截图清单', '',
-  '> 由 `node tests/browser/v24-shots.mjs` 生成；当前构建 `dist/期末大绩霸V2.4.1.html`（全量版，含全部官方课程）。V2.2.0 旧版截图保留在 [images/v21](../v21/README.md) 作为历史对照。', '',
+  '# 期末大绩霸 V2.4.2 截图清单', '',
+  '> 由 `node tests/browser/v24-shots.mjs` 生成；当前构建 `dist/期末大绩霸V2.4.2.html`（全量版，含全部官方课程）。V2.2.0 旧版截图保留在 [images/v21](../v21/README.md) 作为历史对照。', '',
   '| 文件 | 画面 | 尺寸 |', '| --- | --- | --- |',
   ...shots.map(s => { const base = s.name.replace(/\.png$/, ''); return `| [${s.name}](${s.name}) | ${labels[base] || base} | ${s.w}×${s.h} |`; }),
   '', `共 ${shots.length} 张；截图输出在 tests/screenshots/v24/，发布副本在 docs/images/v24/。`, '',

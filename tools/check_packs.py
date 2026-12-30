@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""校验 V2.4.1 课程包 / Registry / latest.json 的完整性与一致性。
+"""校验 V2.4.2 课程包 / Registry / latest.json 的完整性与一致性。
 
 检查：
   · packs/official 与 packs/community 的包格式、course/questions、作者/许可、sha；
@@ -21,7 +21,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PACKS = os.path.join(ROOT, 'packs')
 REGISTRY = os.path.join(PACKS, 'registry.json')
 LATEST = os.path.join(ROOT, 'latest.json')
-APP_VERSION = '2.4.1'
+APP_VERSION = '2.4.2'
 
 
 def canonical(obj):
@@ -50,7 +50,7 @@ def main():
             print('  ✗ ' + name + (('  -> ' + str(extra)) if extra else ''))
 
     reg = json.load(open(REGISTRY, encoding='utf-8'))
-    chk('Registry schema=1 且 appVersion=2.4.1', reg.get('schema') == 1 and reg.get('appVersion') == APP_VERSION, [reg.get('schema'), reg.get('appVersion')])
+    chk('Registry schema=1 且 appVersion=2.4.2', reg.get('schema') == 1 and reg.get('appVersion') == APP_VERSION, [reg.get('schema'), reg.get('appVersion')])
     chk('Registry 含 4 门官方 + 社区示例（当前 5 包）', len(reg.get('packs') or []) == 5, [p.get('id') for p in reg.get('packs') or []])
     by_id = {}
     for entry in reg.get('packs') or []:
@@ -92,7 +92,7 @@ def main():
 
     latest = json.load(open(LATEST, encoding='utf-8'))
     app = latest.get('app') or {}
-    chk('latest.json 版本 2.4.1 / releasedAt / minApp', app.get('version') == APP_VERSION and app.get('versionLabel') == 'V' + APP_VERSION and bool(app.get('releasedAt')) and bool(app.get('minApp')), app)
+    chk('latest.json 版本 2.4.2 / releasedAt / minApp', app.get('version') == APP_VERSION and app.get('versionLabel') == 'V' + APP_VERSION and bool(app.get('releasedAt')) and bool(app.get('minApp')), app)
     dl = app.get('downloads') or {}
     chk('latest 下载地址为 Pages 直链（full/core）', str(dl.get('full', '')).startswith('https://junbzg.github.io/dajiba/') and str(dl.get('core', '')).startswith('https://junbzg.github.io/dajiba/'), dl)
     for key in ('full', 'core'):
@@ -100,7 +100,7 @@ def main():
         chk(f'latest {key} 下载文件在 dist 中存在：{name}', os.path.isfile(os.path.join(dist, name)))
         chk(f'latest {key} 下载文件与构建版本一致', APP_VERSION.replace('.', '') in name or APP_VERSION in name, name)
     chk('latest registry/courses/latest 自指 Pages', all(str(latest.get(k, '')).startswith('https://junbzg.github.io/dajiba/') for k in ('registry', 'courses', 'latest')), [latest.get('registry'), latest.get('courses'), latest.get('latest')])
-    chk('latest authorKit 指向 V2.4.1 Release 资产', 'releases/download/v2.4.1/math-analysis-author-kit-V2.4.1.zip' in str(latest.get('authorKit', '')), latest.get('authorKit'))
+    chk('latest authorKit 指向 V2.4.2 Release 资产', 'releases/download/v2.4.2/qimo-dajiba-author-kit-V2.4.2.zip' in str(latest.get('authorKit', '')), latest.get('authorKit'))
     chk('Pages 产物含 index/full/packs/registry/latest/manifest', all(os.path.exists(os.path.join(dist, p)) for p in ['index.html', 'full.html', 'packs/registry.json', 'registry.json', 'latest.json', 'site.webmanifest', '.nojekyll']))
     chk('Pages 图标齐全（192/512/maskable/apple-touch/favicon）', all(os.path.exists(os.path.join(dist, p)) for p in ['icon-192.png', 'icon-512.png', 'icon-512-maskable.png', 'apple-touch-icon.png', 'favicon-32.png', 'favicon.ico']))
 

@@ -39,7 +39,7 @@ jobs:
           VERSION="${GITHUB_REF_NAME#v}"
           FULL="dist/qimo-dajibaV${VERSION}.html"
           CORE="dist/qimo-dajibaV${VERSION}-core.html"
-          KIT="dist/math-analysis-author-kit-V${VERSION}.zip"
+          KIT="dist/qimo-dajiba-author-kit-V${VERSION}.zip"
           test -f "$FULL"
           test -f "$CORE"
           # 作者包完整 zip 作为 Release 资产；仓库只留源文件，不入库 zip/App。
@@ -63,14 +63,14 @@ jobs:
           prerelease: ${{ contains(github.ref_name, '-') }}
           files: |
             dist/qimo-dajibaV*.html
-            dist/math-analysis-author-kit-V*.zip
+            dist/qimo-dajiba-author-kit-V*.zip
           fail_on_unmatched_files: true
 
       - name: Verify release assets (post-create)
         run: |
           set -euo pipefail
           VERSION="${GITHUB_REF_NAME#v}"
-          for f in "qimo-dajibaV${VERSION}.html" "qimo-dajibaV${VERSION}-core.html" "math-analysis-author-kit-V${VERSION}.zip"; do
+          for f in "qimo-dajibaV${VERSION}.html" "qimo-dajibaV${VERSION}-core.html" "qimo-dajiba-author-kit-V${VERSION}.zip"; do
             url="https://github.com/JunBzG/dajiba/releases/download/${GITHUB_REF_NAME}/${f}"
             code="$(curl -L -s -o /dev/null -w '%{http_code}' "$url")"
             echo "$f -> HTTP $code"
