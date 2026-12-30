@@ -1,6 +1,6 @@
-# 期末大绩霸 V2.2.0 截图清单
+# 期末大绩霸 V2.2.0 截图清单（历史）
 
-> 由 `node tests/repro/v21-shots.mjs` 生成；当前构建 `dist/期末大绩霸V2.2.0.html`。V2.0.0 旧版截图保留在 [images/v2](../v2/README.md) 作为历史对照。
+> **历史版本图集**：V2.2.0 截图保留作历史对照；当前版本 V2.4.0 的截图见 [images/v24](../v24/README.md)。由 `node tests/repro/v21-shots.mjs`（现 `tests/browser/v21-shots.mjs`）生成；对应构建 `dist/期末大绩霸V2.2.0.html`。V2.0.0 旧版截图保留在 [images/v2](../v2/README.md)。
 
 | 文件 | 画面 | 尺寸 |
 | --- | --- | --- |

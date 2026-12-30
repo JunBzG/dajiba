@@ -1,5 +1,8 @@
 # 启明杯题库编写规范
 
+> **V2.4.0 课程元数据**：`id: qmb` · `version: 1.0.0` · `updatedAt: 2026-12-16` · `author: JunBzG` · `license: CC BY-NC-SA 4.0` · `minAppVersion: 2.4.0` · `packFormatVersion: 2`。
+> 归属：**仅全量版预装**（核心版可在课程库安装）；核心/全量只是预装组合。来源/许可/完整备份再分发边界见 [NOTICE.md](../../NOTICE.md) 与 [courses/LICENSE.md](../LICENSE.md)：完整备份含第三方/作者内容，仅个人迁移、请勿公开分享。编写接口另见 [题库编写接口与能力限制](../../docs/design/题库编写接口与能力限制.md)。
+
 ## 0. 背景
 
 "启明杯"是北京理工大学睿信书院的新生科技百科知识竞赛，考察**大一新生认知水平**的

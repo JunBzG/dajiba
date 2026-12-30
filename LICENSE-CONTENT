@@ -29,6 +29,27 @@ Under the following terms:
     measures that legally restrict others from doing anything the license
     permits.
 
+Course packs, community packs and local packs:
+  - The official course packs under `packs/official/` are generated from
+    `courses/` and carry the same content licenses (original parts
+    CC BY-NC-SA 4.0; third-party parts under their original terms).
+  - Community packs under `packs/community/` and any user-imported local pack
+    remain the property of their respective authors/rightsholders. Inclusion in
+    the registry, or the ability to install a pack, does not transfer ownership
+    or grant a license beyond what the author states. See `packs/community/README.md`.
+  - Full backups (`qmb-full-backup`) bundle the user's learning data with all
+    installed course packs (including preinstalled, official, community and
+    local packs and any third-party material). They are intended for personal
+    migration/backup only; do not share them publicly. Share learning progress
+    with "export progress only" (no question content) instead.
+  - The author kit (`docs/handoff/题库作者包/`): templates, examples and docs are
+    CC BY-NC-SA 4.0; `validate_bank.py` and `pack_preview.py` are MIT; the full
+    zip is distributed only as a Release asset, not in the repository.
+  - Project icons (single-file 32x32 favicon, Pages icons and
+    `site.webmanifest`) are provided by the maintainer from historical project
+    icon and brand assets; they are not part of the MIT-licensed code. See
+    `NOTICE.md`.
+
 The full legal code of CC BY-NC-SA 4.0 is available at:
   https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode
 A human-readable summary is available at:

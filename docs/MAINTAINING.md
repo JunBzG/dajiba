@@ -2,117 +2,91 @@
 
 面向维护者。普通用户/贡献者请先读 [README](../README.md) 与 [CONTRIBUTING](../CONTRIBUTING.md)。
 
-> 当前版本：**V2.0.0**（2026-12-20）。V2.0.0 是一次信息架构与视觉重构，改动范围大；发布前请把本文与 [V2.0.0 发布说明](releases/V2.0.0.md)、[存档兼容性](存档兼容性.md)、[V2.0.0 设计记录](design/V2.0.0信息架构重构.md) 一起核对。
+> 当前版本：**V2.4.0**（2026-12-30）。发布前请对照 [V2.4.0 发布说明](releases/V2.4.0.md)、[存档兼容性](存档兼容性.md)、[题库包格式](题库包格式.md) 与 [V2.4.0 需求基线](design/V2.4.0需求大对齐与待办清单.md)。
 
 ## 1. 当前仓库形态
 
-- 本仓库为**单仓库（monorepo）**：源码、题库源、测试、文档、构建脚本与 CI 配置在同一仓库。
-- 旧方案中的 `publish/` 独立发布仓库已退休；线上 Pages 与 Release 由本仓库的 GitHub Actions 产出。
-- `dist/`、`tests/artifacts/`、`node_modules/`、`tests/screenshots/`（含 `before/` 与 `final/`）、原始 PDF/课件/笔记不入库；**`docs/images/v2/`**（30 张发布截图 + `compare-before-after.png` + `README.md` 清单）随仓库提交。
-- 代码 MIT；原创内容 CC BY-NC-SA 4.0；第三方内容按原权利人条款（见 [NOTICE](../NOTICE.md)）。不要以“全部 OSI 开源”对外宣传。
+- **单仓库（monorepo）**：源码、题库源、课程包/Registry 源、测试、文档、构建脚本与 CI 配置在同一仓库；旧 `publish/` 独立发布仓库已退休。
+- 线上入口：<https://junbzg.github.io/dajiba/>（Pages 首页=核心版；`/full.html`=全量版）；Release：<https://github.com/JunBzG/dajiba/releases>。
+- **V2.4.0 双构建**：`dist/期末大绩霸V2.4.0.html`（全量，4 门/2329 题，约 4.94 MB）与 `dist/期末大绩霸V2.4.0-core.html`（核心，最近 3 门/1960 题，约 4.59 MB）；同时生成 `qimo-dajibaV2.4.0*.html`、Pages `index.html`/`full.html`、`site.webmanifest` 与图标、`packs/`、`registry.json`、`latest.json`。
+- **不入库**：`dist/`、`tests/artifacts/`、`tests/screenshots/`、`tests/baseline/`、`node_modules/`、原始 PDF/课件/笔记、`docs/handoff/**/*.zip`、`docs/handoff/**/期末大绩霸*.html`、mockups。`packs/`、`registry.json`、`latest.json` 当前已入库（由 build 生成）；`docs/images/v24/`（12 张）与历史 `v21/`、`v2/` 截图入库。
+- 代码 MIT；原创内容 CC BY-NC-SA 4.0；第三方内容按原权利人条款；社区/本地包版权归作者；图标由维护者提供（详见 [NOTICE](../NOTICE.md)）。不要以“全部 OSI 开源”对外宣传。
 
-## 2. 首次上线检查（迁移自旧发布仓库时）
+## 2. 版本发布流程
 
-1. 备份现有 `JunBzG/dajiba` 发布仓库/标签/Release；确认要保留的 Issue 与历史。
-2. 决定远端方案：
-   - 继续使用 `https://github.com/JunBzG/dajiba`：先 clone 旧仓库，再叠加本仓库内容（避免直接 force push 丢失旧 tag/Release 历史）；或将本仓库作为新的 `main` 并按 GitHub 文档迁移标签/Release。
-   - 新建仓库：更新本仓库中 README、源码里的 `REPO_URL`/`ISSUE_URL`（`tools/app/*.js`）、`.github` 徽章、NOTICE 的联系信息与测试中的仓库假设。
-3. 本仓库初始化时**没有添加 remote**（避免误推）；确认方案后再执行 `git remote add origin ...`。
-4. 在仓库 Settings → Pages 将 Source 设为 **GitHub Actions**（不是旧的分支/`publish` 目录）。
-5. 开启分支保护：`main` 要求 PR、至少 1 个 review、CI 必须通过；禁止直接 push（管理员可按需豁免）。
-6. 按需创建标签：`bug`、`enhancement`、`question`、`good first issue`、`help wanted`、`area: ...`。Issue 模板会用到这些标签。
-7. 启用 GitHub Security Advisories（私密漏洞报告），核对 `SECURITY.md` 的联系方式与支持版本表。
-8. 首次推送后，检查 Actions 中 CI、Pages、Release 是否正常；Pages 部署后核对在线版链接与文件哈希。
-9. 旧 `publish/` 仓库保留只读一段时间，确认线上稳定后再归档/停用。
+版本号以 `tools/build.py` 的 `APP_VERSION` / `APP_LABEL` 与 App 源码 `APP_VERSION` 为准；发版时用 `grep -rn "V2\.4\.0"` 反查并同步：
 
-## 3. 版本发布流程
-
-版本号以 `APP_VERSION` 为准；发版时同步以下位置（用 `grep -rn "V2\.0\.0"` 反查最稳妥）：
-
-- `tools/app/*.js`：`APP_VERSION`（当前 `V2.0.0`；实际所在模块以源码为准）
-- `tools/build.py`：默认输出 `dist/期末大绩霸V2.0.0.html`
-- `tools/smoke2.mjs` / `tools/verify_html.py` / `tools/check_view.mjs` / `tools/preflight.mjs` / `tests/browser/run.mjs` / `tests/browser/compat.mjs`：默认构建文件名与标题断言（若升级版本）
-- `.github/workflows/pages.yml`：`Build and sanity-check` 中显式校验的构建文件名（当前 `dist/期末大绩霸V2.0.0.html`）
-- `tools/template.html`：`<title>`、`meta description`、侧边栏版本号与欢迎/帮助文案里的版本引用
-- `README.md`、`docs/使用与原理说明.md`、`CHANGELOG.md`、`docs/MAINTAINING.md`、`tools/README.md`、`tests/browser/README.md`、`docs/依赖升级与发版检查.md`
-- 发布说明：`docs/releases/VX.Y.Z.md`（当前 [V2.0.0](releases/V2.0.0.md)）
-- 发布说明/设计记录中引用的构建体积、测试数量、截图路径（见 `docs/images/v2/`）
-- `docs/design/方向屏蔽评估.md` 等历史设计记录中的文件哈希/测试数（历史值可保留，但不要再新增旧版本引用）
+- `tools/build.py`：`APP_VERSION='2.4.0'`、`APP_LABEL='V2.4.0'`、`RELEASED_AT`、`CORE_SIZE=3`、`SITE_BASE`、`AUTHOR_KIT_URL`；输出 full/core/Pages/packs/latest。
+- `tools/app/*.js`：`APP_VERSION`（`10-model.js` 或构建注入处，以源码为准）；`.github` 与测试里的构建文件名。
+- `tools/verify_html.py`、`tools/check_view.mjs`、`tools/check_packs.py`、`tools/check_icons.py`、`tools/smoke2.mjs`、`tools/preflight.mjs`、`tests/browser/*.mjs`：版本、full/core 文件、计数与断言。
+- `tools/template.html`：`<title>`、description、favicon、`__MANIFEST_LINK__`、欢迎/关于文案。
+- `README.md`、`CHANGELOG.md`、`docs/使用与原理说明.md`、`docs/题库包格式.md`、`docs/存档兼容性.md`、`docs/已知问题.md`、`docs/README.md`、`docs/MAINTAINING.md`、`tools/README.md`、`courses/README.md`、`NOTICE.md`、`LICENSE-CONTENT`。
+- 发布说明 `docs/releases/VX.Y.Z.md`；截图目录 `docs/images/vX.Y.Z/`（V2.4 为 `v24`）与 `tests/browser/v24-shots.mjs`；历史截图保留。
+- `latest.json`、`packs/`、`registry.json` 由 build 自动生成；`latest.json` 的下载地址必须是 Pages 直链，作者包为 Release 资产 URL。
 
 发布步骤：
 
 ```bash
-# 0) 依赖升级：按 [依赖升级与发版检查](依赖升级与发版检查.md) 统一检查 Actions 与 tests/browser 依赖；
-#    升级与本次发版放在同一个 PR，不单独开依赖 PR。
-
-# 1) 本地全量检查（会构建 dist/，默认校验 dist/期末大绩霸V2.0.0.html）
+# 1) 全量检查（会构建 full/core + Pages 资产）
 node tools/preflight.mjs --python python3 --browser
-
-# 2) 确认 CHANGELOG、README、使用说明、存档兼容性、发布说明与许可/NOTICE 是否需要更新
-# 3) 从最新 main 拉发布分支（如 release/v2.0.0）→ 提交 → PR → CI test 通过 → 合并
-# 4) 打标签并推送（触发 release.yml）
-git tag -a vX.Y.Z -m "vX.Y.Z"
-git push origin vX.Y.Z
+#    非浏览器 11 步 + 浏览器 3 套（run/compat/v24）；当前基线：结构 218/200、视图 86、pack 26、烟测 71、兼容 95、主 27 用例/464 断言、V2.4 9 用例/191 断言
+# 2) 更新版本号/文档/CHANGELOG/发布说明/截图；确认 stores 与许可
+# 3) 从最新 main 拉发布分支（如 release/v2.4.0）→ 提交 → PR → CI test 通过 → 合并
+# 4) 打 tag 并推送（触发 release.yml）
+git tag -a v2.4.0 -m "v2.4.0"
+git push origin v2.4.0
 ```
 
-Release 工作流会重新构建并测试，核对 tag 版本与构建文件名（`dist/期末大绩霸VX.Y.Z.html`）一致，生成 `qimo-dajibaVX.Y.Z.html` 附件，并使用 GitHub 自动生成的 Release Notes；`Check curated release notes` 步骤会检查 `docs/releases/VX.Y.Z.md` 是否存在（缺失只告警，不阻塞发布）。若 tag 与构建文件名版本不匹配，工作流会失败——这是有意防止错发版本。
+`release.yml`：tag `v*` 触发 → `node tools/preflight.mjs --python python3 --browser` → 用 tag 版本核对 `dist/qimo-dajibaVX.Y.Z.html` / `-core.html` → 在 `docs/handoff/题库作者包/` 打包 `math-analysis-author-kit-VX.Y.Z.zip` → 上传 full/core/作者包 → 校验三个 Release 资产 HTTP 200。`docs/releases/VX.Y.Z.md` 存在时仅提示（不会自动作为 Release 正文）；发布时请把发布说明要点同步到 GitHub Release 描述。
 
-> **人工发布说明**：`docs/releases/VX.Y.Z.md` 是随仓库维护的发布说明正文（离线下载、亮点、破坏性变化、数据兼容、验证摘要）。当前 `release.yml` 使用 `generate_release_notes` 自动生成 Release 正文；发布时请把 `docs/releases/VX.Y.Z.md` 的要点同步到 GitHub Release 描述（或后续在 workflow 中接入人工正文），并在 PR/Release 中附上验证计数。
+Pages 工作流：`main` 更新/手动触发 → `node tools/preflight.mjs --python python3`（非浏览器 11 步，会构建 full/core + Pages 资产）→ 校验 `dist/` 含 `index.html`（核心）、`full.html`（全量）、`site.webmanifest`、图标、`latest.json`、`registry.json` → 整个 `dist/` 作为 Pages 产物部署，并跑 `check_icons --pages` + 双 `verify_html`。**不要只挑一个 HTML 部署**，否则 manifest/图标/packs 404。
 
-> **V2.0.0 发布路径**：建议从 `release/v2.0.0` 分支 → PR → CI `test` → 合并 → tag `v2.0.0` → Release/Pages。`main` 已启用严格保护（PR + CI `test` + 禁止强推/删除，enforce_admins）；后续改动请遵循该流程。
+## 3. 发布后检查
 
-## 4. Pages
+- Pages：`/`（核心，3 门 1960 题）、`/full.html`（4 门 2329 题）、`/qimo-dajibaV2.4.0.html`、`/qimo-dajibaV2.4.0-core.html`、`/site.webmanifest`、`/icon-192.png`、`/icon-512.png`、`/icon-512-maskable.png`、`/apple-touch-icon.png`、`/favicon-32.png`、`/favicon.ico`、`/latest.json`、`/registry.json`、`/packs/official/*.qmb-bank.json`、`/packs/community/demo-course.qmb-bank.json` 均 200。
+- Release：资产含 full、core、作者包 zip；`latest.json` 的 `authorKit` URL 与实际资产名一致；`registry.json` 的 sha/size 与包文件一致。
+- App 内：检查更新读到 `latest.json`；课程库列出官方/社区；核心版可安装启明杯；完整备份可恢复；图标/manifest 生效（非截断）。
+- 历史：`docs/images/v21/`、`docs/images/v2/`、旧发布说明保留；历史截图目录不要删。
+- Gitee/EdgeOne：**未上线**；按 [Gitee 与国内入口同步清单](Gitee与国内入口同步清单.md) 待凭证后同步；`tools/gitee_sync.sh` 仅做镜像推送辅助；Gitee Pages 已下线不可用。
 
-- `.github/workflows/pages.yml` 在 `main` 更新/手动触发时构建并部署：
-  - `index.html`：最新构建；
-  - `qimo-dajibaV<版本>.html`：同版本下载副本；
-  - `.nojekyll`。
-- 构建与 sanity-check 阶段显式校验当前版本文件 `dist/期末大绩霸V2.0.0.html`（升版本时同步修改）；发布阶段动态取 `dist/期末大绩霸V*.html`，若 `dist/` 中存在多个版本文件会直接失败，避免把旧产物发上线。
-- 线上地址：`https://junbzg.github.io/dajiba/`（若仓库改名需同步设置）。
-- 不在仓库里手改 `index.html`；不要提交 `dist/`。
-- V2.0.0 起页面视觉与信息架构变化较大；部署后建议人工检查首页（刷题）、选题、模考、我的在手机与桌面上的渲染。
+## 4. 源码与构建布局
 
-## 5. 题库/内容改动
+- **单文件**：`tools/build.py` 把 `courses/`、`tools/app/*.js`（按显式 `module_order` 拼接）、`tools/app/theme.css`、`tools/template.html`、KaTeX、知识卡打包成 full/core 单文件；并生成 Pages 资产、`packs/`、`registry.json`、`latest.json`。
+- **当前 `module_order`**：`10-model / 20-store / 22-packs / 30-select / 35-utils / 40-shell / 50-practice / 55-run / 60-lists / 65-builder / 68-search / 70-exam / 80-me / 85-catalog / 90-events`（以 `tools/build.py` 为准）；新增模块请同步 build 顺序、[tools/README.md](../tools/README.md) 与本文。
+- **模板**：`tools/template.html` 是页面骨架（侧边栏/底部导航、顶栏、运行栏、SVG sprite、no-JS 提示、`__CSS__` / `__DATA__` / `__KATEX_CSS__` / `__KATEX_JS__` / `__APP__` / `__MANIFEST_LINK__` 占位符）；单文件内只保留 32 favicon。
+- **课程包**：`courses/` 是官方源；`packs/official/`、`packs/registry.json`、`latest.json` 由 build 生成；`packs/community/` 手工审核收录（当前示例）；`examples/示例题库.json` 为 V2 示例；作者包源在 `docs/handoff/题库作者包/`（zip 不入库）。
+- **测试**：`tools/smoke2.mjs`（Node 最小 DOM 桩/功能烟测）、`tools/check_view.mjs`（视图静态）、`tools/check_icons.py`（图标/manifest）、`tools/check_packs.py`（课程包/Registry/latest）、`tools/verify_html.py`（结构）、`tests/browser/run.mjs`（真实浏览器端到端）、`tests/browser/compat.mjs`（旧存档兼容）、`tests/browser/v24.mjs`（V2.4 专项）。当前数量见 [V2.4.0 发布说明](releases/V2.4.0.md)；实际以 CI/preflight 为准。
 
-- 改动前读 [courses/README.md](../courses/README.md) 与对应 `SPEC.md`。
-- 所有题必须写 `source`；不要提交原始 PDF/课件/付费资料；第三方内容需核对许可并更新 [NOTICE](../NOTICE.md)。
-- 至少运行 `python3 tools/validate_course.py --all`、浏览器测试与 smoke；新增数据相关逻辑需补测试。
-- 如果改动涉及版权/署名/授权状态，PR 里单独说明，发布前让维护者确认；不确定就不要合并。
-- 用户可见的数据变化需要写 `CHANGELOG.md`，并在必要时提示存档影响。
+## 5. 常见维护任务
 
-## 6. 源码与构建布局
+- **更新题库**：改 `courses/<id>/*.json`；若为内容实质更新，更新 `course.json.updatedAt`（并考虑 `version`）；`validate_course.py --all` → `build.py` → `check_packs.py` → 测试 → 更新 `CHANGELOG`/README/课程 README/CREDITS。`updatedAt` 变化可能改变**新用户**初始顺序；已有用户保留。
+- **新增课程**：按 [courses/README.md](../courses/README.md)；`course.json` 必填 `id/name/dirs`，建议填 `updatedAt/version/author/license/credits`；进预装/核心需维护者合并与构建（核心=最近 3 门官方；全量=全部官方）。只给用户用可做成课程包（`packs/` 或本地导入），不参与预装/核心。
+- **社区包收录/下架**：按 [packs/community/README.md](../packs/community/README.md)；作者明确许可 + 作者/许可/来源；更新 `packs/community/` → `build.py`（生成 Registry）→ `check_packs` → 测试；下架时删除包/条目并重新 build，通知作者；版权/侵权按 NOTICE 处理。
+- **旧版兼容**：旧存档/旧课程包/旧 `qmb_banks_v1`/旧 `knowledge.json`/旧 `idAliases` 必须保持可导入；新增字段/迁移要幂等；每次大版本补 `compat.mjs` 与 `v24.mjs` 回归；旧键保留、不自动改写。
+- **存档/备份变更**：修改 `S` 结构或完整备份格式时同步 [存档兼容性](存档兼容性.md)、[使用与原理说明](使用与原理说明.md)、预览/合并/覆盖规则、`v24.mjs` 与 `compat.mjs`；确认前零写入。
+- **图标/Pages**：只改 `site/` 与 `template.html` 的 32 favicon；运行 `check_icons.py` 离线 + `--pages`；不要把大图内嵌回单文件；不要引入 SW/PWA/外链 CDN；manifest 无外链。图标素材来源/许可写入 NOTICE。
+- **截图**：`node tests/browser/v24-shots.mjs` 生成 `tests/screenshots/v24/` + `docs/images/v24/` + README 清单 + manifest；需先构建最新 dist；历史 v21/v2 不删；改 UI 时同步 README/使用说明/发布说明中的清单。
+- **文档审计**：发布前 `grep -RIn "V2\.2\.0\|V2\.1\.0\|V2\.0\.0"` 区分历史/合法引用与当前过时引用；当前版本不应再写“V2.2.0 当前/4.81 MB/27 用例 462 断言”；历史发布说明/截图/设计记录中的旧值保留。
+- **Gitee/EdgeOne**：凭证/账号/域名就绪后按 [Gitee 与国内入口同步清单](Gitee与国内入口同步清单.md) 执行；`tools/gitee_sync.sh` 仅镜像推送；Gitee Pages 不可用；未完成前不得宣称已上线。
+- **依赖**：Dependabot 自动 PR 已关闭；每次发版前按 [依赖升级与发版检查](依赖升级与发版检查.md) 统一检查 Actions 与 `tests/browser` 依赖；升级后跑完整 preflight。
 
-- **单文件成品**：`tools/build.py` 把 `courses/`、`tools/app/*.js`（按显式顺序拼接）、`tools/app/theme.css`、`tools/template.html`、KaTeX 与知识卡打包成 `dist/期末大绩霸V<版本>.html`；不再有 `tools/app.js` 单体文件。
-- **模块化前端**：`tools/app/*.js` 在 `build.py` 中按显式顺序拼接成 `__APP__`；`tools/app/theme.css` 注入模板 `__CSS__`。当前 `module_order`：`10-model / 20-store / 30-select / 35-utils / 40-shell / 50-practice / 55-run / 60-lists / 65-builder / 68-search / 70-exam / 80-me / 90-events`（以 `tools/build.py` 为准）；旧 `tools/app.js` 与 `tools/app/20-session.js` 已移除。新增模块请同步 `build.py` 顺序并在 `tools/README.md` 登记职责。
-- **模板**：`tools/template.html` 是页面骨架（侧边栏/底部导航、顶栏、运行栏、SVG sprite、`__CSS__` / `__DATA__` / `__KATEX_CSS__` / `__KATEX_JS__` / `__APP__` 占位符）。
-- **测试**：`tools/smoke2.mjs`（Node 最小 DOM 桩）、`tools/check_view.mjs`（模板/样式/事件静态一致性）、`tools/verify_html.py`（单文件结构体检）、`tests/browser/run.mjs`（真实浏览器端到端）、`tests/browser/compat.mjs`（旧存档兼容）。
-- V2.0.0 源码模块与职责详见 [tools/README.md](../tools/README.md)。
+## 6. 安全与边界
 
-## 7. 安全与依赖
+- 安全报告按 [SECURITY.md](../SECURITY.md) 私密处理。
+- 不做签名、不做 SW/PWA、不做自动更新/自动安装、不做防篡改承诺；SHA 仅完整性/清单/去重；来源按渠道不信任包内自声明；`minAppVersion`/`packFormatVersion` 做兼容拒绝；`sha256` 不一致只警告。
+- 题库/课程包校验必须拒恶意/超限/错 schema；不执行任何包内脚本；图片/SVG/HTML/脚本/PDF 一律不支持；导入预览确认前零写入。
+- 不要把 token、账号、用户存档、完整备份或 `.env` 提交进仓库；GitHub secret 仅放 Actions 所需（当前工作流不需要额外 secret）。
+- 完整备份含第三方/作者内容，文档与 UI 必须提示仅个人迁移、勿公开分享；`NOTICE`/课程许可同步。
 
-- 安全报告按 [SECURITY.md](../SECURITY.md) 私密处理；不要公开可复现细节。
-- 依赖仅用于浏览器测试（不进入成品单文件）；**Dependabot 自动版本更新 PR 已关闭**，依赖升级统一在发版前按 [依赖升级与发版检查](依赖升级与发版检查.md) 执行；未启用自动安全修复 PR。
-- 每次升级测试依赖后跑完整浏览器测试；不要引入会联网/上报的运行时依赖。
-- 不要把 token、账号、用户存档或 `.env` 提交进仓库；GitHub secret 只放 Actions 所需内容（当前工作流不需要额外 secret）。
-- 存档导入/预览必须“确认前零写入”；新增导入字段时同步更新预览表、合并/覆盖规则与 `compat.mjs`。
+## 7. 维护者清单
 
-## 8. 常见维护任务
-
-- **更新题库**：改 `courses/<id>/*.json` → 校验 → `python3 tools/build.py` → 测试 → 更新 CHANGELOG。
-- **新增课程**：按 [courses/README.md](../courses/README.md)；需要 `course.json` 与合法 `dirs`，否则 `build.py` 报错。
-- **旧版兼容**：如需增加一个新的历史版本夹具，放到 `tests/fixtures/legacy/`，更新 `tests/browser/compat.mjs`/`run.mjs` 与 [tests/browser/README.md](../tests/browser/README.md) 并在 README 说明；夹具内容仍受第三方权利约束。每次大版本升级都要补：v(N-1) 存档迁移、旧归档码、损坏存档拒绝。
-- **移除旧版夹具**：先确认兼容性测试不再引用，再清理；不要把 `dist/` 产物直接当夹具提交。
-- **存档 v3 变更**：修改 `S` 结构时同步 [存档兼容性](存档兼容性.md) 的字段表、v3 结构说明、预览项目与合并/覆盖规则；若需要新迁移，优先在加载时幂等迁移，保留旧键并更新 `compat.mjs`。
-- **更新发布截图**：最终截图由真实 `dist/期末大绩霸V2.0.0.html` 渲染，放到 `docs/images/v2/` 并更新 `docs/images/v2/README.md` 清单（视口/主题/像素/大小）；当前共 30 张 + `compare-before-after.png`：约定 13 张为 `after-desktop-practice`、`after-mobile-practice`、`after-mobile-360-practice`、`after-desktop-lists`、`after-desktop-list-editor`、`after-import-preview`、`after-import-error`、`after-empty-state`、`after-desktop-exam`、`after-desktop-me`、`after-dark-practice`、`after-dark-lists`、`compare-before-after`；补充图覆盖三套主题（`after-fresh-*` / `after-zine-*` / `after-dark-me`）、移动端（`after-mobile-lists|me|exam|import-preview|empty-state|dark-practice|360-lists`）与桌面流程（`after-desktop-list-editor-pagination|empty-lists|search|builder|run|export`）。完整 52 张本地截图在 `tests/screenshots/final/`（不入库），V1.3.1 基线在 `tests/screenshots/before/`（本地）；对外对比见 `docs/images/v2/compare-before-after.png`。截图涉及 UI 改动时同步更新 README / 发布说明 / 设计记录 / 使用说明中的路径与清单。
-- **历史设计记录**：`docs/design/` 中 V1.x 的记录保留作历史；若行为已被 V2.0.0 取代，在文首加“历史/已被 V2 取代”提示并链接到 [V2.0.0 信息架构重构](design/V2.0.0信息架构重构.md)，不要删除原文。
-
-## 9. 维护者清单
-
-- [ ] README / 使用说明 / 发布说明 / 存档兼容性与实际版本、在线链接一致
-- [ ] 版本号在所有默认路径与 workflow 显式检查处同步（`grep -rn "V2\.0\.0"`）
-- [ ] LICENSE / LICENSE-CONTENT / NOTICE 已随内容变化更新
-- [ ] `python3 tools/validate_course.py --all`、`python3 tools/validate_blank_kinds.py`、`node tools/preflight.mjs --python python3 --browser` 通过
-- [ ] 存档兼容性测试覆盖 v1/v2 → v3、QMB1/QMB2/QMB3、损坏存档与预览（`compat.mjs`）
-- [ ] `dist/` 未入库，没有原始 PDF/课件/用户数据/个人路径；`tests/artifacts/`、`node_modules/` 未入库
-- [ ] CI、Pages、Release 均成功；Release 附件名与 tag 一致（`qimo-dajibaVX.Y.Z.html`）
-- [ ] 第三方版权/署名问题已处理或有明确待办
+- [ ] README / 使用说明 / 发布说明 / 存档兼容性 / 题库包格式与当前版本、在线链接、资产一致
+- [ ] 版本号在所有默认路径、workflow、tests 中同步（`grep -rn "V2\.4\.0"`）
+- [ ] `LICENSE` / `LICENSE-CONTENT` / `NOTICE` / 课程许可随社区/本地/备份/图标变化更新
+- [ ] `python3 tools/validate_course.py --all`、`validate_blank_kinds.py`、`node tools/preflight.mjs --python python3 --browser` 通过
+- [ ] 结构 218/200、视图 86、pack 26、烟测 71、兼容 95、主 27/464、V2.4 9/191（以 CI 为准）
+- [ ] `dist/` 未入库；无原始 PDF/课件/用户数据/个人路径；`tests/artifacts/`、`node_modules/` 未入库；`packs/`/`latest.json` 与 build 一致
+- [ ] CI、Pages、Release 均成功；Release 资产名与 tag 一致（full/core/作者包）；Pages 首页=核心、`/full.html`=全量、图标/manifest/packs/latest 200
+- [ ] 历史发布说明/截图保留；`docs/images/v24/README.md` 与 12 张图一致
+- [ ] Gitee/EdgeOne 未就绪时文档写“待同步”，不写已上线
+- [ ] 第三方版权/署名问题已处理或有明确待办；完整备份/社区包边界已写入文档与 UI

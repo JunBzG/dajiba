@@ -1,0 +1,347 @@
+{
+  "format": "qmb-bank",
+  "formatVersion": 2,
+  "packVersion": "1.0.0",
+  "updatedAt": "2026-12-30",
+  "author": "示例作者（请替换）",
+  "authorUrl": "https://example.com/author",
+  "license": "CC BY-NC-SA 4.0",
+  "homepage": "https://example.com/course",
+  "credits": "示例内容为原创演示，非真题；请替换为实际来源、整理者与授权说明。",
+  "changelog": "V2.4.0 示例包首次发布：六种题型、证明题、材料题与知识卡示例。",
+  "minAppVersion": "2.4.0",
+  "packFormatVersion": 2,
+  "course": {
+    "id": "sample-course",
+    "name": "示例课程（V2.4.0 作者包）",
+    "short": "示例",
+    "icon": "🧪",
+    "color": "#0891b2",
+    "desc": "六种题型 + 证明/材料 + 知识卡示例；导入后可随时移除",
+    "order": 90,
+    "updatedAt": "2026-12-30",
+    "version": "1.0.0",
+    "author": "示例作者（请替换）",
+    "authorUrl": "https://example.com/author",
+    "license": "CC BY-NC-SA 4.0",
+    "homepage": "https://example.com/course",
+    "credits": "示例内容为原创演示，非真题；请替换为实际来源、整理者与授权说明。",
+    "exam": {
+      "minutes": 60,
+      "revealMode": "immediate",
+      "note": "示例蓝图，仅演示字段；请按实际卷面调整（本示例合计 100 分）。",
+      "blueprint": [
+        {
+          "type": "single",
+          "n": 1,
+          "pts": 20,
+          "section": "一",
+          "sectionName": "选择题"
+        },
+        {
+          "type": "judge",
+          "n": 1,
+          "pts": 10,
+          "section": "二",
+          "sectionName": "判断题"
+        },
+        {
+          "type": "fill",
+          "n": 1,
+          "pts": 20,
+          "section": "三",
+          "sectionName": "填空题"
+        },
+        {
+          "type": "short",
+          "kind": "proof",
+          "n": 1,
+          "pts": 50,
+          "section": "四",
+          "sectionName": "证明题"
+        }
+      ]
+    },
+    "dirs": [
+      {
+        "k": "lim",
+        "name": "极限与连续",
+        "short": "极限",
+        "color": "#2563eb",
+        "desc": "极限、连续与无穷小"
+      },
+      {
+        "k": "der",
+        "name": "导数与微分",
+        "short": "导数",
+        "color": "#0f766e",
+        "desc": "导数、微分与中值定理"
+      },
+      {
+        "k": "int",
+        "name": "定积分与反常积分",
+        "short": "积分",
+        "color": "#b45309",
+        "desc": "定积分与牛顿—莱布尼茨公式"
+      }
+    ],
+    "knowledge": {
+      "lim": {
+        "title": "极限与连续",
+        "subtitle": "示例知识卡（可删改）",
+        "cards": [
+          {
+            "title": "重要极限",
+            "points": [
+              "$\\lim_{x\\to 0}\\frac{\\sin x}{x}=1$。",
+              "$\\lim_{x\\to\\infty}(1+\\frac1x)^x=e$。"
+            ],
+            "mistakes": [
+              "使用重要极限前先确认自变量趋势与结构是否匹配。"
+            ]
+          }
+        ]
+      },
+      "der": {
+        "title": "导数与微分",
+        "subtitle": "示例知识卡（可删改）",
+        "cards": [
+          {
+            "title": "导数定义",
+            "points": [
+              "$f'(x_0)=\\lim_{\\Delta x\\to 0}\\frac{f(x_0+\\Delta x)-f(x_0)}{\\Delta x}$。"
+            ],
+            "mistakes": [
+              "先确认函数在 $x_0$ 处有定义且该极限存在。"
+            ]
+          }
+        ]
+      },
+      "int": {
+        "title": "定积分与反常积分",
+        "subtitle": "示例知识卡（可删改）",
+        "cards": [
+          {
+            "title": "牛顿—莱布尼茨公式",
+            "points": [
+              "若 $F'(x)=f(x)$，则 $\\int_a^b f(x)\\,dx=F(b)-F(a)$。"
+            ],
+            "mistakes": [
+              "使用前确认 $F$ 在积分区间上连续。"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "questions": [
+    {
+      "id": "smp-001",
+      "dir": "lim",
+      "topic": "重要极限",
+      "type": "single",
+      "difficulty": 1,
+      "stem": "下列极限中，值为 $1$ 的是（ ）。",
+      "options": [
+        "$\\lim_{x\\to 0}\\frac{\\sin x}{x}$",
+        "$\\lim_{x\\to 0}\\frac{\\sin x}{x^2}$",
+        "$\\lim_{x\\to\\infty}\\left(1+\\frac1x\\right)^x$",
+        "$\\lim_{x\\to 0}\\frac{1-\\cos x}{x^2}$"
+      ],
+      "answer": [
+        "A"
+      ],
+      "explain": "**A 正确。** 这是重要极限 $\\lim_{x\\to 0}\\frac{\\sin x}{x}=1$。C 的值为 $e$，D 的值为 $\\frac12$，B 趋于无穷大。",
+      "source": {
+        "type": "original",
+        "ref": "示例（非真题，请替换）",
+        "url": ""
+      },
+      "tags": [
+        "示例",
+        "单选",
+        "极限"
+      ]
+    },
+    {
+      "id": "smp-002",
+      "dir": "der",
+      "topic": "导数概念",
+      "type": "multi",
+      "difficulty": 2,
+      "stem": "设函数 $f(x)$ 在 $x_0$ 处可导，则下列结论正确的是（ ）。",
+      "options": [
+        "$f$ 在 $x_0$ 处连续",
+        "$f$ 在 $x_0$ 的某邻域内可导",
+        "$\\lim_{h\\to 0}\\frac{f(x_0+h)-f(x_0)}{h}$ 存在",
+        "$f$ 在 $x_0$ 处取得极值"
+      ],
+      "answer": [
+        "A",
+        "C"
+      ],
+      "explain": "**A、C 正确。** 可导必连续，且导数定义式极限存在；但一点可导不保证邻域内可导，也不一定取得极值。",
+      "source": {
+        "type": "original",
+        "ref": "示例（非真题，请替换）",
+        "url": ""
+      },
+      "tags": [
+        "示例",
+        "多选",
+        "导数"
+      ]
+    },
+    {
+      "id": "smp-003",
+      "dir": "lim",
+      "topic": "函数连续性",
+      "type": "judge",
+      "difficulty": 1,
+      "stem": "若 $\\lim_{x\\to x_0}f(x)$ 存在，则 $f$ 在 $x_0$ 处必连续。",
+      "answer": [
+        "F"
+      ],
+      "explain": "**错误。** 极限存在不保证函数在 $x_0$ 处有定义；即使有定义，也还需函数值等于极限值，才连续。",
+      "source": {
+        "type": "original",
+        "ref": "示例（非真题，请替换）",
+        "url": ""
+      },
+      "tags": [
+        "示例",
+        "判断",
+        "连续"
+      ]
+    },
+    {
+      "id": "smp-004",
+      "dir": "int",
+      "topic": "定积分计算",
+      "type": "fill",
+      "difficulty": 1,
+      "stem": "$\\int_0^1 2x\\,dx=$ {{1}}。",
+      "blanks": [
+        {
+          "accept": [
+            "1"
+          ],
+          "kind": "number"
+        }
+      ],
+      "explain": "**结果为 $1$。** 因为 $\\int_0^1 2x\\,dx=\\left[x^2\\right]_0^1=1-0=1$。",
+      "source": {
+        "type": "original",
+        "ref": "示例（非真题，请替换）",
+        "url": ""
+      },
+      "tags": [
+        "示例",
+        "填空",
+        "定积分"
+      ]
+    },
+    {
+      "id": "smp-005",
+      "dir": "int",
+      "topic": "定积分计算",
+      "type": "calc",
+      "difficulty": 2,
+      "stem": "求定积分 $\\int_0^1 (2x+1)\\,dx$，写出计算过程。",
+      "answerText": "由牛顿—莱布尼茨公式，$\\int_0^1 (2x+1)\\,dx=\\left[x^2+x\\right]_0^1=(1+1)-0=2$。",
+      "points": [
+        {
+          "text": "写出原函数 $x^2+x$",
+          "weight": 1
+        },
+        {
+          "text": "正确代入上下限并得到 $2$",
+          "weight": 2
+        }
+      ],
+      "explain": "**直接用牛顿—莱布尼茨公式。** 原函数为 $x^2+x$，结果为 $2$。",
+      "source": {
+        "type": "original",
+        "ref": "示例（非真题，请替换）",
+        "url": ""
+      },
+      "tags": [
+        "示例",
+        "计算",
+        "定积分"
+      ]
+    },
+    {
+      "id": "smp-006",
+      "dir": "der",
+      "topic": "拉格朗日中值定理",
+      "type": "short",
+      "kind": "proof",
+      "difficulty": 3,
+      "stem": "设 $f$ 在 $[a,b]$ 上连续、在 $(a,b)$ 内可导，且 $f'(x)=0$ 对一切 $x\\in(a,b)$ 成立。证明：$f$ 在 $[a,b]$ 上为常函数。",
+      "answerText": "任取 $x_1,x_2\\in[a,b]$，不妨设 $x_1\\lt x_2$。由拉格朗日中值定理，存在 $\\xi\\in(x_1,x_2)$，使 $f(x_2)-f(x_1)=f'(\\xi)(x_2-x_1)$。由 $f'(\\xi)=0$ 得 $f(x_2)=f(x_1)$；由 $x_1,x_2$ 的任意性，$f$ 在 $[a,b]$ 上为常函数。",
+      "points": [
+        {
+          "text": "任取 $x_1\\lt x_2$ 并说明使用拉格朗日中值定理的条件",
+          "weight": 1
+        },
+        {
+          "text": "写出 $f(x_2)-f(x_1)=f'(\\xi)(x_2-x_1)$",
+          "weight": 2
+        },
+        {
+          "text": "由 $f'(\\xi)=0$ 得 $f(x_2)=f(x_1)$，从而为常函数",
+          "weight": 2
+        }
+      ],
+      "explain": "**用拉格朗日中值定理。** 先验证连续/可导条件，再对任意两点作差；不能只检验有限个点。",
+      "source": {
+        "type": "original",
+        "ref": "示例（非真题，请替换）",
+        "url": ""
+      },
+      "tags": [
+        "示例",
+        "证明",
+        "中值定理"
+      ]
+    },
+    {
+      "id": "smp-007",
+      "dir": "lim",
+      "topic": "材料分析",
+      "type": "short",
+      "kind": "material",
+      "difficulty": 2,
+      "material": "材料：设数列 $a_n=\\frac{1}{n}$，$b_n=\\frac{(-1)^n}{n}$。已知 $\\lim_{n\\to\\infty}a_n=0$，且 $\\lim_{n\\to\\infty}b_n=0$。\n\n（材料为示例，非真题；请替换为实际材料与出处。）",
+      "subquestions": [
+        "（1）求 $\\lim_{n\\to\\infty}(a_n+b_n)$。",
+        "（2）判断 $\\lim_{n\\to\\infty}\\frac{a_n}{b_n}$ 是否存在，并说明理由。"
+      ],
+      "stem": "阅读材料，回答下列问题（示例题）。",
+      "answerText": "（1）由极限的四则运算法则，$\\lim_{n\\to\\infty}(a_n+b_n)=\\lim_{n\\to\\infty}a_n+\\lim_{n\\to\\infty}b_n=0+0=0$。\n\n（2）当 $n$ 为正整数时，$\\frac{a_n}{b_n}=\\frac{1/n}{(-1)^n/n}=(-1)^n$；该数列在 $1$ 与 $-1$ 之间振荡，故极限不存在。",
+      "points": [
+        {
+          "text": "第（1）问：由极限运算法则得到 $0+0=0$",
+          "weight": 1
+        },
+        {
+          "text": "第（2）问：化简得 $(-1)^n$，判断极限不存在",
+          "weight": 2
+        }
+      ],
+      "explain": "**第（1）问用极限的四则运算法则；第（2）问先化简再判断。** 两数列极限存在，不保证它们之商的极限存在。",
+      "source": {
+        "type": "original",
+        "ref": "示例（非真题，请替换）",
+        "url": ""
+      },
+      "tags": [
+        "示例",
+        "材料",
+        "极限"
+      ]
+    }
+  ],
+  "sha256": "6e46099e890d8015d82f2f501d3632635556d5e97b3ab3dc6dc5500e8da2db49"
+}

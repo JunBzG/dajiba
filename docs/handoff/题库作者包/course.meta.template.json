@@ -1,0 +1,138 @@
+{
+  "id": "my-course",
+  "name": "新课程（示例，请替换）",
+  "short": "新课程",
+  "icon": "📘",
+  "color": "#6d4ce0",
+  "desc": "一句话说明课程范围（请替换）",
+  "order": 50,
+  "updatedAt": "2026-12-30",
+  "version": "1.0.0",
+  "author": "作者名（请替换）",
+  "authorUrl": "https://example.com/author",
+  "license": "CC BY-NC-SA 4.0",
+  "homepage": "https://example.com/course",
+  "credits": "请填写资料来源、整理者、校对者与授权说明。",
+  "idAliases": {},
+  "exam": {
+    "minutes": 120,
+    "revealMode": "immediate",
+    "note": "默认模考蓝图由作者按实际资料填写；模板留空，填写后请核对题量与 100 分。",
+    "blueprint": []
+  },
+  "dirs": [
+    {
+      "k": "lim",
+      "name": "极限与连续",
+      "short": "极限",
+      "color": "#2563eb",
+      "desc": "极限、连续与无穷小"
+    },
+    {
+      "k": "der",
+      "name": "导数与微分",
+      "short": "导数",
+      "color": "#0f766e",
+      "desc": "导数、微分、隐函数与参数方程求导"
+    },
+    {
+      "k": "app",
+      "name": "中值定理与导数应用",
+      "short": "导数应用",
+      "color": "#7c3aed",
+      "desc": "中值定理、单调性、极值与最值"
+    },
+    {
+      "k": "int",
+      "name": "定积分与反常积分",
+      "short": "积分",
+      "color": "#b45309",
+      "desc": "不定积分、定积分、反常积分"
+    },
+    {
+      "k": "ode",
+      "name": "常微分方程",
+      "short": "ODE",
+      "color": "#be123c",
+      "desc": "一阶与二阶常微分方程"
+    }
+  ],
+  "knowledge": {
+    "lim": {
+      "title": "极限与连续",
+      "subtitle": "示例知识卡（可删改）",
+      "cards": [
+        {
+          "title": "重要极限",
+          "points": [
+            "$\\lim_{x\\to 0}\\frac{\\sin x}{x}=1$。",
+            "$\\lim_{x\\to\\infty}(1+\\frac1x)^x=e$。"
+          ],
+          "mistakes": [
+            "使用重要极限前先确认自变量趋势与结构是否匹配。"
+          ]
+        }
+      ]
+    },
+    "der": {
+      "title": "导数与微分",
+      "subtitle": "示例知识卡（可删改）",
+      "cards": [
+        {
+          "title": "导数定义",
+          "points": [
+            "$f'(x_0)=\\lim_{\\Delta x\\to 0}\\frac{f(x_0+\\Delta x)-f(x_0)}{\\Delta x}$。"
+          ],
+          "mistakes": [
+            "先确认函数在 $x_0$ 处有定义且该极限存在。"
+          ]
+        }
+      ]
+    },
+    "app": {
+      "title": "中值定理与导数应用",
+      "subtitle": "示例知识卡（可删改）",
+      "cards": [
+        {
+          "title": "拉格朗日中值定理",
+          "points": [
+            "若 $f$ 在 $[a,b]$ 上连续、在 $(a,b)$ 内可导，则存在 $\\xi\\in(a,b)$，使 $f(b)-f(a)=f'(\\xi)(b-a)$。"
+          ],
+          "mistakes": [
+            "不要漏写连续与可导条件。"
+          ]
+        }
+      ]
+    },
+    "int": {
+      "title": "定积分与反常积分",
+      "subtitle": "示例知识卡（可删改）",
+      "cards": [
+        {
+          "title": "牛顿—莱布尼茨公式",
+          "points": [
+            "若 $F'(x)=f(x)$，则 $\\int_a^b f(x)\\,dx=F(b)-F(a)$。"
+          ],
+          "mistakes": [
+            "使用前确认 $F$ 在积分区间上连续。"
+          ]
+        }
+      ]
+    },
+    "ode": {
+      "title": "常微分方程",
+      "subtitle": "示例知识卡（可删改）",
+      "cards": [
+        {
+          "title": "一阶线性方程",
+          "points": [
+            "$y'+P(x)y=Q(x)$ 的通解为 $y=e^{-\\int P\\,dx}\\left(\\int Qe^{\\int P\\,dx}\\,dx+C\\right)$。"
+          ],
+          "mistakes": [
+            "积分因子为 $e^{\\int P(x)\\,dx}$，注意符号与积分变量。"
+          ]
+        }
+      ]
+    }
+  }
+}

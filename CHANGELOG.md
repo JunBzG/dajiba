@@ -1,5 +1,50 @@
 # 更新日志
 
+## V2.4.0 — 课程库与去中心化课程模型 / 核心与全量双构建 / 完整备份 / 单课程重置 / 图标修复（2026-12-30）
+
+> 一次发版，不再发 V2.3.0；按需求基线 [M1–M5](docs/design/V2.4.0需求大对齐与待办清单.md) 推进。存档格式仍为 v4 / `qmb_v21_*`，QMB4 仍只含学习数据 + 清单；旧存档、旧 `qmb_banks_v1` 课程包与 v1 作者包继续兼容。详见 [V2.4.0 发布说明](docs/releases/V2.4.0.md)。
+
+### M1 数据模型 · 课程去中心化 · 核心/全量
+
+- **课程地位等同**：预装（`bundled`）、官方包（`official-pack`）、社区（`community`）、本地（`local`）统一为“已安装课程”，均可安装/卸载/排序/恢复/导出；允许删空，删空显示空状态与恢复预装/课程库/导入/下载全量入口。
+- **默认与排序**：默认 = 当前排序第一；新用户初始按 `updatedAt` 降序（工数 2026-12-30 → AI 2026-12-29 → 习概 2026-12-29 → 启明杯 2026-12-16），同日按 `order` 兜底；`order` 仅兜底/展示。新安装课程追加末尾、不抢当前；删除当前课程自动切到下一门；已有用户保留当前课程/顺序/进度/列表/偏好。
+- **卸载/恢复**：卸载只移除课程包，保留进度、错题、收藏、笔记、列表、模考与日志；预装可从 bundle 恢复；覆盖内置显示「覆盖内置」，可移除覆盖恢复预装；与预装完全一致的包按预装恢复。
+- **核心版/全量版**：核心版预装最近更新的 3 门官方（工数 + AI + 习概，1960 题），全量版预装全部 4 门官方（2329 题）；Pages 首页 `/` = 核心版、`/full.html` = 全量版；`qimo-dajibaV2.4.0.html` / `qimo-dajibaV2.4.0-core.html` 直链；Release 同时上传 full、core、作者包。
+- **课程/方向 icon**：课程徽标优先 `course.icon`（∫/🤖/📕/🏛️，最多 4 字符）否则首字；方向 icon 在知识卡方向芯片/章节、列表构建器方向筛选、方向设置/已屏蔽提示显示；旧 SVG UI sprite 保留。
+- **来源/信任**：来源按安装渠道/Registry 判定（预装/官方包/社区/本地/覆盖内置）；**不信任包内 `origin`/`official`**；SHA-256 仅完整性/清单/去重，不签名、不钉死哈希、不做官方认证；`minAppVersion` 不满足拒绝，`packFormatVersion > 2` 拒绝，`formatVersion` 1/2 兼容；不做防篡改承诺。
+
+### M2 课程包 · IndexedDB · Registry/集合
+
+- **IndexedDB**：用户课程包存入 `qmb_packs_v1`；旧 `qmb_banks_v1` 首次启动迁移到 IndexedDB 并保留旧键 + 备份键 `qmb_banks_v1_backup`；IDB 不可用/写入失败回退 localStorage 并提示；预装不占用户包存储。
+- **课程包 V2**：`formatVersion 2`（旧 v1 兼容）；可选新元数据 `packVersion/updatedAt/author/authorUrl/license/homepage/credits/changelog/minAppVersion/packFormatVersion/sha256`，`course` 可含 `updatedAt/version/.../idAliases`；旧 `knowledge.json` 仅内置课程兼容；旧题号 `idAliases` 继续兼容。单包 ≤3 MB / ≤3000 题；只收 JSON/文本/LaTeX，禁 HTML/脚本/图片/SVG/PDF。
+- **官方包与 Registry**：`packs/official/` 由 `courses/` 生成并写 SHA-256；`packs/community/` 当前仅示例 `demo-course`（原创 7 题 + 知识卡，JunBzG，CC BY-NC-SA 4.0，未验证）；`packs/registry.json` 由 `tools/build.py` 生成（4 官方 + 1 社区，集合 `all-official` / `community`）；`latest.json` 指向 Pages 直链。
+- **课程库/更多课程**：官方包列表（版本/更新/作者/许可/大小/来源/安装状态）、社区集合、下载全量 App、App 内安装全部官方课程包/社区集合、本地导入；社区集合/全部官方安装前确认，失败回退直接下载/本地导入；联网仅在用户点击时发生。
+- **作者包 V2.4.0**：校验器/预览器/模板/示例/sample-bank/README 更新（源码在 `docs/handoff/题库作者包/`）；完整 zip 作为 Release 资产；仓库只留脚本/模板/文档源。
+- **构建/发布**：`build.py` 一次生成 full/core、Pages `index.html`/`full.html`、命名单文件、图标/manifest、`packs/`、`registry.json`、`latest.json`；Pages 部署整个 `dist/`；Release 工作流生成作者 zip 并上传 full/core/zip。
+
+### M3 入口与交互 · 数据管理 · 幽灵课程
+
+- **课程设置/菜单**：只做课程操作（切换/排序/导出课程包/卸载/恢复/方向设置）；**不放重置**；卸载课程保留进度，重新安装/恢复预装后按题号恢复。
+- **数据管理（8A）**：统一在「我的 → 数据管理」——单课程重置/清除、清空全部进度、完整备份/仅进度/导入。已安装课程单课程重置只清该课程作答/错题/收藏/笔记/当前轮/模考/日志，保留课程包、全部列表、偏好、排序、当前课程与其他课程；未安装幽灵课程「清除存档进度」同时清相关列表并让灰色项消失；清空全部保留课程/课程包/排序/主题/方向设置。
+- **幽灵课程**：有进度/相关自建列表（自动默认列表不算进度）但未安装的课程在课程列表灰色显示；点击给出恢复预装/官方或社区渠道安装/直接下载课程包/本地导入/数据管理引导；安装后自动恢复；不自动联网/安装；核心版启动时若有仅存档进度的课程会提示去课程库安装/恢复或下载全量。
+- **方向设置**：从「我的 → 学习偏好」迁入课程菜单/课程设置，沿用旧 `hiddenDirs` 状态；至少保留一个可见方向；影响默认列表/可练池/未刷/模考；手动列表仍可显式选择；「我的」仅保留提示/入口。
+- **检查更新**：手动读取静态 `latest.json`，展示当前/最新版本、日期、说明、下载直链（全量/核心/作者包/Registry）；离线失败提示去 Release；更新前提示导出完整备份；不自动检查/下载/安装；单文件不自更新。
+
+### M4 存档 · 完整备份 · 兼容
+
+- **默认导出 = 完整备份（Q17B）**：学习数据 + manifest + 所有已安装课程包（含预装/官方/社区/本地，含知识卡），一键下载；含第三方/作者内容，提示“仅个人迁移/备份，请勿公开分享”；文件名 `期末大绩霸完整备份-YYYY-MM-DD.json`，`format: qmb-full-backup`、`formatVersion: 1`。
+- **仅导出进度**：学习数据 + manifest，不含题库/知识卡正文（文件名 `期末大绩霸存档-YYYY-MM-DD.json`）；QMB4 存档码仍只含学习数据 + 清单。
+- **完整备份恢复**：同时恢复课程包 + 进度 +（覆盖模式）备份时当前课程；同 id 冲突预览确认；缺课保留进度并弹窗安装/恢复/导入引导；备份内课程包按本地/未验证恢复（与预装一致按预装）；未知本地包不伪造来源；校验失败/超限包跳过并提示。
+- **缺课/幽灵共用**：导入预览/导入后缺课检测（manifest 优先，旧存档按 progress/lists/exam/history 推断）；缺失课程保留，安装后按 `课程id/题号` 自动恢复。
+- **兼容**：本机 `qmb_v21_bank`（v4）沿用；v1/v2/v3、QMB1–QMB4 与旧 JSON 继续可导入；旧 `qmb_banks_v1` 迁移；旧默认/自建列表、`hiddenDirs`、别名迁移保留；旧键只读不写。
+
+### M5 测试 · 文档 · 作者包 · 发布
+
+- **图标修复（E2A/H2）**：V2.2.0 三个 `<link>` 图标被截断为无效 HTML（`... (line truncated to 2000 chars)` → 实际可用图标为 0）。V2.4.0 从历史素材恢复真实图标：单文件仅保留 32×32 favicon（约 2.6 KB PNG / 3,576 base64 字符）；192/512/maskable/apple-touch/favicon.ico 作为 Pages 静态文件 + `site.webmanifest`；`tools/check_icons.py` 检查截断/base64/闭合/尺寸/预算/manifest；**不做 SW/PWA**；V2.2.0 不热修。
+- **测试**：新增 `tests/browser/v24.mjs`（9 个用例 / 191 条断言）；结构 218（全量）/ 200（核心）；视图 86；课程包/Registry/latest 一致性 26；烟测 71；兼容 95；浏览器主测试 27 个用例 / 464 条断言；preflight 含 validate×2、build、verify full/core、check_view full/core、check_icons 离线/Pages、check_packs、smoke2，加 `--browser` 再跑 run/compat/v24（共 14 步；本轮完整 `preflight --browser` 14/14 通过、326.2s，含构建/烟测/三套浏览器测试）；`check_icons.py`、`check_packs.py`、`gitee_sync.sh` 与 `v24-shots.mjs` 新增；构建 `dist/期末大绩霸V2.4.0.html` 4.95 MB（约 4.7 MiB）/ `dist/期末大绩霸V2.4.0-core.html` 4.59 MB（构建后大小以实测为准）。
+- **文档**：README、CHANGELOG、`docs/releases/V2.4.0.md`、`docs/使用与原理说明.md`、`docs/题库包格式.md`、`docs/存档兼容性.md`、`docs/已知问题.md`、`docs/README.md`、`docs/MAINTAINING.md`、`NOTICE.md`、`courses/README` 与各课程 README/SPEC、`LICENSE-CONTENT`/`courses/LICENSE.md`、Gitee 同步清单；历史发布与 v2/v21 截图保留并标注历史；新增 12 张 V2.4.0 截图（`docs/images/v24/`）。
+- **未完成外部项**：Gitee 镜像/发行版附件与 EdgeOne 国内入口**尚未做**（无账号/凭证/域名，12B 先 GitHub）；文档写“待凭证后同步，不阻塞 GitHub 发布”，不宣称已上线；Gitee Pages 已下线不可用。
+
 ## V2.2.0 — 工科数学分析（上）并入 / 默认首选 / 知识卡公式 / 作者包 / 审计（2026-12-30）
 
 - **工数并入**：545 题 + 15 张知识卡；默认首选（`order:0`，刘一凡整理 https://github.com/Liuyifan616161）；修复 `order=0` 排序；默认模考 5判断+3填空+6计算+3证明；已获授权按 CC BY-NC-SA 4.0 公开；原始资料不入库/无图片/SVG。
