@@ -47,7 +47,7 @@ Pages 工作流：`main` 更新/手动触发 → `node tools/preflight.mjs --pyt
 - Release：资产含 full、core、作者包 zip（`qimo-dajiba-author-kit-VX.Y.Z.zip`）；`latest.json` 的 `authorKit` URL 与实际资产名一致（V2.4.1 旧名已替换为 `qimo-dajiba-author-kit-V2.4.1.zip`；V2.4.0 历史旧名保留）；`registry.json` 的 sha/size 与包文件一致。
 - App 内：检查更新读到 `latest.json`；课程库列出官方/社区；核心版可安装启明杯；完整备份可恢复；图标/manifest 生效（非截断）。
 - 历史：`docs/images/v21/`、`docs/images/v2/`、旧发布说明保留；历史截图目录不要删。
-- Gitee/EdgeOne：**未上线**；按 [Gitee 与国内入口同步清单](Gitee与国内入口同步清单.md) 待凭证后同步；`tools/gitee_sync.sh` 仅做镜像推送辅助；Gitee Pages 已下线不可用。
+- Gitee：**已上线**（2026-12-31，<https://gitee.com/junbzg/qmdjb>；镜像 + 发行版附件；Gitee Pages 已下线，无在线网页）；后续版本用 `tools/gitee_sync.sh` 同步；腾讯云/EdgeOne 本轮暂缓。详见 [Gitee 与国内入口同步清单](Gitee与国内入口同步清单.md)。
 
 ## 4. 源码与构建布局
 
@@ -67,7 +67,7 @@ Pages 工作流：`main` 更新/手动触发 → `node tools/preflight.mjs --pyt
 - **图标/Pages**：只改 `site/` 与 `template.html` 的 32 favicon；运行 `check_icons.py` 离线 + `--pages`；不要把大图内嵌回单文件；不要引入 SW/PWA/外链 CDN；manifest 无外链。图标素材来源/许可写入 NOTICE。
 - **截图**：`node tests/browser/v24-shots.mjs` 生成 `tests/screenshots/v24/` + `docs/images/v24/` + README 清单 + manifest；需先构建最新 dist；历史 v21/v2 不删；改 UI 时同步 README/使用说明/发布说明中的清单。
 - **文档审计**：发布前 `grep -RIn "V2\.4\.2\|V2\.4\.1\|V2\.4\.0\|V2\.2\.0"` 区分当前/历史/合法引用；当前口径应只写 V2.4.2 与对应 `V2.4.2` 资产/路径，V2.4.1/V2.4.0 仅保留在历史发布/设计/格式引入说明；历史发布说明/截图/设计记录中的旧值（如 V2.2.0/4.81 MB/旧断言数）保留。
-- **Gitee/EdgeOne**：凭证/账号/域名就绪后按 [Gitee 与国内入口同步清单](Gitee与国内入口同步清单.md) 执行；`tools/gitee_sync.sh` 仅镜像推送；Gitee Pages 不可用；未完成前不得宣称已上线。
+- **Gitee**：已上线；后续版本按 [Gitee 与国内入口同步清单](Gitee与国内入口同步清单.md) 用 `tools/gitee_sync.sh --version X.Y.Z` 推 main/tags + 发行版附件；Gitee Pages 不可用，不能宣称有 Gitee 在线网页；腾讯云/EdgeOne 待另开任务。
 - **依赖**：Dependabot 自动 PR 已关闭；每次发版前按 [依赖升级与发版检查](依赖升级与发版检查.md) 统一检查 Actions 与 `tests/browser` 依赖；升级后跑完整 preflight。
 
 ## 6. 安全与边界
@@ -88,5 +88,5 @@ Pages 工作流：`main` 更新/手动触发 → `node tools/preflight.mjs --pyt
 - [ ] `dist/` 未入库；无原始 PDF/课件/用户数据/个人路径；`tests/artifacts/`、`node_modules/` 未入库；`packs/`/`latest.json` 与 build 一致
 - [ ] CI、Pages、Release 均成功；Release 资产名与 tag 一致（full/core/作者包）；Pages 首页=核心、`/full.html`=全量、图标/manifest/packs/latest 200
 - [ ] 历史发布说明/截图保留；`docs/images/v24/README.md` 与 12 张图一致
-- [ ] Gitee/EdgeOne 未就绪时文档写“待同步”，不写已上线
+- [ ] Gitee 已上线时文档写“镜像/附件已上线，无 Gitee Pages”；腾讯云/EdgeOne 未就绪写“暂缓/待同步”，不写已上线
 - [ ] 第三方版权/署名问题已处理或有明确待办；完整备份/社区包边界已写入文档与 UI

@@ -9,11 +9,11 @@
 | [使用与原理说明.md](使用与原理说明.md) | V2.4.2 使用方法：四入口、列表与模式、课程库/检查更新、完整备份、幽灵/缺课、数据管理与单课程重置、方向设置、存储、题库、JS 入门与构建 |
 | [题库包格式.md](题库包格式.md) | `qmb-bank` V2.4：`formatVersion 1/2`、新元数据、`sha256` 计算、Registry/collection、来源/信任边界、兼容、本地/官方/社区、备份口径、示例 |
 | [存档兼容性.md](存档兼容性.md) | 存储键（`qmb_v21_*` + IndexedDB `qmb_packs_v1`）、v4 结构、v1–v3 迁移、旧 `qmb_banks_v1` 迁移、QMB1–QMB4、完整备份与合并/覆盖语义 |
-| [已知问题.md](已知问题.md) | 当前已知限制（V2.4.2）、IndexedDB/浏览器边界、SW/PWA 未做、Gitee 待办、已修复问题（含 V2.4.2 作者包命名、V2.4.1 回退页视觉、V2.4.0 图标截断与 dead icon） |
+| [已知问题.md](已知问题.md) | 当前已知限制（V2.4.2）、IndexedDB/浏览器边界、SW/PWA 未做、Gitee 已上线/腾讯云暂缓、已修复问题（含 V2.4.2 作者包命名、V2.4.1 回退页视觉、V2.4.0 图标截断与 dead icon） |
 | [design/题库编写接口与能力限制.md](design/题库编写接口与能力限制.md) | 通用题库编写接口、能力边界（证明/符号填空/图片/知识卡/模考/导入/课程包元数据）与验收；课程编写者先读 |
 | [handoff/题库作者包/README.md](handoff/题库作者包/README.md) | 作者包 V2.4：模板/校验器/预览器/示例/`pack_meta.md`/许可与信任边界；模板与示例源 |
 | [handoff/题库编写接口与能力限制-单文件版.md](handoff/题库编写接口与能力限制-单文件版.md) | 可直接转发的接口文档（含工科数学分析附录）；与作者包配套，由 author-kit 维护 |
-| [Gitee与国内入口同步清单.md](Gitee与国内入口同步清单.md) | Gitee 镜像/发行版附件与 EdgeOne 国内入口的**待办清单**（待凭证；未上线；Gitee Pages 已下线） |
+| [Gitee与国内入口同步清单.md](Gitee与国内入口同步清单.md) | Gitee 镜像/发行版附件（**已上线**）与腾讯云/EdgeOne 国内入口（**本轮暂缓**）；Gitee Pages 已下线 |
 | [MAINTAINING.md](MAINTAINING.md) | 维护、版本发布、Pages/Release 流程、模块布局、测试与截图约定 |
 | [依赖升级与发版检查.md](依赖升级与发版检查.md) | Dependabot 关闭后的发版前依赖升级清单、Actions/测试依赖基线与升级原则 |
 | [question-bank-sources.md](question-bank-sources.md) | 建库早期公开题库资源调研、许可探测与来源记录（历史调研，复用前核对原站条款） |
