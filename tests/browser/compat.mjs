@@ -10,7 +10,7 @@ import { pathToFileURL, fileURLToPath } from 'node:url';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-const HTML = fileURLToPath(new URL('../../dist/期末大绩霸V2.4.2.html', import.meta.url));
+const HTML = fileURLToPath(new URL('../../dist/期末大绩霸V2.5.0.html', import.meta.url));
 const URL_HTML = pathToFileURL(HTML).href;
 const RUN = new Date().toISOString().replace(/[:.]/g, '-');
 const OUT = fileURLToPath(new URL(`../artifacts/${RUN}/`, import.meta.url));
@@ -143,14 +143,14 @@ async function importCode(page, code, { mode = 'merge' } = {}){
 }
 const store = async (page, settle = 450) => { await wait(settle); return page.evaluate(() => { try { if (typeof savePending !== 'undefined' && savePending && typeof writeStore === 'function'){ clearTimeout(saveTimer); savePending = false; writeStore(); } } catch (e) {} return JSON.parse(localStorage.getItem('qmb_v21_bank') || 'null'); }); };
 
-await test('v2 原始 JSON / QMB2 存档码：旧字段映射、pos 触发 seq 轮、默认列表', async () => {
+await test('v2 原始 JSON / QMB2 存档码：旧字段映射、pos 触发 seq 轮、默认列表退场', async () => {
   const { page, errors } = await open();
   const raw = await page.evaluate(v2 => { const r = parseSavePayload(JSON.stringify(v2)); return { ok: r.ok, meta: r.meta, p: Object.keys(r.incoming.progress), wrong: r.incoming.progress['qmb/js-002'] && r.incoming.progress['qmb/js-002'].wrongBook, fav: Object.keys(r.incoming.fav), lists: r.incoming.lists.length, scope: r.incoming.scopeByCourse['ai-cs-a'], rounds: Object.keys(r.incoming.rounds), inRound: r.incoming.rounds.seq && r.incoming.rounds.seq.scopeKey, mode: r.incoming.mode, only: r.incoming.onlyUnseen, hidden: r.incoming.set.hiddenDirs }; }, v2Store());
   check(raw.ok, 'v2 JSON 可解析');
   eq(raw.p.sort(), [AI_KEY, QMB_KEY, QMB_KEY2, XG_KEY].sort(), 'v2 题目/错题/旧复习映射为 progress');
   eq(raw.wrong, true, '旧错题 key 映射为 wrongBook');
   eq(raw.fav, [AI_KEY2], '收藏保留');
-  eq(raw.lists, 4, '补全 4 个默认列表（含工数）');
+  eq(raw.lists, 0, '默认列表退场（默认练习=动态全部）');
   eq(raw.scope, { kind: 'dynamic', id: 'all' }, 'v2 默认当前 → 动态全部');
   eq(raw.rounds, ['seq'], '旧 pos>0 触发 seq 当前轮');
   check(!!raw.inRound, 'seq 轮绑定当前范围');
@@ -168,7 +168,7 @@ await test('v2 原始 JSON / QMB2 存档码：旧字段映射、pos 触发 seq �
   eq(st.progress[AI_KEY].attempts, 3, 'QMB2 导入统计 attempts');
   eq(st.progress[QMB_KEY2].wrongBook, true, 'QMB2 导入错题');
   eq(st.fav[AI_KEY2] !== undefined, true, 'QMB2 导入收藏');
-  check(st.lists.length >= 3, 'QMB2 导入后列表存在');
+  eq(st.lists.length, 0, 'QMB2 导入后无默认列表');
   check(st.rounds.seq && st.rounds.seq.keys.length > 0 && st.rounds.seq.keys.every(k => !st.progress[k] || !st.progress[k].done), 'QMB2 导入的 seq 轮只含未答题');
   eq(errors.length, 0, 'v2 导入无页面错误');
 });
@@ -184,7 +184,7 @@ await test('v1 / QMB1 单课程：题号补全、别名与默认范围', async (
   eq(raw.course, 'qmb', 'v1 课程归属启明杯');
   eq(raw.wrong, true, 'v1 错题保留');
   eq(raw.fav, ['qmb/js-003'], 'v1 收藏保留');
-  eq(raw.lists, 4, 'v1 补全 4 个默认列表（含工数）');
+  eq(raw.lists, 0, 'v1 默认列表退场（默认练习=动态全部）');
   // QMB1 UI
   const { page: p2 } = await open();
   const code = qmbCode(1, { v: 1, app: 'V1.0', bank: '单课程', data: v1Store() });

@@ -37,7 +37,7 @@ function recentChipHtml(l, selected){
   const courseName = listCourseLabel(l);
   return `<button type="button" class="home-recent-chip ${selected ? 'on' : ''}" data-act="home-pick-scope" data-scope-key="list:${esc(l.id)}" aria-pressed="${selected}" title="${esc(l.name + (courseName ? ' · ' + courseName : ''))}">
     <span class="home-course-dot" style="--cc:${esc(cc)}" aria-hidden="true"></span>
-    <span class="home-recent-name">${esc(l.name)}</span>${l.default ? '<span class="home-tag">默认</span>' : ''}
+    <span class="home-recent-name">${esc(l.name)}</span>
   </button>`;
 }
 function homeOverviewHtml(){
@@ -108,7 +108,6 @@ function homeCardHtml(mode){
   const barPct = ri.N ? Math.min(100, Math.round(ri.a / ri.N * 100)) : 0;
   const titleBadges = [];
   if (isList){
-    if (list.default) titleBadges.push('<span class="badge neutral">默认</span>');
     if (list.courseId === '__mix__' || listCourseIds(list).length > 1) titleBadges.push(`<span class="badge neutral">${esc(listCourseLabel(list))}</span>`);
   }
   const editBtn = isList ? `<button type="button" class="icon-btn home-edit-btn" data-act="home-edit-list" data-list-id="${esc(list.id)}" aria-label="编辑列表" title="编辑列表">${icon('edit')}</button>` : '';
@@ -408,7 +407,7 @@ function practiceExamples(){
   let list = S.lists.find(l => l.source === 'examples' && l.courseId === c.id);
   if (!list){
     list = {
-      id: newListId(), name: '例题集中练', courseId: c.id, default: false, ephemeral: false,
+      id: newListId(), name: '例题集中练', courseId: c.id, ephemeral: false,
       source: 'examples', keys: listQ.map(q => q.key), createdAt: Date.now(), updatedAt: Date.now(),
       customized: true, note: '由课程例题生成'
     };

@@ -1,0 +1,84 @@
+{
+  "version": "V2.5.0",
+  "generated": "2026-12-31T10:16:52.755Z",
+  "shots": [
+    {
+      "name": "v25-home-desktop.png",
+      "w": 1280,
+      "h": 900,
+      "kb": 112
+    },
+    {
+      "name": "v25-me-hub.png",
+      "w": 1280,
+      "h": 900,
+      "kb": 168
+    },
+    {
+      "name": "v25-me-mobile.png",
+      "w": 390,
+      "h": 844,
+      "kb": 116
+    },
+    {
+      "name": "v25-data.png",
+      "w": 1280,
+      "h": 900,
+      "kb": 152
+    },
+    {
+      "name": "v25-settings.png",
+      "w": 1280,
+      "h": 900,
+      "kb": 120
+    },
+    {
+      "name": "v25-tools.png",
+      "w": 1280,
+      "h": 900,
+      "kb": 81
+    },
+    {
+      "name": "v25-about.png",
+      "w": 1280,
+      "h": 900,
+      "kb": 78
+    },
+    {
+      "name": "v25-lists.png",
+      "w": 1280,
+      "h": 900,
+      "kb": 107
+    },
+    {
+      "name": "v25-workspace.png",
+      "w": 1280,
+      "h": 900,
+      "kb": 105
+    },
+    {
+      "name": "v25-picker.png",
+      "w": 1280,
+      "h": 900,
+      "kb": 115
+    },
+    {
+      "name": "v25-batch.png",
+      "w": 1280,
+      "h": 900,
+      "kb": 132
+    },
+    {
+      "name": "v25-library.png",
+      "w": 1280,
+      "h": 900,
+      "kb": 250
+    },
+    {
+      "name": "v25-updates.png",
+      "w": 1280,
+      "h": 900,
+      "kb": 203
+    }
+  ]
+}

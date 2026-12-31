@@ -164,7 +164,6 @@ function ddIconFor(sel){
   if (sel.matches('[data-builder-manual-scope],#searchScope,#histcourse')) return 'book';
   if (sel.matches('[data-set="examtemplate"]')) return 'file';
   if (sel.matches('[data-set="autoDelay"]')) return 'clock';
-  if (sel.matches('[data-merge-target]')) return 'merge';
   return 'sliders';
 }
 function closeSelectMenu(refocus){
@@ -655,7 +654,7 @@ function setCourse(id, opts){
   save(true);
   applyTheme();
   closeModal(true);
-  if (view === 'editor' || view === 'builder' || view === 'summary' || view === 'examreport' || view === 'history' || view === 'welcome' || view === 'bankdoc'){
+  if (view === 'editor' || view === 'builder' || view === 'summary' || view === 'examreport' || view === 'history' || view === 'welcome' || view === 'bankdoc' || view === 'data' || view === 'settings' || view === 'tools' || view === 'about'){
     go('practice', { flash: '已切换到「' + COURSE_MAP[id].short + '」' });
   }else if (view === 'search'){
     state.search.picked = {};

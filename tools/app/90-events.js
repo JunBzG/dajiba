@@ -151,7 +151,7 @@ document.addEventListener('click', e => {
     if (act === 'go-data-manage'){
       const cid = actEl.getAttribute('data-course');
       closeAnyModal();
-      if (view !== 'me') go('me'); else render();
+      if (view !== 'data') go('data'); else render();
       setTimeout(() => {
         try{
           const el = document.getElementById('dataManageCard');
@@ -222,13 +222,9 @@ document.addEventListener('click', e => {
     }
     if (act === 'knowledge-examples'){ openExamplesList(actEl.getAttribute('data-dir') || ''); return; }
     if (act === 'practice-examples'){ practiceExamples(); return; }
-    if (act === 'open-weak'){ openWeakDialog(); return; }
-    if (act === 'practice-search'){ go('search'); return; }
     if (act === 'open-question'){ openQuestionDetail(key); return; }
     if (act === 'open-editor'){ openEditor(listId || (getCurrentList() || {}).id); return; }
     if (act === 'new-list'){ openBuilder({ mode: 'new' }); return; }
-    if (act === 'quick-wrong'){ openBuilder({ mode: 'new', source: 'wrong' }); return; }
-    if (act === 'quick-fav'){ openBuilder({ mode: 'new', source: 'fav' }); return; }
     if (act === 'legacy-guide-dismiss'){ legacyGuideDismiss(); return; }
     if (act === 'legacy-guide-import'){ legacyGuideImport(); return; }
     if (act === 'legacy-guide-read'){ legacyGuideRead(); return; }
@@ -261,14 +257,13 @@ document.addEventListener('click', e => {
     if (act === 'list-select'){ state.lists.selected = state.lists.selected || {}; if (state.lists.selected[listId]) delete state.lists.selected[listId]; else state.lists.selected[listId] = 1; rerenderPreserveScroll(); return; }
     if (act === 'lists-manage'){ toggleManageMode(); return; }
     if (act === 'lists-manage-cancel'){ toggleManageMode(false); return; }
-    if (act === 'batch-merge'){ openMergeDialog({ listIds: Object.keys(state.lists.selected || {}) }); return; }
+    if (act === 'batch-union'){ batchCombineLists('union'); return; }
+    if (act === 'batch-intersect'){ batchCombineLists('intersect'); return; }
     if (act === 'batch-delete'){ batchDeleteLists(); return; }
     if (act === 'list-rename'){ closeModal(true); openRenameDialog(listId); return; }
     if (act === 'rename-save'){ saveRename(); return; }
     if (act === 'list-menu'){ openListMenu(listId); return; }
-    if (act === 'list-merge'){ openMergeDialog({ listId }); return; }
     if (act === 'list-delete'){ deleteListFlow(listId); return; }
-    if (act === 'list-reset-default'){ resetDefaultListFlow(listId); return; }
     if (act === 'lists-filter-all'){ state.lists.filter = 'all'; rerenderPreserveScroll(); return; }
     if (act === 'editor-remove'){ editorRemoveSingle(key); return; }
     if (act === 'editor-bulk-remove'){ editorBulkRemove(); return; }
@@ -291,8 +286,6 @@ document.addEventListener('click', e => {
     if (act === 'weak-generate'){ weakGenerate(); return; }
     if (act === 'weak-go-practice'){ closeModal(true); go('practice'); return; }
     if (act === 'weak-go-builder'){ closeModal(true); openBuilder({ mode: 'new' }); return; }
-    if (act === 'merge-confirm'){ mergeConfirm(); return; }
-    if (act === 'merge-new-list'){ closeModal(true); openBuilder({ mode: 'new' }); return; }
     // 检索
     if (act === 'search-go'){ searchGo(); return; }
     if (act === 'search-focus'){ searchFocus(); return; }
@@ -562,7 +555,7 @@ function resetAllFlow(){
   confirmDialog({
     title: '清空全部进度？',
     sub: '此操作不可撤销，建议先导出完整备份',
-    body: '<div class="confirm-warn">' + icon('alert') + ' 删除作答统计、错题、收藏、笔记、列表、模考与日志，并恢复默认列表；保留已安装课程、课程包、课程顺序、主题与方向设置；其他课程不受影响。</div>',
+    body: '<div class="confirm-warn">' + icon('alert') + ' 删除作答统计、错题、收藏、笔记、列表、模考与日志；保留已安装课程、课程包、课程顺序、主题与方向设置；其他课程不受影响。</div>',
     okLabel: '清空全部进度',
     danger: true,
     onOk: () => {
@@ -575,8 +568,14 @@ function resetAllFlow(){
       state.homeMenuOpen = false;
       applyTheme();
       closeModal(true);
-      go('practice', { flash: '已清空全部进度并恢复默认列表。', flashType: 'success' });
-      notify('已清空全部进度', 'success', { duration: 1800 });
+      const wasData = view === 'data';
+      if (wasData){
+        render();
+        notify('已清空全部进度', 'success', { duration: 1800 });
+      } else {
+        go('practice', { flash: '已清空全部进度。', flashType: 'success' });
+        notify('已清空全部进度', 'success', { duration: 1800 });
+      }
     }
   });
 }
@@ -758,24 +757,6 @@ document.addEventListener('change', e => {
   }
   if (t.matches('[data-weak-sort]')){ state.weakDialog = state.weakDialog || { sort: 'balanced', len: 20 }; state.weakDialog.sort = t.value || 'balanced'; paintWeakDialog(); return; }
   if (t.matches('#weakLenInput')){ state.weakDialog = state.weakDialog || { sort: 'balanced', len: 20 }; state.weakDialog.len = clamp(Number(t.value) || 20, 1, 200); paintWeakDialog(); return; }
-  if (t.matches('[data-merge-target]')){
-    const m = state.merge; if (!m) return;
-    m.targetId = t.value;
-    if (m.targetId !== '__new__'){
-      if (m.sourceIds && m.sourceIds[m.targetId]) delete m.sourceIds[m.targetId];
-      const { nonDef } = mergeCandidates();
-      const src = Object.keys(m.sourceIds || {}).filter(id => listById(id) && !listById(id).default && id !== m.targetId);
-      if (!src.length){
-        const other = nonDef.find(l => l.id !== m.targetId);
-        if (other) m.sourceIds[other.id] = 1;
-      }
-    }
-    paintMergeDialog(); return;
-  }
-  if (t.matches('[data-merge-source]')){
-    mergeToggleSource(t.getAttribute('data-merge-source'));
-    return;
-  }
   if (t.matches('[data-set="examtemplate"]')){
     const c = curCourse();
     const arr = (S.set.examTemplates && S.set.examTemplates[c.id]) || [];
@@ -902,12 +883,6 @@ document.addEventListener('input', e => {
     const err = $('#builderNameError'); if (err) err.hidden = true;
     return;
   }
-  if (t.id === 'mergeName'){
-    if (state.merge){ state.merge.newName = t.value; }
-    const pv = document.querySelector('.merge-preview .merge-summary b');
-    if (pv) pv.textContent = t.value.trim() || '未命名新列表';
-    return;
-  }
   if (t.id === 'importText'){
     if (state.import) state.import.text = t.value;
     return;
@@ -981,7 +956,6 @@ document.addEventListener('keydown', e => {
     if (e.key === 'Enter'){
       if (e.target && e.target.id === 'renameInput'){ e.preventDefault(); saveRename(); return; }
       if (e.target && e.target.id === 'tplName'){ e.preventDefault(); saveTemplateNow(); return; }
-      if (e.target && e.target.id === 'mergeName'){ e.preventDefault(); mergeConfirm(); return; }
       if (e.target && e.target.matches && e.target.matches('.confirm-modal') === false && document.querySelector('.confirm-modal') && !/TEXTAREA|SELECT/.test(tag || '')){
         const ok = $('.confirm-modal [data-act="confirm-ok"]'); if (ok){ e.preventDefault(); ok.click(); }
       }

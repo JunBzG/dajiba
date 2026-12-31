@@ -11,7 +11,7 @@ import { pathToFileURL, fileURLToPath } from 'node:url';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-const HTML = fileURLToPath(new URL('../../dist/期末大绩霸V2.4.2.html', import.meta.url));
+const HTML = fileURLToPath(new URL('../../dist/期末大绩霸V2.5.0.html', import.meta.url));
 const URL_HTML = pathToFileURL(HTML).href;
 const RUN = new Date().toISOString().replace(/[:.]/g, '-');
 const OUT = fileURLToPath(new URL(`../artifacts/${RUN}/`, import.meta.url));
@@ -219,6 +219,8 @@ await test('默认首选：工科数学分析（上）· 545 题 + 知识卡 + �
   const chrome = await page.evaluate(() => ({ side: document.querySelector('#sideCourseMain')?.innerText || '', pill: document.querySelector('#coursePill')?.innerText || '' }));
   check(/工数上/.test(chrome.side + chrome.pill) && /545 题可练/.test(chrome.side), '课程切换器显示工数简称与题量', chrome);
   await page.locator('.side-nav [data-nav="me"]').click(); await waitView(page, 'me');
+  await page.locator('[data-go="about"]').click(); await waitView(page, 'about');
+  await page.locator('#app details').first().evaluate(el => { el.open = true; });
   const me = await appText(page);
   check(/刘一凡/.test(me) && /工科数学分析（上）/.test(me), '关于页署名刘一凡与工数课程');
   check(await page.locator('a[href*="Liuyifan616161"]').count() > 0, '关于页含刘一凡 GitHub 链接');
@@ -375,25 +377,27 @@ await test('提前结束、继续本轮、用错题建列表与再刷一轮', as
   eq(await page.evaluate(() => ({ i: sess.i, len: sess.list.length })), { i: 0, len: 1 }, '再刷一轮重新从第 1 题开始');
 });
 
-await test('列表库、默认列表置首与编辑入口', async () => {
+await test('列表库、当前范围与编辑入口', async () => {
   const { page } = await fresh({}, { width: 1280, height: 900 });
+  const lid = await page.evaluate(() => { const ai = COURSE_MAP['ai-cs-a']; const keys = ai.qs.filter(q => q.type === 'single').slice(0, 3).map(q => q.key); return createListFromKeys(keys, 'AI 小测', { source: 'manual', switchTo: false }).id; });
   await nav(page, 'lists');
   const lt = await appText(page);
-  for (const s of ['选题', '列表', '默认列表', '开始刷题', '编辑', '改名']) includes(lt, s, '列表页：' + s);
-  eq(await page.locator('[data-testid="list-card"]').count(), 4, '列表库展示 4 个默认列表（含工数）');
+  for (const s of ['选题', '列表', 'AI 小测', '开始刷题', '编辑', '管理列表']) includes(lt, s, '列表页：' + s);
+  eq(await page.locator('[data-testid="list-card"]').count(), 1, '列表库展示自建列表（无默认列表）');
+  eq(await page.locator('.list-rename-btn').count(), 1, '列表名后有改名铅笔');
   eq(await page.locator('[data-testid="current-list-card"], [data-testid="current-list-hero"], .current-list-hero').count(), 0, '选题页无当前范围卡');
-  await page.locator('[data-testid="list-card"][data-list-id="default:ai-cs-a"] [data-act="list-open"]').click(); await waitView(page, 'practice');
-  includes(await page.locator('[data-testid="home-card"]').innerText(), '默认练习', '点默认列表后首页选中');
-  eq(await page.evaluate(() => currentScope()), { kind: 'list', id: 'default:ai-cs-a' }, '当前范围是默认列表');
+  await page.locator('[data-testid="list-card"][data-list-name="AI 小测"] [data-act="list-open"]').click(); await waitView(page, 'practice');
+  includes(await page.locator('[data-testid="home-card"]').innerText(), 'AI 小测', '点列表后首页选中');
+  eq(await page.evaluate(() => currentScope()), { kind: 'list', id: lid }, '当前范围是所选列表');
   const rec = await page.locator('[data-testid="recent-row"]').innerText();
-  includes(rec, '默认练习', '默认列表进入最近行');
+  includes(rec, 'AI 小测', '列表进入最近行');
   const firstChip = await page.locator('.home-recent-chip').first().innerText();
-  includes(firstChip, '默认练习', '默认列表在最近行首位');
-  eq(await page.locator('.home-recent-chip.on').first().innerText().then(x => x.includes('默认练习')), true, '最近行选中默认列表');
+  includes(firstChip, 'AI 小测', '列表在最近行首位');
+  eq(await page.locator('.home-recent-chip.on').first().innerText().then(x => x.includes('AI 小测')), true, '最近行选中列表');
   eq(await page.locator('[data-act="home-edit-list"]').count(), 1, '列表范围卡片有编辑入口');
   await page.locator('[data-act="home-edit-list"]').click(); await waitView(page, 'editor');
-  includes(await appText(page), '调整名称、题目与顺序', '编辑入口打开编辑器');
-  await page.locator('[data-go="lists"]').first().click(); await waitView(page, 'lists');
+  includes(await appText(page), '保存', '编辑入口打开列表工作区');
+  await page.locator('[data-act="ws-back"]').first().click(); await waitView(page, 'lists');
   // 切换课程再切回：每门课记范围（列表页切换课程后停留在列表页）
   await page.locator('#sideCourse').click(); await page.waitForTimeout(300);
   await page.locator('[data-act="course-pick"][data-course="xigai"]').click(); await page.waitForTimeout(500);
@@ -402,7 +406,7 @@ await test('列表库、默认列表置首与编辑入口', async () => {
   await page.locator('.side-nav [data-nav="practice"]').click(); await waitView(page, 'practice');
   await page.locator('#sideCourse').click(); await page.waitForTimeout(300);
   await page.locator('[data-act="course-pick"][data-course="ai-cs-a"]').click(); await waitView(page, 'practice');
-  eq(await page.evaluate(() => currentScope()), { kind: 'list', id: 'default:ai-cs-a' }, '切回课程恢复上次列表范围');
+  eq(await page.evaluate(() => currentScope()), { kind: 'list', id: lid }, '切回课程恢复上次列表范围');
 });
 
 await test('动态范围实时更新、只未刷隐藏与错题/收藏/薄弱', async () => {
@@ -552,36 +556,58 @@ await test('判分、人工认可与全局 progress', async () => {
   includes(await page.locator('.exp').innerText(), '自评', '自评后显示结果');
 });
 
-await test('列表新建、合并、编辑移除与删除', async () => {
+await test('列表新建、批量并/交、编辑移除与删除', async () => {
   const { page } = await fresh({}, { width: 1280, height: 900 });
   await page.evaluate(() => { S.set.autoNext = false; save(true); });
   await nav(page, 'lists');
-  await page.locator('[data-act="new-list"]').first().click(); await waitView(page, 'builder');
-  const bt = await appText(page);
-  for (const s of ['全部题目', '错题', '收藏', '薄弱点', '未刷题', '方向', '题型', '手动勾选']) includes(bt, s, '新建来源：' + s);
-  check(!/每日一练/.test(bt), '新建来源隐藏每日一练');
-  check(!/多学科混刷/.test(bt), '新建来源已移除多学科混刷');
-  await page.locator('[data-builder-source="manual"]').click(); await page.waitForTimeout(300);
-  // 手动勾选两题
-  await page.locator('.manual-row').first().click();
-  await page.waitForTimeout(250);
-  await page.locator('#builderName').fill('手动两题');
-  await page.locator('[data-testid="builder-create"]').click(); await waitView(page, 'practice');
-  const card = await page.locator('[data-testid="home-card"]').innerText();
-  includes(card, '手动两题', '创建后首页选中新列表');
-  includes(await page.locator('[data-testid="recent-row"]').innerText(), '手动两题', '新列表进入最近行');
-  // 编辑并移除 1 题
-  await page.locator('[data-act="home-edit-list"]').click(); await waitView(page, 'editor');
+  await page.locator('[data-act="new-list"]').first().click(); await waitView(page, 'editor');
+  includes(await appText(page), '列表还是空的', '新建列表从空列表开始');
+  await page.locator('[data-act="ws-add"]').click(); await waitView(page, 'builder');
+  includes(await appText(page), '添加题目', '新增进入候选题目页');
+  await page.locator('[data-ws-check]').nth(0).check();
+  await page.locator('[data-ws-check]').nth(1).check();
+  await page.locator('[data-act="ws-pick-confirm"]').click(); await waitView(page, 'editor');
+  await page.locator('#wsName').fill('手动两题');
+  await page.locator('[data-act="ws-save"]').click(); await waitView(page, 'lists');
+  includes(await appText(page), '手动两题', '新建列表出现在选题页');
+  eq(await page.evaluate(() => currentScope().kind), 'list', '新建列表成为当前范围');
+  // 编辑并移除 1 题（显式保存）
+  await page.locator('[data-testid="list-card"][data-list-name="手动两题"] [data-act="open-editor"]').click(); await waitView(page, 'editor');
   const before = await page.evaluate(() => listById(currentScope().id).keys.length);
-  await page.locator('[data-act="editor-remove"]').first().click(); await page.waitForTimeout(450);
+  await page.locator('[data-ws-check]').first().check();
+  await page.locator('[data-act="ws-remove-selected"]').click(); await page.waitForTimeout(350);
+  includes(await modalText(page), '从列表移除', '移除所选先确认');
+  await page.locator('[data-act="confirm-ok"]').click(); await page.waitForTimeout(500);
+  await page.locator('[data-act="ws-save"]').click(); await waitView(page, 'lists');
   const after = await page.evaluate(() => listById(currentScope().id).keys.length);
-  eq(after, before - 1, '编辑器移除 1 题');
-  await page.locator('[data-go="lists"]').first().click(); await waitView(page, 'lists');
-  // 删除自建列表（回到默认列表）
-  const delBtn = page.locator('[data-testid="list-card"][data-list-name="手动两题"] [data-act="list-menu"]');
-  await delBtn.click(); await page.waitForTimeout(350);
-  await page.locator('[data-act="list-delete"]').click(); await page.waitForTimeout(300);
-  includes(await modalText(page), '列表不可恢复', '删除列表确认说明');
+  eq(after, before - 1, '工作区移除 1 题并显式保存');
+  // 再建一个列表：并集/交集均保留原列表
+  await page.evaluate(() => { const c = COURSE_MAP['math-analysis']; createListFromKeys(c.qs.slice(1, 4).map(q => q.key), '列表B', { source: 'manual', switchTo: false }); save(true); render(); });
+  await page.waitForTimeout(350);
+  await page.locator('[data-act="lists-manage"]').click(); await page.waitForTimeout(250);
+  await page.locator('[data-testid="list-card"][data-list-name="手动两题"] [data-act="list-select"]').click();
+  await page.locator('[data-testid="list-card"][data-list-name="列表B"] [data-act="list-select"]').click();
+  await page.locator('[data-act="batch-union"]').click(); await page.waitForTimeout(500);
+  const union = await page.evaluate(() => ({ names: S.lists.map(l => l.name), merge: S.lists.find(l => l.source === 'merge') }));
+  check(!!union.merge && union.merge.keys.length === 3, '并集生成新列表（3 题）', union.merge && union.merge.keys.length);
+  check(union.names.includes('手动两题') && union.names.includes('列表B'), '并集保留原列表');
+  includes(union.merge.name, '合并列表', '并集命名合并列表');
+  // 交集：手动两题剩 1 题，列表B 3 题，交集 1 题
+  await page.locator('[data-act="lists-manage"]').click(); await page.waitForTimeout(250);
+  await page.locator('[data-testid="list-card"][data-list-name="手动两题"] [data-act="list-select"]').click();
+  await page.locator('[data-testid="list-card"][data-list-name="列表B"] [data-act="list-select"]').click();
+  await page.locator('[data-act="batch-intersect"]').click(); await page.waitForTimeout(500);
+  const inter = await page.evaluate(() => ({ names: S.lists.map(l => l.name), hit: S.lists.find(l => l.source === 'intersect') }));
+  check(!!inter.hit && inter.hit.keys.length === 1, '交集只保留共同题（1 题）', inter.hit && inter.hit.keys.length);
+  check(inter.names.includes('手动两题') && inter.names.includes('列表B'), '交集保留原列表');
+  includes(inter.hit.name, '共同题列表', '交集命名共同题列表');
+  // 打开手动两题设为当前，再批量删除它：当前范围回动态全部
+  await page.locator('[data-testid="list-card"][data-list-name="手动两题"] [data-act="list-open"]').click(); await waitView(page, 'practice');
+  await nav(page, 'lists');
+  await page.locator('[data-act="lists-manage"]').click(); await page.waitForTimeout(250);
+  await page.locator('[data-testid="list-card"][data-list-name="手动两题"] [data-act="list-select"]').click();
+  await page.locator('[data-act="batch-delete"]').click(); await page.waitForTimeout(350);
+  includes(await modalText(page), '不可恢复', '批量删除确认说明');
   await page.locator('[data-act="confirm-ok"]').click(); await page.waitForTimeout(500);
   check(!(await page.locator('[data-testid="list-card"][data-list-name="手动两题"]').count()), '删除后列表消失');
   eq(await page.evaluate(() => currentScope().kind), 'dynamic', '删除当前范围后回到动态全部');
@@ -589,8 +615,7 @@ await test('列表新建、合并、编辑移除与删除', async () => {
 
 await test('题库检索：动态范围不提供加入当前，自建列表才提供；新建回首页', async () => {
   const { page } = await fresh({}, { width: 1280, height: 900 });
-  await nav(page, 'lists');
-  await page.locator('[data-act="practice-search"]').first().click(); await waitView(page, 'search');
+  await page.evaluate(() => go('search')); await waitView(page, 'search');
   await page.locator('#searchInput').fill('图灵');
   await page.locator('[data-act="search-go"]').click(); await page.waitForTimeout(600);
   const meta = await page.locator('.search-meta').innerText();
@@ -603,7 +628,7 @@ await test('题库检索：动态范围不提供加入当前，自建列表才�
   includes(await page.locator('[data-testid="recent-row"]').innerText(), '检索选题', '新列表进入最近行');
   // 切到自建列表后检索可加入当前列表
   await page.locator('.side-nav [data-nav="lists"]').click(); await waitView(page, 'lists');
-  await page.locator('[data-act="practice-search"]').first().click(); await waitView(page, 'search');
+  await page.evaluate(() => go('search')); await waitView(page, 'search');
   await page.locator('[data-act="search-go"]').click(); await page.waitForTimeout(500);
   // 当前范围是检索新建的列表（自建）；加入按钮应可用
   // （上一步已经在列表范围，直接检查）
@@ -660,12 +685,13 @@ await test('我的：日志、导出 QMB4、导入合并/覆盖与预览', async
   await page.evaluate(() => { const q = curCourse().qs.find(x => x.type === 'single'); recordAnswer(q, true, 2, 'seq', [q.answer[0]], false); S.fav[q.key] = Date.now(); save(true); render(); });
   await nav(page, 'me');
   const mt = await appText(page);
-  for (const s of ['我的', '导入存档', '导出完整备份', '仅导出进度', '数据管理', '课程与课程库', '记录与工具']) includes(mt, s, '我的页：' + s);
+  for (const s of ['我的', '导出完整备份', '仅导出进度', '导入存档', '数据管理', '课程管理', '记录与工具', '设置', '帮助与关于']) includes(mt, s, '我的 hub：' + s);
   check(!/今日练习入口/.test(mt), '我的页无今日练习入口开关');
-  // 日志
+  // 日志（经记录与工具子页）
+  await page.locator('[data-go="tools"]').first().click(); await waitView(page, 'tools');
   await page.locator('[data-go="history"]').first().click(); await waitView(page, 'history');
   includes(await appText(page), '共 1 次作答', '答题日志显示总次数');
-  await page.locator('.editor-topbar [data-go="me"]').click(); await waitView(page, 'me');
+  await page.evaluate(() => go('me')); await waitView(page, 'me');
   // 导出
   await page.locator('[data-act="open-export"]').first().click(); await page.waitForTimeout(400);
   const code = await page.locator('#exportCode').inputValue();
@@ -711,7 +737,7 @@ await test('旧版存档导入：v1/v2/v3、旧今日列表与旧键隔离', asy
   eq(r.a.keys, ['ai-cs-a/c1-001', 'qmb/js-002'], 'v2 统计/错题映射为 progress');
   eq(r.a.rounds, ['seq'], 'v2 pos>0 触发 seq 当前轮');
   eq(r.a.scope, { kind: 'dynamic', id: 'all' }, 'v2 默认列表映射为动态全部');
-  eq(r.a.lists, 4, 'v2 补全 4 个默认列表（含工数）');
+  eq(r.a.lists, 0, 'v2 默认列表退场（默认练习=动态全部）');
   check(r.b.ok && r.b.label === '存档码 QMB2', 'QMB2 存档码可解析');
   check(r.c.ok && r.c.label === '存档码 QMB1', 'QMB1 存档码可解析');
   eq(r.c.keys, ['qmb/js-001', 'qmb/js-002'], 'v1 单课程题号补全 qmb/ 前缀');
@@ -720,6 +746,7 @@ await test('旧版存档导入：v1/v2/v3、旧今日列表与旧键隔离', asy
   const v3res = await page.evaluate(old => { const r = parseSavePayload(JSON.stringify(old)); return { ok: r.ok, lists: r.incoming.lists.map(l => ({ name: l.name, source: l.source, eph: l.ephemeral })), scope: r.incoming.scopeByCourse['ai-cs-a'] }; }, oldV3);
   check(v3res.ok, 'v3 原始 JSON 可解析');
   check(v3res.lists.some(l => l.name.includes('12月20日') && l.source === 'saved'), '旧已存今日列表转普通列表保留');
+  check(!v3res.lists.some(l => l.id === 'default:ai-cs-a'), '旧默认列表退场');
   check(!v3res.lists.some(l => l.name.includes('12月28日')), '旧临时今日列表丢弃');
   eq(v3res.scope, { kind: 'dynamic', id: 'all' }, '旧临时当前列表回动态全部');
   // 旧键隔离：导入前后旧键不变
@@ -786,20 +813,22 @@ await test('新增回归：横滑渐隐/仅点击滚入、禁用引导、IME、�
     eq(await page.evaluate(() => currentScope()), { kind: 'dynamic', id: 'all' }, '一键换到全部题目');
     eq(await page.locator('#modalRoot').innerText().then(x => x.trim()), '', '引导关闭');
   }
-  // IME：组合输入期间不重绘、不搜索；结束后再出结果
+  // IME：组合输入期间不重绘、不搜索；结束后再出结果（工作区新增候选页）
   {
     const { page } = await fresh({}, { width: 1280, height: 900 });
-    await nav(page, 'lists'); await page.locator('[data-act="new-list"]').first().click(); await waitView(page, 'builder');
-    await page.locator('[data-builder-source="manual"]').click(); await page.waitForTimeout(400);
-    await page.evaluate(() => { const el = document.querySelector('#manualSearch'); el.dataset.ident = 'keep'; el.focus(); el.dispatchEvent(new CompositionEvent('compositionstart', { bubbles: true, data: '' })); el.value = "tu'l"; el.dispatchEvent(new InputEvent('input', { bubbles: true, data: "tu'l", isComposing: true, inputType: 'insertCompositionText' })); });
+    await nav(page, 'lists'); await page.locator('[data-act="new-list"]').first().click(); await waitView(page, 'editor');
+    await page.locator('[data-act="ws-add"]').click(); await waitView(page, 'builder');
+    await page.locator('[data-act="ws-filter-toggle"]').click(); await page.waitForTimeout(350);
+    await page.evaluate(() => { const el = document.querySelector('#wsPickQuery'); el.dataset.ident = 'keep'; el.focus(); el.dispatchEvent(new CompositionEvent('compositionstart', { bubbles: true, data: '' })); el.value = "tu'l"; el.dispatchEvent(new InputEvent('input', { bubbles: true, data: "tu'l", isComposing: true, inputType: 'insertCompositionText' })); });
     await page.waitForTimeout(550);
-    const during = await page.evaluate(() => { const el = document.querySelector('#manualSearch'); return { val: el && el.value, ident: el && el.dataset.ident, hasResult: /找到\s*\d+\s*题/.test(document.querySelector('#app').innerText) }; });
-    eq(during, { val: "tu'l", ident: 'keep', hasResult: false }, '拼音组合期间输入框未重建、不提前搜索');
-    await page.evaluate(() => { const el = document.querySelector('#manualSearch'); el.value = '图灵'; el.dispatchEvent(new CompositionEvent('compositionend', { bubbles: true, data: '图灵' })); el.dispatchEvent(new InputEvent('input', { bubbles: true, data: '图灵', inputType: 'insertCompositionText' })); });
-    await page.waitForTimeout(700);
-    const after = await page.evaluate(() => ({ val: document.querySelector('#manualSearch')?.value, text: document.querySelector('#app').innerText.match(/找到[^\n]*/)?.[0] || '' }));
+    const during = await page.evaluate(() => { const el = document.querySelector('#wsPickQuery'); return { val: el && el.value, ident: el && el.dataset.ident, summary: document.getElementById('wsSummary')?.innerText || '' }; });
+    eq([during.val, during.ident], ["tu'l", 'keep'], '拼音组合期间输入框未重建');
+    includes(during.summary, '2,329', '组合期间不提前筛选');
+    await page.evaluate(() => { const el = document.querySelector('#wsPickQuery'); el.value = '图灵'; el.dispatchEvent(new CompositionEvent('compositionend', { bubbles: true, data: '图灵' })); el.dispatchEvent(new InputEvent('input', { bubbles: true, data: '图灵', inputType: 'insertCompositionText' })); });
+    await page.waitForTimeout(800);
+    const after = await page.evaluate(() => ({ val: document.querySelector('#wsPickQuery')?.value, summary: document.getElementById('wsSummary')?.innerText || '' }));
     eq(after.val, '图灵', '组合结束后保留最终中文');
-    includes(after.text, '找到 25 题', '组合结束后按最终关键词搜索');
+    includes(after.summary, '找到 27 题', '组合结束后按最终关键词筛选');
   }
   // 导入：切换合并/覆盖原位刷新，不重建弹层、不丢滚动位置
   {
@@ -823,8 +852,9 @@ await test('新增回归：横滑渐隐/仅点击滚入、禁用引导、IME、�
   }
 });
 
-await test('下拉列表统一：图2同款胶囊触发与菜单（列表/编辑器/检索/弹窗/键盘）', async () => {
+await test('下拉列表统一：列表/工作区/检索/弹窗/日志', async () => {
   const { page } = await fresh({}, { width: 1280, height: 900 });
+  await page.evaluate(() => { const c = curCourse(); createListFromKeys(c.qs.slice(0, 3).map(q => q.key), '下拉测试', { source: 'manual', switchTo: false }); save(true); render(); });
   await nav(page, 'lists'); await page.waitForTimeout(350);
   eq(await page.locator('select:not(.dd-native)').count(), 0, '列表页原生 select 全部隐藏');
   eq(await page.locator('.dd-trigger').count(), 1, '列表排序改为 1 个自定义触发');
@@ -838,23 +868,24 @@ await test('下拉列表统一：图2同款胶囊触发与菜单（列表/编辑
   eq(await page.locator('.dd-menu').count(), 0, '选择后菜单关闭');
   includes(await page.locator('.dd-trigger').first().innerText(), '最近创建', '触发文案同步');
   eq(await page.evaluate(() => document.querySelector('[data-lists-sort]').value), 'created', '原生 select 值同步');
-  // 编辑器 4 个筛选
-  await page.locator('[data-testid="list-card"][data-list-id="default:ai-cs-a"] [data-act="open-editor"]').click(); await waitView(page, 'editor');
-  eq(await page.locator('.dd-trigger').count(), 4, '编辑器 4 个筛选均自定义');
-  eq(await page.locator('select:not(.dd-native)').count(), 0, '编辑器原生 select 全部隐藏');
-  await page.locator('.dd-trigger').first().click(); await page.waitForTimeout(250);
+  // 工作区筛选（展开筛选面板后）
+  await page.locator('[data-testid="list-card"][data-list-name="下拉测试"] [data-act="open-editor"]').click(); await waitView(page, 'editor');
+  await page.locator('[data-act="ws-filter-toggle"]').click(); await page.waitForTimeout(350);
+  eq(await page.locator('.dd-trigger').count(), 6, '工作区 6 个筛选均自定义');
+  eq(await page.locator('select:not(.dd-native)').count(), 0, '工作区原生 select 全部隐藏');
+  await page.locator('.dd-trigger').nth(4).click(); await page.waitForTimeout(250);
   await page.locator('.dd-menu .dd-item').filter({ hasText: '错题 / 薄弱' }).click(); await page.waitForTimeout(450);
-  eq(await page.evaluate(() => state.editor.status), 'wrong', '状态筛选经自定义菜单生效');
+  eq(await page.evaluate(() => state.ws.status), 'wrong', '状态筛选经自定义菜单生效');
   // 检索范围
-  await nav(page, 'lists'); await page.locator('[data-act="practice-search"]').first().click(); await waitView(page, 'search');
+  await page.evaluate(() => go('search')); await waitView(page, 'search');
   eq(await page.locator('.dd-trigger').count(), 2, '检索 2 个下拉均自定义');
   await page.locator('.dd-trigger').first().click(); await page.waitForTimeout(250);
   await page.locator('.dd-menu .dd-item').nth(1).click(); await page.waitForTimeout(500);
   eq(await page.evaluate(() => state.search.scope), 'all', '检索范围经自定义菜单切到全部课程');
   includes(await page.locator('.dd-trigger').first().innerText(), '2329', '触发文案更新为全部课程');
-  // 弹窗内下拉
-  await page.evaluate(() => { recordAnswer(curCourse().qs.find(q => q.type === 'single'), false, 4, 'seq', ['A'], false); save(true); render(); });
-  await nav(page, 'lists'); await page.locator('[data-act="open-weak"]').first().click(); await page.waitForTimeout(450);
+  // 弹窗内下拉（薄弱点弹窗）
+  await page.evaluate(() => { recordAnswer(curCourse().qs.find(q => q.type === 'single'), false, 4, 'seq', ['A'], false); save(true); render(); openWeakDialog(); });
+  await page.waitForTimeout(500);
   eq(await page.locator('#modalRoot .dd-trigger').count(), 1, '弹窗内下拉也增强');
   await page.locator('#modalRoot .dd-trigger').click(); await page.waitForTimeout(250);
   eq(await page.locator('.dd-menu').count(), 1, '弹窗内菜单打开');
@@ -863,11 +894,11 @@ await test('下拉列表统一：图2同款胶囊触发与菜单（列表/编辑
   eq(await page.locator('.dd-menu').count(), 0, 'Escape 先关菜单');
   eq(await page.locator('.modal-dialog').count(), 1, 'Escape 不关闭弹窗');
   await page.locator('#modalRoot [data-close]').first().click(); await page.waitForTimeout(250);
-  // 我的 / 历史
+  // 我的 hub 无下拉；日志页保留 2 个
   await nav(page, 'me');
-  eq(await page.locator('select:not(.dd-native)').count(), 0, '我的页原生 select 全部隐藏');
-  check(await page.locator('.dd-trigger').count() >= 1, '我的页下拉已增强');
-  await page.locator('[data-go="history"]').first().click(); await waitView(page, 'history');
+  eq(await page.locator('select:not(.dd-native)').count(), 0, '我的页无原生 select 残留');
+  eq(await page.locator('.dd-trigger').count(), 0, '我的 hub 无筛选下拉');
+  await page.evaluate(() => go('history')); await waitView(page, 'history');
   eq(await page.locator('.dd-trigger').count(), 2, '日志页 2 个筛选均自定义');
   eq(await page.locator('select:not(.dd-native)').count(), 0, '日志页原生 select 全部隐藏');
 });
@@ -970,7 +1001,7 @@ await test('V2.4.2：知识卡按课程/公式渲染/导入题库携带', async 
   check(ik.body && ik.katex > 0, '导入课程知识卡可展示并渲染公式', ik);
 });
 
-await test('V2.4.2：知识卡章节筛选、最近列表课程色点、混刷下架与选题色点', async () => {
+await test('V2.4.2：知识卡章节筛选、最近列表课程色点、旧列表保留与空工作区', async () => {
   const { page } = await fresh({}, { width: 1280, height: 900 });
   // 知识卡筛选：全部 + 各章；点章节只显示本章；不再有旧说明
   await page.locator('[data-act="open-knowledge"]').first().click(); await page.waitForTimeout(400);
@@ -989,41 +1020,45 @@ await test('V2.4.2：知识卡章节筛选、最近列表课程色点、混刷�
   eq(await page.evaluate(() => document.querySelectorAll('.kn-chapter:not([hidden])').length), kf.total, '点全部恢复所有章节');
   await page.locator('#modalRoot [data-close]').first().click(); await page.waitForTimeout(250);
   // 动态行与最近行都带课程色点；当前课程色为 AI 青绿
-  const dots = await page.evaluate(() => ({ dyn: [...document.querySelectorAll('.home-scope-chip')].map(x => x.querySelector('.home-course-dot')?.style.getPropertyValue('--cc')), recent: [...document.querySelectorAll('.home-recent-chip')].map(x => x.querySelector('.home-course-dot')?.style.getPropertyValue('--cc')) }));
+  const dots = await page.evaluate(() => ({ dyn: [...document.querySelectorAll('.home-scope-chip')].map(x => x.querySelector('.home-course-dot')?.style.getPropertyValue('--cc')) }));
   eq(dots.dyn.length, 5, '动态行 5 个色点');
   eq(dots.dyn.every(c => c === '#0f766e'), true, '动态行统一当前课程色');
-  // 准备跨课程最近 + 旧今日 + 旧混刷
+  // 准备跨课程最近 + 旧今日 + 旧混刷（默认列表已退场）
   await page.evaluate(() => {
-    const c = curCourse();
-    const ai = defaultKeysForCourse(c).filter(k => BY_KEY[k].type === 'single').slice(0, 2);
-    const qmb = defaultKeysForCourse(COURSE_MAP.qmb).filter(k => BY_KEY[k].type === 'single').slice(0, 2);
-    createListFromKeys(ai, 'AI自定义', { source: 'manual', switchTo: false, mode: 'seq' });
-    createListFromKeys(qmb, '启明自定义', { source: 'manual', switchTo: false, mode: 'seq' });
-    S.lists.push({ id: 'legacy-daily', name: '今日练习 · 12-24', courseId: 'ai-cs-a', default: false, ephemeral: false, source: 'saved', legacyDaily: true, keys: ai, createdAt: 1, updatedAt: 1 });
-    S.lists.push({ id: 'legacy-mix', name: '全部可练题', courseId: '__mix__', default: false, ephemeral: false, source: 'mix', keys: [...ai, ...qmb], createdAt: 1, updatedAt: 1 });
-    touchRecentList('legacy-daily'); touchRecentList('legacy-mix'); touchRecentList('default:qmb'); touchRecentList('default:xigai'); touchRecentList('default:ai-cs-a'); touchRecentList(S.lists.find(l => l.name === 'AI自定义').id); touchRecentList(S.lists.find(l => l.name === '启明自定义').id);
+    const ai = COURSE_MAP['ai-cs-a'], qmb = COURSE_MAP.qmb, math = COURSE_MAP['math-analysis'];
+    const keys = c => c.qs.slice(0, 2).map(q => q.key);
+    const a = createListFromKeys(keys(ai), 'AI自定义', { source: 'manual', switchTo: false, mode: 'seq' });
+    const q = createListFromKeys(keys(qmb), '启明自定义', { source: 'manual', switchTo: false, mode: 'seq' });
+    const m = createListFromKeys(keys(math), '工数自定义', { source: 'manual', switchTo: false, mode: 'seq' });
+    S.lists.push({ id: 'legacy-daily', name: '今日练习 · 12-24', courseId: 'ai-cs-a', default: false, ephemeral: false, source: 'saved', legacyDaily: true, keys: keys(ai), createdAt: 1, updatedAt: 1 });
+    S.lists.push({ id: 'legacy-mix', name: '全部可练题', courseId: '__mix__', default: false, ephemeral: false, source: 'mix', keys: [...keys(ai), ...keys(qmb)], createdAt: 1, updatedAt: 1 });
+    touchRecentList('legacy-daily'); touchRecentList('legacy-mix'); touchRecentList(q.id); touchRecentList(m.id); touchRecentList(a.id);
     save(true); render();
   });
   await page.waitForTimeout(400);
   const rc = await page.evaluate(() => [...document.querySelectorAll('.home-recent-chip')].map(c => ({ t: c.innerText.replace(/\s+/g, ' ').trim(), cc: c.querySelector('.home-course-dot')?.style.getPropertyValue('--cc'), title: c.getAttribute('title') || '' })));
-  check(rc.length >= 4, '最近行有多个列表', rc.length);
+  check(rc.length >= 3, '最近行有多个列表', rc.length);
   check(!rc.some(x => /今日练习/.test(x.t)), '历史今日练习不进入最近行');
   check(!rc.some(x => /全部可练题/.test(x.t)), '旧混刷列表不进入最近行');
   const colors = new Set(rc.map(x => x.cc));
-  check(colors.has('#0f766e') && colors.has('#b91c1c') && colors.has('#2a5cf0'), '最近行用三课程色区分', rc);
+  check(colors.has('#0f766e') && colors.has('#6d4ce0') && colors.has('#2a5cf0'), '最近行用三课程色区分', rc);
   eq(rc[0].title.includes('人工智能A'), true, '当前课程列表排最前', rc[0]);
   check(rc.every(x => x.cc), '最近行每个列表都有色点');
-  // 选题页：用户列表/默认列表带课程色点；旧混刷保留且有徽章
+  // 选题页：自建/旧混刷/旧今日列表带课程色点；默认列表不再出现
   await nav(page, 'lists'); await page.waitForTimeout(350);
   const lc = await page.evaluate(() => [...document.querySelectorAll('[data-testid="list-card"]')].map(c => ({ name: c.getAttribute('data-list-name'), dots: c.querySelectorAll('.list-course-dot').length, mix: !!c.querySelector('.list-course-dot.mix'), badge: c.innerText.replace(/\s+/g, ' ') })));
   check(lc.every(x => x.dots === 1), '选题页每个列表一个课程色点');
   check(lc.some(x => x.name === '全部可练题' && x.mix), '旧混刷列表保留且用多色点');
   check(lc.some(x => /今日练习/.test(x.name)), '旧今日列表仍在选题页');
-  // 新建来源：8 种，无多学科混刷
-  await page.locator('[data-act="new-list"]').first().click(); await waitView(page, 'builder');
-  const bt = await page.evaluate(() => ({ text: document.querySelector('#app').innerText, sources: [...document.querySelectorAll('[data-builder-source]')].map(x => x.innerText.replace(/\s+/g, ' ').trim()) }));
-  eq(bt.sources.length, 8, '新建来源为 8 种');
-  check(!/多学科混刷/.test(bt.text), '多学科混刷入口已下架');
+  check(!lc.some(x => x.name === '默认练习'), '默认列表不再出现在选题页');
+  // 新建：空工作区 → 新增候选页；不再有 8 来源卡片
+  await page.locator('[data-act="new-list"]').first().click(); await waitView(page, 'editor');
+  includes(await appText(page), '列表还是空的', '新建列表从空工作区开始');
+  await page.locator('[data-act="ws-add"]').click(); await waitView(page, 'builder');
+  const bt = await page.evaluate(() => ({ text: document.querySelector('#app').innerText, rows: document.querySelectorAll('.ws-row').length }));
+  includes(bt.text, '添加题目', '新增进入候选题目页');
+  check(!/多学科混刷/.test(bt.text), '旧 8 来源/多学科混刷入口已下架');
+  check(bt.rows > 0, '候选页有题目可勾选');
 });
 
 await test('V2.4.2：左右滑切题（跟手/Q弹/锁定与末题不交卷）', async () => {
@@ -1096,17 +1131,14 @@ await test('V2.4.2：标题/副标题统一、字号层级、悬浮顶底栏与�
   eq(await page.locator('.home-head .page-sub').innerText(), '选范围、定模式，按你的节奏练题。', '刷题副标题');
   // 各页大标题 + 副标题 + 无 eyebrow
   await page.locator('.bottom-nav [data-nav="me"]').click(); await waitView(page, 'me'); await page.waitForTimeout(350);
-  const me = await page.evaluate(() => ({ title: document.querySelector('.page-head .page-title')?.innerText || '', sub: document.querySelector('.page-head .page-sub')?.innerText || '', eb: document.querySelectorAll('.eyebrow').length, desc: [...document.querySelectorAll('.setting-desc')].map(x => getComputedStyle(x).fontSize) }));
-  eq(me.title, '我的', '我的大标题');
-  check(/课程、备份与数据管理/.test(me.sub), '我的副标题');
-  eq(me.eb, 0, '我的无 eyebrow');
-  eq(me.desc.includes('12.5px'), true, '说明文字统一 12.5px');
-  await page.locator('[data-go="history"]').first().click(); await waitView(page, 'history');
+  const me = await page.evaluate(() => ({ title: document.querySelector('.page-head .page-title')?.innerText || '', sub: !!document.querySelector('.page-head .page-sub'), eb: document.querySelectorAll('.eyebrow').length }));
+  eq([me.title, me.sub, me.eb], ['我的', false, 0], '我的 hub：大标题、无副标题、无 eyebrow');
+  await page.evaluate(() => go('history')); await waitView(page, 'history');
   const his = await page.evaluate(() => ({ title: document.querySelector('.page-head .page-title')?.innerText || '', sub: !!document.querySelector('.page-head .page-sub'), eb: document.querySelectorAll('.eyebrow').length }));
   eq([his.title, his.sub, his.eb], ['答题日志', true, 0], '日志页大标题+副标题+无 eyebrow');
   await page.locator('.bottom-nav [data-nav="lists"]').click(); await waitView(page, 'lists');
   eq((await page.locator('.page-head .page-title').innerText()), '选题', '选题大标题');
-  eq(await page.locator('.page-head .page-sub').count(), 1, '选题有副标题');
+  eq(await page.locator('.page-head .page-sub').count(), 0, '选题无副标题');
   await page.locator('.bottom-nav [data-nav="exam"]').click(); await waitView(page, 'exam');
   eq(await page.locator('.page-head .page-title').innerText(), '模拟考', '模拟考大标题');
   eq(await page.locator('.page-head .page-sub').count(), 1, '模拟考有副标题');
@@ -1124,6 +1156,8 @@ await test('V2.4.2：标题/副标题统一、字号层级、悬浮顶底栏与�
   // 滚动：下滑收起、上滑出现
   await page.locator('[data-act="run-back"]').click(); await waitView(page, 'practice'); await page.waitForTimeout(350);
   await page.locator('.bottom-nav [data-nav="lists"]').click(); await waitView(page, 'lists'); await page.waitForTimeout(350);
+  await page.evaluate(() => { const c = curCourse(); for (let i = 0; i < 8; i++) createListFromKeys(c.qs.slice(i * 2, i * 2 + 2).map(q => q.key), '滚动测试' + i, { source: 'manual', switchTo: false }); save(true); render(); });
+  await page.waitForTimeout(350);
   await page.evaluate(() => window.scrollTo(0, 420)); await page.waitForTimeout(600);
   const down = await page.evaluate(() => { const b = document.querySelector('.topbar').getBoundingClientRect(), n = document.querySelector('.bottom-nav').getBoundingClientRect(); return { y: Math.round(scrollY), tucked: document.body.classList.contains('bars-tucked'), barBottom: Math.round(b.bottom), navTop: Math.round(n.top), ih: innerHeight }; });
   eq(down.tucked, true, '下滑后顶栏/底栏收起');
@@ -1294,13 +1328,14 @@ await test('移动端：横滑/全宽开始/概览折叠/底部导航', async ()
   eq(await page.locator('[data-testid="home-overview"]').getAttribute('data-open'), '0', '手机端概览默认折叠');
   check(info.rowFit, '动态范围 5 类无需横滑即可见');
   check(info.bottomNav > 40, '底部导航可见');
-  // 选一个默认列表后，最近行横滑
+  // 选一个自建列表后，最近行横滑
+  await page.evaluate(() => { const keys = defaultKeysForCourse(curCourse()).filter(k => BY_KEY[k].type === 'single').slice(0, 3); createListFromKeys(keys, '移动列表', { source: 'manual', switchTo: false }); save(true); render(); });
   await page.locator('.bottom-nav [data-nav="lists"]').click(); await waitView(page, 'lists');
   await page.locator('[data-testid="list-card"] [data-act="list-open"]').first().click(); await waitView(page, 'practice');
-  includes(await page.locator('[data-testid="recent-row"]').innerText(), '默认练习', '移动端最近行出现');
+  includes(await page.locator('[data-testid="recent-row"]').innerText(), '移动列表', '移动端最近行出现');
   // 编辑入口
   await page.locator('[data-act="home-edit-list"]').click(); await waitView(page, 'editor');
-  includes(await appText(page), '调整名称、题目与顺序', '移动端编辑入口可用');
+  includes(await appText(page), '保存', '移动端编辑入口可用');
 });
 
 /* ---------------- 汇总 ---------------- */

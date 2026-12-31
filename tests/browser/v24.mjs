@@ -1,5 +1,5 @@
 /* ==================================================================
-   V2.4.2 专项浏览器测试
+   V2.5.0 专项浏览器测试
    覆盖：默认/排序/已有用户保留；core/full 与核心缺课；课程包来源/覆盖/信任；
         IndexedDB 持久化与旧 qmb_banks_v1 迁移；幽灵课程与进度存档缺课；
         完整备份/仅导出进度；数据管理与单课程重置/方向设置；删空/恢复；
@@ -12,8 +12,8 @@ import { readFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 
 const ROOT = fileURLToPath(new URL('../../', import.meta.url));
-const URL_FULL = pathToFileURL(join(ROOT, 'dist/期末大绩霸V2.4.2.html')).href;
-const URL_CORE = pathToFileURL(join(ROOT, 'dist/期末大绩霸V2.4.2-core.html')).href;
+const URL_FULL = pathToFileURL(join(ROOT, 'dist/期末大绩霸V2.5.0.html')).href;
+const URL_CORE = pathToFileURL(join(ROOT, 'dist/期末大绩霸V2.5.0-core.html')).href;
 const QMB_TEXT = readFileSync(join(ROOT, 'packs/official/qmb.qmb-bank.json'), 'utf8');
 const DEMO_TEXT = readFileSync(join(ROOT, 'packs/community/demo-course.qmb-bank.json'), 'utf8');
 const REGISTRY_TEXT = readFileSync(join(ROOT, 'packs/registry.json'), 'utf8');
@@ -68,7 +68,7 @@ async function openPage(opts = {}){
       if (window.__failFetch) throw new TypeError('模拟离线');
       const okText = (text, type) => ({ ok: true, status: 200, text: async () => text, blob: async () => new Blob([text], { type: type || 'application/json' }) });
       if (u.endsWith('/packs/official/qmb.qmb-bank.json')) return okText(qmbText, 'application/json');
-      if (u.endsWith('/qimo-dajibaV2.4.2.html')) return okText('<!DOCTYPE html><html><head><title>App</title></head><body>app</body></html>', 'text/html');
+      if (u.endsWith('/qimo-dajibaV2.5.0.html')) return okText('<!DOCTYPE html><html><head><title>App</title></head><body>app</body></html>', 'text/html');
       if (u.endsWith('/packs/community/demo-course.qmb-bank.json')) return okText(demoText, 'application/json');
       if (u.endsWith('/registry.json')) return okText(registryText, 'application/json');
       if (u.endsWith('/latest.json')) return okText(latestText, 'application/json');
@@ -267,10 +267,12 @@ await test('来源判定：本地/官方包/社区/覆盖内置；自声明与 S
   eq(minApp.ok, false, 'minAppVersion 高于当前 App：校验拒绝');
   check(minApp.errors.some(e => /要求 App ≥ 9\.9\.9/.test(e)), '给出 minAppVersion 不满足提示', minApp.errors);
   check(!minApp.installed && !minApp.rOk, '不满足 minAppVersion 的包不会安装', minApp);
-  // 课程/方向 icon 展示
-  const icons = await page.evaluate(() => ({ chrome: document.querySelector('#sideCourseMain').innerText, badge: document.querySelector('#me-course-list .course-badge')?.innerText || '', qmbRowIcon: [...document.querySelectorAll('.course-badge')].map(x => x.innerText) }));
+  // 课程/方向 icon 展示（课程切换器）
+  const icons = await page.evaluate(() => { openCourseSwitcher(); return { chrome: document.querySelector('#sideCourseMain').innerText, badges: [...document.querySelectorAll('.course-badge')].map(x => x.innerText) }; });
   includes(icons.chrome, '∫', '顶栏课程切换显示工数 icon');
   includes(icons.chrome, '工数上', '顶栏仍显示课程简称');
+  check(icons.badges.some(x => x.includes('∫')), '课程切换器展示课程 icon', icons.badges);
+  await closeModal(page);
 });
 
 /* ================================================================== */
@@ -321,7 +323,7 @@ await test('幽灵课程：卸载保留进度；灰色引导；恢复预装自�
   eq(g.removed, ['qmb'], '预装卸载标记写入 removedBundled');
   check(g.ghosts.length === 1 && g.ghosts[0].id === 'qmb' && g.ghosts[0].bundled, 'qmb 成为灰色幽灵课程（可恢复预装）', g.ghosts);
   eq([g.ghosts[0].counts.done, g.ghosts[0].counts.wrong, g.ghosts[0].counts.fav, g.ghosts[0].counts.lists], [3, 1, 1, 1], '幽灵课程计数：已练/错题/收藏/列表（自建列表）');
-  check(g.lists >= 4, '卸载保留列表', g.lists);
+  check(g.lists >= 1, '卸载保留自建列表（默认列表已退场）', g.lists);
   // 课程切换弹层中的灰色行 + 点击引导
   await page.locator('#sideCourse').click(); await waitModal(page);
   const modalText = await page.locator('#modalRoot').innerText();
@@ -438,18 +440,23 @@ await test('数据管理：单课程重置保留列表/偏好；方向设置迁�
     set: JSON.parse(JSON.stringify(S.set)), order: S.set.courseOrder.slice(), course: S.course,
   }));
   check(before.qmbExam >= 1 && before.qmbHist >= 3, '已造 qmb 模考与日志', before);
-  // 打开我的 → 数据管理，检查入口与范围；课程菜单无重置
+  // 我的 hub → 数据管理子页；课程菜单无重置
   await goMe(page);
   const me = await page.locator('#app').innerText();
-  includes(me, '数据管理', '我的页有数据管理');
-  includes(me, '按课程重置 / 清除', '数据管理有按课程重置列表');
-  includes(me, '导出完整备份（默认）', '数据管理默认完整备份入口');
-  includes(me, '清空全部进度', '数据管理保留全部清空入口');
+  includes(me, '数据管理', '我的 hub 有数据管理入口');
+  includes(me, '导出完整备份', '我的 hub 保留快捷导出');
+  check(!/按课程重置 \/ 清除/.test(me), '重置列表不在我的 landing');
+  check(!/方向屏蔽/.test(me), '方向设置不在我的 hub（只在课程菜单）');
+  await page.locator('[data-testid="me-data-manage"]').click();
+  await page.waitForFunction(() => document.body.dataset.view === 'data'); await page.waitForTimeout(350);
+  const data = await page.locator('#app').innerText();
+  includes(data, '按课程重置 / 清除', '数据页有按课程重置列表');
+  includes(data, '清空全部进度', '数据页保留全部清空入口');
   const rows = await page.locator('.reset-row').count();
   eq(rows, 4, '重置列表列出 4 门已安装课程');
-  eq(await page.locator('#app [data-toggle-dir]').count(), 0, '方向开关不在我的页（已迁入课程菜单）');
-  includes(me, '方向屏蔽 / 方向设置', '我的页保留方向设置提示/入口');
-  await page.locator('[data-testid="me-course-list"] [data-act="course-menu"][data-course="qmb"]').click(); await waitModal(page);
+  eq(await page.locator('#app [data-toggle-dir]').count(), 0, '方向开关不在我的/数据页（已迁入课程菜单）');
+  await page.evaluate(() => openCourseSwitcher()); await waitModal(page);
+  await page.locator('#modalRoot [data-act="course-menu"][data-course="qmb"]').click(); await waitModal(page);
   const menu = await page.locator('#courseMenu').innerText();
   eq(await page.locator('#modalRoot [data-act="reset-course"]').count(), 0, '课程设置内没有重置按钮（8A）');
   includes(menu, '去数据管理', '课程设置引导去数据管理');
@@ -494,7 +501,7 @@ await test('数据管理：单课程重置保留列表/偏好；方向设置迁�
   eq(all.order, ['math-analysis', 'ai-cs-a', 'xigai', 'qmb'], '清空全部进度保留课程顺序');
   eq([all.theme, all.cur], ['dark', 'math-analysis'], '清空全部进度保留主题/当前课程');
   eq([all.p, all.fav, all.notes, all.exam, all.hist, all.ghosts], [0, 0, 0, 0, 0, 0], '清空全部进度清掉学习数据与幽灵');
-  eq(all.lists, 4, '清空全部进度恢复每课程默认列表');
+  eq(all.lists, 0, '清空全部进度后不恢复默认列表（默认练习为动态范围）');
   eq(all.hidden, 7, '清空全部进度保留方向屏蔽');
 });
 
@@ -521,11 +528,11 @@ await test('删空课程列表 → 空状态 → 恢复预装；删当前课程�
   await page.locator('[data-act="restore-all-bundled"]').click(); await waitModal(page);
   includes(await page.locator('#modalRoot').innerText(), '恢复预装课程', '恢复预装确认弹窗');
   await page.locator('[data-act="confirm-ok"]').click(); await page.waitForTimeout(750);
-  const restored = await page.evaluate(() => ({ ids: COURSES.map(c => c.id), order: S.set.courseOrder, cur: S.course, removed: S.set.removedBundled, ghosts: ghostCourses().length, view: view, lists: S.lists.length }));
+  const restored = await page.evaluate(() => ({ ids: COURSES.map(c => c.id), order: S.set.courseOrder, cur: S.course, removed: S.set.removedBundled, ghosts: ghostCourses().length, view: view, lists: S.lists.length, scope: currentScope() }));
   eq(restored.ids, ['math-analysis', 'ai-cs-a', 'xigai', 'qmb'], '恢复预装回到 4 门');
   eq(restored.order, ['math-analysis', 'ai-cs-a', 'xigai', 'qmb'], '恢复预装按默认顺序');
   eq([restored.cur, restored.removed, restored.ghosts], ['math-analysis', [], 0], '恢复后当前=第一门，无已卸载/幽灵');
-  check(restored.lists >= 4, '恢复预装后默认列表可用', restored.lists);
+  eq([restored.lists, restored.scope], [0, { kind: 'dynamic', id: 'all' }], '恢复预装后默认练习走动态范围（无默认列表）');
 });
 
 /* ================================================================== */
@@ -536,7 +543,7 @@ await test('手动检查更新 / 课程库刷新 / 不自动联网 / 下载直�
   eq([MANIFEST.start_url, MANIFEST.display], ['./', 'standalone'], 'manifest start_url/display 为快捷方式口径（无 SW/PWA 承诺）');
   const htmlIndex = readFileSync(join(ROOT, 'dist/index.html'), 'utf8');
   const htmlFull = readFileSync(join(ROOT, 'dist/full.html'), 'utf8');
-  const htmlStandalone = readFileSync(join(ROOT, 'dist/期末大绩霸V2.4.2.html'), 'utf8');
+  const htmlStandalone = readFileSync(join(ROOT, 'dist/期末大绩霸V2.5.0.html'), 'utf8');
   check(htmlIndex.includes('rel="manifest" href="site.webmanifest"') && htmlFull.includes('rel="manifest" href="site.webmanifest"'), 'Pages 入口 index/full 链接 manifest');
   check(!htmlStandalone.includes('rel="manifest"'), '离线单文件只保留 favicon，不引用外部 manifest');
   check(!/line truncated/.test(htmlIndex + htmlFull + htmlStandalone), '构建产物无 line truncated 截断');
@@ -559,6 +566,7 @@ await test('手动检查更新 / 课程库刷新 / 不自动联网 / 下载直�
   await goMe(page);
   const meFetches = await page.evaluate(() => window.__fetches.length);
   eq(meFetches, 0, '进入我的不联网');
+  await page.locator('[data-go="tools"]').click(); await page.waitForFunction(() => document.body.dataset.view === 'tools'); await page.waitForTimeout(250);
   await page.locator('[data-act="go-updates"]').first().click(); await page.waitForTimeout(500);
   eq(await page.evaluate(() => ({ view: document.body.dataset.view, fetches: window.__fetches.length })), { view: 'updates', fetches: 0 }, '进入检查更新页不自动请求');
   includes(await page.locator('#app').innerText(), '尚未检查更新', '检查更新初始为空闲态（手动）');
@@ -568,11 +576,11 @@ await test('手动检查更新 / 课程库刷新 / 不自动联网 / 下载直�
   const up = await page.evaluate(() => ({ fetches: window.__fetches.slice(), view: document.body.dataset.view, text: (document.querySelector('#app').innerText || '').replace(/\s+/g, ' '), result: !!document.querySelector('[data-testid="update-result"]'), links: [...document.querySelectorAll('#app a[href]')].map(a => a.getAttribute('href')), latest: state.update.latest && state.update.latest.app.version }));
   eq(up.fetches.length, 1, '点击检查更新才联网读取 latest.json');
   check(/latest\.json/.test(up.fetches[0]), '请求的是静态 latest.json', up.fetches);
-  eq(up.latest, '2.4.2', '读取 latest 版本');
+  eq(up.latest, '2.5.0', '读取 latest 版本');
   check(up.result, '展示检查结果');
   includes(up.text, '已是最新', '当前版本等于 latest 时提示已是最新');
-  check(up.links.some(h => /qimo-dajibaV2\.4\.2\.html/.test(h)), '全量 App 直链存在', up.links.filter(h => /qimo/.test(h)));
-  check(up.links.some(h => /qimo-dajibaV2\.4\.2-core\.html/.test(h)), '核心 App 直链存在');
+  check(up.links.some(h => /qimo-dajibaV2\.5\.0\.html/.test(h)), '全量 App 直链存在', up.links.filter(h => /qimo/.test(h)));
+  check(up.links.some(h => /qimo-dajibaV2\.5\.0-core\.html/.test(h)), '核心 App 直链存在');
   includes(up.text, '更新前请先导出完整备份', '更新页提醒先导出完整备份');
   // 离线失败：给出错误与 Release 入口
   await page.evaluate(() => { window.__failFetch = true; });
@@ -585,7 +593,7 @@ await test('手动检查更新 / 课程库刷新 / 不自动联网 / 下载直�
   // 课程库刷新：手动；失败回退；成功后使用在线列表
   await page.evaluate(() => { window.__failFetch = false; go('library'); }); await page.waitForTimeout(400);
   const lib0 = await page.evaluate(() => ({ fetches: window.__fetches.length, text: (document.querySelector('#app').innerText || '') }));
-  includes(lib0.text, '来源：内置（离线可用）', '课程库默认使用内置离线列表');
+  includes(lib0.text, '内置（离线可用）', '课程库默认使用内置离线列表');
   await page.locator('[data-act="registry-refresh"]').click(); await page.waitForTimeout(900);
   const lib1 = await page.evaluate(() => ({ fetches: window.__fetches.slice(), source: state.library.registrySource, text: (document.querySelector('#app').innerText || '') }));
   check(lib1.fetches.some(u => u.endsWith('/registry.json')), '刷新课程列表请求 registry.json', lib1.fetches);
@@ -596,7 +604,7 @@ await test('手动检查更新 / 课程库刷新 / 不自动联网 / 下载直�
   includes(libErr.error, '刷新课程列表失败', '离线刷新失败提示');
   includes(libErr.text, '内置课程库', '失败后仍可使用内置课程库');
   includes(await page.locator('#app').innerText(), '直接下载课程包', '课程包提供直接下载按钮');
-  check(await page.locator('#app a[href*="qimo-dajibaV2.4.2.html"]').count() >= 1, '课程库提供下载全量 App 直链');
+  check(await page.locator('#app a[href*="qimo-dajibaV2.5.0.html"]').count() >= 1, '课程库提供下载全量 App 直链');
 });
 
 await test('直接下载：fetch → Blob 保存，不打开原始 JSON；失败不跳转、可重试', async () => {
@@ -613,10 +621,10 @@ await test('直接下载：fetch → Blob 保存，不打开原始 JSON；失败
   check(/^\{[\s\S]*"format"\s*:\s*"qmb-bank"/.test(head), '保存的是课程包 JSON 内容', head.slice(0, 40));
   const fetched = await page.evaluate(() => window.__fetches.slice());
   check(fetched.some(u => u.endsWith('/packs/official/qmb.qmb-bank.json')), '下载经 fetch 读取静态文件（file://→Pages CORS）', fetched.slice(-2));
-  // 全量 App 直接下载：文件名不得重复 V（qimo-dajibaV2.4.2.html）
-  const [dlApp] = await Promise.all([ page.waitForEvent('download', { timeout: 15000 }), page.locator('#app a[download][href*="qimo-dajibaV2.4.2.html"]').first().click() ]);
+  // 全量 App 直接下载：文件名不得重复 V（qimo-dajibaV2.5.0.html）
+  const [dlApp] = await Promise.all([ page.waitForEvent('download', { timeout: 15000 }), page.locator('#app a[download][href*="qimo-dajibaV2.5.0.html"]').first().click() ]);
   await page.waitForTimeout(300);
-  eq(dlApp.suggestedFilename(), 'qimo-dajibaV2.4.2.html', '全量 App 下载文件名不出现重复 V');
+  eq(dlApp.suggestedFilename(), 'qimo-dajibaV2.5.0.html', '全量 App 下载文件名不出现重复 V');
   eq(await page.evaluate(() => location.href), before, '下载全量 App 不跳转页面');
   const badUrls = await page.evaluate(() => [...document.querySelectorAll('#app a[download]')].map(a => ({ href: a.getAttribute('href') || '', text: (a.innerText || '').replace(/\s+/g, ' ').trim() })).filter(x => /qimo-dajibaVV|qimo-dajibaV\.html|\/qimo-dajibaVV/.test(x.href)));
   eq(badUrls, [], '页面所有下载链接均无重复 V / 错误路径');
@@ -693,9 +701,41 @@ await test('集合安装：社区合集/官方全部不再被内部 busy 守卫�
   }
 });
 
+await test('默认列表退场：未改动丢弃、改过转普通列表、旧 scope/轮次迁移', async () => {
+  const { page } = await openPage();
+  const r = await page.evaluate(() => {
+    const old = JSON.parse(JSON.stringify(S));
+    const m = COURSE_MAP['math-analysis'], x = COURSE_MAP['xigai'];
+    const mk = defaultKeysForCourse(m), xk = x.qs.slice(0, 3).map(q => q.key);
+    old.lists = [
+      { id: 'default:math-analysis', name: '默认练习', courseId: 'math-analysis', default: true, source: 'default', keys: mk, customized: false, createdAt: 1, updatedAt: 1 },
+      { id: 'default:xigai', name: '我的默认练习', courseId: 'xigai', default: true, source: 'default', keys: xk, customized: true, createdAt: 1, updatedAt: 1 },
+      { id: 'l-keep', name: '保留自建', courseId: 'math-analysis', default: false, source: 'manual', keys: mk.slice(0, 2), customized: true, createdAt: 1, updatedAt: 1 }
+    ];
+    old.scopeByCourse = { 'math-analysis': { kind: 'list', id: 'default:math-analysis' }, 'xigai': { kind: 'list', id: 'default:xigai' } };
+    old.course = 'math-analysis';
+    old.rounds = { seq: { mode: 'seq', scopeKey: 'list:default:math-analysis', keys: mk.slice(0, 10), i: 0, answers: {}, correct: {}, picked: {}, drafts: {}, fillDrafts: {}, pointSel: {}, pointNo: {}, submitted: {}, pointCur: {}, pointExpanded: {}, pointSnap: {}, ansSec: {}, disp: {}, seen: {}, startedAt: Date.now(), updatedAt: Date.now() } };
+    const n = normalizeStore(old);
+    return {
+      lists: n.lists.map(l => ({ id: l.id, name: l.name, def: l.default, src: l.source, custom: l.customized, n: l.keys.length })),
+      scopes: n.scopeByCourse,
+      roundScope: n.rounds.seq && n.rounds.seq.scopeKey
+    };
+  });
+  const names = r.lists.map(l => l.id);
+  check(!names.includes('default:math-analysis'), '未改动默认列表丢弃', r.lists);
+  check(r.lists.every(l => l.def === false), '剩余列表都不是默认列表');
+  check(names.includes('default:xigai') && names.includes('l-keep'), '改过的默认列表与自建列表保留', names);
+  const xg = r.lists.find(l => l.id === 'default:xigai');
+  eq([xg.name, xg.src, xg.custom], ['我的默认练习', 'saved', true], '改过的默认列表转普通列表并保留内容');
+  eq(r.scopes['math-analysis'], { kind: 'dynamic', id: 'all' }, '未改动默认列表的当前范围回动态全部');
+  eq(r.scopes['xigai'], { kind: 'list', id: 'default:xigai' }, '改过的默认列表保留当前范围');
+  eq(r.roundScope, 'dyn:all', '未改动默认列表的当前轮映射到动态全部');
+});
+
 await browser.close();
 console.log('\n====================');
-console.log(`V2.4.2 专项测试: ${passed} 通过 / ${failed} 失败（断言 ${totalChecks} 条）· 用例失败 ${failedTests}`);
+console.log(`V2.5.0 专项测试: ${passed} 通过 / ${failed} 失败（断言 ${totalChecks} 条）· 用例失败 ${failedTests}`);
 for (const r of results) console.log(`  ${r.ok ? '✓' : '✗'} ${r.name}（${r.checks} 条）${r.ok ? '' : ' → ' + r.error}`);
 if (failed || failedTests){ for (const f of failures) console.log('  FAIL: ' + f); process.exit(1); }
 process.exit(0);
