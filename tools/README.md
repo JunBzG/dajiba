@@ -16,7 +16,7 @@
 | `smoke2.mjs` | 真实 Chromium 烟测，71 项断言；默认 `dist/期末大绩霸V2.4.2.html`。 |
 | `preflight.mjs` | 一键检查：validate×2 → build（full+core+Pages）→ verify full/core → check_view full/core → check_icons 离线/Pages → check_packs → smoke2；`--browser` 再跑 run/compat/v24（共 14 项）。 |
 | `check_dupes.py` | 题库近似题干查重（可选）。 |
-| `gitee_sync.sh` | Gitee 镜像/发行版附件脚本；需 `GITEE_REPO`；无凭证时只输出提示、不执行远程操作；Gitee Pages 不可用。 |
+| `gitee_sync.sh` | Gitee 镜像 + 发行版附件同步（默认 `junbzg/qmdjb`）；推 main/tags 后读取本机 token 创建发行版并上传 5 个附件；Gitee Pages 不可用。 |
 | `katex/` | 内联 KaTeX 的 JS/CSS/woff2 与 LICENSE。 |
 
 ## 前端源码布局（`tools/app/`）

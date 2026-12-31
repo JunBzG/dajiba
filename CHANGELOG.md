@@ -7,7 +7,7 @@
 - **未变**：App 功能、题库/课程、数据、存档、课程包、完整备份、来源/信任与 V2.4.1 完全相同；V2.4.1 的微信回退页 fresh/深色视觉修复保留。
 - **验证**：结构 220（全量）/ 202（核心）；视图 86；课程包/Registry/latest 26；烟测 71；兼容 95；浏览器主 27 用例 / 465 断言；V2.4/V2.4.1/V2.4.2 专项 9 用例 / 191 断言；导入预览“滚动位置保持”测试改为按实际可滚动高度取基准，避免慢环境误报（主测试 27/465）；完整 `preflight --browser` 14/14 通过（时间以 CI/preflight 日志为准）；构建约 4.95 MB / 4.59 MB（精确字节以 Release 实测为准）。
 - **资产/页面**：Release 提供 `qimo-dajibaV2.4.2.html`、`qimo-dajibaV2.4.2-core.html`、`qimo-dajiba-author-kit-V2.4.2.zip`；Pages 首页=核心、`/full.html`=全量、`/latest.json`、`/registry.json`、`/packs/` 均为 V2.4.2；v24 截图按 V2.4.2 重生成（文件名不变）。
-- **Gitee**：镜像/发行版附件与 EdgeOne 国内入口仍未上线（待凭证）；Gitee Pages 已下线不可用。
+- **Gitee**：2026-12-31 已上线（<https://gitee.com/junbzg/qmdjb> · <https://gitee.com/junbzg/qmdjb/releases/tag/v2.4.2>）：镜像 `main`/tags + 发行版 5 个附件；Gitee Pages 已下线，只做镜像/附件；腾讯云/EdgeOne 本轮暂缓。
 - 详见 [V2.4.2 发布说明](docs/releases/V2.4.2.md)。
 
 ## V2.4.1 — 微信文件预览回退页对齐默认主题（2026-12-30）

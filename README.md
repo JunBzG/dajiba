@@ -10,7 +10,7 @@
 - **在线版（GitHub Pages）**：<https://junbzg.github.io/dajiba/> —— 首页 `/` 是**核心版**（预装最近更新的 3 门官方课程）；`/full.html` 是**全量版**（4 门官方课程）；`/qimo-dajibaV2.4.2.html`、`/qimo-dajibaV2.4.2-core.html` 可直链下载；`/latest.json`（更新清单）、`/registry.json`（课程 Registry）、`/packs/official/*.qmb-bank.json` 与 `/packs/community/demo-course.qmb-bank.json` 随 Pages 提供。
 - **离线下载（GitHub Release）**：<https://github.com/JunBzG/dajiba/releases/tag/v2.4.2> —— 资产含 `qimo-dajibaV2.4.2.html`（全量）、`qimo-dajibaV2.4.2-core.html`（核心）、`qimo-dajiba-author-kit-V2.4.2.zip`（作者包，全课程通用）。
 - **本仓库**：源码 + 题库源文件 + 测试 + 文档 + 课程包/Registry 源的单仓库（V1.3.0 起）。
-- **Gitee / 国内入口**：**尚未上线**。Gitee 镜像、Gitee 发行版附件与 EdgeOne 国内网页入口待账号/凭证/域名就绪后同步（不阻塞 GitHub 发布）；Gitee Pages 已下线、不可用。清单见 [docs/Gitee与国内入口同步清单.md](docs/Gitee与国内入口同步清单.md)，镜像推送辅助脚本为 `tools/gitee_sync.sh`（待凭证，未执行）。
+- **Gitee 镜像 / 发行版**：<https://gitee.com/junbzg/qmdjb> · <https://gitee.com/junbzg/qmdjb/releases/tag/v2.4.2> —— 已同步 `main` + tags；发行版附件含 full/core/作者包/`latest.json`/`registry.json`。**Gitee Pages 已下线**，Gitee 只做 Git 镜像与发行版附件；国内网页入口（腾讯云/EdgeOne）暂缓，在线版仍以 GitHub Pages 为准。清单见 [docs/Gitee与国内入口同步清单.md](docs/Gitee与国内入口同步清单.md)，同步脚本为 `tools/gitee_sync.sh`。
 
 > **许可先说清楚**：代码是 MIT 开源；题库与文档内容按 CC BY-NC-SA 4.0 提供；其中来自睿科资料库、lamaper、居白多等第三方的内容**不在本项目再许可范围内**，请先读 [NOTICE.md](NOTICE.md)。本项目不是“全部内容均为 OSI 开源许可”的仓库。**完整备份文件含全部已安装课程包（可能含第三方/作者内容），仅用于个人迁移/备份，请勿公开分享。**
 
@@ -112,7 +112,7 @@ python3 tools/build.py
 │   ├── build.py           # 拼接模块、内联 CSS/数据/KaTeX，生成 full/core + Pages 资产 + packs/latest
 │   ├── check_icons.py     # 图标/manifest/单文件 favicon 检查（防截断/闭合/字节预算）
 │   ├── check_packs.py     # 课程包 / Registry / latest 一致性检查（26 项）
-│   ├── gitee_sync.sh      # Gitee 镜像推送辅助脚本（待凭证；见 Gitee 清单）
+│   ├── gitee_sync.sh      # Gitee 镜像推送 + 发行版附件同步脚本（见 Gitee 清单）
 │   └── katex/             # 内联 KaTeX 0.16.47（MIT，含 LICENSE）
 ├── courses/               # 官方课程源文件（JSON）与命题规范
 │   ├── math-analysis/     # 工科数学分析（上）：545 题 + 15 知识卡；updatedAt 2026-12-30

@@ -1,79 +1,75 @@
 # Gitee 镜像与国内入口同步清单（V2.4.2）
 
-> 状态：**待用户提供凭证/账号/域名（12B / M6）**；GitHub Pages、Release、CI 已先行可用。  
-> 重要：**Gitee Pages 已下线（2024-05 起）**，不可再使用；Gitee 只做 Git 镜像 + 发行版附件。国内网页入口选 EdgeOne Pages / 自建静态托管（需账号/实名/域名，可能备案）。
+> 状态（2026-12-31）：**Gitee 镜像与发行版附件已上线**；**Gitee Pages 已下线（2024-05 起）不可用**，Gitee 只做 Git 镜像 + 发行版附件。腾讯云/EdgeOne 国内网页入口本轮暂缓，待账号/实名/域名/备案就绪后再评估。
+>
+> 仓库：<https://gitee.com/junbzg/qmdjb> · 发行版：<https://gitee.com/junbzg/qmdjb/releases/tag/v2.4.2>
 >
 > 作者包资产：**V2.4.2 起统一为 `qimo-dajiba-author-kit-V2.4.2.zip`**（全课程通用；与 App 资产同前缀）。V2.2 的 `math-analysis-author-kit-*` 只适用于当时；V2.4.1 旧名已更正为 `qimo-dajiba-author-kit-V2.4.1.zip`；V2.4.0 历史旧名保留。
 
-## 1. 需要用户提供
+## 1. 当前状态（2026-12-31 已验证）
 
-| 项 | 说明 | 是否阻塞 GitHub 发布 |
+| 项 | 状态 |
+|---|---|
+| Gitee 仓库 `junbzg/qmdjb` | 公开；默认分支 `main`；`main` 与 `v2.4.2` 等 tags 已从 GitHub 镜像 |
+| 推送方式 | 维护者账户 SSH 公钥（`git@gitee.com:junbzg/qmdjb.git`）；另在本机 `~/.config/dajiba/gitee.env` 保存 Gitee token（不入库、不写进文档） |
+| Gitee 发行版 `v2.4.2` | 已创建，标题「期末大绩霸 V2.4.2」 |
+| 发行版附件 | 全量 App、核心 App、作者包 zip、`latest.json`、`registry.json`（5 个；与 GitHub v2.4.2 资产同内容） |
+| Gitee Pages | 不可用；不提供在线网页 |
+| 腾讯云 / EdgeOne | 本轮暂缓；需要账号实名、自定义域名与备案，默认项目域名只适合临时预览 |
+
+**注意**：Gitee 发行版的 `latest.json` 下载地址仍指向 GitHub Pages（`latest.json` 是 V2.4.2 构建产物）；Gitee 仅作为**下载备选/镜像**，不改变 App 内更新源。App 内检查更新仍读取 GitHub Pages 的 `latest.json`。
+
+## 2. Gitee 发行版资产（v2.4.2）
+
+| 附件 | 大小 | 下载 |
 |---|---|---|
-| Gitee 仓库 | 公开仓库（建议 `JunBzG/dajiba`），已实名；Gitee 免费仓库 500 MB、单文件 50 MB、附件 100 MB | 否 |
-| 推送方式 | SSH 公钥（推荐）或 HTTPS 私人令牌 | 否 |
-| Gitee 发行版 | v2.4.2 发行版 + 附件上传权限 | 否 |
-| EdgeOne / 静态托管 | 账号、实名、域名（可能备案）、部署方式（Pages/CLI/控制台） | 否；不做也可只镜像+附件 |
-| 镜像策略 | 仅镜像 `main` + tag，还是也镜像 PR/分支 | 否 |
+| 全量 App | 4,950,470 B | <https://gitee.com/junbzg/qmdjb/releases/download/v2.4.2/qimo-dajibaV2.4.2.html> |
+| 核心 App | 4,592,792 B | <https://gitee.com/junbzg/qmdjb/releases/download/v2.4.2/qimo-dajibaV2.4.2-core.html> |
+| 作者包 | 56,014 B | <https://gitee.com/junbzg/qmdjb/releases/download/v2.4.2/qimo-dajiba-author-kit-V2.4.2.zip> |
+| 更新清单 | 861 B | <https://gitee.com/junbzg/qmdjb/releases/download/v2.4.2/latest.json> |
+| 课程 Registry | 5,219 B | <https://gitee.com/junbzg/qmdjb/releases/download/v2.4.2/registry.json> |
 
-把上述信息提供给维护者后，再执行本清单；不要将 token/SSH 私钥写入仓库、Issue 或聊天记录。
+GitHub v2.4.2 资产与 Gitee 附件同内容；SHA-256 见 GitHub Release / 发布校验记录。课程包本体仍在仓库 `packs/`，Gitee 镜像同步后可直接访问。
 
-## 2. Git 镜像（main + tag）
+## 3. 后续版本同步流程
+
+前置：本机已配置 Gitee 账户 SSH 公钥；`~/.config/dajiba/gitee.env` 存有 Gitee token（供 API 创建发行版/上传附件；**不要提交到仓库或发到聊天**）。
 
 ```bash
-# 在干净的 main（已合并 V2.4.2 并打好 tag v2.4.2）上：
-GITEE_REPO=git@gitee.com:JunBzG/dajiba.git bash tools/gitee_sync.sh
+# 1) 在干净的 main（已合并并打好 tag）上，先推送 Git 镜像
+git push git@gitee.com:junbzg/qmdjb.git main
+git push git@gitee.com:junbzg/qmdjb.git --tags
+
+# 2) 用 GitHub Release 的同一批资产创建 Gitee 发行版并上传附件
+#    脚本会读取 ~/.config/dajiba/gitee.env 的 token；
+#    若发行版已存在则复用，附件已存在则跳过。
+bash tools/gitee_sync.sh --version 2.4.2
 ```
 
-脚本会：检查构建/作者包资产是否存在 → 添加 `gitee` remote → 推送 `main` 与 `--tags` → 打印发行版附件清单。  
-不会自动做：上传 Gitee 发行版、EdgeOne 部署、改写已公开历史、推送未合并分支。
+脚本/流程不会自动：上传未经确认的版本、改写已公开历史、推送未合并分支、部署 EdgeOne。Gitee 单文件 50 MB / 附件 100 MB / 仓库 500 MB；当前资产远低于限制。
 
-**同步验证**：Gitee 仓库 `main` 顶端 = GitHub `main` 顶端；tag `v2.4.2` 存在且指向同一提交；仓库文件可公开访问；README/许可证/署名完整。
+**同步验证**：
 
-## 3. Gitee 发行版与附件
+- Gitee `main` 顶端 = GitHub `main` 顶端；tag 指向同一提交；
+- Gitee 发行版 `vX.Y.Z` 的 5 个附件可下载，大小与 GitHub Release 一致；
+- README / LICENSE / NOTICE / 作者包命名与 GitHub 一致；
+- Gitee 仅镜像/附件，不在 README 宣称 Gitee 有在线网页。
 
-在 Gitee 仓库「发行版」新建 `v2.4.2`，标题 `期末大绩霸 V2.4.2`，正文可直接用 `docs/releases/V2.4.2.md`；附件清单（均为可直接下载的静态文件）：
+## 4. 国内网页入口（腾讯云/EdgeOne，本轮暂缓）
 
-| 附件 | 路径 | 用途 |
-|---|---|---|
-| 全量 App | `dist/qimo-dajibaV2.4.2.html` | 全部官方预装（单文件离线） |
-| 核心 App | `dist/qimo-dajibaV2.4.2-core.html` | 核心版（最近 3 门官方预装） |
-| 作者包 | `dist/qimo-dajiba-author-kit-V2.4.2.zip` | 完整作者包（模板/校验器/预览器/示例/文档） |
-| 课程 Registry | `packs/registry.json` | 官方 + 社区课程索引（sha/size/download） |
-| 静态更新清单 | `latest.json` | 检查更新（读取官方下载地址） |
-| 图标/manifest | `dist/site.webmanifest` + `icon-*.png`/`apple-touch-icon.png`/`favicon.ico` | 可选；Pages 用 |
-| 官方/社区课程包 | `packs/official/*.qmb-bank.json`、`packs/community/demo-course.qmb-bank.json` | 可选；独立下载/镜像 |
+Gitee 无 Pages，国内在线网页入口只能另选静态托管（原计划 EdgeOne Pages）。本轮按用户决定暂缓，原因/前置条件记录如下：
 
-作者包 zip 由 Release 工作流或本地命令生成（不入库）：
+1. 腾讯云账号 + 实名；若用自定义域名，需域名与工信部备案。
+2. EdgeOne Pages 在中国大陆/全球含大陆加速区下，项目默认域名只有约 3 小时预览（超时 401）；不含中国大陆的加速区在中国大陆访问 401。要长期国内访问，基本必须绑定**已备案自定义域名**。参考 [EdgeOne Pages 域名管理](https://edgeone.cloud.tencent.com/pages/document/175191784523485184)、[Tencent EdgeOne 域名文档](https://edgeone.ai/document/175201428435140608)。
+3. 部署方式：控制台 Git 仓库联动（Gitee/GitHub）或上传 ZIP；或 EdgeOne CLI 登录后部署。需要维护者账号授权/登录。
+4. 站点源：`dist/`（index.html 核心版、full.html 全量版、named full/core、manifest、图标、registry.json、latest.json、packs/、.nojekyll）。
+5. 若上线：需要单独构建一套 `SITE_BASE=国内域名` 的站点（否则 App 的更新/下载仍走 GitHub Pages），并同步更新 README/发布说明；验证 200、图标/manifest、App 内检查更新、下载直链。
 
-```bash
-(cd docs/handoff/题库作者包 && zip -qr "../../dist/qimo-dajiba-author-kit-V2.4.2.zip" .)
-```
+**不在本项目范围**：替维护者注册账号、实名认证、购买域名/备案、代管 token。
 
-**注意**：`latest.json` 的下载地址默认指向 GitHub Pages；Gitee 镜像上线后，如需国内优先，可在 Gitee 版 `latest.json` 中改用 Gitee 附件地址（保持字段与版本一致），并让 README 同时列出 GitHub/Gitee 入口。课程包的 `sha256` 只做完整性，不随镜像改变。
+## 5. 已完成记录
 
-## 4. 国内网页入口（EdgeOne Pages / 其他静态托管）
-
-目的：让国内用户无需访问 GitHub Pages 也能打开 / 下载。Gitee 无 Pages，选 EdgeOne Pages 或其它静态站。
-
-需要准备：
-
-1. EdgeOne Pages 账号 + 实名；若用自定义域名，准备域名（可能备案）。
-2. 站点源：GitHub 构建产物 `dist/`（或 Gitee 镜像里同样的 `dist/`）。应包含：
-   - `index.html`（核心版，带 manifest 链接）、`full.html`（全量版）
-   - `qimo-dajibaV2.4.2.html`、`qimo-dajibaV2.4.2-core.html`
-   - `site.webmanifest`、`favicon-32.png`、`favicon.ico`、`icon-192.png`、`icon-512.png`、`icon-512-maskable.png`、`apple-touch-icon.png`
-   - `registry.json`、`latest.json`、`packs/`、`.nojekyll`
-3. 部署后验证：
-   - 首屏 `index.html` 200；`full.html` 200；`latest.json`/`registry.json` 200；manifest 与 6 个图标 200；
-   - `python3 tools/check_icons.py <site>/index.html --site <site> --pages` 通过；
-   - App 内 `检查更新` 指向国内 `latest.json` 时能读到；下载按钮可直链下载；
-   - `file://`/移动端浏览器限制按 README 说明，不承诺原生/PWA/自动更新。
-
-**不在本项目范围**：替用户注册账号、实名认证、购买域名/备案、代管 token。EdgeOne 未就绪时，GitHub Pages + Release 已可用；Gitee 镜像与附件作为国内下载备选。
-
-## 5. 完成后更新
-
-- README：增加 Gitee 仓库、Gitee Release 资产、EdgeOne/国内入口链接（如已上线）。
-- `latest.json`：如需国内优先，增加 `mirrors` 或改用 Gitee 资产 URL；同步更新 `docs/releases/V2.4.2.md`。
-- 检查所有链接 HTTP 200；Gitee 与 GitHub 版本/许可/署名一致。
-- 记录凭证提供日期与验证结果；**未完成前不得在 README 宣称 Gitee/EdgeOne 已上线**。
+- 2026-12-31：Gitee 账户 SSH 公钥验证通过（`Hi JunBzG(@junbzg)`）；DeployKey 仅支持只读，已改用账户公钥。
+- 2026-12-31：推送 `main` 与 tags（`v1.0.0` … `v2.4.2`）；Gitee `main` = GitHub `main`（5eecdaf）。
+- 2026-12-31：创建 Gitee 发行版 `v2.4.2`，上传 5 个附件并验证 HTTP 200 / 大小一致。
+- 2026-12-31：腾讯云/EdgeOne 本轮暂缓，待账号/域名/备案后另开任务。
