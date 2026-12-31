@@ -430,7 +430,7 @@ function updateListKeys(list, newKeys, opts){
   list.updatedAt = Date.now();
   if (opts.customized !== undefined) list.customized = !!opts.customized;
   else list.customized = true;
-  if (!list.default && list.keys.length){
+  if (list.keys.length){
     const cids = unique(list.keys.map(k => BY_KEY[k] && BY_KEY[k].course).filter(Boolean));
     if (cids.length === 1) list.courseId = cids[0];
     else if (cids.length > 1) list.courseId = '__mix__';

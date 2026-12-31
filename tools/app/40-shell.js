@@ -164,7 +164,6 @@ function ddIconFor(sel){
   if (sel.matches('[data-builder-manual-scope],#searchScope,#histcourse')) return 'book';
   if (sel.matches('[data-set="examtemplate"]')) return 'file';
   if (sel.matches('[data-set="autoDelay"]')) return 'clock';
-  if (sel.matches('[data-merge-target]')) return 'merge';
   return 'sliders';
 }
 function closeSelectMenu(refocus){
@@ -479,13 +478,13 @@ const VIEW_NAV = {
   lists: 'lists', editor: 'lists', builder: 'lists', search: 'lists',
   exam: 'exam', examreport: 'exam',
   me: 'me', history: 'me', welcome: 'me', bankdoc: 'me',
-  library: 'me', updates: 'me', data: 'me'
+  library: 'me', updates: 'me', data: 'me', settings: 'me', tools: 'me', about: 'me'
 };
 const VIEW_TITLE = {
   practice: '刷题', lists: '选题', exam: '模考', me: '我的',
   editor: '编辑列表', builder: '新建列表', search: '题库检索', history: '答题日志',
   summary: '本轮小结', examreport: '模考报告', welcome: '使用帮助', bankdoc: '题库格式',
-  library: '更多课程', updates: '检查更新', data: '数据管理', 'no-course': '还没有课程',
+  library: '更多课程', updates: '检查更新', data: '数据管理', settings: '设置', tools: '记录与工具', about: '帮助与关于', 'no-course': '还没有课程',
   run: '刷题'
 };
 function navForView(){
@@ -565,6 +564,9 @@ function chrome(){
   else if (view === 'library') title = '更多课程';
   else if (view === 'updates') title = '检查更新';
   else if (view === 'data') title = '数据管理';
+  else if (view === 'settings') title = '设置';
+  else if (view === 'tools') title = '记录与工具';
+  else if (view === 'about') title = '帮助与关于';
   else if (view === 'editor' && state.editor && listById(state.editor.listId)) title = '编辑 · ' + listById(state.editor.listId).name;
   else if (view === 'builder') title = state.builder && state.builder.mode === 'add' ? '添加题目' : '新建列表';
   else title = (VIEW_TITLE[view] || '刷题');
@@ -652,7 +654,7 @@ function setCourse(id, opts){
   save(true);
   applyTheme();
   closeModal(true);
-  if (view === 'editor' || view === 'builder' || view === 'summary' || view === 'examreport' || view === 'history' || view === 'welcome' || view === 'bankdoc'){
+  if (view === 'editor' || view === 'builder' || view === 'summary' || view === 'examreport' || view === 'history' || view === 'welcome' || view === 'bankdoc' || view === 'data' || view === 'settings' || view === 'tools' || view === 'about'){
     go('practice', { flash: '已切换到「' + COURSE_MAP[id].short + '」' });
   }else if (view === 'search'){
     state.search.picked = {};

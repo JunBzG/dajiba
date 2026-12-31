@@ -16,7 +16,7 @@ const BUILTIN = (DATA.courses || []).slice().sort((a, b) => (a.order ?? 99) - (b
 const KNOWLEDGE = DATA.knowledge || {};
 const BUILTIN_KNOWLEDGE = Object.assign({}, KNOWLEDGE);
 
-const APP_VERSION = 'V2.4.2';
+const APP_VERSION = 'V2.5.0';
 const BANK_VERSION = '多学科';
 const AUTHOR = 'JunBzG';
 const REPO_URL = 'https://github.com/JunBzG/dajiba';
@@ -49,7 +49,7 @@ const DIR_OTHER = { k: '?', name: '其他', short: '其他', icon: '', color: '#
 const SOURCE_LABEL = {
   default: '默认列表', all: '全部题目', wrong: '错题', fav: '收藏', weak: '薄弱点',
   unseen: '未刷题', dir: '方向', type: '题型', mix: '多学科混刷',
-  manual: '手动勾选', exam: '模考', examples: '例题', saved: '收藏列表'
+  manual: '手动勾选', exam: '模考', examples: '例题', saved: '自建列表', merge: '合并', intersect: '共同题'
 };
 const THEME_STYLES = [
   { k: 'editorial', name: '暖纸编辑', desc: '暖纸底 · 宋体标题 · 柔和海军蓝' },
@@ -455,7 +455,6 @@ function blankStore(){
 }
 let S = blankStore();
 
-function defaultListId(cid){ return 'default:' + cid; }
 function newListId(){
   return 'l-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 7);
 }
@@ -605,16 +604,6 @@ function currentListScope(){
 }
 /** 兼容旧调用：只取当前列表范围（动态范围返回 null） */
 function getCurrentList(){ return currentListScope(); }
-function getCurrentListOrDefault(cid){
-  const sc = currentScope(cid);
-  if (sc.kind === 'list') return listById(sc.id);
-  return listById(defaultListId(cid || S.course));
-}
-function currentListForCourse(cid){
-  const sc = currentScope(cid);
-  if (sc.kind === 'list') return listById(sc.id);
-  return listById(defaultListId(cid || S.course));
-}
 /** 选中一个列表并切到指定/上次模式：等价于切范围（静默结束所有轮次） */
 function setCurrentListAndMode(listId, mode){
   const l = listById(listId);
@@ -672,25 +661,9 @@ function ensureDefaultLists(){
   // 去重
   const seen = new Set();
   S.lists = S.lists.filter(l => { if (seen.has(l.id)) return false; seen.add(l.id); return true; });
-  // 卸载课程保留列表与进度（含默认列表）；重新安装同 id 后按题号恢复。
-  // 每门课至少一个默认列表；未手动改过的随题库/方向屏蔽更新
-  COURSES.forEach(c => {
-    if (!c.qs || !c.qs.length) return;
-    const did = defaultListId(c.id);
-    let d = listById(did);
-    if (!d){
-      S.lists.push({
-        id: did, name: '默认练习', courseId: c.id,
-        default: true, ephemeral: false, source: 'default', keys: defaultKeysForCourse(c),
-        createdAt: Date.now(), updatedAt: Date.now(), customized: false, note: ''
-      });
-      changed = true;
-    } else if (!d.customized){
-      const keys = defaultKeysForCourse(c);
-      if (JSON.stringify(d.keys) !== JSON.stringify(keys)){ d.keys = keys; d.updatedAt = Date.now(); changed = true; }
-    }
-  });
-  // 清理无主默认/自建（课程不存在但非 default 保留）
+  // 默认列表已退场：只保留用户自建列表；不再自动创建默认列表。
+  // 卸载课程保留自建列表与进度；重新安装同 id 后按题号恢复。
+  // 清理无主/无效列表（保留跨课程/混合列表）
   S.recentListIds = S.recentListIds.filter(id => { const l = listById(id); return !!(l && !l.ephemeral); }).slice(0, 8);
   // 每门课范围：默认动态全部；列表不存在则回全部
   const scopes = S.scopeByCourse || {};
@@ -1162,9 +1135,7 @@ function toggleHiddenDir(cid, k){
   if (!visible.length) return false;
   S.set.hiddenDirs = S.set.hiddenDirs || {};
   S.set.hiddenDirs[cid] = list;
-  // 未手动改过的默认列表跟随方向屏蔽更新；范围内容变化 -> 结束当前所有轮次
-  const l = listById(defaultListId(cid));
-  if (l && !l.customized){ l.keys = defaultKeysForCourse(c); l.updatedAt = Date.now(); }
+  // 方向屏蔽影响默认可练池（动态“全部”/默认题池）；用户自建列表不自动改动。
   clearRoundsOnScopeChange();
   save(true); return true;
 }
@@ -1330,18 +1301,22 @@ function normalizeStore(input){
   st.lists = (Array.isArray(st.lists) ? st.lists : []).map(l => normalizeListRecord(l)).filter(l => l && !l.ephemeral);
   const seen = new Set();
   st.lists = st.lists.filter(l => { if (seen.has(l.id)) return false; seen.add(l.id); return true; });
-  // 每门课默认列表
-  COURSES.forEach(c => {
-    if (!c.qs || !c.qs.length) return;
-    const did = defaultListId(c.id);
-    let d = listByIdIn(st, did);
-    if (!d){
-      st.lists.push({ id: did, name: '默认练习', courseId: c.id, default: true, ephemeral: false, source: 'default', keys: defaultKeysForCourse(c), createdAt: st.created, updatedAt: st.updated, customized: false, note: '' });
-    } else if (!d.customized){
-      d.keys = defaultKeysForCourse(c);
-    }
+  // 默认列表退场（V2.5）：默认练习 = 动态“全部题目”范围，不再是用户列表。
+  // 旧数据迁移：未改动过的默认列表丢弃；改过名/加过题/重置过题目的默认列表转为普通自建列表，
+  // 保留内容与 id（旧 scope/rounds 仍可指向它）；当前 scope 若指向已丢弃的默认列表则归一到动态 all。
+  const droppedDefaultIds = new Set();
+  st.lists = st.lists.filter(l => {
+    if (!l.default) return true;
+    // 未改过名/未加过题/未改过顺序的默认列表随课程/方向自动维护，直接退场；
+    // 只要 customized 或改过名，就视为用户内容，转普通列表保留。
+    const modified = !!l.customized || l.name !== '默认练习';
+    if (!modified){ droppedDefaultIds.add(l.id); return false; }
+    l.default = false;
+    l.source = 'saved';
+    l.customized = true;
+    if (l.name === '默认练习') l.name = '我的默认练习';
+    return true;
   });
-  // 卸载课程不删除默认列表；进度与列表按课程 id 保留，重装恢复。
   // 课程 / 范围
   if (!COURSE_MAP[st.course]) st.course = (COURSES[0] && COURSES[0].id) || '';
   const scopes = {};
@@ -1364,7 +1339,16 @@ function normalizeStore(input){
   MODE_KEYS.forEach(m => { st.roundSizes[m] = normalizeRoundSize(oldRoundSizes[m]); });
   if (typeof st.onlyUnseen !== 'boolean') st.onlyUnseen = true;
   if (MODE_KEYS.indexOf(st.mode) < 0) st.mode = 'seq';
-  // 轮次：只保留当前范围；清理非法
+  // 轮次：只保留当前范围；清理非法。被丢弃的默认列表轮次映射到动态“全部”（题集相同）。
+  if (droppedDefaultIds.size){
+    Object.keys(st.rounds || {}).forEach(m => {
+      const rd = st.rounds[m];
+      if (rd && typeof rd.scopeKey === 'string' && rd.scopeKey.indexOf('list:') === 0){
+        const id = rd.scopeKey.slice(5);
+        if (droppedDefaultIds.has(id)) rd.scopeKey = 'dyn:all';
+      }
+    });
+  }
   const scope = currentScopeFor(st, st.course);
   const curKey = scopeKeyOf(scope);
   const rounds = {};
@@ -1528,7 +1512,7 @@ function convertLegacyStore(raw){
   }
   out.recentListIds = custom.slice(0, 8).map(l => l.id);
   // 模式与设置：旧当前列表（或默认列表）的对应值
-  const optListId = oldCur ? oldCur.id : defaultListId(out.course);
+  const optListId = oldCur ? oldCur.id : ('default:' + out.course);
   out.mode = (o.modeByList && MODE_KEYS.indexOf(o.modeByList[optListId]) >= 0) ? o.modeByList[optListId] : 'seq';
   MODE_KEYS.forEach(m => {
     const oldOpt = o.modeOpts && o.modeOpts[optListId] && o.modeOpts[optListId][m];
@@ -1818,7 +1802,7 @@ function mergeStores(baseIn, incIn){
   const pristine = !Object.keys(base.progress || {}).length && !Object.keys(base.fav || {}).length
     && !Object.keys(base.notes || {}).length && !(base.history || []).length && !(base.exam || []).length
     && !Object.keys(base.rounds || {}).length && !(base.recentListIds || []).length
-    && !(base.lists || []).some(l => !l.default);
+    && !(base.lists || []).length;
   Object.keys(inc.progress || {}).forEach(k => {
     const a = base.progress[k], b = inc.progress[k];
     if (!b) return;

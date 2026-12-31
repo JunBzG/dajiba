@@ -15,33 +15,21 @@ function saveMetaInfo(){
 function tplMe(){
   const c = curCourse();
   const all = allOverall();
-  const set = S.set;
-  const meta = saveMetaInfo();
   const style = currentThemeStyle();
   const pref = currentThemePref();
-  const pkgs = PACK_RECORDS.slice();
+  const styleName = (THEME_STYLES.find(t => t.k === style) || {}).name || '清爽蓝白';
+  const modeLabel = pref === 'auto' ? '跟随系统' : (pref === 'dark' ? '深色' : '浅色');
   const persistentLists = S.lists.filter(l => !l.ephemeral);
-  const roundN = MODE_KEYS.filter(k => !!getRound(k)).length;
   const wrongN = Object.keys(S.progress || {}).filter(k => BY_KEY[k] && S.progress[k].wrongBook).length;
   const favN = Object.keys(S.fav).filter(k => BY_KEY[k]).length;
   const hCount = (S.history || []).length;
   const exCount = (S.exam || []).length;
   const ghosts = ghostCourses();
-  const themeCards = THEME_STYLES.map(t => `<button type="button" class="theme-option ${style === t.k ? 'on' : ''}" data-act="theme-style" data-style="${t.k}" aria-pressed="${style === t.k}">
-      <span class="theme-swatch swatch-${t.k}" aria-hidden="true"><i></i><i></i><i></i></span>
-      <span class="theme-option-main"><b>${t.name}</b><small>${t.desc}</small></span>
-      <span class="theme-option-check">${style === t.k ? icon('check-circle') : icon('circle')}</span>
-    </button>`).join('');
-  return `<div class="me-page" data-view-root="me">
-    <header class="page-head">
+  const cSeen = c ? overall(c.id).seen : 0;
+  return `<div class="me-page me-hub" data-view-root="me" data-testid="me-hub">
+    <header class="page-head me-hub-head">
       <div class="page-head-main">
         <h1 class="page-title">我的</h1>
-        <p class="page-sub">课程、备份与数据管理。完整备份默认包含学习数据与全部已安装课程包。</p>
-      </div>
-      <div class="page-actions">
-        <button type="button" class="btn primary" data-act="export-full">${icon('download')} 导出完整备份</button>
-        <button type="button" class="btn secondary" data-act="open-export">${icon('copy')} 仅导出进度</button>
-        <button type="button" class="btn secondary" data-act="open-import">${icon('upload')} 导入存档</button>
       </div>
     </header>
 
@@ -65,122 +53,154 @@ function tplMe(){
       </div>
     </section>
 
-    <div class="me-layout">
-      <div class="me-col">
-        <section class="section">
-          <div class="section-head"><div><div class="section-title">课程与课程库</div><div class="section-sub">全部课程地位等同：切换 / 排序 / 卸载 / 恢复；课程设置中导出包与方向设置</div></div><button type="button" class="btn sm primary" data-act="go-library">${icon('more', 'sm')} 更多课程</button></div>
-          <div class="card course-list" data-testid="me-course-list">${courseSwitcherRows()}</div>
-          ${DATA.edition === 'core' ? `<div class="banner info compact" style="margin-top:8px"><span class="banner-icon">${icon('info', 'sm')}</span><div class="banner-body"><div class="banner-text">当前是<b>核心版</b>，仅预装最近更新的 3 门官方课程；缺少的官方课程可在「更多课程」安装，或下载全量 App。未预装但有进度的官方课程会以灰色显示。</div></div></div>` : ''}
-          <div class="btn-row" style="margin-top:8px">
-            <button type="button" class="btn sm secondary" data-act="courseorder">${icon('sliders', 'sm')} 调整课程顺序</button>
-            <button type="button" class="btn sm secondary" data-act="importbank">${icon('upload', 'sm')} 导入课程包</button>
-            <button type="button" class="btn sm ghost" data-act="restore-all-bundled">${icon('refresh', 'sm')} 恢复预装</button>
+    <div class="hub-grid">
+      <section class="hub-section">
+        <div class="section-head"><div><div class="section-title">数据与备份</div></div></div>
+        <div class="card hub-card">
+          <div class="hub-quick">
+            <button type="button" class="btn primary" data-act="export-full">${icon('download')} 导出完整备份</button>
+            <button type="button" class="btn secondary" data-act="open-export">${icon('copy')} 仅导出进度</button>
+            <button type="button" class="btn secondary" data-act="open-import">${icon('upload')} 导入存档</button>
           </div>
-          <div class="source-note" style="margin-top:8px">${icon('info', 'sm')} 灰色课程＝未安装但有存档进度：点击可按 Registry/本地导入/恢复预装处理，进度不会丢。来源由安装渠道/Registry 判定；离线手工导入=本地/未验证；SHA-256 只做完整性，不做官方认证。</div>
-        </section>
+          <div class="save-note">${icon('shield', 'sm')} <span>完整备份含已安装课程包与第三方内容，仅个人迁移，请勿公开分享。</span></div>
+          <button type="button" class="me-link-row hub-datamanage-row" data-go="data" data-testid="me-data-manage">
+            ${icon('archive')}
+            <span class="me-link-main"><b>数据管理</b><small>按课程重置 · 清空进度 · 存档状态</small></span>
+            ${icon('chevron-right', 'sm')}
+          </button>
+        </div>
+      </section>
 
-        <section class="section">
-          <div class="section-head"><div><div class="section-title">数据管理</div><div class="section-sub">完整备份、导入、按课程重置/清除与清空全部进度；不负责课程安装</div></div></div>
-          <section class="card save-card" id="dataManageCard" data-testid="save-card">
-            <div class="save-actions">
-              <button type="button" class="btn primary" data-act="export-full">${icon('download')} 导出完整备份（默认）</button>
-              <button type="button" class="btn secondary" data-act="open-export">${icon('copy')} 仅导出进度</button>
-              <button type="button" class="btn secondary" data-act="open-import">${icon('upload')} 导入存档 / 完整备份</button>
+      <section class="hub-section">
+        <div class="section-head"><div><div class="section-title">更多</div></div></div>
+        <div class="card hub-card hub-rows">
+          <div class="me-link-row hub-course-row" data-testid="me-course-manage">
+            ${c ? courseBadge(c) : `<span class="course-badge ghost-badge" aria-hidden="true">${icon('archive', 'sm')}</span>`}
+            <div class="me-link-main">
+              <b>课程管理</b>
+              <small>${c ? '当前：' + esc(c.short || c.name) + ' · ' + c.qs.length + ' 题 · 已练 ' + cSeen : '未选择课程'}</small>
+              <small>切换 / 排序 / 导入 / 恢复 / 课程设置</small>
             </div>
-            <div class="save-note">${icon('shield', 'sm')} <span><b>完整备份</b> = 学习数据 + manifest + 所有已安装课程包（预装/官方包/社区/本地）。含第三方/作者内容，<b>仅个人迁移/备份，请勿公开分享</b>。<b>仅导出进度</b>不含题目正文；QMB4 存档码仍只带学习数据。</span></div>
-            <div class="save-meta-grid">
-              <div><span>存档格式</span><b>v${S.v} · 完整备份 v1</b></div>
-              <div><span>App 版本</span><b>${esc(S.app || APP_VERSION)}</b></div>
-              <div><span>最近保存</span><b>${fmtDateTime(S.updated)}</b></div>
-              <div><span>进度存档大小</span><b>约 ${meta.sizeKB} KB</b></div>
-            </div>
-            <div class="save-status ${meta.orphan ? 'warn' : 'ok'}">
-              ${icon(meta.orphan ? 'alert' : 'check-circle', 'sm')}
-              <span>${meta.orphan ? '有 ' + meta.orphan + ' 条记录未匹配当前题库，已保留，安装后恢复' : '学习数据与当前已安装课程匹配'}</span>
-            </div>
-            ${ghosts.length ? `<div class="save-status warn">${icon('archive', 'sm')}<span>有 ${ghosts.length} 门课程仅剩存档进度（未安装）：可在下方清除，或到课程库安装后自动恢复。</span></div>` : ''}
-            <div class="rail-title" style="margin-top:2px"><span>按课程重置 / 清除</span><span class="badge neutral">${COURSES.length + ghosts.length} 门</span></div>
-            <div class="tiny" style="line-height:1.6">已安装课程：只清该课程作答/错题/收藏/笔记/当前轮/模考/日志，<b>保留列表、课程包、偏好与其他课程</b>。未安装课程（灰色）：清除其存档进度及相关列表，清除后灰色项消失。所有重置都在此处，课程菜单不放重置。</div>
-            ${resetRowsHtml()}
-            <div class="danger-zone">
-              <div><b>清空全部进度</b><div class="tiny">删除作答统计、错题、收藏、笔记、列表、模考、日志并恢复默认列表；保留已安装课程、课程包、排序、主题与方向设置</div></div>
-              <button type="button" class="btn sm danger" data-act="reset-all">${icon('trash', 'sm')} 清空全部进度</button>
-            </div>
-            <details class="acc"><summary>存档兼容性与完整备份说明</summary><div class="in">
-              <b>完整备份与仅导出进度有什么区别？</b>完整备份含全部已安装课程包正文，可一键还原课程与进度；仅导出进度只带学习数据 + 课程清单（manifest），文件小、可分享进度但不含题库。<br><br>
-              <b>QMB4 存档码是什么？</b>仍只含学习数据（+课程清单），不含题库正文；旧 QMB3 / QMB2 / QMB1 存档码与 V1.x / V2.0.0 / v3 存档可导入并映射。<br><br>
-              <b>合并与覆盖有什么区别？</b>合并保留本机主题、偏好、当前课程与范围，同题取作答更多者，同 id 列表合并题目并集；日志与模考去重；完整备份中的课程包会安装/更新，同 id 不同内容会覆盖（按预览确认）。覆盖用存档完整替换本机（含主题、范围与轮次），并安装备份中课程包。<br><br>
-              <b>缺课程怎么办？</b>进度、列表、日志都保留；导入后会弹出缺课程提示，到课程库安装对应包或导入本地文件即可按题号恢复；也可在数据管理清除。<br><br>
-              <b>损坏的存档会怎样？</b>存档码校验和不符、JSON 损坏、版本高于支持范围或缺少数据字段时，解析阶段直接拒绝并显示原因，不会写入本机。
-            </div></details>
-          </section>
-        </section>
-
-        <section class="section">
-          <div class="section-head"><div><div class="section-title">记录与工具</div></div></div>
-          <div class="card me-links">
-            <button type="button" class="me-link-row" data-go="history">${icon('chart')}<span class="me-link-main"><b>答题日志</b><small>${fmtInt(hCount)} 次作答</small></span>${icon('chevron-right', 'sm')}</button>
-            <button type="button" class="me-link-row" data-act="practice-search">${icon('search')}<span class="me-link-main"><b>题库检索</b><small>共 ${fmtInt(ALLQ.length)} 题</small></span>${icon('chevron-right', 'sm')}</button>
-            <button type="button" class="me-link-row" data-act="open-knowledge" data-dir="">${icon('book')}<span class="me-link-main"><b>章节知识卡</b></span>${icon('chevron-right', 'sm')}</button>
-            <button type="button" class="me-link-row" data-act="go-library">${icon('layers')}<span class="me-link-main"><b>更多课程 / 课程库</b><small>官方包、社区集合、全量安装与本地导入</small></span>${icon('chevron-right', 'sm')}</button>
-            <button type="button" class="me-link-row" data-act="go-updates">${icon('download')}<span class="me-link-main"><b>检查更新</b><small>手动读取 latest.json；不自动下载/安装</small></span>${icon('chevron-right', 'sm')}</button>
-            <button type="button" class="me-link-row" data-go="bankdoc">${icon('file')}<span class="me-link-main"><b>课程包格式说明</b><small>字段、示例、作者与许可</small></span>${icon('chevron-right', 'sm')}</button>
+            <button type="button" class="btn sm secondary hub-row-btn" data-act="open-course">管理课程 ${icon('chevron-right', 'sm')}</button>
           </div>
-          ${pkgs.length ? `<div class="card bank-list"><div class="rail-title"><span>已安装用户课程包</span><span class="badge neutral">${pkgs.length} 个</span></div>
-            ${pkgs.map(rec => { const cc = rec.course || {}; const cur = COURSE_MAP[rec.id] || cc; return `<div class="bank-row">
-              ${courseBadge({ id: rec.id, name: cur.name || rec.id, short: cur.short || rec.id, icon: cur.icon || '📦', color: cur.color || '#0f766e' })}
-              <div class="grow"><b>${esc(cur.name || rec.id)}</b><div class="tiny">v${esc(rec.packVersion || '1.0.0')} · 来源 ${esc(originLabelForCourse(COURSE_MAP[rec.id] || {}))} · ${rec.updatedAt ? '更新 ' + esc(rec.updatedAt) : ''} · ${(rec.size ? Math.max(1, Math.round(rec.size / 1024)) + ' KB' : '大小未知')}</div></div>
-              <button type="button" class="btn sm secondary" data-act="course-export" data-bank-export="${esc(rec.id)}">${icon('download', 'sm')} 导出</button>
-              <button type="button" class="btn sm ghost" data-act="course-menu" data-course="${esc(rec.id)}">${icon('settings', 'sm')} 设置</button>
-            </div>`; }).join('')}
-            <div class="tiny" style="margin-top:8px">卸载/覆盖课程保留进度；移除外层安装包后可在课程设置恢复预装，或重新安装同 id 课程包。预装课程不占用户包存储。</div>
-          </div>` : ''}
-        </section>
-      </div>
-
-      <div class="me-col">
-        <section class="section">
-          <div class="section-head"><div><div class="section-title">外观与主题</div></div></div>
-          <div class="card theme-card">
-            <div class="theme-options" role="group" aria-label="主题风格">${themeCards}</div>
-            <div class="setting-row"><div class="setting-main"><div class="setting-title">深浅模式</div><div class="setting-sub">${pref === 'auto' ? '当前跟随系统：' + (resolveTheme('auto') === 'dark' ? '深色' : '浅色') : pref === 'dark' ? '当前：深色' : '当前：浅色'}</div></div>
-              <div class="setting-control"><div class="segmented" role="group" aria-label="深浅模式">
-                ${[['auto', '跟随系统', 'monitor'], ['light', '浅色', 'sun'], ['dark', '深色', 'moon']].map(([k, lb, ic]) => `<button type="button" class="seg ${pref === k ? 'on' : ''}" data-act="theme-mode" data-mode="${k}">${icon(ic, 'sm')} ${lb}</button>`).join('')}
-              </div></div></div>
-          </div>
-        </section>
-
-        <section class="section">
-          <div class="section-head"><div><div class="section-title">学习偏好</div><div class="setting-sub"></div></div></div>
-          <div class="card settings-list">
-            <div class="setting-desc" style="padding:2px 2px 8px">偏好与主题只保存在本机；不会随存档覆盖本机偏好（合并时），也不会自动联网。</div>
-            <div class="setting-row"><div class="setting-main"><div class="setting-title">选项乱序</div><div class="setting-sub">打乱选项顺序，解析同步重映射</div></div><div class="setting-control"><button type="button" class="switch ${set.shuffleOpts ? 'on' : ''}" role="switch" aria-checked="${set.shuffleOpts}" aria-label="选项乱序" data-toggle="shuffleOpts"></button></div></div>
-            <div class="setting-row"><div class="setting-main"><div class="setting-title">答对后自动下一题</div></div><div class="setting-control"><button type="button" class="switch ${set.autoNext ? 'on' : ''}" role="switch" aria-checked="${set.autoNext}" aria-label="答对后自动下一题" data-toggle="autoNext"></button></div></div>
-            <div class="setting-row"><div class="setting-main"><div class="setting-title">自动跳转延迟</div></div><div class="setting-control"><select class="select sm" data-set="autoDelay" aria-label="自动跳转延迟">${[500, 700, 900, 1400, 2000].map(v => `<option value="${v}" ${set.autoDelay == v ? 'selected' : ''}>${v / 1000} 秒</option>`).join('')}</select></div></div>
-            <div class="setting-row"><div class="setting-main"><div class="setting-title">大字号</div></div><div class="setting-control"><button type="button" class="switch ${set.bigFont ? 'on' : ''}" role="switch" aria-checked="${set.bigFont}" aria-label="大字号" data-toggle="bigFont"></button></div></div>
-            <div class="setting-row"><div class="setting-main"><div class="setting-title">答对提示音</div></div><div class="setting-control"><button type="button" class="switch ${set.sound ? 'on' : ''}" role="switch" aria-checked="${set.sound}" aria-label="答对提示音" data-toggle="sound"></button></div></div>
-            <div class="setting-row"><div class="setting-main"><div class="setting-title">方向屏蔽 / 方向设置</div><div class="setting-sub">${c ? esc(c.short) + ' · ' + esc(c.name) : '未安装课程'} · 已迁入课程菜单/课程设置</div></div><div class="setting-control"><button type="button" class="btn sm secondary" data-act="open-dir-settings" ${c ? '' : 'disabled'}>${icon('sliders', 'sm')} 打开课程设置</button></div></div>
-            <div class="source-note" style="margin:6px 0 0">${icon('shield', 'sm')} 方向屏蔽仍按课程隐藏方向，至少保留 1 个可见方向；影响可练池、默认列表与模考，手动列表仍可选；旧 <code class="inl">hiddenDirs</code> 状态保留。学习偏好不再重复维护入口。</div>
-          </div>
-        </section>
-
-        <section class="section">
-          <div class="section-head"><div><div class="section-title">帮助与关于</div><div class="setting-sub"></div></div></div>
-          <div class="card about-card">
-            <div class="btn-row">
-              <button type="button" class="btn secondary grow" data-go="welcome">${icon('help')} 使用帮助</button>
-              <button type="button" class="btn secondary grow" data-act="feedback">${icon('external')} 反馈与联系</button>
-            </div>
-            <div class="about-credits">
-              <div><b>题目与资料鸣谢</b>：部分题目与考点整理参考了 <a href="https://ruik.xin/" target="_blank" rel="noopener noreferrer">睿科资料库（ruik.xin）</a> 提供的课程资料与真题回忆版；其中《2024 复习手册》由 <b>lamaper</b> 编著，采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-SA 4.0</a> 许可。人工智能 A 的参考资料补充题库由 <b>居白多</b> 整理提供（<a href="https://github.com/laodakebi380" target="_blank" rel="noopener noreferrer">GitHub</a>）。习概题库依据课程材料与公开资料整理。<b>工科数学分析（上）题库与知识卡由刘一凡整理</b>（<a href="https://github.com/Liuyifan616161" target="_blank" rel="noopener noreferrer">GitHub</a>），来源与署名见课程 CREDITS/NOTICE。</div>
-              <div><b>© 2026 期末大绩霸 / JunBzG and contributors</b>。本项目仅作个人学习交流：代码以 MIT 许可开源；原创题库、知识卡与文档按 CC BY-NC-SA 4.0 提供；第三方内容按原条款（详见仓库 LICENSE、LICENSE-CONTENT、NOTICE）。题目、答案与解析的版权归原出处/原命题人所有；原始 PDF/课件/扫描页不入库，App 不内置图片/SVG。社区/本地课程包版权归各作者，App 仅按安装渠道记录来源。</div>
-              <div>作者：<b>${AUTHOR}</b> · <a href="${REPO_URL}" target="_blank" rel="noopener noreferrer">github.com/JunBzG/dajiba</a> · 反馈邮箱：<a href="mailto:${FEEDBACK_EMAIL}">${FEEDBACK_EMAIL}</a></div>
-            </div>
-            <div class="footer-note">期末大绩霸 ${APP_VERSION} · ${esc(DATA.edition === 'core' ? '核心版' : '全量版')} · 单文件离线版<br>预装课程以 App bundle 为准；更多课程/社区课程需在课程库安装。<br>仅供学习使用。</div>
-          </div>
-        </section>
-      </div>
+          <button type="button" class="me-link-row" data-go="tools">${icon('chart')}<span class="me-link-main"><b>记录与工具</b><small>答题日志 · 知识卡 · 检查更新 · 格式说明</small></span>${icon('chevron-right', 'sm')}</button>
+          <button type="button" class="me-link-row" data-go="settings">${icon('settings')}<span class="me-link-main"><b>设置</b><small>主题：${esc(styleName)} · ${modeLabel}</small></span>${icon('chevron-right', 'sm')}</button>
+          <button type="button" class="me-link-row" data-go="about">${icon('help')}<span class="me-link-main"><b>帮助与关于</b><small>使用帮助 · 反馈与联系 · 许可与致谢</small></span>${icon('chevron-right', 'sm')}</button>
+        </div>
+      </section>
     </div>
+  </div>`;
+}
+
+/* ---------------------------------------------------------------
+   1.1 我的子页：数据管理 / 设置 / 记录与工具 / 帮助与关于
+   --------------------------------------------------------------- */
+function tplDataManage(){
+  const meta = saveMetaInfo();
+  const ghosts = ghostCourses();
+  const n = COURSES.length + ghosts.length;
+  const matched = !meta.orphan;
+  return `<div class="datamanage-page subpage" data-view-root="data">
+    <div class="editor-topbar"><button type="button" class="text-link" data-go="me">${icon('chevron-left', 'sm')} 返回我的</button></div>
+    <header class="page-head"><div class="page-head-main"><h1 class="page-title">数据管理</h1></div></header>
+    <section class="card save-card" id="dataManageCard" data-testid="save-card">
+      <div class="save-meta-line">
+        <span>最近保存 <b>${fmtDateTime(S.updated)}</b></span>
+        <span>进度大小 <b>约 ${meta.sizeKB} KB</b></span>
+        <span class="save-state ${matched ? 'ok' : 'warn'}">${icon(matched ? 'check-circle' : 'alert', 'sm')} ${matched ? '存档与课程匹配' : '有 ' + meta.orphan + ' 条记录待匹配'}</span>
+      </div>
+      ${ghosts.length ? `<div class="save-status warn">${icon('archive', 'sm')}<span>有 ${ghosts.length} 门课程仅剩存档进度（未安装）：可在此清除，或安装后自动恢复。</span></div>` : ''}
+      <div class="rail-title save-reset-title"><span>按课程重置 / 清除</span><span class="badge neutral">${n} 门</span></div>
+      ${resetRowsHtml()}
+      <div class="danger-zone">
+        <div><b>清空全部进度</b></div>
+        <button type="button" class="btn sm danger" data-act="reset-all">${icon('trash', 'sm')} 清空全部进度</button>
+      </div>
+      <div class="save-note">${icon('shield', 'sm')} <span>数据只保存在本机；重置前建议先导出备份。</span></div>
+    </section>
+    <section class="section">
+      <details class="acc">
+        <summary>存档兼容性与完整备份说明</summary>
+        <div class="in">
+          <b>完整备份</b>：学习数据 + 课程清单 + 全部已安装课程包，可还原课程与进度。<br>
+          <b>仅导出进度</b>：只含学习数据与课程清单，不含题库；QMB4 存档码内容相同。<br>
+          <b>合并 / 覆盖</b>：合并保留本机主题、偏好与当前课程，同题取作答更多者、列表取并集、日志与模考去重；覆盖用存档完整替换本机，并安装备份中的课程包。<br>
+          <b>旧存档</b>：QMB1–QMB3 与 V1.x / V2.0.0 存档可导入并映射。<br>
+          <b>缺课程</b>：进度、列表与日志保留，安装对应课程包后按题号恢复。<br>
+          <b>损坏的存档</b>：校验不符或格式损坏会在解析阶段拒绝，不写入本机。
+        </div>
+      </details>
+    </section>
+  </div>`;
+}
+function tplSettings(){
+  const set = S.set;
+  const style = currentThemeStyle();
+  const pref = currentThemePref();
+  const themeCards = THEME_STYLES.map(t => `<button type="button" class="theme-option ${style === t.k ? 'on' : ''}" data-act="theme-style" data-style="${t.k}" aria-pressed="${style === t.k}">
+      <span class="theme-swatch swatch-${t.k}" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="theme-option-main"><b>${t.name}</b><small>${t.desc}</small></span>
+      <span class="theme-option-check">${style === t.k ? icon('check-circle') : icon('circle')}</span>
+    </button>`).join('');
+  return `<div class="settings-page subpage" data-view-root="settings">
+    <div class="editor-topbar"><button type="button" class="text-link" data-go="me">${icon('chevron-left', 'sm')} 返回我的</button></div>
+    <header class="page-head"><div class="page-head-main"><h1 class="page-title">设置</h1></div></header>
+    <section class="section">
+      <div class="section-head"><div><div class="section-title">外观</div></div></div>
+      <div class="card theme-card">
+        <div class="theme-options" role="group" aria-label="主题风格">${themeCards}</div>
+        <div class="setting-row">
+          <div class="setting-main"><div class="setting-title">深浅模式</div><div class="setting-sub">${pref === 'auto' ? '当前跟随系统：' + (resolveTheme('auto') === 'dark' ? '深色' : '浅色') : pref === 'dark' ? '当前：深色' : '当前：浅色'}</div></div>
+          <div class="setting-control"><div class="segmented" role="group" aria-label="深浅模式">
+            ${[['auto', '跟随系统', 'monitor'], ['light', '浅色', 'sun'], ['dark', '深色', 'moon']].map(([k, lb, ic]) => `<button type="button" class="seg ${pref === k ? 'on' : ''}" data-act="theme-mode" data-mode="${k}">${icon(ic, 'sm')} ${lb}</button>`).join('')}
+          </div></div>
+        </div>
+      </div>
+    </section>
+    <section class="section">
+      <div class="section-head"><div><div class="section-title">学习偏好</div></div></div>
+      <div class="card settings-list">
+        <div class="setting-row"><div class="setting-main"><div class="setting-title">选项乱序</div><div class="setting-sub">打乱选项顺序</div></div><div class="setting-control"><button type="button" class="switch ${set.shuffleOpts ? 'on' : ''}" role="switch" aria-checked="${set.shuffleOpts}" aria-label="选项乱序" data-toggle="shuffleOpts"></button></div></div>
+        <div class="setting-row"><div class="setting-main"><div class="setting-title">答对后自动下一题</div></div><div class="setting-control"><button type="button" class="switch ${set.autoNext ? 'on' : ''}" role="switch" aria-checked="${set.autoNext}" aria-label="答对后自动下一题" data-toggle="autoNext"></button></div></div>
+        <div class="setting-row"><div class="setting-main"><div class="setting-title">自动跳转延迟</div></div><div class="setting-control"><select class="select sm" data-set="autoDelay" aria-label="自动跳转延迟">${[500, 700, 900, 1400, 2000].map(v => `<option value="${v}" ${set.autoDelay == v ? 'selected' : ''}>${v / 1000} 秒</option>`).join('')}</select></div></div>
+        <div class="setting-row"><div class="setting-main"><div class="setting-title">大字号</div></div><div class="setting-control"><button type="button" class="switch ${set.bigFont ? 'on' : ''}" role="switch" aria-checked="${set.bigFont}" aria-label="大字号" data-toggle="bigFont"></button></div></div>
+        <div class="setting-row"><div class="setting-main"><div class="setting-title">答对提示音</div></div><div class="setting-control"><button type="button" class="switch ${set.sound ? 'on' : ''}" role="switch" aria-checked="${set.sound}" aria-label="答对提示音" data-toggle="sound"></button></div></div>
+      </div>
+    </section>
+  </div>`;
+}
+function tplTools(){
+  const hCount = (S.history || []).length;
+  return `<div class="tools-page subpage" data-view-root="tools">
+    <div class="editor-topbar"><button type="button" class="text-link" data-go="me">${icon('chevron-left', 'sm')} 返回我的</button></div>
+    <header class="page-head"><div class="page-head-main"><h1 class="page-title">记录与工具</h1></div></header>
+    <div class="card me-links hub-rows" data-testid="tools-list">
+      <button type="button" class="me-link-row" data-go="history">${icon('chart')}<span class="me-link-main"><b>答题日志</b><small>${fmtInt(hCount)} 次作答</small></span>${icon('chevron-right', 'sm')}</button>
+      <button type="button" class="me-link-row" data-act="open-knowledge" data-dir="">${icon('book')}<span class="me-link-main"><b>章节知识卡</b><small>按方向查看知识点</small></span>${icon('chevron-right', 'sm')}</button>
+      <button type="button" class="me-link-row" data-act="go-updates">${icon('download')}<span class="me-link-main"><b>检查更新</b><small>手动检查新版本</small></span>${icon('chevron-right', 'sm')}</button>
+      <button type="button" class="me-link-row" data-go="bankdoc">${icon('file')}<span class="me-link-main"><b>课程包格式说明</b><small>字段、示例与许可</small></span>${icon('chevron-right', 'sm')}</button>
+    </div>
+  </div>`;
+}
+function tplAbout(){
+  return `<div class="about-page subpage" data-view-root="about">
+    <div class="editor-topbar"><button type="button" class="text-link" data-go="me">${icon('chevron-left', 'sm')} 返回我的</button></div>
+    <header class="page-head"><div class="page-head-main"><h1 class="page-title">帮助与关于</h1></div></header>
+    <section class="card about-card">
+      <div class="btn-row">
+        <button type="button" class="btn secondary grow" data-go="welcome">${icon('help')} 使用帮助</button>
+        <button type="button" class="btn secondary grow" data-act="feedback">${icon('external')} 反馈与联系</button>
+      </div>
+      <div class="about-meta">期末大绩霸 ${APP_VERSION} · ${esc(DATA.edition === 'core' ? '核心版' : '全量版')} · 单文件离线</div>
+      <details class="acc about-acc">
+        <summary>许可、致谢与作者</summary>
+        <div class="in about-credits">
+          <div><b>题目与资料鸣谢</b>：部分题目与考点整理参考了 <a href="https://ruik.xin/" target="_blank" rel="noopener noreferrer">睿科资料库（ruik.xin）</a> 提供的课程资料与真题回忆版；其中《2024 复习手册》由 <b>lamaper</b> 编著，采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-SA 4.0</a> 许可。人工智能 A 的参考资料补充题库由 <b>居白多</b> 整理提供（<a href="https://github.com/laodakebi380" target="_blank" rel="noopener noreferrer">GitHub</a>）。习概题库依据课程材料与公开资料整理。<b>工科数学分析（上）题库与知识卡由刘一凡整理</b>（<a href="https://github.com/Liuyifan616161" target="_blank" rel="noopener noreferrer">GitHub</a>），来源与署名见课程 CREDITS/NOTICE。</div>
+          <div><b>© 2026 期末大绩霸 / JunBzG and contributors</b>。本项目仅作个人学习交流：代码以 MIT 许可开源；原创题库、知识卡与文档按 CC BY-NC-SA 4.0 提供；第三方内容按原条款（详见仓库 LICENSE、LICENSE-CONTENT、NOTICE）。题目、答案与解析的版权归原出处/原命题人所有；原始 PDF/课件/扫描页不入库，App 不内置图片/SVG。社区/本地课程包版权归各作者，App 仅按安装渠道记录来源。</div>
+          <div>作者：<b>${AUTHOR}</b> · <a href="${REPO_URL}" target="_blank" rel="noopener noreferrer">github.com/JunBzG/dajiba</a> · 反馈邮箱：<a href="mailto:${FEEDBACK_EMAIL}">${FEEDBACK_EMAIL}</a></div>
+        </div>
+      </details>
+    </section>
   </div>`;
 }
 
@@ -262,7 +282,7 @@ function exportFullBackup(){
   try{
     const payload = fullBackupPayload();
     download('期末大绩霸完整备份-' + todayStr() + '.json', JSON.stringify(payload), 'application/json;charset=utf-8');
-    notify('已开始下载完整备份：' + COURSES.length + ' 门课程包 + 学习数据（仅个人迁移，请勿公开分享）', 'success', { duration: 2800 });
+    notify('已开始下载完整备份', 'success', { duration: 1800 });
     return true;
   }catch(e){
     notify('完整备份下载失败：' + (e && e.message ? e.message : '浏览器不支持'), 'error', { duration: 3200 });
@@ -1047,12 +1067,12 @@ function tplWelcome(){
       <div class="welcome-stats"><span><b>${COURSES.length}</b> 门课程</span><span><b>${fmtInt(ALLQ.length)}</b> 道题</span><span><b>4</b> 个主导航</span><span><b>5</b> 种刷法</span><span><b>3</b> 套主题</span></div>
     </section>
     <div class="welcome-steps">
-      <div class="welcome-step"><span class="step-num">1</span><div><b>四个入口：刷题 / 选题 / 模考 / 我的</b><p>默认进入刷题；顶栏切换课程，课程弹层与「我的」都有「更多课程」；默认=排序第一，新用户按内容更新时间排序，已有用户保留原当前课程/顺序。</p></div></div>
+      <div class="welcome-step"><span class="step-num">1</span><div><b>四个入口：刷题 / 选题 / 模考 / 我的</b><p>默认进入刷题；顶栏切换课程；「我的 → 课程管理」可切换、排序、导入、恢复与进入课程库；默认=排序第一，新用户按内容更新时间排序，已有用户保留原当前课程/顺序。</p></div></div>
       <div class="welcome-step"><span class="step-num">2</span><div><b>首页选范围，选题页管列表</b><p>首页第一行是全部 / 错题 / 收藏 / 薄弱 / 未刷（实时数量）；第二行是最近使用的自建列表与被用过的默认列表。选题页可从 8 种来源新建、编辑、合并和批量管理列表（多学科混刷旧列表保留、不再新建）。</p></div></div>
       <div class="welcome-step"><span class="step-num">3</span><div><b>五种刷法 + 每模式独立轮次</b><p>顺序、乱序、闪记、速览、极速抢答；题量默认 20，可设 10 / 20 / 30 / 50 / 100。每个模式各自保留当前轮，切换模式暂停/恢复，换列表结束所有轮次。</p></div></div>
       <div class="welcome-step"><span class="step-num">4</span><div><b>共享进度与只刷未刷题</b><p>「是否做过 / 熟练度 / 错题本 / 到期复习」跨列表、跨模式共享；只刷未刷题默认开启（对错题、收藏、薄弱与速览不生效）。列表轮次只对当前范围生效。</p></div></div>
-      <div class="welcome-step"><span class="step-num">5</span><div><b>模考与存档兼容</b><p>模考独立入口，支持大纲卷型、自定义卷型与模板。学习数据沿用 V2.1 存档键（v4/QMB4），与 V1.x/V2.0.0 旧键隔离；旧存档与 QMB1–QMB3 仍可导入映射；旧键只读。</p></div></div>
-      <div class="welcome-step"><span class="step-num">6</span><div><b>课程库、完整备份与数据管理</b><p>课程可卸载/恢复/排序，也可删空后从课程库/预装/本地包恢复；核心版预装最近 3 门官方，全量版预装全部官方，App 内可再装官方包/社区集合/本地包。默认「导出完整备份」= 学习数据 + 清单 + 所有已安装课程包；「仅导出进度」/QMB4 不含题库正文。单课程重置统一在「我的 → 数据管理」，保留列表/偏好/课程包；卸载但有进度的课程以灰色幽灵显示，安装后按题号恢复。</p></div></div>
+      <div class="welcome-step"><span class="step-num">5</span><div><b>模考与存档兼容</b><p>模考独立入口，支持大纲卷型、自定义卷型与模板。旧版存档（V1.x / V2.0.0 / QMB1–QMB3）仍可导入映射。</p></div></div>
+      <div class="welcome-step"><span class="step-num">6</span><div><b>课程库、完整备份与数据管理</b><p>课程可卸载/恢复/排序，也可删空后从课程库/预装/本地包恢复；核心版预装最近 3 门官方，全量版预装全部官方，App 内可再装官方包/社区集合/本地包。默认「导出完整备份」= 学习数据 + 课程清单 + 所有已安装课程包；「仅导出进度」不含题库正文。重置在「我的 → 数据管理」；未安装但有进度的课程会单独列出，安装后按题号恢复。</p></div></div>
     </div>
     <div class="card welcome-extras">
       <div class="rail-title"><span>更多细节</span></div>
@@ -1062,16 +1082,15 @@ function tplWelcome(){
         <div>${icon('flag', 'sm')} <span><b>错题 / 收藏 / 薄弱</b>：首页动态范围实时更新；答错进错题本，连对 3 次移出。</span></div>
         <div>${icon('book', 'sm')} <span><b>知识卡 / 例题</b>：首页大卡片中的入口；例题会生成「例题集中练」自建列表。</span></div>
         <div>${icon('target', 'sm')} <span><b>答题卡与导航</b>：顺序 / 乱序 / 极速按未作答题锁前沿；闪记、速览可自由跳题；键盘 1–5 / A–E、← →、Enter、F、S 可用。</span></div>
-        <div>${icon('shield', 'sm')} <span><b>数据与隐私</b>：学习数据在 localStorage、课程包在 IndexedDB（旧包首次升级迁移）；启动不联网，只有点击「安装课程/刷新列表/检查更新」才请求静态文件；来源按安装渠道判定（离线手工导入=本地/未验证），SHA-256 仅完整性、不是官方认证；完整备份仅个人迁移，请勿公开分享。</span></div>
+        <div>${icon('shield', 'sm')} <span><b>数据与隐私</b>：学习数据与课程包只保存在本机；启动不联网，只有点击安装课程 / 刷新列表 / 检查更新才联网。</span></div>
       </div>
     </div>
-    <div class="welcome-credits">资料鸣谢：<a href="https://ruik.xin/" target="_blank" rel="noopener noreferrer">睿科资料库（ruik.xin）</a> · 《2024 复习手册》lamaper（CC BY-NC-SA 4.0） · 人工智能 A 参考资料由居白多整理提供（<a href="https://github.com/laodakebi380" target="_blank" rel="noopener noreferrer">GitHub</a>）。工科数学分析（上）题库由 <b>刘一凡</b> 整理（<a href="https://github.com/Liuyifan616161" target="_blank" rel="noopener noreferrer">GitHub</a>）。题目、答案与解析版权归原出处/原命题人所有，本项目仅作个人学习交流。<br>© 2026 期末大绩霸 / JunBzG and contributors · 代码 MIT；原创内容 CC BY-NC-SA 4.0；第三方内容按原条款（详见仓库 NOTICE）。</div>
     <div class="btn-row welcome-actions">
       <button type="button" class="btn primary grow" data-go="practice">${icon('practice')} 去首页</button>
       <button type="button" class="btn secondary grow" data-go="lists">${icon('lists')} 选题管理</button>
       <button type="button" class="btn ghost grow" data-go="me">${icon('me')} 返回我的</button>
     </div>
-    <div class="footer-note">期末大绩霸 ${APP_VERSION} · 单文件离线学习台 · 作者 ${AUTHOR}</div>
+    <div class="footer-note">许可、致谢与作者见「我的 → 帮助与关于」。</div>
   </div>`;
 }
 function tplBankDoc(){

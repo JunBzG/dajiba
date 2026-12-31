@@ -2,10 +2,10 @@
 /* 功能烟测 V2.1.0 修订：真实 Chromium 快速冒烟
    覆盖：首页默认折叠/悬浮开始/手机靠右、三槽答题坞、2A 主观要点自评、
         闪记三档、导入切换原位刷新、禁用开始引导、IME 组合输入。
-   用法：node tools/smoke2.mjs [dist/期末大绩霸V2.4.2.html] */
+   用法：node tools/smoke2.mjs [dist/期末大绩霸V2.5.0.html] */
 import { launchBrowser } from '../tests/browser/runtime.mjs';
 import { pathToFileURL, fileURLToPath } from 'node:url';
-const file = process.argv[2] || fileURLToPath(new URL('../dist/期末大绩霸V2.4.2.html', import.meta.url));
+const file = process.argv[2] || fileURLToPath(new URL('../dist/期末大绩霸V2.5.0.html', import.meta.url));
 const URL_ = pathToFileURL(file).href;
 let pass = 0, fail = 0; const failures = [];
 function ok(name, cond, extra){ if (cond){ pass++; console.log('  ✓ ' + name); } else { fail++; const d = extra === undefined ? '' : ' — ' + (typeof extra === 'string' ? extra : JSON.stringify(extra)); failures.push(name + d); console.log('  ✗ ' + name + d); } }
@@ -157,13 +157,13 @@ console.log('\n## 6. 导入切换原位刷新、IME 不丢组合输入');
   inc(st.btn, '确认覆盖导入', '按钮文案原位更新');
   eq(st.scroll, 100, '弹层滚动位置保持');
   await page.locator('#modalRoot [data-close]').first().click(); await wait(250);
-  await page.locator('.side-nav [data-nav="lists"]').click(); await wait(350); await page.locator('[data-act="new-list"]').first().click(); await wait(350); await page.locator('[data-builder-source="manual"]').click(); await wait(350);
-  await page.evaluate(() => { const el = document.querySelector('#manualSearch'); el.dataset.ident = 'keep'; el.focus(); el.dispatchEvent(new CompositionEvent('compositionstart', { bubbles: true, data: '' })); el.value = "tu'l"; el.dispatchEvent(new InputEvent('input', { bubbles: true, data: "tu'l", isComposing: true, inputType: 'insertCompositionText' })); });
+  await page.locator('.side-nav [data-nav="lists"]').click(); await wait(350); await page.locator('[data-act="new-list"]').first().click(); await wait(400); await page.locator('[data-act="ws-add"]').click(); await wait(450); await page.locator('[data-act="ws-filter-toggle"]').click(); await wait(350);
+  await page.evaluate(() => { const el = document.querySelector('#wsPickQuery'); el.dataset.ident = 'keep'; el.focus(); el.dispatchEvent(new CompositionEvent('compositionstart', { bubbles: true, data: '' })); el.value = "tu'l"; el.dispatchEvent(new InputEvent('input', { bubbles: true, data: "tu'l", isComposing: true, inputType: 'insertCompositionText' })); });
   await wait(550);
-  eq(await page.evaluate(() => ({ val: document.querySelector('#manualSearch')?.value, ident: document.querySelector('#manualSearch')?.dataset.ident })), { val: "tu'l", ident: 'keep' }, '组合期间输入框不重建、不触发搜索');
-  await page.evaluate(() => { const el = document.querySelector('#manualSearch'); el.value = '图灵'; el.dispatchEvent(new CompositionEvent('compositionend', { bubbles: true, data: '图灵' })); el.dispatchEvent(new InputEvent('input', { bubbles: true, data: '图灵', inputType: 'insertCompositionText' })); });
+  eq(await page.evaluate(() => ({ val: document.querySelector('#wsPickQuery')?.value, ident: document.querySelector('#wsPickQuery')?.dataset.ident })), { val: "tu'l", ident: 'keep' }, '组合期间输入框不重建、不触发搜索');
+  await page.evaluate(() => { const el = document.querySelector('#wsPickQuery'); el.value = '图灵'; el.dispatchEvent(new CompositionEvent('compositionend', { bubbles: true, data: '图灵' })); el.dispatchEvent(new InputEvent('input', { bubbles: true, data: '图灵', inputType: 'insertCompositionText' })); });
   await wait(650);
-  inc(await page.locator('#app').innerText(), '找到 25 题', '组合结束后按最终关键词出结果');
+  inc(await page.locator('#app').innerText(), '找到 27 题', '组合结束后按最终关键词出结果');
   await close(ctx);
 }
 

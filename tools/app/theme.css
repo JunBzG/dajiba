@@ -4189,3 +4189,71 @@ html[data-theme="dark"] .mat-badge { background: var(--purple); color: var(--on-
   .course-row-main { flex-wrap: wrap; }
   .reset-row .btn { width: 100%; }
 }
+
+/* ==========================================================================
+   18 · 我的 HUB 与子页（数据管理 / 设置 / 记录与工具 / 帮助与关于）
+   ========================================================================== */
+.me-hub { gap: 16px; }
+.me-hub-head { margin-bottom: 0; }
+.hub-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; align-items: start; }
+@media (min-width: 900px) { .hub-grid { grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: 18px; } }
+.hub-section { min-width: 0; }
+.hub-section > .section-head { margin-bottom: 8px; }
+.hub-card { display: flex; flex-direction: column; gap: 10px; }
+.hub-quick { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.hub-quick > .btn { width: 100%; min-width: 0; padding-left: 8px; padding-right: 8px; }
+.hub-quick > .btn:first-child { grid-column: 1 / -1; }
+@media (min-width: 560px) {
+  .hub-quick { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .hub-quick > .btn:first-child { grid-column: auto; }
+}
+.hub-datamanage-row { border-top: 1px solid var(--line-soft); }
+.hub-datamanage-row > .icon:first-child { width: 38px; height: 38px; }
+.hub-rows { padding: 4px 14px; gap: 0; }
+.hub-rows > .me-link-row:last-child { padding-bottom: 6px; }
+.hub-course-row { gap: 11px; }
+.hub-course-row > .course-badge { width: 38px; height: 38px; border-radius: 11px; }
+.hub-course-row .me-link-main small + small { margin-top: 0; }
+.hub-row-btn { flex: none; align-self: center; white-space: nowrap; }
+@media (max-width: 420px) {
+  .hub-course-row { flex-wrap: wrap; row-gap: 8px; }
+  .hub-course-row .me-link-main { flex: 1 1 0; }
+  .hub-row-btn { width: 100%; justify-content: center; }
+}
+
+/* 子页通用 */
+.subpage { display: flex; flex-direction: column; }
+.subpage .editor-topbar { margin-bottom: 0; }
+.subpage .page-head { margin-bottom: 14px; }
+.subpage > .section:first-of-type { margin-top: 0; }
+.subpage > .section { margin-top: 16px; }
+.subpage .section-head { margin-bottom: 8px; }
+
+/* 数据管理 */
+.save-meta-line { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 12px; font-size: 12px; line-height: 1.55; color: var(--muted); }
+.save-meta-line b { color: var(--ink); font-weight: 700; }
+.save-state { display: inline-flex; align-items: center; gap: 4px; padding: 4px 8px; border-radius: 8px; font-size: 11.5px; font-weight: 700; line-height: 1.4; }
+.save-state .icon { width: 14px; height: 14px; flex: none; }
+.save-state.ok { background: var(--ok-soft); border: 1px solid var(--ok-line); color: var(--ok); }
+.save-state.warn { background: var(--warn-soft); border: 1px solid var(--warn-line); color: var(--warn); }
+.save-reset-title { margin-top: 4px; }
+.datamanage-page .save-card { gap: 10px; }
+@media (min-width: 560px) {
+  .datamanage-page .danger-zone { flex-direction: row; align-items: center; justify-content: space-between; gap: 12px; }
+  .datamanage-page .danger-zone > .btn { flex: none; }
+}
+
+/* 设置 */
+.settings-page .theme-card > .setting-row { border-top: 1px solid var(--line-soft); }
+.settings-page .settings-list { padding-top: 2px; padding-bottom: 2px; }
+.settings-page .setting-row { padding-left: 2px; padding-right: 2px; }
+
+/* 帮助与关于 */
+.about-page .about-card { gap: 10px; }
+.about-meta { font-size: 12px; line-height: 1.6; color: var(--muted); }
+.about-acc { margin-top: 2px; }
+.about-acc .about-credits { gap: 6px; }
+.about-acc .about-credits a { overflow-wrap: anywhere; }
+
+/* 记录与工具 */
+.tools-page .me-links { padding: 4px 14px; }

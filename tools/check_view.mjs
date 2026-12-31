@@ -21,7 +21,7 @@
        MARKER_ATTRS，由 JS 写出供 CSS/测试读取的状态属性列在 OUTPUT_ATTRS。
      · 枚举：5 种刷法、4 个主导航、3 套主题（各带深浅）、sprite 图标全部核对。
 
-   用法：node tools/check_view.mjs [dist/期末大绩霸V2.4.2.html]
+   用法：node tools/check_view.mjs [dist/期末大绩霸V2.5.0.html]
    退出码：0 全通过；1 有失败项。 */
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -29,7 +29,7 @@ import path from 'node:path';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const arg = process.argv[2];
-const file = arg ? path.resolve(arg) : path.join(root, 'dist', '期末大绩霸V2.4.2.html');
+const file = arg ? path.resolve(arg) : path.join(root, 'dist', '期末大绩霸V2.5.0.html');
 const html = fs.readFileSync(file, 'utf8');
 
 // 直接检查构建产物：模板壳（head + body，到 DATA 之前）与拼接后的 app 脚本
@@ -171,7 +171,7 @@ const validViews = new Set([...viewNavBlock.matchAll(/([\w-]+):\s*'([\w-]+)'/g)]
 validViews.add('run'); // 运行态由流程内部进入，不在 VIEW_NAV 左侧
 const goProduced = uniq([...src.matchAll(/data-go="([\w-]+)"/g)].map(m => m[1]));
 ok(`data-go 目标全部是合法视图（${goProduced.length} 个）`, goProduced.every(v => validViews.has(v)), goProduced.filter(v => !validViews.has(v)).join(', '));
-ok('VIEW_NAV 覆盖 4 个主导航与全部子视图', ['practice', 'lists', 'exam', 'me', 'editor', 'builder', 'search', 'history', 'summary', 'examreport', 'welcome', 'bankdoc', 'library', 'updates'].every(v => validViews.has(v)), [...validViews].join(','));
+ok('VIEW_NAV 覆盖 4 个主导航与全部子视图', ['practice', 'lists', 'exam', 'me', 'editor', 'builder', 'search', 'history', 'summary', 'examreport', 'welcome', 'bankdoc', 'library', 'updates', 'data', 'settings', 'tools', 'about'].every(v => validViews.has(v)), [...validViews].join(','));
 const goLiterals = uniq([...app.matchAll(/go\('([\w-]+)'/g)].map(m => m[1]));
 ok('go() 字面量目标全部合法', goLiterals.every(v => validViews.has(v)), goLiterals.filter(v => !validViews.has(v)).join(', '));
 
@@ -183,7 +183,7 @@ const setProduced = uniq([...src.matchAll(/data-set="([^"]+)"/g)].map(m => m[1])
 ok('data-set 取值全部被 change 事件处理', setProduced.length >= 2 && setProduced.every(v => app.includes(`[data-set="${v}"]`)), setProduced.join(','));
 
 /* ---- 属性族：每个交互族都有“产生 + 处理”闭环 ---- */
-const families = ['data-builder-', 'data-editor-', 'data-search-', 'data-merge-', 'data-weak-', 'data-lists-', 'data-history-', 'data-import-', 'data-bank-', 'data-course', 'data-order-', 'data-import-dropzone', 'data-preview-'];
+const families = ['data-builder-', 'data-editor-', 'data-search-', 'data-weak-', 'data-lists-', 'data-history-', 'data-import-', 'data-bank-', 'data-course', 'data-order-', 'data-import-dropzone', 'data-preview-', 'data-ws-'];
 const familyIssues = [];
 for (const fam of families) {
   const prod = [...produced].filter(a => a.startsWith(fam));
@@ -197,12 +197,12 @@ const familyMust = {
   'builder': ['data-builder-source', 'data-builder-dir', 'data-builder-type', 'data-builder-weak-len', 'data-builder-mix-count', 'data-builder-mix-toggle', 'data-builder-mix-weight', 'data-builder-mix-preset', 'data-builder-pick', 'data-builder-pick-page', 'data-builder-weak-sort', 'data-builder-manual-scope'],
   'editor': ['data-editor-filter', 'data-editor-pick', 'data-editor-pick-page', 'data-editor-page'],
   'search': ['data-search-pick', 'data-search-pick-page', 'data-search-page'],
-  'merge': ['data-merge-target', 'data-merge-source'],
   'weak': ['data-weak-sort', 'data-weak-len'],
   'lists': ['data-lists-filter', 'data-lists-sort'],
   'history': ['data-history-date', 'data-history-page'],
   'import': ['data-import-mode', 'data-import-dropzone'],
   'bank': ['data-bank-export', 'data-bank-remove'],
+  'ws': ['data-ws-filter', 'data-ws-check'],
 };
 const missingAttrs = [];
 for (const [fam, list] of Object.entries(familyMust)) for (const a of list) if (!produced.has(a) || !handled.has(a)) missingAttrs.push(a);
@@ -314,8 +314,9 @@ const pathChecks = [
   ['答题卡 / 导航锁 / 跳到题目', /data-jump="\$\{i\}"/.test(app) && /function navForwardLocked/.test(app) && /data-nav-run=/.test(app)],
   ['闪记三档评分与到期排序', ['remember-reveal', 'remember-rate'].every(a => actsProduced.has(a)) && /function rememberRate/.test(app)],
   ['极速抢答限时与连击', /function startQuickTimer/.test(app) && /quickSec/.test(app) && /comboBest/.test(app)],
-  ['首页范围与列表库：动态/列表切换 + 编辑/合并/删除', /data-testid="home-card"/.test(app) && /class="list-card/.test(app) && actsProduced.has('home-pick-scope') && actsProduced.has('home-edit-list') && actsProduced.has('list-open') && actsProduced.has('list-menu') && actsProduced.has('list-merge') && actsProduced.has('list-delete')],
+  ['首页范围与列表库：动态/列表切换 + 编辑/批量并交/删除', /data-testid="home-card"/.test(app) && /class="list-card/.test(app) && actsProduced.has('home-pick-scope') && actsProduced.has('home-edit-list') && actsProduced.has('list-open') && actsProduced.has('batch-union') && actsProduced.has('batch-intersect') && actsProduced.has('batch-delete') && actsProduced.has('list-delete')],
   ['构建器 8 种来源（隐藏每日一练；多学科混刷已下架）', (() => { const m = app.match(/function builderSourceDefs\(\)\{([\s\S]*?)\n\}/); const ks = m ? [...m[1].matchAll(/\{ k: '([\w-]+)'/g)].map(x => x[1]) : []; return ks.length === 8 && !ks.includes('daily') && !ks.includes('mix'); })()],
+  ['统一列表工作区：编辑/新建、连续虚拟列表、筛选、新增选择器、显式保存/总览', actsProduced.has('ws-add') && actsProduced.has('ws-save') && actsProduced.has('ws-filter-toggle') && actsProduced.has('ws-select-all') && actsProduced.has('ws-invert') && actsProduced.has('ws-pick-confirm') && /function tplEditor\(\)/.test(app) && /function tplBuilder\(\)/.test(app) && /WS_ROW_H/.test(app) && /function wsSave/.test(app) && /wsFilterActive/.test(app)],
   ['导入预览四列与 10 行', /项目/.test(app) && /本机/.test(app) && /存档/.test(app) && /导入后/.test(app) && /data-preview-row/.test(app) && /previewRows/.test(app)],
   ['导入需确认才写盘（import-confirm → applyImportResult）', /act === 'import-confirm'/.test(app) && /function applyImportResult/.test(app) && /function importConfirm/.test(app)],
   ['导出弹层（存档码 QMB4 + JSON）', actsProduced.has('open-export') && actsProduced.has('export-copy') && actsProduced.has('export-download') && /QMB4-/.test(app)],
@@ -323,7 +324,7 @@ const pathChecks = [
   ['薄弱点弹层（排序/长度/生成）', actsProduced.has('weak-generate') && /data-weak-sort/.test(app) && /data-weak-len/.test(app)],
   ['模考：开始/交卷/自定义/模板/报告', ['start-exam', 'finish-exam', 'customexam', 'savecustomexam', 'savetemplate', 'report-wrong-list'].every(a => actsProduced.has(a)) && /function finalizeExam/.test(app)],
   ['课程切换 / 排序 / 题库包导入移除', actsProduced.has('open-course') && actsProduced.has('course-pick') && actsProduced.has('dobankimport') && /data-bank-remove/.test(app)],
-  ['重命名 / 重置默认列表 / 清空全部进度', ['rename-save', 'list-reset-default', 'reset-all'].every(a => actsProduced.has(a))],
+  ['重命名 / 批量并交 / 清空全部进度', ['rename-save', 'batch-union', 'batch-intersect', 'reset-all'].every(a => actsProduced.has(a))],
   ['V2.4 课程库：更多课程 / 官方全量 / 社区集合 / 刷新 / 直接下载', ['go-library', 'registry-refresh', 'registry-install', 'install-collection'].every(a => actsProduced.has(a)) && /tplLibrary/.test(app) && /packs\/community/.test(app)],
   ['V2.4 检查更新：手动 latest / 导出提醒 / 下载入口', actsProduced.has('check-update') && actsProduced.has('go-updates') && /function checkUpdateManual/.test(app) && /latest\.json/.test(app) && /更新前请先导出完整备份|更新前请先导出完整备份/.test(app)],
   ['V2.4 完整备份与仅导出进度', actsProduced.has('export-full') && /function exportFullBackup/.test(app) && /qmb-full-backup/.test(app) && /function fullBackupPayload/.test(app) && /仅导出进度/.test(app)],

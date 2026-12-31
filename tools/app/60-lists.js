@@ -87,49 +87,36 @@ function tplLists(){
   const selected = state.lists.selected || {};
   const selectedCount = Object.keys(selected).filter(id => !!listById(id)).length;
 
-  // 快捷动作（今日练习入口已隐藏；8 种来源）
-  const wrongN = wrongKeys(c.id).length;
-  const favN = favKeys(c.id).length;
-  const weakN = weakCountFor(c.id);
-  const quick = [
-    { act: 'new-list', icon: 'plus', title: '新建列表', sub: '8 种来源', tone: 'brand' },
-    { act: 'open-weak', icon: 'target', title: '薄弱点列表', sub: weakN ? weakN + ' 道待加强' : '暂无薄弱数据', tone: 'warn' },
-    { act: 'quick-wrong', icon: 'flag', title: '从错题生成', sub: wrongN ? wrongN + ' 道错题' : '错题本为空', tone: 'bad' },
-    { act: 'quick-fav', icon: 'star', title: '从收藏生成', sub: favN ? favN + ' 道收藏' : '还没有收藏', tone: 'purple' },
-    { act: 'practice-search', icon: 'search', title: '题库检索', sub: '搜索全部题目并勾选', tone: 'neutral' }
-  ];
-  const quickHtml = `<div class="quick-actions">${quick.map(q => `<button type="button" class="quick-action" data-act="${q.act}">
-      <span class="quick-icon ${q.tone}">${icon(q.icon)}</span>
-      <span class="quick-text"><b>${esc(q.title)}</b><small>${esc(q.sub)}</small></span>
-    </button>`).join('')}</div>`;
-
   function listCardHtml(l){
     const sm = listSummaryLine(l);
     const isSel = manage && !!selected[l.id];
     const isCur = curListId === l.id;
     const mix = isMixedList(l);
     const cc = listCourseColor(l);
+    const courseText = mix ? '多学科' : listCourseLabel(l);
+    const srcText = listSourceLabel(l);
     return `<article class="card list-card ${isSel ? 'selected' : ''} ${isCur ? 'current' : ''}" data-testid="list-card" data-list-id="${esc(l.id)}" data-list-name="${esc(l.name)}">
       <div class="list-card-head">
         ${manage ? `<button type="button" class="list-select ${isSel ? 'on' : ''}" data-act="list-select" data-list-id="${esc(l.id)}" aria-label="选择列表 ${esc(l.name)}" aria-pressed="${isSel}">${icon(isSel ? 'check' : 'layers', 'sm')}</button>` : ''}
         <div class="list-card-title-wrap">
           <div class="list-title-row">
-            <span class="list-course-dot ${mix ? 'mix' : ''}" style="${cc ? '--cc:' + esc(cc) : ''}" title="${mix ? '多学科' : esc(listCourseLabel(l))}" aria-hidden="true"></span>
+            <span class="list-course-dot ${mix ? 'mix' : ''}" style="${cc ? '--cc:' + esc(cc) : ''}" title="${mix ? '多学科' : esc(courseText)}" aria-hidden="true"></span>
             <span class="list-card-name">${esc(l.name)}</span>
-            ${isCur ? badge('当前范围', 'brand') : ''}
-            ${l.default ? badge('默认列表', 'neutral') : badge(listSourceLabel(l), 'purple')}
-            ${mix ? `<span class="badge neutral">${esc(listCourseLabel(l))}</span>` : ''}
-            ${sm.missing ? badge('含未安装题库题', 'warn') : ''}
+            <button type="button" class="list-rename-btn" data-act="list-rename" data-list-id="${esc(l.id)}" aria-label="重命名列表 ${esc(l.name)}" title="重命名">${icon('edit', 'sm')}</button>
+            ${isCur ? badge('当前', 'brand') : ''}
+            ${sm.missing ? badge('含未安装题', 'warn') : ''}
           </div>
-          <div class="list-card-meta">已作答 ${sm.answered}/${sm.total}</div>
+          <div class="list-card-meta">
+            <span>${esc(courseText)}</span><span class="list-meta-sep">·</span>
+            <span>已作答 ${sm.answered}/${sm.total}</span>
+            ${srcText && srcText !== '自建列表' ? `<span class="list-meta-sep">·</span><span>${esc(srcText)}</span>` : ''}
+          </div>
         </div>
       </div>
       <div class="list-progress"><i style="width:${sm.pct}%"></i></div>
       <div class="list-card-actions">
-        <button type="button" class="btn sm primary" data-act="list-open" data-list-id="${esc(l.id)}">${icon(isCur ? 'arrow-right' : 'play', 'sm')} ${isCur ? '去首页' : '开始刷题'}</button>
+        <button type="button" class="btn sm primary" data-act="list-open" data-list-id="${esc(l.id)}">${icon(isCur ? 'arrow-right' : 'play', 'sm')} ${isCur ? '继续刷题' : '开始刷题'}</button>
         <button type="button" class="btn sm secondary" data-act="open-editor" data-list-id="${esc(l.id)}">${icon('edit', 'sm')} 编辑</button>
-        <button type="button" class="btn sm ghost" data-act="list-rename" data-list-id="${esc(l.id)}">${icon('edit', 'sm')} 改名</button>
-        <button type="button" class="btn sm ghost" data-act="list-menu" data-list-id="${esc(l.id)}" aria-label="更多操作">${icon('more', 'sm')} 更多</button>
       </div>
     </article>`;
   }
@@ -141,30 +128,22 @@ function tplLists(){
       }) : `<div class="empty-state compact">
         <div class="empty-illus" aria-hidden="true">${icon('inbox', 'lg')}</div>
         <div class="empty-title">还没有列表</div>
-        <div class="empty-desc">新建列表，或从错题、薄弱点生成。</div>
-        <div class="empty-actions"><button type="button" class="btn primary" data-act="new-list">${icon('plus')} 新建列表</button><button type="button" class="btn secondary" data-act="open-weak">${icon('target')} 生成薄弱点列表</button></div>
+        <div class="empty-desc">新建列表，从错题、收藏、薄弱点或题库中挑题。</div>
+        <div class="empty-actions"><button type="button" class="btn primary" data-act="new-list">${icon('plus')} 新建列表</button></div>
       </div>`);
 
   return `<div class="lists-page" data-view-root="lists">
     <header class="page-head">
-      <div class="page-head-main">
-        <h1 class="page-title">选题</h1>
-        <p class="page-sub">默认列表与自建列表；点列表回首页开始练习。</p>
-      </div>
+      <div class="page-head-main"><h1 class="page-title">选题</h1></div>
       <div class="page-actions">
-        <button type="button" class="btn secondary" data-act="practice-search">${icon('search')} 题库检索</button>
         <button type="button" class="btn primary" data-act="new-list">${icon('plus')} 新建列表</button>
       </div>
     </header>
     <section class="section">
-      <div class="section-head"><div><div class="section-title">快捷动作</div></div></div>
-      ${quickHtml}
-    </section>
-    <section class="section">
       <div class="section-head">
         <div><div class="section-title">列表 <span class="count-pill">${allLists.length}</span></div></div>
         <div class="section-tools">
-          <button type="button" class="btn sm ${manage ? 'primary' : 'secondary'}" data-act="lists-manage">${icon(manage ? 'check' : 'sliders', 'sm')} ${manage ? '完成管理' : '批量管理'}</button>
+          ${allLists.length ? `<button type="button" class="btn sm ${manage ? 'primary' : 'secondary'}" data-act="lists-manage">${icon(manage ? 'check' : 'sliders', 'sm')} ${manage ? '完成管理' : '管理列表'}</button>` : ''}
         </div>
       </div>
       <div class="list-toolbar">
@@ -180,8 +159,9 @@ function tplLists(){
     ${manage ? `<div class="manage-bar"><div class="manage-bar-inner">
       <span class="manage-count">已选 <b>${selectedCount}</b> 个列表</span>
       <div class="manage-actions">
-        <button type="button" class="btn sm secondary" data-act="batch-merge" ${selectedCount >= 2 ? '' : 'disabled'}>${icon('merge', 'sm')} 合并所选</button>
-        <button type="button" class="btn sm danger" data-act="batch-delete" ${selectedCount ? '' : 'disabled'}>${icon('trash', 'sm')} 删除所选</button>
+        <button type="button" class="btn sm secondary" data-act="batch-union" ${selectedCount >= 2 ? '' : 'disabled'}>${icon('merge', 'sm')} 合并（并集）</button>
+        <button type="button" class="btn sm secondary" data-act="batch-intersect" ${selectedCount >= 2 ? '' : 'disabled'}>${icon('merge', 'sm')} 取共同题（交集）</button>
+        <button type="button" class="btn sm danger" data-act="batch-delete" ${selectedCount ? '' : 'disabled'}>${icon('trash', 'sm')} 删除</button>
         <button type="button" class="btn sm ghost" data-act="lists-manage-cancel">取消</button>
       </div>
     </div></div>` : ''}
@@ -232,56 +212,22 @@ function saveRename(){
 function openListMenu(listId){
   const l = listById(listId);
   if (!l) return;
-  const others = S.lists.filter(x => x.id !== l.id && !x.default);
-  const canMerge = S.lists.some(x => x.id !== l.id) && (l.default ? others.length > 0 : (others.length > 0 || S.lists.some(x => x.default)));
   const isCur = currentScope().kind === 'list' && currentScope().id === l.id;
   openModal({
     title: esc(l.name),
-    sub: (l.default ? '默认列表' : listSourceLabel(l)) + ' · ' + listValidKeys(l).length + ' 题 · ' + listCourseLabel(l),
+    sub: listSourceLabel(l) + ' · ' + listValidKeys(l).length + ' 题 · ' + listCourseLabel(l),
     cls: 'narrow list-menu-modal',
     body: `<div class="menu-list">
-      <button type="button" class="menu-row" data-act="list-open" data-list-id="${esc(l.id)}">${icon(isCur ? 'arrow-right' : 'play')}<span><b>${isCur ? '去首页' : '设为当前并回首页'}</b></span>${icon('chevron-right', 'sm')}</button>
+      <button type="button" class="menu-row" data-act="list-open" data-list-id="${esc(l.id)}">${icon(isCur ? 'arrow-right' : 'play')}<span><b>${isCur ? '继续刷题' : '开始刷题'}</b></span>${icon('chevron-right', 'sm')}</button>
       <button type="button" class="menu-row" data-act="open-editor" data-list-id="${esc(l.id)}">${icon('edit')}<span><b>编辑题目</b></span>${icon('chevron-right', 'sm')}</button>
-      <button type="button" class="menu-row" data-act="list-rename" data-list-id="${esc(l.id)}">${icon('edit')}<span><b>重命名</b></span>${icon('chevron-right', 'sm')}</button>
-      ${canMerge ? `<button type="button" class="menu-row" data-act="list-merge" data-list-id="${esc(l.id)}">${icon('merge')}<span><b>合并其他列表</b></span>${icon('chevron-right', 'sm')}</button>` : ''}
-      ${l.default ? `<button type="button" class="menu-row" data-act="list-reset-default" data-list-id="${esc(l.id)}">${icon('refresh')}<span><b>重置为默认题目</b></span>${icon('chevron-right', 'sm')}</button>` : `<button type="button" class="menu-row danger" data-act="list-delete" data-list-id="${esc(l.id)}">${icon('trash')}<span><b>删除列表</b><small>作答统计与错题记录会保留</small></span>${icon('chevron-right', 'sm')}</button>`}
+      <button type="button" class="menu-row danger" data-act="list-delete" data-list-id="${esc(l.id)}">${icon('trash')}<span><b>删除列表</b><small>作答统计与错题记录会保留</small></span>${icon('chevron-right', 'sm')}</button>
     </div>`,
     foot: `<button type="button" class="btn secondary grow" data-close="1">关闭</button>`
-  });
-}
-function resetDefaultListFlow(listId){
-  const l = listById(listId);
-  if (!l || !l.default) return;
-  const c = COURSE_MAP[l.courseId] || curCourse();
-  confirmDialog({
-    title: '重置默认列表题目？',
-    sub: l.name,
-    body: '列表恢复为当前课程的可练题目池，并移除手动添加的题目；已有统计、错题与笔记保留。',
-    okLabel: '重置为默认题目',
-    onOk: () => {
-      l.keys = defaultKeysForCourse(c);
-      l.customized = false;
-      l.updatedAt = Date.now();
-      reconcileListSessions(l.id);
-      save(true);
-      closeModal(true);
-      if (view === 'editor' || view === 'lists' || view === 'practice') render();
-      notify('已重置默认列表题目', 'success');
-    }
   });
 }
 function deleteListFlow(listId){
   const l = listById(listId);
   if (!l) return;
-  if (l.default){
-    openModal({
-      title: '默认列表会保留',
-      cls: 'narrow',
-      body: '<p class="setting-desc">默认列表不可删除；可改名或重置题目，也可以新建列表来挑选题目。</p>',
-      foot: `<button type="button" class="btn secondary grow" data-act="list-reset-default" data-list-id="${esc(l.id)}">${icon('refresh')} 重置题目</button><button type="button" class="btn primary grow" data-close="1">知道了</button>`
-    });
-    return;
-  }
   const sm = listSummaryLine(l);
   confirmDialog({
     title: '删除列表「' + l.name + '」？',
@@ -303,12 +249,11 @@ function cleanupScopeAfterRemoved(ids){
 }
 function performDeleteList(listId){
   const l = listById(listId);
-  if (!l || l.default) return;
+  if (!l) return;
   S.lists = S.lists.filter(x => x.id !== listId);
   cleanupScopeAfterRemoved([listId]);
-  ensureDefaultLists();
   state.lists.selected = {};
-  if (view === 'editor' && state.editor.listId === listId) view = 'lists';
+  if (view === 'editor' && state.editor && state.editor.listId === listId) view = 'lists';
   if (view === 'builder' && state.builder && state.builder.listId === listId) view = 'lists';
   save(true);
   closeModal(true);
@@ -319,29 +264,50 @@ function performDeleteList(listId){
 function batchDeleteLists(){
   const ids = Object.keys(state.lists.selected || {}).filter(id => listById(id));
   if (!ids.length){ notify('请先选择要删除的列表', 'info'); return; }
-  const defaults = ids.filter(id => (listById(id) || {}).default);
-  const deletable = ids.filter(id => (listById(id) || {}).default === false);
-  if (!deletable.length){
-    notify('默认列表不可删除，可重置题目', 'warn');
-    return;
-  }
   confirmDialog({
-    title: '删除所选 ' + deletable.length + ' 个列表？',
-    sub: defaults.length ? '默认列表保留。' : '',
-    body: `<div class="confirm-warn">${icon('alert')} 这些列表不可恢复；若删除当前范围，本轮进度也会结束。题目统计、错题、笔记与日志保留。</div><div class="tiny" style="margin-top:8px">${deletable.map(id => '「' + esc(listById(id).name) + '」').join('、')}</div>`,
-    okLabel: '删除 ' + deletable.length + ' 个列表',
+    title: '删除所选 ' + ids.length + ' 个列表？',
+    body: `<div class="confirm-warn">${icon('alert')} 这些列表不可恢复；若删除当前范围，本轮进度也会结束。题目统计、错题、笔记与日志保留。</div><div class="tiny" style="margin-top:8px">${ids.map(id => '「' + esc(listById(id).name) + '」').join('、')}</div>`,
+    okLabel: '删除 ' + ids.length + ' 个列表',
     danger: true,
     onOk: () => {
-      S.lists = S.lists.filter(x => deletable.indexOf(x.id) < 0);
-      cleanupScopeAfterRemoved(deletable);
-      ensureDefaultLists();
+      S.lists = S.lists.filter(x => ids.indexOf(x.id) < 0);
+      cleanupScopeAfterRemoved(ids);
       state.lists.selected = {}; state.lists.manage = false;
       save(true); closeModal(true);
-      setFlash('已删除 ' + deletable.length + ' 个列表。', 'success');
+      setFlash('已删除 ' + ids.length + ' 个列表。', 'success');
       render();
       notify('批量删除完成', 'success', { duration: 1600 });
     }
   });
+}
+/** 批量并集/交集：原列表保留，生成新列表（新列表成为当前范围） */
+function batchCombineLists(kind){
+  const ids = Object.keys(state.lists.selected || {}).filter(id => listById(id));
+  if (ids.length < 2){ notify('请至少选择 2 个列表', 'info'); return; }
+  const lists = ids.map(id => listById(id)).filter(l => l && listVisibleForHistory(l));
+  if (lists.length < 2){ notify('所选列表中有无效项，请重新选择', 'warn'); return; }
+  const sets = lists.map(l => new Set(listValidKeys(l)));
+  let keys = [];
+  if (kind === 'intersect'){
+    const first = listValidKeys(lists[0]);
+    keys = first.filter(k => sets.every(set => set.has(k)));
+  }else{
+    const seen = new Set();
+    lists.forEach(l => listValidKeys(l).forEach(k => { if (!seen.has(k)){ seen.add(k); keys.push(k); } }));
+  }
+  if (!keys.length){
+    notify(kind === 'intersect' ? '所选列表没有共同题目' : '所选列表没有可用的题目', 'warn', { duration: 2200 });
+    return;
+  }
+  const baseName = kind === 'intersect' ? '共同题列表' : '合并列表';
+  const name = uniqueListName(baseName + ' · ' + fmtDate());
+  const list = createListFromKeys(keys, name, { source: kind === 'intersect' ? 'intersect' : 'merge', switchTo: true, note: kind === 'intersect' ? '取所选列表的共同题' : '合并所选列表' });
+  if (!list){ notify('生成新列表失败', 'error'); return; }
+  state.lists.selected = {}; state.lists.manage = false;
+  save(true);
+  setFlash('已生成「' + list.name + '」，共 ' + fmtInt(keys.length) + ' 题；原列表保留。', 'success');
+  render();
+  notify(kind === 'intersect' ? '已生成共同题列表' : '已生成合并列表', 'success', { duration: 2200 });
 }
 function toggleManageMode(force){
   state.lists.manage = force != null ? !!force : !state.lists.manage;
@@ -508,7 +474,7 @@ function tplEditor(){
         <h1 class="page-title editor-title">${esc(list.name)}</h1>
         <p class="page-sub">调整名称、题目与顺序；修改即时保存。</p>
         <div class="editor-meta">
-          ${list.default ? badge('默认列表', 'neutral') : badge(listSourceLabel(list), 'purple')}
+          ${badge(listSourceLabel(list), 'purple')}
           <span>已作答 ${sm.answered}/${sm.total}</span>${sm.missing ? `<span>·</span><span class="warn-text">${sm.missing} 题暂不在当前题库</span>` : ''}
           ${modeChips ? `<span class="editor-mode-chips">${modeChips}</span>` : ''}
         </div>

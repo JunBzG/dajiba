@@ -8,16 +8,16 @@
    ================================================================== */
 'use strict';
 
-const APP_LABEL = 'V' + String(APP_VERSION || '2.4.2').replace(/^V/, '');
+const APP_LABEL = 'V' + String(APP_VERSION || '2.5.0').replace(/^V/, '');
 const SITE = (DATA && DATA.site && typeof DATA.site === 'object') ? DATA.site : {
   base: 'https://junbzg.github.io/dajiba/',
   repo: 'https://github.com/JunBzG/dajiba',
-  release: 'https://github.com/JunBzG/dajiba/releases/tag/v2.4.2',
+  release: 'https://github.com/JunBzG/dajiba/releases/tag/v2.5.0',
   latest: 'https://junbzg.github.io/dajiba/latest.json',
   registry: 'https://junbzg.github.io/dajiba/registry.json',
-  fullApp: 'https://junbzg.github.io/dajiba/qimo-dajibaV2.4.2.html',
-  coreApp: 'https://junbzg.github.io/dajiba/qimo-dajibaV2.4.2-core.html',
-  authorApp: 'https://github.com/JunBzG/dajiba/releases/download/v2.4.2/qimo-dajiba-author-kit-V2.4.2.zip'
+  fullApp: 'https://junbzg.github.io/dajiba/qimo-dajibaV2.5.0.html',
+  coreApp: 'https://junbzg.github.io/dajiba/qimo-dajibaV2.5.0-core.html',
+  authorApp: 'https://github.com/JunBzG/dajiba/releases/download/v2.5.0/qimo-dajiba-author-kit-V2.5.0.zip'
 };
 let REGISTRY_LIVE = null;
 let REGISTRY_FETCHED_AT = 0;
@@ -72,9 +72,7 @@ function courseDataStatsInStore(st, cid){
   Object.keys(st.notes || {}).forEach(k => { if (pref(k) && String(st.notes[k] || '').trim()) notes++; });
   (st.lists || []).forEach(l => {
     if (!l || l.ephemeral) return;
-    // 自动生成的默认列表不算用户进度：卸载无进度课程时不因默认列表凭空出现幽灵；
-    // 用户改过的默认列表与所有自建/例题/检索列表仍计入。
-    if (l.default && !l.customized) return;
+    // 默认列表已退场；所有自建/例题/检索/合并列表都算用户列表进度。
     if (l.courseId === cid || (l.keys || []).some(pref)) lists++;
   });
   (st.exam || []).forEach(e => {
@@ -250,7 +248,7 @@ function openCourseMenu(id){
   const packSha = p ? p.sha256 : '';
   openModal({
     title: '课程设置 · ' + esc(c.short || c.name),
-    sub: '课程操作（排序 / 导出 / 卸载 / 恢复 / 方向设置）；学习数据重置在「我的 → 数据管理」。',
+    sub: '',
     cls: 'wide course-menu-modal',
     body: `<div id="courseMenu" data-course-id="${esc(id)}">
       <div class="course-menu-head">
@@ -408,6 +406,95 @@ function exportCoursePack(id){
   }catch(e){ notify('导出失败：' + (e && e.message ? e.message : '浏览器不支持'), 'error'); }
 }
 
+/* ---------------- 直接下载链接：fetch → Blob → 保存，不跳转到原始文件 ----------------
+   HTML download 属性在跨源（file:// 打开离线 App → GitHub Pages）或部分手机/内嵌浏览器
+   会被忽略，浏览器直接导航到 .json/.html，用户会看到原始 JSON。这里改为先 fetch
+   （Pages 提供 CORS），再生成 Blob 触发保存；失败时明确提示且不自动打开原始文件。
+   已带 Content-Disposition: attachment 的 Release 资产（zip）保持直接链接。 */
+const DOWNLOAD_INFLIGHT = new Set();
+function isAttachmentDownloadUrl(url){
+  return /^https?:\/\/github\.com\/[^/]+\/[^/]+\/releases\/download\//i.test(url) || /\.zip(?:[?#]|$)/i.test(url);
+}
+function filenameFromDownloadUrl(url){
+  try{
+    const u = new URL(url, location.href);
+    const base = decodeURIComponent(String(u.pathname || '').split('/').pop() || '');
+    return base || 'download.bin';
+  }catch(e){ return 'download.bin'; }
+}
+function copyDownloadUrl(text){
+  const ok = () => notify('已复制下载链接', 'success', { duration: 1700 });
+  const fail = () => notify('复制失败：请手动选择链接文本复制', 'warn', { duration: 2600 });
+  const fallback = () => {
+    try{
+      const ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.focus(); ta.select(); ta.setSelectionRange(0, text.length);
+      const done = document.execCommand('copy'); ta.remove();
+      if (done) ok(); else fail();
+    }catch(e){ fail(); }
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(ok, fallback);
+  } else fallback();
+}
+function openDownloadErrorDialog(url, filename, reason){
+  openModal({
+    title: '下载未开始',
+    sub: '未自动打开原始文件；可重试或复制链接',
+    cls: 'narrow download-error-modal',
+    body: `<div class="import-error" data-testid="download-error" role="alert"><span class="import-error-icon">${icon('alert')}</span><div><b>${esc(filename)} 未能直接保存</b><div class="import-error-msg">${esc(reason || '网络不可用或浏览器不允许下载')}</div><div class="tiny">没有写入任何文件，也没有跳转到原始 JSON / 网页。常见原因：当前离线、网络被拦截、跨域限制或浏览器不允许脚本保存文件。</div></div></div>
+      <div class="stack" style="margin-top:10px">
+        <button type="button" class="btn primary block" data-act="download-retry" data-url="${esc(url)}" data-name="${esc(filename)}">${icon('download')} 重试下载</button>
+        <button type="button" class="btn secondary block" data-act="download-copy" data-url="${esc(url)}">${icon('copy')} 复制下载链接</button>
+      </div>
+      <div class="source-note" style="margin-top:8px">${icon('info', 'sm')} <span>复制链接后可在联网时打开；若浏览器仍直接显示文件内容，请使用浏览器菜单「另存为」。在线时优先重试；课程包也可在课程库重新安装/下载。</span></div>`,
+    foot: `<button type="button" class="btn secondary grow" data-close="1">关闭</button>`
+  });
+}
+async function downloadRemoteToFile(url, filename){
+  filename = filename || filenameFromDownloadUrl(url);
+  if (DOWNLOAD_INFLIGHT.has(url)){ notify('正在准备下载，请稍候…', 'info', { duration: 1500 }); return false; }
+  DOWNLOAD_INFLIGHT.add(url);
+  notify('正在获取 ' + filename + ' …', 'info', { duration: 1600 });
+  let timer = null, ctrl = null;
+  try{
+    if (typeof fetch !== 'function') throw new Error('当前浏览器不支持联网下载');
+    try{ ctrl = new AbortController(); }catch(e){}
+    if (ctrl) timer = setTimeout(() => { try{ ctrl.abort(); }catch(e){} }, 90000);
+    const res = await fetch(url, { method: 'GET', cache: 'no-store', signal: ctrl ? ctrl.signal : undefined });
+    if (!res || res.ok === false) throw new Error('HTTP ' + (res && res.status || '错误'));
+    const blob = await res.blob();
+    if (!blob || !blob.size) throw new Error('文件为空');
+    const objUrl = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = objUrl; a.download = filename; a.style.display = 'none'; a.rel = 'noopener';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => { try{ URL.revokeObjectURL(objUrl); }catch(e){} }, 60000);
+    notify('已开始下载：' + filename + (navigator.userAgent && /iPhone|iPad|iPod/i.test(navigator.userAgent) ? '（若浏览器打开预览，请用分享/存储到文件）' : ''), 'success', { duration: 2400 });
+    return true;
+  }catch(e){
+    const reason = e && e.name === 'AbortError' ? '请求超时（90 秒）' : (e && e.message ? e.message : '网络不可用');
+    openDownloadErrorDialog(url, filename, reason);
+    return false;
+  }finally{
+    if (timer) clearTimeout(timer);
+    DOWNLOAD_INFLIGHT.delete(url);
+  }
+}
+function interceptDownloadAnchor(a, ev){
+  if (!a) return false;
+  const href = a.getAttribute('href') || '';
+  if (!/^https?:\/\//i.test(href)) return false;          // blob/data/本地锚点交给浏览器默认行为
+  if (isAttachmentDownloadUrl(href)) return false;        // Release zip 自带 attachment；直接链接即可
+  if (ev && (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey || ev.button !== 0)) return false;
+  ev.preventDefault();
+  downloadRemoteToFile(href, a.getAttribute('download') || filenameFromDownloadUrl(href));
+  return true;
+}
+
 /* ---------------- 重置学习数据 / 清除幽灵课程（全部在数据管理） ---------------- */
 function resetCourseData(cid, opts){
   opts = opts || {};
@@ -451,7 +538,6 @@ function resetCourseData(cid, opts){
     const before = (S.lists || []).length;
     S.lists = (S.lists || []).map(l => {
       if (!l) return null;
-      if (l.default && l.courseId === cid) return null;
       if (l.courseId === cid) return null;
       const keys = (l.keys || []).filter(k => !isPref(k));
       if (keys.length !== (l.keys || []).length){
@@ -506,7 +592,7 @@ function resetCourseDataFlow(cid, ghost){
       const r = resetCourseData(cid, { clearLists: isGhost });
       closeModal(true);
       if (view === 'run'){ go('practice'); return; }
-      if (view === 'me'){ render(); } else { go('me'); }
+      if (view === 'me' || view === 'data'){ render(); } else { go('me'); }
       notify(isGhost ? '已清除该课程的存档进度' : '已重置该课程的学习数据', 'success', { duration: 2000 });
     }
   });
@@ -589,8 +675,8 @@ function registryPackRowHtml(entry){
       <a class="btn sm secondary" href="${esc(url)}" download="${esc(entry.id + '.qmb-bank.json')}" rel="noopener noreferrer">${icon('download', 'sm')} 直接下载课程包</a>
       ${st.installed ? `<button type="button" class="btn sm ghost" data-act="course-menu" data-course="${esc(entry.id)}">${icon('settings', 'sm')} 课程设置</button>` : ''}
     </div>
-    ${rec ? `<div class="pack-note tiny">本机安装：v${esc(rec.packVersion || '1.0.0')} · 来源 ${esc(originLabelForCourse(COURSE_MAP[entry.id] || {}))} · SHA ${esc(String(rec.sha256 || '').slice(0, 12))}…</div>` : ''}
-    ${st.key === 'installed-local' ? `<div class="pack-note tiny">当前内容相同但来源为本地/其他渠道；从官方渠道安装会按渠道标为官方来源（仍需联网，不自动执行）。</div>` : ''}
+    ${rec ? `<div class="pack-note tiny">已装 v${esc(rec.packVersion || '1.0.0')} · 来源 ${esc(originLabelForCourse(COURSE_MAP[entry.id] || {}))}</div>` : ''}
+    ${st.key === 'installed-local' ? `<div class="pack-note tiny">内容相同但来源不同；从官方渠道安装会按渠道标记来源。</div>` : ''}
   </article>`;
 }
 function collectionCardHtml(col){
@@ -602,9 +688,9 @@ function collectionCardHtml(col){
     <div class="pack-card-head"><span class="icon-tile ${col.status === 'official' ? 'brand' : 'purple'}">${icon(col.status === 'official' ? 'layers' : 'sparkles')}</span><div class="grow"><div class="pack-title">${esc(col.title || title)} ${status}</div><div class="tiny">${esc(col.description || '')}</div><div class="tiny">${entries.length} 门课程 · 约 ${Math.max(1, Math.round(total / 1024))} KB · 作者：${esc(col.author || '见课程')} · 许可：${esc(col.license || '见各课程')}</div></div></div>
     <div class="btn-row" style="margin-top:8px">
       <button type="button" class="btn sm primary" data-act="install-collection" data-collection="${esc(col.id)}" ${state.library.collectionBusy === col.id ? 'disabled' : ''}>${icon('download', 'sm')} ${esc(state.library.collectionBusy === col.id ? '安装中…' : (col.id === 'all-official' ? '安装全部官方课程包' : '安装社区合集'))}</button>
-      ${col.id === 'all-official' ? `<a class="btn sm secondary" href="${esc(resolveSiteUrl('qimo-dajibaV' + APP_VERSION + '.html'))}" download="qimo-dajibaV${esc(APP_VERSION)}.html" rel="noopener noreferrer">${icon('download', 'sm')} 下载全量 App</a>` : ''}
+      ${col.id === 'all-official' ? `<a class="btn sm secondary" href="${esc(resolveSiteUrl('qimo-dajiba' + APP_LABEL + '.html'))}" download="qimo-dajiba${esc(APP_LABEL)}.html" rel="noopener noreferrer">${icon('download', 'sm')} 下载全量 App</a>` : ''}
     </div>
-    <div class="pack-note tiny">${col.id === 'all-official' ? '仅安装尚未安装/可更新的官方课程包；需要联网获取，失败会回退为直接下载/本地导入；不替换当前单文件 App。' : '社区内容按作者/许可收录，未验证；安装前会再次确认；不进入预装/核心或默认课程。'}</div>
+    <div class="pack-note tiny">${col.id === 'all-official' ? '仅安装缺少/可更新的官方课程包；失败可下载或本地导入。' : '社区内容按作者许可收录，未验证；不进入预装/核心/默认。'}</div>
   </article>`;
 }
 function tplLibrary(){
@@ -618,33 +704,33 @@ function tplLibrary(){
   return `<div class="library-page" data-view-root="library">
     <div class="editor-topbar"><button type="button" class="text-link" data-go="me">${icon('chevron-left', 'sm')} 返回我的</button></div>
     <header class="page-head">
-      <div class="page-head-main"><h1 class="page-title">更多课程</h1><p class="page-sub">课程库、官方全量安装与社区集合。离线可直接导入课程包；联网只在你点击时发生。</p></div>
+      <div class="page-head-main"><h1 class="page-title">更多课程</h1></div>
       <div class="page-actions"><button type="button" class="btn secondary" data-act="registry-refresh" ${state.library.busy ? 'disabled' : ''}>${icon('refresh')} 刷新官方课程列表</button><button type="button" class="btn secondary" data-act="go-updates">${icon('download')} 检查更新</button><button type="button" class="btn primary" data-act="importbank">${icon('upload')} 导入本地课程包</button></div>
     </header>
     ${state.library.error ? `<div class="banner warn" role="alert"><span class="banner-icon">${icon('alert')}</span><div class="banner-body"><div class="banner-text">${esc(state.library.error)} 可继续使用内置课程库，或从 <a href="${esc(SITE.release || SITE.repo)}" target="_blank" rel="noopener noreferrer">Release</a> 手工下载。</div></div></div>` : ''}
     <section class="card library-summary">
       <div class="rail-title"><span>当前安装</span><span class="badge brand">${installedCount} 门课程</span></div>
-      <div class="tiny" style="line-height:1.7">当前 App：${esc(DATA.edition === 'core' ? '核心版' : '全量版')} · 预装 ${BUILTIN.length} 门；用户课程包 ${PACK_RECORDS.length} 个（${originLabelForCourse({ origin: 'local' })}/官方/社区/本地均可安装、卸载、排序，地位等同）。${ghostCount() ? '另有 ' + ghostCount() + ' 门仅存档进度。' : ''}</div>
+      <div class="tiny" style="line-height:1.7">当前 App：${esc(DATA.edition === 'core' ? '核心版' : '全量版')} · 预装 ${BUILTIN.length} 门 · 用户课程包 ${PACK_RECORDS.length} 个${ghostCount() ? ' · ' + ghostCount() + ' 门仅存档进度' : ''}</div>
       <div class="btn-row" style="margin-top:8px">
-        <a class="btn sm primary" href="${esc(SITE.fullApp || resolveSiteUrl('qimo-dajibaV' + APP_VERSION + '.html'))}" download="qimo-dajibaV${esc(APP_VERSION)}.html" rel="noopener noreferrer">${icon('download', 'sm')} 下载全量 App（单文件）</a>
+        <a class="btn sm primary" href="${esc(SITE.fullApp || resolveSiteUrl('qimo-dajiba' + APP_LABEL + '.html'))}" download="qimo-dajiba${esc(APP_LABEL)}.html" rel="noopener noreferrer">${icon('download', 'sm')} 下载全量 App（单文件）</a>
         <button type="button" class="btn sm secondary" data-act="go-updates">${icon('refresh', 'sm')} 检查更新</button>
         <button type="button" class="btn sm ghost" data-act="open-import">${icon('archive', 'sm')} 导入完整备份/进度</button>
       </div>
-      <div class="source-note" style="margin-top:8px">${icon('shield', 'sm')} 单文件 App 不会自更新；下载新版前请先导出完整备份（file:// 换文件可能不共享存储；在线 Pages 同源可保留）。</div>
+      <div class="source-note" style="margin-top:8px">${icon('shield', 'sm')} 下载新版前建议先导出完整备份。</div>
     </section>
     <section class="section">
-      <div class="section-head"><div><div class="section-title">官方课程库 <span class="count-pill">${official.length}</span></div><div class="section-sub">来源：${esc(srcLabel)} · 校验：SHA-256 仅完整性；不做签名</div></div></div>
+      <div class="section-head"><div><div class="section-title">官方课程库 <span class="count-pill">${official.length}</span></div><div class="section-sub">${esc(srcLabel)}</div></div></div>
       <div class="pack-grid">${official.map(registryPackRowHtml).join('') || emptyState({ icon: 'inbox', title: '暂无官方课程', desc: '可先刷新课程列表或导入本地包。' })}</div>
       <div class="collection-grid">${cols.filter(c => c.id === 'all-official').map(collectionCardHtml).join('')}</div>
     </section>
     <section class="section">
-      <div class="section-head"><div><div class="section-title">社区课程集合 <span class="count-pill">${community.length}</span></div><div class="section-sub">作者明确许可/审核后收录；社区/未验证，不进入预装、核心与默认</div></div></div>
+      <div class="section-head"><div><div class="section-title">社区课程集合 <span class="count-pill">${community.length}</span></div><div class="section-sub">社区 / 未验证</div></div></div>
       ${community.length ? `<div class="pack-grid">${community.map(registryPackRowHtml).join('')}</div>` : emptyState({ icon: 'sparkles', title: '暂无社区课程包', desc: '社区包由作者明确许可并审核后加入仓库 packs/community/；当前只展示官方课程库与集合壳。' })}
       <div class="collection-grid">${cols.filter(c => c.id === 'community').map(collectionCardHtml).join('')}</div>
-      <div class="source-note">${icon('info', 'sm')} 社区内容由作者提供并声明许可；本 App 不验证许可真实性。发现侵权/问题请到 <a href="${esc(SITE.repo)}/issues" target="_blank" rel="noopener noreferrer">GitHub Issues</a> 反馈，维护者可下架。社区全量 = 社区课程集合，装入同一 App，不是单独的“社区 App”。</div>
+      <div class="source-note">${icon('info', 'sm')} 社区内容由作者提供并声明许可，未验证；问题请到 <a href="${esc(SITE.repo)}/issues" target="_blank" rel="noopener noreferrer">GitHub Issues</a> 反馈。</div>
     </section>
     <section class="section">
-      <div class="section-head"><div><div class="section-title">本地导入与已装用户包</div><div class="section-sub">离线手工导入 = 本地/未验证；旧 qmb-bank 包仍可导入</div></div></div>
+      <div class="section-head"><div><div class="section-title">本地导入与已装用户包</div><div class="section-sub">本地 / 未验证</div></div></div>
       <div class="card">
         <div class="btn-row"><button type="button" class="btn secondary" data-act="importbank">${icon('upload', 'sm')} 导入本地课程包（JSON）</button><button type="button" class="btn ghost" data-act="bankdoc">${icon('file', 'sm')} 课程包格式说明</button></div>
         ${userPacks.length ? `<div class="bank-list" style="margin-top:8px">${userPacks.map(rec => { const c = COURSE_MAP[rec.id] || {}; return `<div class="bank-row" data-testid="user-pack-row">
@@ -653,7 +739,7 @@ function tplLibrary(){
           <button type="button" class="btn sm secondary" data-act="course-export" data-bank-export="${esc(rec.id)}">${icon('download', 'sm')} 导出</button>
           <button type="button" class="btn sm ghost" data-act="course-menu" data-course="${esc(rec.id)}">${icon('settings', 'sm')} 设置</button>
         </div>`; }).join('')}</div>` : `<div class="tiny" style="margin-top:8px">还没有用户课程包。官方/社区包安装后会出现在这里（预装课程来自 App bundle，不占用户包存储）。</div>`}
-        <div class="source-note" style="margin-top:8px">${icon('info', 'sm')} 课程包存储：${PACK_DB_OK ? 'IndexedDB（qmb_packs_v1）' : (PACK_DB_FAILED ? 'IndexedDB 不可用，已回退本地存储' : 'IndexedDB')}${PACK_MIGRATED_OLD ? '；旧 qmb_banks_v1 已迁移并保留备份' : ''}。移除课程包不删进度，重新安装同 id 后按题号恢复。</div>
+        <div class="source-note" style="margin-top:8px">${icon('info', 'sm')} 课程包保存在本机；移除课程包不删进度，重新安装同 id 后按题号恢复。</div>
       </div>
     </section>
     <div class="btn-row"><button type="button" class="btn secondary" data-go="me">${icon('chevron-left', 'sm')} 返回我的</button><button type="button" class="btn primary" data-go="practice">${icon('practice', 'sm')} 去刷题</button></div>
@@ -693,7 +779,10 @@ async function installRegistryPack(id, opts){
   opts = opts || {};
   const entry = findRegistryEntry(id);
   if (!entry) return { ok: false, error: 'Registry 中没有这门课程' };
-  if (state.library.busy || state.library.collectionBusy) return { ok: false, error: '已有安装任务进行中' };
+  // 集合安装内部会逐个调用本函数；此时 collectionBusy 已置位，必须放行，
+  // 否则每一门都会立刻返回“已有安装任务进行中”，集合安装必然失败。
+  const inCollection = !!(opts && opts.inCollection);
+  if (state.library.busy || (state.library.collectionBusy && !inCollection)) return { ok: false, error: '已有安装任务进行中' };
   const st = registryState(entry);
   if (st.key === 'bundled' || st.key === 'installed') { return { ok: true, skipped: true, message: st.label }; }
   if (st.key === 'restore-bundled'){ restoreBundledCourse(id); return { ok: true, restoredBundled: true }; }
@@ -751,7 +840,7 @@ async function runCollectionInstall(col, plan){
   const failed = [];
   let done = 0;
   for (const e of plan.todo){
-    const r = await installRegistryPack(e.id, { silent: true });
+    const r = await installRegistryPack(e.id, { silent: true, inCollection: true });
     if (r && r.ok) done++;
     else failed.push({ entry: e, error: r && r.error ? r.error : '安装失败' });
   }
@@ -800,17 +889,17 @@ function tplUpdates(){
   return `<div class="updates-page" data-view-root="updates">
     <div class="editor-topbar"><button type="button" class="text-link" data-go="me">${icon('chevron-left', 'sm')} 返回我的</button></div>
     <header class="page-head">
-      <div class="page-head-main"><h1 class="page-title">检查更新</h1><p class="page-sub">手动读取静态 latest.json；不会自动检查、不会自动下载、不会自动安装。</p></div>
+      <div class="page-head-main"><h1 class="page-title">检查更新</h1></div>
       <div class="page-actions"><button type="button" class="btn secondary" data-act="go-library">${icon('more')} 更多课程</button><button type="button" class="btn primary" data-act="check-update" ${u.status === 'checking' ? 'disabled' : ''}>${icon('refresh')} ${u.status === 'checking' ? '检查中…' : '检查更新'}</button></div>
     </header>
-    <div class="banner warn update-backup-warn"><span class="banner-icon">${icon('alert')}</span><div class="banner-body"><div class="banner-text"><b>更新前请先导出完整备份</b>：单文件 App 换文件后，<code class="inl">file://</code> 打开可能不共享浏览器存储（同源 Pages 通常保留）。<button type="button" class="btn sm primary" data-act="export-full" style="margin-left:6px">${icon('download', 'sm')} 导出完整备份</button></div></div></div>
+    <div class="banner warn update-backup-warn"><span class="banner-icon">${icon('alert')}</span><div class="banner-body"><div class="banner-text"><b>更新前请先导出完整备份</b>：换文件后本地存储可能不共享。<button type="button" class="btn sm primary" data-act="export-full" style="margin-left:6px">${icon('download', 'sm')} 导出完整备份</button></div></div></div>
     <section class="card update-current">
       <div class="rail-title"><span>当前版本</span><span class="badge brand">${esc(APP_LABEL)}</span></div>
-      <div class="tiny" style="line-height:1.7">当前：期末大绩霸 ${esc(APP_VERSION)} · ${esc(DATA.edition === 'core' ? '核心版（最近 3 门官方预装）' : '全量版（全部官方预装）')} · ${COURSES.length} 门已安装课程 · ${fmtInt(ALLQ.length)} 题</div>
-      <div class="source-note" style="margin-top:6px">${icon('info', 'sm')} 离线无法知道最新版本；检查失败时可到 <a href="${esc(SITE.release || SITE.repo)}" target="_blank" rel="noopener noreferrer">GitHub Release</a> 手工下载（Gitee 镜像与国内入口待凭证/账号就绪后补充）。</div>
+      <div class="tiny" style="line-height:1.7">当前：${esc(DATA.edition === 'core' ? '核心版' : '全量版')} · ${COURSES.length} 门 · ${fmtInt(ALLQ.length)} 题</div>
+      <div class="source-note" style="margin-top:6px">${icon('info', 'sm')} 检查失败时可到 <a href="${esc(SITE.release || SITE.repo)}" target="_blank" rel="noopener noreferrer">Release</a> 手工下载。</div>
     </section>
     ${u.status === 'error' ? `<div class="banner warn" role="alert"><span class="banner-icon">${icon('alert')}</span><div class="banner-body"><div class="banner-text"><b>检查更新失败：</b>${esc(u.error)}。可稍后重试，或直接到 <a href="${esc(SITE.release || SITE.repo)}" target="_blank" rel="noopener noreferrer">Release</a> 下载新版；离线无法自动知道最新版。</div></div></div>` : ''}
-    ${u.status === 'idle' ? `<section class="card update-idle"><div class="empty-state compact"><div class="empty-illus" aria-hidden="true">${icon('download', 'lg')}</div><div class="empty-title">尚未检查更新</div><div class="empty-desc">点击「检查更新」手动读取 latest.json；不会触发后台检查、下载或安装。</div><div class="empty-actions"><button type="button" class="btn primary" data-act="check-update">${icon('refresh')} 检查更新</button></div></div></section>` : ''}
+    ${u.status === 'idle' ? `<section class="card update-idle"><div class="empty-state compact"><div class="empty-illus" aria-hidden="true">${icon('download', 'lg')}</div><div class="empty-title">尚未检查更新</div><div class="empty-desc">点击「检查更新」；不会自动检查、下载或安装。</div><div class="empty-actions"><button type="button" class="btn primary" data-act="check-update">${icon('refresh')} 检查更新</button></div></div></section>` : ''}
     ${latest && u.status === 'done' ? `<section class="card update-result" data-testid="update-result">
       <div class="rail-title"><span>检查结果</span>${cmp.newer ? badge('发现新版本', 'warn') : badge('已是最新', 'ok')}</div>
       <div class="update-version-grid">
@@ -833,11 +922,11 @@ function tplUpdates(){
           <a class="btn sm ghost" href="${esc(app.release || SITE.release || SITE.repo)}" target="_blank" rel="noopener noreferrer">${icon('external', 'sm')} Release 页面</a>
         </div>
       </div>
-      <div class="source-note" style="margin-top:8px">${icon('shield', 'sm')} 检查更新只读取静态 JSON；下载按钮是直接链接，不会自动下载或安装。安装新 App 不会自动替换当前文件；课程包可在「更多课程」中单独安装/更新。</div>
+      <div class="source-note" style="margin-top:8px">${icon('shield', 'sm')} 不会自动下载或安装；新 App 不会自动替换当前文件；课程包请在「更多课程」安装/更新。</div>
     </section>` : ''}
     <section class="card">
       <div class="rail-title"><span>版本与存储提示</span></div>
-      <div class="tiny" style="line-height:1.8">· 单文件 App 不能自更新：本页只提示并给直接下载链接。<br>· 已有用户升级：保留当前课程、顺序、进度、列表与偏好；新装课程追加末尾。<br>· 课程包安装走 IndexedDB，不替换 App；完整备份含所有已安装课程包，仅个人迁移，请勿公开分享。<br>· 核心版预装最近更新 3 门官方课程；全量版预装全部官方；缺失官方课程可在课程库安装或下载全量版。</div>
+      <div class="tiny" style="line-height:1.8">单文件 App 不能自更新；升级保留课程/进度/偏好；核心版/全量版只是预装组合。</div>
     </section>
     <div class="btn-row"><button type="button" class="btn secondary" data-go="me">${icon('chevron-left', 'sm')} 返回我的</button><button type="button" class="btn secondary" data-act="go-library">${icon('more', 'sm')} 更多课程</button><button type="button" class="btn primary" data-act="check-update" ${u.status === 'checking' ? 'disabled' : ''}>${icon('refresh')} 检查更新</button></div>
   </div>`;
@@ -848,19 +937,19 @@ function tplNoCourse(){
   const ghosts = ghostCourses();
   const hasBundled = BUILTIN.some(b => !COURSE_MAP[b.id]);
   return `<div class="no-course-page" data-view-root="no-course">
-    <header class="page-head"><div class="page-head-main"><h1 class="page-title">还没有已安装课程</h1><p class="page-sub">课程可以被全部卸载；进度、列表与日志仍保留，等课程回来按题号恢复。</p></div></header>
+    <header class="page-head"><div class="page-head-main"><h1 class="page-title">还没有已安装课程</h1></div></header>
     <section class="card no-course-card">
       <div class="empty-state">
         <div class="empty-illus" aria-hidden="true">${icon('inbox', 'lg')}</div>
         <div class="empty-title">先装一门课程，再开始刷题</div>
-        <div class="empty-desc">当前 App：${esc(DATA.edition === 'core' ? '核心版' : '全量版')}。可以恢复预装课程、从课程库安装官方/社区包，或导入本地课程包。已有进度会自动按课程 id/题号恢复。</div>
+        <div class="empty-desc">可以恢复预装、从课程库安装，或导入本地课程包；已有进度按课程 id/题号恢复。</div>
         <div class="empty-actions">
           ${hasBundled ? `<button type="button" class="btn primary" data-act="restore-all-bundled">${icon('refresh')} 恢复预装课程</button>` : ''}
           <button type="button" class="btn primary" data-act="go-library">${icon('more')} 更多课程 / 课程库</button>
           <button type="button" class="btn secondary" data-act="importbank">${icon('upload')} 导入本地课程包</button>
-          <a class="btn secondary" href="${esc(SITE.fullApp || resolveSiteUrl('qimo-dajibaV' + APP_VERSION + '.html'))}" download="qimo-dajibaV${esc(APP_VERSION)}.html" rel="noopener noreferrer">${icon('download')} 下载全量 App</a>
+          <a class="btn secondary" href="${esc(SITE.fullApp || resolveSiteUrl('qimo-dajiba' + APP_LABEL + '.html'))}" download="qimo-dajiba${esc(APP_LABEL)}.html" rel="noopener noreferrer">${icon('download')} 下载全量 App</a>
         </div>
-        <div class="source-note" style="margin-top:10px">${icon('info', 'sm')} 不自动联网/不自动安装；恢复预装使用当前 bundle，课程库安装需手动点击并确认。</div>
+        <div class="source-note" style="margin-top:10px">${icon('info', 'sm')} 不会自动联网或安装；恢复预装使用当前 bundle。</div>
       </div>
     </section>
     ${ghosts.length ? `<section class="section"><div class="section-head"><div><div class="section-title">仅有存档进度的课程 <span class="count-pill">${ghosts.length}</span></div></div></div><div class="card"><div class="course-list">${ghosts.map(g => ghostRowHtml(g)).join('')}</div><div class="source-note" style="margin-top:8px">${icon('info', 'sm')} 进度已保留；点击灰色课程查看安装/恢复/导入引导。</div></div></section>` : ''}
@@ -892,13 +981,13 @@ function openMissingCoursesDialog(list, opts){
   const totalLists = list.reduce((a, g) => a + ((g.counts && g.counts.lists) || 0), 0);
   const official = list.filter(g => g.registryEntry);
   modal(list.length + ' 门课程只有存档进度', `<div class="missing-wrap" data-testid="missing-courses">
-    <div class="banner warn compact"><span class="banner-icon">${icon('alert', 'sm')}</span><div class="banner-body"><div class="banner-text">共 <b>${list.length}</b> 门课程当前没有课程包；已保留 <b>${totalDone}</b> 条已练记录、<b>${totalLists}</b> 个相关列表以及错题/收藏/笔记/模考/日志。安装同 id 课程包后按题号自动恢复；不自动下载或安装。</div></div></div>
+    <div class="banner warn compact"><span class="banner-icon">${icon('alert', 'sm')}</span><div class="banner-body"><div class="banner-text">已保留 <b>${totalDone}</b> 条已练记录、<b>${totalLists}</b> 个相关列表及错题/收藏/笔记/模考/日志；安装同 id 课程包后按题号恢复。</div></div></div>
     <div class="missing-list">${list.map(g => missingItemHtml(g, opts)).join('')}</div>
-    <div class="source-note" style="margin-top:8px">${icon('info', 'sm')} 官方/社区包可在课程库安装；未知本地包请找回原文件后导入或到数据管理清除进度；不伪造下载来源。${official.length ? '' : ' 当前 Registry 没有对应官方/社区包。'}</div>
+    <div class="source-note" style="margin-top:8px">${icon('info', 'sm')} 官方/社区包可在课程库安装；本地包请找回原文件导入，或到数据管理清除进度。${official.length ? '' : ' 当前 Registry 没有对应官方/社区包。'}</div>
     <div class="btn-row" style="margin-top:8px">
       <button type="button" class="btn secondary" data-act="missing-library">${icon('more', 'sm')} 去课程库找课程</button>
       <button type="button" class="btn secondary" data-act="missing-import">${icon('upload', 'sm')} 导入课程包</button>
-      <a class="btn secondary" href="${esc(SITE.fullApp || resolveSiteUrl('qimo-dajibaV' + APP_VERSION + '.html'))}" download="qimo-dajibaV${esc(APP_VERSION)}.html" rel="noopener noreferrer">${icon('download', 'sm')} 下载全量 App</a>
+      <a class="btn secondary" href="${esc(SITE.fullApp || resolveSiteUrl('qimo-dajiba' + APP_LABEL + '.html'))}" download="qimo-dajiba${esc(APP_LABEL)}.html" rel="noopener noreferrer">${icon('download', 'sm')} 下载全量 App</a>
     </div>
   </div>`, { cls: 'wide missing-modal', sub: (opts.afterImport ? '导入已完成；' : '') + '进度未丢失，安装后自动恢复', foot: `<button type="button" class="btn secondary grow" data-close="1">稍后处理</button><button type="button" class="btn primary grow" data-act="go-library">${icon('more', 'sm')} 去课程库</button>`, onClose: opts.onClose || null });
 }
