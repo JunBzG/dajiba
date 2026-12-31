@@ -12,7 +12,7 @@
 - **修复**：集合安装 `collectionBusy` 自锁（社区合集/官方全量必败）→ 集合内部放行、外部互斥；全量 App 下载链接/文件名重复 `V`（`qimo-dajibaVV...` 404 / 文件名错误）→ 统一 `qimo-dajibaV2.5.0.html`；直接下载 HTML/JSON 改为 **fetch→Blob→保存**（90 秒超时，失败弹「下载未开始」可重试/复制链接，不自动打开原始 JSON；Release zip 仍直链）。
 - **验证**：结构 220（全量）/ 202（核心）；视图 87；课程包/Registry/latest 26；烟测 71；兼容 95；浏览器主 27 用例 / 469 断言；V2.4/V2.5 专项 12 用例 / 230 断言；完整 `preflight --browser` **14/14 通过（348.1s）**。构建 `dist/期末大绩霸V2.5.0.html` 约 **4.98 MB** / `-core.html` 约 **4.62 MB**（精确字节以最终构建/Release 实测为准）。
 - **资产/页面**：`qimo-dajibaV2.5.0.html`、`qimo-dajibaV2.5.0-core.html`、`qimo-dajiba-author-kit-V2.5.0.zip`；Pages 首页=核心、`/full.html`=全量、`/latest.json`、`/registry.json`、`/packs/` 均为 V2.5.0；`docs/images/v25/` 13 张截图（`v25-shots.mjs`）。
-- **Gitee**：已上线（`junbzg/qmdjb`，v2.4.2 已镜像/发行版）；**V2.5.0 发布后同步**；Gitee Pages 不可用；腾讯云/EdgeOne 本轮暂缓。
+- **Gitee**：已上线（`junbzg/qmdjb`，当前 v2.5.0；v2.4.2 保留历史）；V2.5.0 于 2026-12-31 同步 main/tags 与 5 个发行版附件；Gitee Pages 不可用；腾讯云/EdgeOne 本轮暂缓。
 - 详见 [V2.5.0 发布说明](docs/releases/V2.5.0.md)。
 
 ## V2.4.2 — 作者包资产更名（全课程通用）（2026-12-30）
