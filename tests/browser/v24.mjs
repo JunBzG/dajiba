@@ -1,5 +1,5 @@
 /* ==================================================================
-   V2.5.0 专项浏览器测试
+   V2.5.1 专项浏览器测试
    覆盖：默认/排序/已有用户保留；core/full 与核心缺课；课程包来源/覆盖/信任；
         IndexedDB 持久化与旧 qmb_banks_v1 迁移；幽灵课程与进度存档缺课；
         完整备份/仅导出进度；数据管理与单课程重置/方向设置；删空/恢复；
@@ -12,8 +12,8 @@ import { readFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 
 const ROOT = fileURLToPath(new URL('../../', import.meta.url));
-const URL_FULL = pathToFileURL(join(ROOT, 'dist/期末大绩霸V2.5.0.html')).href;
-const URL_CORE = pathToFileURL(join(ROOT, 'dist/期末大绩霸V2.5.0-core.html')).href;
+const URL_FULL = pathToFileURL(join(ROOT, 'dist/期末大绩霸V2.5.1.html')).href;
+const URL_CORE = pathToFileURL(join(ROOT, 'dist/期末大绩霸V2.5.1-core.html')).href;
 const QMB_TEXT = readFileSync(join(ROOT, 'packs/official/qmb.qmb-bank.json'), 'utf8');
 const DEMO_TEXT = readFileSync(join(ROOT, 'packs/community/demo-course.qmb-bank.json'), 'utf8');
 const REGISTRY_TEXT = readFileSync(join(ROOT, 'packs/registry.json'), 'utf8');
@@ -68,7 +68,7 @@ async function openPage(opts = {}){
       if (window.__failFetch) throw new TypeError('模拟离线');
       const okText = (text, type) => ({ ok: true, status: 200, text: async () => text, blob: async () => new Blob([text], { type: type || 'application/json' }) });
       if (u.endsWith('/packs/official/qmb.qmb-bank.json')) return okText(qmbText, 'application/json');
-      if (u.endsWith('/qimo-dajibaV2.5.0.html')) return okText('<!DOCTYPE html><html><head><title>App</title></head><body>app</body></html>', 'text/html');
+      if (u.endsWith('/qimo-dajibaV2.5.1.html')) return okText('<!DOCTYPE html><html><head><title>App</title></head><body>app</body></html>', 'text/html');
       if (u.endsWith('/packs/community/demo-course.qmb-bank.json')) return okText(demoText, 'application/json');
       if (u.endsWith('/registry.json')) return okText(registryText, 'application/json');
       if (u.endsWith('/latest.json')) return okText(latestText, 'application/json');
@@ -543,7 +543,7 @@ await test('手动检查更新 / 课程库刷新 / 不自动联网 / 下载直�
   eq([MANIFEST.start_url, MANIFEST.display], ['./', 'standalone'], 'manifest start_url/display 为快捷方式口径（无 SW/PWA 承诺）');
   const htmlIndex = readFileSync(join(ROOT, 'dist/index.html'), 'utf8');
   const htmlFull = readFileSync(join(ROOT, 'dist/full.html'), 'utf8');
-  const htmlStandalone = readFileSync(join(ROOT, 'dist/期末大绩霸V2.5.0.html'), 'utf8');
+  const htmlStandalone = readFileSync(join(ROOT, 'dist/期末大绩霸V2.5.1.html'), 'utf8');
   check(htmlIndex.includes('rel="manifest" href="site.webmanifest"') && htmlFull.includes('rel="manifest" href="site.webmanifest"'), 'Pages 入口 index/full 链接 manifest');
   check(!htmlStandalone.includes('rel="manifest"'), '离线单文件只保留 favicon，不引用外部 manifest');
   check(!/line truncated/.test(htmlIndex + htmlFull + htmlStandalone), '构建产物无 line truncated 截断');
@@ -576,11 +576,11 @@ await test('手动检查更新 / 课程库刷新 / 不自动联网 / 下载直�
   const up = await page.evaluate(() => ({ fetches: window.__fetches.slice(), view: document.body.dataset.view, text: (document.querySelector('#app').innerText || '').replace(/\s+/g, ' '), result: !!document.querySelector('[data-testid="update-result"]'), links: [...document.querySelectorAll('#app a[href]')].map(a => a.getAttribute('href')), latest: state.update.latest && state.update.latest.app.version }));
   eq(up.fetches.length, 1, '点击检查更新才联网读取 latest.json');
   check(/latest\.json/.test(up.fetches[0]), '请求的是静态 latest.json', up.fetches);
-  eq(up.latest, '2.5.0', '读取 latest 版本');
+  eq(up.latest, '2.5.1', '读取 latest 版本');
   check(up.result, '展示检查结果');
   includes(up.text, '已是最新', '当前版本等于 latest 时提示已是最新');
-  check(up.links.some(h => /qimo-dajibaV2\.5\.0\.html/.test(h)), '全量 App 直链存在', up.links.filter(h => /qimo/.test(h)));
-  check(up.links.some(h => /qimo-dajibaV2\.5\.0-core\.html/.test(h)), '核心 App 直链存在');
+  check(up.links.some(h => /qimo-dajibaV2\.5\.1\.html/.test(h)), '全量 App 直链存在', up.links.filter(h => /qimo/.test(h)));
+  check(up.links.some(h => /qimo-dajibaV2\.5\.1-core\.html/.test(h)), '核心 App 直链存在');
   includes(up.text, '更新前请先导出完整备份', '更新页提醒先导出完整备份');
   // 离线失败：给出错误与 Release 入口
   await page.evaluate(() => { window.__failFetch = true; });
@@ -604,7 +604,7 @@ await test('手动检查更新 / 课程库刷新 / 不自动联网 / 下载直�
   includes(libErr.error, '刷新课程列表失败', '离线刷新失败提示');
   includes(libErr.text, '内置课程库', '失败后仍可使用内置课程库');
   includes(await page.locator('#app').innerText(), '直接下载课程包', '课程包提供直接下载按钮');
-  check(await page.locator('#app a[href*="qimo-dajibaV2.5.0.html"]').count() >= 1, '课程库提供下载全量 App 直链');
+  check(await page.locator('#app a[href*="qimo-dajibaV2.5.1.html"]').count() >= 1, '课程库提供下载全量 App 直链');
 });
 
 await test('直接下载：fetch → Blob 保存，不打开原始 JSON；失败不跳转、可重试', async () => {
@@ -621,10 +621,10 @@ await test('直接下载：fetch → Blob 保存，不打开原始 JSON；失败
   check(/^\{[\s\S]*"format"\s*:\s*"qmb-bank"/.test(head), '保存的是课程包 JSON 内容', head.slice(0, 40));
   const fetched = await page.evaluate(() => window.__fetches.slice());
   check(fetched.some(u => u.endsWith('/packs/official/qmb.qmb-bank.json')), '下载经 fetch 读取静态文件（file://→Pages CORS）', fetched.slice(-2));
-  // 全量 App 直接下载：文件名不得重复 V（qimo-dajibaV2.5.0.html）
-  const [dlApp] = await Promise.all([ page.waitForEvent('download', { timeout: 15000 }), page.locator('#app a[download][href*="qimo-dajibaV2.5.0.html"]').first().click() ]);
+  // 全量 App 直接下载：文件名不得重复 V（qimo-dajibaV2.5.1.html）
+  const [dlApp] = await Promise.all([ page.waitForEvent('download', { timeout: 15000 }), page.locator('#app a[download][href*="qimo-dajibaV2.5.1.html"]').first().click() ]);
   await page.waitForTimeout(300);
-  eq(dlApp.suggestedFilename(), 'qimo-dajibaV2.5.0.html', '全量 App 下载文件名不出现重复 V');
+  eq(dlApp.suggestedFilename(), 'qimo-dajibaV2.5.1.html', '全量 App 下载文件名不出现重复 V');
   eq(await page.evaluate(() => location.href), before, '下载全量 App 不跳转页面');
   const badUrls = await page.evaluate(() => [...document.querySelectorAll('#app a[download]')].map(a => ({ href: a.getAttribute('href') || '', text: (a.innerText || '').replace(/\s+/g, ' ').trim() })).filter(x => /qimo-dajibaVV|qimo-dajibaV\.html|\/qimo-dajibaVV/.test(x.href)));
   eq(badUrls, [], '页面所有下载链接均无重复 V / 错误路径');
@@ -733,9 +733,43 @@ await test('默认列表退场：未改动丢弃、改过转普通列表、旧 s
   eq(r.roundScope, 'dyn:all', '未改动默认列表的当前轮映射到动态全部');
 });
 
+await test('工作区滚动与宽度稳定：无无限滚动/宽度抽搐/移动端溢出（V2.5.1）', async () => {
+  for (const vp of [{ width: 1280, height: 900 }, { width: 390, height: 844 }]){
+    const { page } = await openPage({ vp });
+    await page.evaluate(() => { const c = COURSE_MAP['ai-cs-a']; createListFromKeys(c.qs.slice(0, 600).map(q => q.key), '滚动稳定', { source: 'manual', switchTo: false }); save(true); render(); openEditor(S.lists[S.lists.length - 1].id); });
+    await page.waitForTimeout(650);
+    const base = await page.evaluate(() => { const i = document.querySelector('.list-workspace-inner'), v = document.getElementById('wsVList'); return { innerW: Math.round(i.getBoundingClientRect().width), vW: Math.round(v.getBoundingClientRect().width), docW: document.documentElement.scrollWidth, winW: innerWidth, rows: document.querySelectorAll('.ws-row').length }; });
+    check(base.rows <= 24, `${vp.width}px 初始只渲染可见窗口`, base.rows);
+    check(base.docW <= base.winW, `${vp.width}px 初始无横向溢出`, base);
+    await page.evaluate(() => { window.__wsLog = []; const v = document.getElementById('wsVList'); v.addEventListener('scroll', () => window.__wsLog.push({ st: Math.round(v.scrollTop), w: Math.round(document.querySelector('.list-workspace-inner').getBoundingClientRect().width) }), { passive: true }); });
+    const box = await page.locator('#wsVList').boundingBox();
+    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+    for (let k = 0; k < 24; k++){ await page.mouse.wheel(0, 500); await page.waitForTimeout(45); }
+    await page.waitForTimeout(500);
+    const mid = await page.evaluate(() => { const i = document.querySelector('.list-workspace-inner'), v = document.getElementById('wsVList'); return { innerW: Math.round(i.getBoundingClientRect().width), docW: document.documentElement.scrollWidth, winW: innerWidth, widths: [...new Set(window.__wsLog.map(x => x.w))], st: Math.round(v.scrollTop), n: window.__wsLog.length, rows: document.querySelectorAll('.ws-row').length }; });
+    eq(mid.widths, [base.innerW], `${vp.width}px 滚动全程工作区宽度稳定`);
+    check(mid.docW <= mid.winW, `${vp.width}px 滚动中无横向溢出`, mid);
+    check(mid.rows <= 24, `${vp.width}px 滚动中行数受控`, mid.rows);
+    check(mid.n >= 5 && mid.st > 1000, `${vp.width}px 已实际滚动`, mid);
+    await page.evaluate(() => { const v = document.getElementById('wsVList'); v.scrollTop = v.scrollHeight; });
+    await page.waitForTimeout(900);
+    const end = await page.evaluate(() => { const v = document.getElementById('wsVList'), i = document.querySelector('.list-workspace-inner'); return { st: Math.round(v.scrollTop), max: v.scrollHeight - v.clientHeight, rows: document.querySelectorAll('.ws-row').length, last: [...document.querySelectorAll('.ws-row-index')].pop()?.innerText, innerW: Math.round(i.getBoundingClientRect().width), docW: document.documentElement.scrollWidth, winW: innerWidth }; });
+    check(end.st >= end.max - 24, `${vp.width}px 滚动可到达底部（有界）`, end);
+    eq([end.rows <= 24, end.last, end.innerW], [true, '600', base.innerW], `${vp.width}px 到底只渲染末页且宽度不变`);
+    await page.evaluate(() => { window.__wsLog = []; });
+    await page.waitForTimeout(800);
+    eq(await page.evaluate(() => window.__wsLog.length), 0, `${vp.width}px 到底静置后无持续滚动`);
+    await page.locator('[data-act="ws-filter-toggle"]').click(); await page.waitForTimeout(450);
+    const flt = await page.evaluate(() => { const i = document.querySelector('.list-workspace-inner'), g = document.querySelector('.ws-filter-grid'); return { innerW: Math.round(i.getBoundingClientRect().width), gridW: Math.round(g.getBoundingClientRect().width), docW: document.documentElement.scrollWidth, winW: innerWidth }; });
+    eq(flt.innerW, base.innerW, `${vp.width}px 展开筛选后工作区宽度不变`);
+    check(flt.docW <= flt.winW && flt.gridW <= flt.innerW, `${vp.width}px 筛选面板不超出视口`, flt);
+    await page.close();
+  }
+});
+
 await browser.close();
 console.log('\n====================');
-console.log(`V2.5.0 专项测试: ${passed} 通过 / ${failed} 失败（断言 ${totalChecks} 条）· 用例失败 ${failedTests}`);
+console.log(`V2.5.1 专项测试: ${passed} 通过 / ${failed} 失败（断言 ${totalChecks} 条）· 用例失败 ${failedTests}`);
 for (const r of results) console.log(`  ${r.ok ? '✓' : '✗'} ${r.name}（${r.checks} 条）${r.ok ? '' : ' → ' + r.error}`);
 if (failed || failedTests){ for (const f of failures) console.log('  FAIL: ' + f); process.exit(1); }
 process.exit(0);

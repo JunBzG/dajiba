@@ -2,10 +2,10 @@
 /* 功能烟测 V2.1.0 修订：真实 Chromium 快速冒烟
    覆盖：首页默认折叠/悬浮开始/手机靠右、三槽答题坞、2A 主观要点自评、
         闪记三档、导入切换原位刷新、禁用开始引导、IME 组合输入。
-   用法：node tools/smoke2.mjs [dist/期末大绩霸V2.5.0.html] */
+   用法：node tools/smoke2.mjs [dist/期末大绩霸V2.5.1.html] */
 import { launchBrowser } from '../tests/browser/runtime.mjs';
 import { pathToFileURL, fileURLToPath } from 'node:url';
-const file = process.argv[2] || fileURLToPath(new URL('../dist/期末大绩霸V2.5.0.html', import.meta.url));
+const file = process.argv[2] || fileURLToPath(new URL('../dist/期末大绩霸V2.5.1.html', import.meta.url));
 const URL_ = pathToFileURL(file).href;
 let pass = 0, fail = 0; const failures = [];
 function ok(name, cond, extra){ if (cond){ pass++; console.log('  ✓ ' + name); } else { fail++; const d = extra === undefined ? '' : ' — ' + (typeof extra === 'string' ? extra : JSON.stringify(extra)); failures.push(name + d); console.log('  ✗ ' + name + d); } }

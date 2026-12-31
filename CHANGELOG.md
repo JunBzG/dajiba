@@ -1,5 +1,15 @@
 # 更新日志
 
+## V2.5.1 — 列表工作区滚动与宽度稳定修复（2026-12-31，补丁版）
+
+> **纯前端布局/滚动修复**：无数据、存档、课程包、备份格式变化；V2.5.0 的功能与迁移规则不变。
+
+- **修复无限滚动/回弹**：虚拟列表滚动时替换可见行，叠加宽度跳变与浏览器滚动锚定，导致滚动位置持续被调整；对 `.list-workspace-body` / `.ws-vlist` / `.ws-vrows` 禁用 `overflow-anchor`，并给工作区加 `overscroll-behavior:none`，滚动有界、到底静置不再产生滚动事件。
+- **修复宽度抽搐**：`.list-workspace-inner` 原先只有 `max-width:980px` + `margin:0 auto`，作为纵向 flex 子项变成 fit-content，宽度随当前渲染的题目/公式宽度在 980↔760/807px 间跳变；改为 `width:100%; max-width:980px; box-sizing:border-box`，工作区宽度只由视口决定。
+- **修复筛选菜单/列表宽度跳动**：列表容器 `overflow-x:hidden`、`scrollbar-gutter:stable`；行/题干/筛选字段加 `min-width:0; max-width:100%`，长公式与长下拉文案不再撑宽。
+- **修复移动端显示不全**：工作区固定视口宽度并裁掉横向溢出，`document.scrollWidth <= innerWidth`；390px 下不再出现右侧内容超出。
+- **验证**：v24 专项 **13 用例 / 252 断言**（新增「工作区滚动与宽度稳定」：桌面 1280×900 + 移动 390×844，600 题连续滚动/到底/静置/展开筛选，断言宽度恒定、无横向溢出、滚动有界、无持续滚动）；主测试 27 用例 / 469 断言；兼容 95；烟测 71；结构 220/202；视图 87；完整 `preflight --browser` 14/14。详见 [V2.5.1 发布说明](docs/releases/V2.5.1.md)。
+
 ## V2.5.0 — 默认列表退场 / 统一列表工作区 / 我的 Hub / 下载与集合安装修复（2026-12-31）
 
 > **行为变化**：默认列表不再作为用户列表数据模型存在；默认练习 = 动态“全部题目”；列表编辑/新建统一为列表工作区；我的改为 Hub + 子页。**数据格式不变**（`STORE_VER=4`、`qmb_v21_*`、QMB4、完整备份、IndexedDB、课程包 `formatVersion 2` / `minAppVersion 2.4.0`）；旧默认列表/旧备份自动迁移。
@@ -10,7 +20,7 @@
 - **我的 Hub + 子页**：Hub = 概览 8 统计 + 数据与备份卡（完整备份/仅进度/导入 + 数据管理）+ 更多卡（课程管理/记录与工具/设置/帮助与关于）；子页 `data` / `settings` / `tools` / `about`；方向设置只在课程菜单；许可/致谢折叠进关于；Welcome 精简；保留快速备份与 8 统计。
 - **文案精简**：我的/data/settings/tools/about、欢迎页、课程库、检查更新、课程菜单、缺课/空状态、列表页等去掉页头副标题、设计理由、内部技术词与重复警告；保留危险/隐私/许可（许可移至关于折叠区）。
 - **修复**：集合安装 `collectionBusy` 自锁（社区合集/官方全量必败）→ 集合内部放行、外部互斥；全量 App 下载链接/文件名重复 `V`（`qimo-dajibaVV...` 404 / 文件名错误）→ 统一 `qimo-dajibaV2.5.0.html`；直接下载 HTML/JSON 改为 **fetch→Blob→保存**（90 秒超时，失败弹「下载未开始」可重试/复制链接，不自动打开原始 JSON；Release zip 仍直链）。
-- **验证**：结构 220（全量）/ 202（核心）；视图 87；课程包/Registry/latest 26；烟测 71；兼容 95；浏览器主 27 用例 / 469 断言；V2.4/V2.5 专项 12 用例 / 230 断言；完整 `preflight --browser` **14/14 通过（348.1s）**。构建 `dist/期末大绩霸V2.5.0.html` 约 **4.98 MB** / `-core.html` 约 **4.62 MB**（精确字节以最终构建/Release 实测为准）。
+- **验证**：结构 220（全量）/ 202（核心）；视图 87；课程包/Registry/latest 26；烟测 71；兼容 95；浏览器主 27 用例 / 469 断言；V2.4/V2.5 专项 13 用例 / 252 断言；完整 `preflight --browser` **14/14 通过（369.3s）**。构建 `dist/期末大绩霸V2.5.1.html` 约 **4.98 MB** / `-core.html` 约 **4.62 MB**（精确字节以最终构建/Release 实测为准）。
 - **资产/页面**：`qimo-dajibaV2.5.0.html`、`qimo-dajibaV2.5.0-core.html`、`qimo-dajiba-author-kit-V2.5.0.zip`；Pages 首页=核心、`/full.html`=全量、`/latest.json`、`/registry.json`、`/packs/` 均为 V2.5.0；`docs/images/v25/` 13 张截图（`v25-shots.mjs`）。
 - **Gitee**：已上线（`junbzg/qmdjb`，当前 v2.5.0；v2.4.2 保留历史）；V2.5.0 于 2026-12-31 同步 main/tags 与 5 个发行版附件；Gitee Pages 不可用；腾讯云/EdgeOne 本轮暂缓。
 - 详见 [V2.5.0 发布说明](docs/releases/V2.5.0.md)。

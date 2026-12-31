@@ -1,19 +1,19 @@
 {
   "schema": 1,
   "app": {
-    "version": "2.5.0",
-    "versionLabel": "V2.5.0",
+    "version": "2.5.1",
+    "versionLabel": "V2.5.1",
     "releasedAt": "2026-12-31",
     "minApp": "2.4.0",
     "downloads": {
-      "full": "https://junbzg.github.io/dajiba/qimo-dajibaV2.5.0.html",
-      "core": "https://junbzg.github.io/dajiba/qimo-dajibaV2.5.0-core.html"
+      "full": "https://junbzg.github.io/dajiba/qimo-dajibaV2.5.1.html",
+      "core": "https://junbzg.github.io/dajiba/qimo-dajibaV2.5.1-core.html"
     },
-    "release": "https://github.com/JunBzG/dajiba/releases/tag/v2.5.0"
+    "release": "https://github.com/JunBzG/dajiba/releases/tag/v2.5.1"
   },
-  "authorKit": "https://github.com/JunBzG/dajiba/releases/download/v2.5.0/qimo-dajiba-author-kit-V2.5.0.zip",
+  "authorKit": "https://github.com/JunBzG/dajiba/releases/download/v2.5.1/qimo-dajiba-author-kit-V2.5.1.zip",
   "registry": "https://junbzg.github.io/dajiba/registry.json",
   "courses": "https://junbzg.github.io/dajiba/packs/registry.json",
   "latest": "https://junbzg.github.io/dajiba/latest.json",
-  "notes": "V2.5.0：列表工作区重构（编辑/新建统一、连续虚拟列表、筛选与显式保存/总览）、默认列表退场（默认练习=动态全部）、非破坏性并集/交集、我的 Hub+子页、文案精简；修复集合安装与全量 App 下载。"
+  "notes": "V2.5.1：修复列表编辑工作区无限滚动、宽度/筛选菜单宽度抽搐与移动端横向溢出（工作区宽度 100%、滚动锚定与横向溢出约束、滚动条槽稳定）；其余功能与 V2.5.0 相同。"
 }
