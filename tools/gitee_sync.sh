@@ -46,7 +46,7 @@ if [ ! -f "dist/qimo-dajibaV${VERSION}.html" ] || [ ! -f "dist/qimo-dajibaV${VER
 fi
 if [ ! -f "dist/qimo-dajiba-author-kit-V${VERSION}.zip" ]; then
   echo "缺少作者包 zip；从 docs/handoff/题库作者包 生成..."
-  (cd docs/handoff/题库作者包 && zip -qr "../../dist/qimo-dajiba-author-kit-V${VERSION}.zip" .)
+  (cd docs/handoff/题库作者包 && zip -qr "$ROOT/dist/qimo-dajiba-author-kit-V${VERSION}.zip" .)
 fi
 for f in "${ASSETS[@]}"; do
   [ -f "$f" ] || { echo "缺少 $f" >&2; exit 1; }
