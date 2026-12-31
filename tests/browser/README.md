@@ -42,9 +42,9 @@ node tools/smoke2.mjs               # 71 断言：真实浏览器烟测
 | `check_view.mjs` | **87** | 视图静态检查（class/action/toggle/sprite/data 属性闭环、V2.4 入口、V2.5 工作区/Hub/默认列表退场） |
 | `check_packs.py` | **26** | 课程包/Registry/latest/dist 一致性与完整 |
 | `check_icons.py` | 离线/Pages 均 PASS | favicon 解码、无 line truncated、图标尺寸/总大小、manifest、链接闭合 |
-| `preflight.mjs --browser` | **14/14（369.3s）** | validate×2 + build + verify×2 + check_view×2 + check_icons×2 + check_packs + smoke2 + run + compat + v24 |
+| `preflight.mjs --browser` | **14/14（373.3s）** | validate×2 + build + verify×2 + check_view×2 + check_icons×2 + check_packs + smoke2 + run + compat + v24 |
 
-> 断言数字取自 2026-12-31 V2.5.2 最终本地 preflight（14/14，369.3s）；V2.5.2 新增默认列表迁移、工作区/并集交集、Hub、下载与集合安装修复用例；`verify_html` 2 项回退页检查保留（220/202）。实际以 `tests/artifacts/<time>/report.json`、`compat-report.json` 和 preflight 日志为准。
+> 断言数字取自 2026-12-31 V2.5.2 最终本地 preflight（14/14，373.3s）；V2.5.2 新增默认列表迁移、工作区/并集交集、Hub、下载与集合安装修复用例；`verify_html` 2 项回退页检查保留（220/202）。实际以 `tests/artifacts/<time>/report.json`、`compat-report.json` 和 preflight 日志为准。
 
 ## V2.4 / V2.5 专项（`v24.mjs`）覆盖
 

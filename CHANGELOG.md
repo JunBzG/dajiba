@@ -29,7 +29,7 @@
 - **我的 Hub + 子页**：Hub = 概览 8 统计 + 数据与备份卡（完整备份/仅进度/导入 + 数据管理）+ 更多卡（课程管理/记录与工具/设置/帮助与关于）；子页 `data` / `settings` / `tools` / `about`；方向设置只在课程菜单；许可/致谢折叠进关于；Welcome 精简；保留快速备份与 8 统计。
 - **文案精简**：我的/data/settings/tools/about、欢迎页、课程库、检查更新、课程菜单、缺课/空状态、列表页等去掉页头副标题、设计理由、内部技术词与重复警告；保留危险/隐私/许可（许可移至关于折叠区）。
 - **修复**：集合安装 `collectionBusy` 自锁（社区合集/官方全量必败）→ 集合内部放行、外部互斥；全量 App 下载链接/文件名重复 `V`（`qimo-dajibaVV...` 404 / 文件名错误）→ 统一 `qimo-dajibaV2.5.0.html`；直接下载 HTML/JSON 改为 **fetch→Blob→保存**（90 秒超时，失败弹「下载未开始」可重试/复制链接，不自动打开原始 JSON；Release zip 仍直链）。
-- **验证**：结构 220（全量）/ 202（核心）；视图 87；课程包/Registry/latest 26；烟测 71；兼容 95；浏览器主 27 用例 / 469 断言；V2.4/V2.5 专项 14 用例 / 258 断言；完整 `preflight --browser` **14/14 通过（369.3s）**。构建 `dist/期末大绩霸V2.5.1.html` 约 **4.98 MB** / `-core.html` 约 **4.62 MB**（精确字节以最终构建/Release 实测为准）。
+- **验证**：结构 220（全量）/ 202（核心）；视图 87；课程包/Registry/latest 26；烟测 71；兼容 95；浏览器主 27 用例 / 469 断言；V2.4/V2.5 专项 14 用例 / 258 断言；完整 `preflight --browser` **14/14 通过（373.3s）**。构建 `dist/期末大绩霸V2.5.1.html` 约 **4.98 MB** / `-core.html` 约 **4.62 MB**（精确字节以最终构建/Release 实测为准）。
 - **资产/页面**：`qimo-dajibaV2.5.0.html`、`qimo-dajibaV2.5.0-core.html`、`qimo-dajiba-author-kit-V2.5.0.zip`；Pages 首页=核心、`/full.html`=全量、`/latest.json`、`/registry.json`、`/packs/` 均为 V2.5.0；`docs/images/v25/` 13 张截图（`v25-shots.mjs`）。
 - **Gitee**：已上线（`junbzg/qmdjb`，当前 v2.5.0；v2.4.2 保留历史）；V2.5.0 于 2026-12-31 同步 main/tags 与 5 个发行版附件；Gitee Pages 不可用；腾讯云/EdgeOne 本轮暂缓。
 - 详见 [V2.5.0 发布说明](docs/releases/V2.5.0.md)。
