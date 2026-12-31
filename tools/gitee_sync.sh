@@ -78,12 +78,14 @@ def req(method, path, data=None, headers=None):
     r=urllib.request.Request(api+path, data=data, headers=h, method=method)
     with urllib.request.urlopen(r, timeout=60) as resp:
         raw=resp.read(); return json.loads(raw) if raw else {}
-# 查发行版
+# 查发行版（Gitee 对不存在的 tag 可能返回 200 + null，需要按空值处理）
 try:
     rel=req('GET', f'/releases/tags/{tag}')
+    if not rel:
+        raise KeyError('release not found')
     print('复用发行版：', rel.get('id'), rel.get('name'))
-except urllib.error.HTTPError as e:
-    if e.code != 404: raise
+except (urllib.error.HTTPError, KeyError) as e:
+    if isinstance(e, urllib.error.HTTPError) and e.code != 404: raise
     notes_path=f'docs/releases/V{version}.md'
     notes=open(notes_path).read() if os.path.exists(notes_path) else f'期末大绩霸 V{version}'
     note=f'> Gitee 镜像/发行版：<https://gitee.com/{slug}> · <https://gitee.com/{slug}/releases/tag/{tag}>。本页附件与 GitHub Release 同内容；Gitee 仅做 Git 镜像与发行版附件（Gitee Pages 已下线）。\n\n'
