@@ -642,6 +642,57 @@ await test('直接下载：fetch → Blob 保存，不打开原始 JSON；失败
   // 说明：Playwright/Chromium 本身会遵守 download 属性；本用例锁定新实现为 fetch→Blob，且失败不导航。
 });
 
+await test('集合安装：社区合集/官方全部不再被内部 busy 守卫拦截', async () => {
+  // 社区合集（全量版，demo-course 未安装）
+  {
+    const { page } = await openPage();
+    await page.evaluate(() => { go('library'); }); await page.waitForTimeout(650);
+    const col = page.locator('[data-collection-id="community"] [data-act="install-collection"]').first();
+    eq(await col.count(), 1, '社区合集有安装按钮');
+    await col.click(); await waitModal(page);
+    includes(await page.locator('#modalRoot').innerText(), '安装社区课程集合', '社区合集先确认再安装');
+    await page.locator('[data-act="confirm-ok"]').click();
+    await page.waitForFunction(() => typeof COURSE_MAP !== 'undefined' && !!COURSE_MAP['demo-course'], null, { timeout: 20000 });
+    await page.waitForTimeout(700);
+    const r = await page.evaluate(() => ({
+      installed: !!COURSE_MAP['demo-course'],
+      rec: PACK_RECORDS.some(p => p.id === 'demo-course'),
+      busy: state.library.collectionBusy,
+      fail: /部分课程安装失败/.test((document.querySelector('#modalRoot')?.innerText || '')),
+      fetches: window.__fetches.filter(u => u.includes('demo-course.qmb-bank.json')).length
+    }));
+    check(r.installed, '社区合集安装 demo-course 成功', r);
+    check(r.rec, '社区合集写入用户课程包记录');
+    eq(r.busy, '', '社区合集结束后 collectionBusy 清空');
+    check(!r.fail, '社区合集没有出现部分课程安装失败弹窗');
+    check(r.fetches >= 1, '社区合集确实经 fetch 获取课程包', r.fetches);
+  }
+  // 官方全部课程（核心版，qmb 未预装）
+  {
+    const { page } = await openPage({ core: true });
+    await page.evaluate(() => { go('library'); }); await page.waitForTimeout(650);
+    const col = page.locator('[data-collection-id="all-official"] [data-act="install-collection"]').first();
+    eq(await col.count(), 1, '官方全部课程有安装按钮');
+    await col.click(); await waitModal(page);
+    includes(await page.locator('#modalRoot').innerText(), '安装全部官方课程包', '官方全部课程先确认再安装');
+    await page.locator('[data-act="confirm-ok"]').click();
+    await page.waitForFunction(() => typeof COURSE_MAP !== 'undefined' && !!COURSE_MAP['qmb'], null, { timeout: 20000 });
+    await page.waitForTimeout(700);
+    const r = await page.evaluate(() => ({
+      installed: !!COURSE_MAP['qmb'],
+      rec: PACK_RECORDS.some(p => p.id === 'qmb'),
+      busy: state.library.collectionBusy,
+      fail: /部分课程安装失败/.test((document.querySelector('#modalRoot')?.innerText || '')),
+      fetches: window.__fetches.filter(u => u.includes('qmb.qmb-bank.json')).length
+    }));
+    check(r.installed, '核心版安装全部官方课程后 qmb 可用', r);
+    check(r.rec, 'qmb 写入用户课程包记录');
+    eq(r.busy, '', '官方集合结束后 collectionBusy 清空');
+    check(!r.fail, '官方集合没有出现部分课程安装失败弹窗');
+    check(r.fetches >= 1, '官方集合确实经 fetch 获取 qmb 课程包', r.fetches);
+  }
+});
+
 await browser.close();
 console.log('\n====================');
 console.log(`V2.4.2 专项测试: ${passed} 通过 / ${failed} 失败（断言 ${totalChecks} 条）· 用例失败 ${failedTests}`);

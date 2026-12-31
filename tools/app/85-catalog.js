@@ -463,7 +463,7 @@ async function downloadRemoteToFile(url, filename){
   try{
     if (typeof fetch !== 'function') throw new Error('当前浏览器不支持联网下载');
     try{ ctrl = new AbortController(); }catch(e){}
-    if (ctrl) timer = setTimeout(() => { try{ ctrl.abort(); }catch(e){} }, 45000);
+    if (ctrl) timer = setTimeout(() => { try{ ctrl.abort(); }catch(e){} }, 90000);
     const res = await fetch(url, { method: 'GET', cache: 'no-store', signal: ctrl ? ctrl.signal : undefined });
     if (!res || res.ok === false) throw new Error('HTTP ' + (res && res.status || '错误'));
     const blob = await res.blob();
@@ -478,7 +478,7 @@ async function downloadRemoteToFile(url, filename){
     notify('已开始下载：' + filename + (navigator.userAgent && /iPhone|iPad|iPod/i.test(navigator.userAgent) ? '（若浏览器打开预览，请用分享/存储到文件）' : ''), 'success', { duration: 2400 });
     return true;
   }catch(e){
-    const reason = e && e.name === 'AbortError' ? '请求超时（45 秒）' : (e && e.message ? e.message : '网络不可用');
+    const reason = e && e.name === 'AbortError' ? '请求超时（90 秒）' : (e && e.message ? e.message : '网络不可用');
     openDownloadErrorDialog(url, filename, reason);
     return false;
   }finally{
@@ -782,7 +782,10 @@ async function installRegistryPack(id, opts){
   opts = opts || {};
   const entry = findRegistryEntry(id);
   if (!entry) return { ok: false, error: 'Registry 中没有这门课程' };
-  if (state.library.busy || state.library.collectionBusy) return { ok: false, error: '已有安装任务进行中' };
+  // 集合安装内部会逐个调用本函数；此时 collectionBusy 已置位，必须放行，
+  // 否则每一门都会立刻返回“已有安装任务进行中”，集合安装必然失败。
+  const inCollection = !!(opts && opts.inCollection);
+  if (state.library.busy || (state.library.collectionBusy && !inCollection)) return { ok: false, error: '已有安装任务进行中' };
   const st = registryState(entry);
   if (st.key === 'bundled' || st.key === 'installed') { return { ok: true, skipped: true, message: st.label }; }
   if (st.key === 'restore-bundled'){ restoreBundledCourse(id); return { ok: true, restoredBundled: true }; }
@@ -840,7 +843,7 @@ async function runCollectionInstall(col, plan){
   const failed = [];
   let done = 0;
   for (const e of plan.todo){
-    const r = await installRegistryPack(e.id, { silent: true });
+    const r = await installRegistryPack(e.id, { silent: true, inCollection: true });
     if (r && r.ok) done++;
     else failed.push({ entry: e, error: r && r.error ? r.error : '安装失败' });
   }
