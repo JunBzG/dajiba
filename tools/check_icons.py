@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""V2.5.0 应用图标 / Pages 静态资产自检（纯标准库，不依赖 Pillow）。
+"""V2.5.1 应用图标 / Pages 静态资产自检（纯标准库，不依赖 Pillow）。
 
 检查内容：
   1. HTML（默认 tools/template.html，也可传 dist 产物或 Pages 的 _site/index.html）
@@ -21,7 +21,7 @@
 
 用法：
   python3 tools/check_icons.py                         # 默认检查 tools/template.html + site/
-  python3 tools/check_icons.py dist/期末大绩霸V2.5.0.html
+  python3 tools/check_icons.py dist/期末大绩霸V2.5.1.html
   python3 tools/check_icons.py _site/index.html --site _site --pages
   python3 tools/check_icons.py --site site --pages     # 仅检查 site（模板仍会被检查）
 
@@ -498,7 +498,7 @@ def check_site(site_dir, errors, warnings, infos):
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(description='V2.5.0 图标与 Pages 静态资产自检')
+    ap = argparse.ArgumentParser(description='V2.5.1 图标与 Pages 静态资产自检')
     ap.add_argument('html', nargs='?', default=str(DEFAULT_HTML),
                     help='HTML 路径（默认 tools/template.html；可传 dist 或 _site/index.html）')
     ap.add_argument('--site', default=str(DEFAULT_SITE),
@@ -511,7 +511,7 @@ def main(argv=None):
     site_dir = Path(args.site).resolve()
     errors, warnings, infos = [], [], {'pages_mode': args.pages}
 
-    print('check_icons.py · V2.5.0 应用图标 / Pages 静态资产自检')
+    print('check_icons.py · V2.5.1 应用图标 / Pages 静态资产自检')
     print('HTML: %s' % html_path)
     print('site: %s%s\n' % (site_dir, '  [--pages]' if args.pages else ''))
 
