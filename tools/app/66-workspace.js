@@ -25,8 +25,8 @@ function wsDefaultState(list){
     andOr: 'and', sort: 'list', filterOpen: false, overview: false, _viewKeys: []
   };
 }
-function wsPickerState(){
-  return { selected: {}, q: '', source: 'all', course: 'all', dir: '', type: '', status: '', andOr: 'and', sort: 'list', filterOpen: false, _viewKeys: [] };
+function wsPickerState(fromLists){
+  return { selected: {}, q: '', source: 'all', course: 'all', dir: '', type: '', status: '', andOr: 'and', sort: 'list', filterOpen: !!fromLists, fromLists: !!fromLists, _viewKeys: [] };
 }
 function wsKind(){ return view === 'builder' ? 'pick' : 'edit'; }
 function wsObj(kind){ return kind === 'pick' ? state.picker : state.ws; }
@@ -226,6 +226,7 @@ function wsBottomHtml(kind, o){
     <button type="button" class="btn sm secondary" data-act="ws-select-all">全选</button>
     <button type="button" class="btn sm secondary" data-act="ws-invert">反选</button>
     <button type="button" class="btn sm primary" data-act="ws-add">${icon('plus', 'sm')} 新增</button>
+    <button type="button" class="btn sm secondary" data-act="ws-import">${icon('archive', 'sm')} 并入</button>
     <button type="button" class="btn sm danger" data-act="ws-remove-selected" ${sel ? '' : 'disabled'}>移除所选</button>
     <span class="ws-sel-count" id="wsSelCount">已选 ${sel}</span>
   </div>`;
@@ -261,7 +262,7 @@ function tplBuilder(){
     ${wsTopHtml('pick', pk)}
     <div class="list-workspace-body"><div class="list-workspace-inner">
       ${wsFilterHtml(pk, 'pick')}
-      <div class="ws-summary"><span id="wsSummary">${esc(wsCountText('pick', pk))}</span><span>勾选后点“确定添加”</span></div>
+      <div class="ws-summary"><span id="wsSummary">${esc(wsCountText('pick', pk))}</span><span>${pk.fromLists ? '来源可选其他列表；勾选后点“确定添加”' : '勾选后点“确定添加”'}</span></div>
       ${wsVirtualHtml('pick', pk, keys)}
     </div></div>
     ${wsBottomHtml('pick', pk)}
@@ -281,13 +282,13 @@ function openNewList(){
   state.picker = null;
   go('editor');
 }
-function openAddPicker(){
+function openAddPicker(opts){
   if (!state.ws){
     const target = getCurrentList();
     if (target){ state.ws = wsDefaultState(target); state.editor = state.ws; }
     else { notify('请先新建或编辑一个列表', 'warn'); return; }
   }
-  state.picker = wsPickerState();
+  state.picker = wsPickerState(!!(opts && opts.fromLists));
   state.editor = state.ws;
   go('builder');
 }
@@ -488,6 +489,7 @@ document.addEventListener('click', e => {
   if (act === 'ws-pick-cancel'){ e.preventDefault(); wsPickCancel(); return; }
   if (act === 'ws-pick-confirm'){ e.preventDefault(); wsPickConfirm(); return; }
   if (act === 'ws-add'){ e.preventDefault(); openAddPicker(); return; }
+  if (act === 'ws-import'){ e.preventDefault(); openAddPicker({ fromLists: true }); return; }
   if (act === 'ws-filter-toggle'){ e.preventDefault(); const o = wsObj(kind); if (o){ o.filterOpen = !o.filterOpen; render(); } return; }
   if (act === 'ws-clear-filter'){ e.preventDefault(); const o = wsObj(kind); if (o){ wsClearFilters(o); o.overview = false; render(); } return; }
   if (act === 'ws-andor'){ e.preventDefault(); const o = wsObj(kind); if (o){ o.andOr = actEl.getAttribute('data-andor') === 'or' ? 'or' : 'and'; o.overview = false; render(); } return; }
