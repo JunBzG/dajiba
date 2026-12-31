@@ -78,6 +78,10 @@ function render(){
   else if (view === 'exam') html = bannerHtml() + tplExam();
   else if (view === 'examreport') html = tplExamReport();
   else if (view === 'me') html = bannerHtml() + tplMe();
+  else if (view === 'data') html = tplDataManage();
+  else if (view === 'settings') html = tplSettings();
+  else if (view === 'tools') html = tplTools();
+  else if (view === 'about') html = tplAbout();
   else if (view === 'history') html = tplHistory();
   else if (view === 'search') html = bannerHtml() + tplSearch();
   else if (view === 'welcome') html = tplWelcome();
