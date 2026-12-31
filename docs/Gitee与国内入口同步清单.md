@@ -70,6 +70,6 @@ Gitee 无 Pages，国内在线网页入口只能另选静态托管（原计划 E
 ## 5. 已完成记录
 
 - 2026-12-31：Gitee 账户 SSH 公钥验证通过（`Hi JunBzG(@junbzg)`）；DeployKey 仅支持只读，已改用账户公钥。
-- 2026-12-31：推送 `main` 与 tags（`v1.0.0` … `v2.4.2`）；Gitee `main` = GitHub `main`（5eecdaf）。
+- 2026-12-31：推送 `main` 与 tags（`v1.0.0` … `v2.4.2`）；Gitee `main` 与 GitHub `main` 同步（含 Gitee 上线文档提交；后续随每次发版再同步）。
 - 2026-12-31：创建 Gitee 发行版 `v2.4.2`，上传 5 个附件并验证 HTTP 200 / 大小一致。
 - 2026-12-31：腾讯云/EdgeOne 本轮暂缓，待账号/域名/备案后另开任务。
