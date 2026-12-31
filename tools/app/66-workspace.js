@@ -8,8 +8,9 @@
    ================================================================== */
 'use strict';
 
-const WS_ROW_H = 118;
+const WS_ROW_H = 110;
 const WS_WINDOW = 24;
+const WS_AUTO_MAX = 100;
 let wsQueryTimer = null;
 
 function wsDefaultState(list){
@@ -165,35 +166,46 @@ function wsViewKeys(kind, o){
   if (o.sort && o.sort !== 'list') keys = sortedKeysBy(keys, o.sort);
   return keys;
 }
-function wsRowHtml(kind, key, idx, selected){
+function wsRowHtml(kind, key, idx, selected, auto){
   const q = BY_KEY[key]; if (!q) return '';
+  const previewStem = auto ? String(q.stem || q.id || '') : String(q.stem || q.id || '').replace(/\$\$([\s\S]*?)\$\$/g, '$$$1$');
   const on = !!selected[key];
   const c = courseOf(q), d = dirOf(q);
   return `<label class="ws-row ${on ? 'on' : ''}">
     <input class="ws-check" type="checkbox" data-ws-check="${esc(key)}" ${on ? 'checked' : ''}>
     <span class="ws-row-index">${idx + 1}</span>
-    <span class="ws-row-main"><span class="ws-row-stem">${rich(q.stem || q.id || '')}</span>
+    <span class="ws-row-main"><span class="ws-row-stem">${rich(previewStem)}</span>
       <span class="ws-row-meta">${typeBadgeFor(q)}<span class="chip subtle">${esc(c.short)}</span><span class="chip subtle">${esc(d.short || d.name)}</span>${q.topic ? `<span class="tiny">${esc(q.topic)}</span>` : ''}</span>
     </span>
   </label>`;
 }
-function wsRowsHtml(kind, keys, selected, start, end){
+function wsRowsHtml(kind, keys, selected, start, end, auto){
   let out = '';
-  for (let i = start; i < end && i < keys.length; i++) out += wsRowHtml(kind, keys[i], i, selected);
+  for (let i = start; i < end && i < keys.length; i++) out += wsRowHtml(kind, keys[i], i, selected, auto);
   return out;
 }
 function wsVirtualHtml(kind, o, keys){
   if (!keys.length){
+    o._auto = false;
     return `<div class="ws-empty"><b>${kind === 'pick' ? '没有符合条件的题目' : '列表还是空的'}</b>${kind === 'pick' ? '换一个筛选条件，或清除筛选。' : '点下方“新增”，从题库里挑选题目。'}</div>`;
   }
-  const end = Math.min(keys.length, WS_WINDOW);
   const selected = kind === 'pick' ? (state.picker ? state.picker.selected : {}) : (state.ws ? state.ws.selected : {});
+  // 短列表全量渲染、行高自适应：公式完整，无重叠，也不浪费固定行高。
+  if (keys.length <= WS_AUTO_MAX){
+    o._auto = true;
+    return `<div class="ws-vlist ws-auto" id="wsVList">
+      <div class="ws-vrows" id="wsVRows">${wsRowsHtml(kind, keys, selected, 0, keys.length, true)}</div>
+    </div>`;
+  }
+  o._auto = false;
+  const end = Math.min(keys.length, WS_WINDOW);
   return `<div class="ws-vlist" id="wsVList">
     <div class="ws-vspacer" id="wsVTop" style="height:0px"></div>
-    <div class="ws-vrows" id="wsVRows">${wsRowsHtml(kind, keys, selected, 0, end)}</div>
+    <div class="ws-vrows" id="wsVRows">${wsRowsHtml(kind, keys, selected, 0, end, false)}</div>
     <div class="ws-vspacer" id="wsVBottom" style="height:${(keys.length - end) * WS_ROW_H}px"></div>
   </div>`;
 }
+
 function wsTopHtml(kind, o){
   if (kind === 'pick'){
     return `<div class="list-workspace-top">
@@ -423,7 +435,7 @@ function wsUpdateCounts(kind){
 }
 function wsRenderWindow(kind, o, reset){
   const vl = document.getElementById('wsVList');
-  if (!vl || !o) return;
+  if (!vl || !o || o._auto) return;
   const keys = o._viewKeys || [];
   const n = keys.length;
   if (!n) return;
@@ -439,7 +451,7 @@ function wsRenderWindow(kind, o, reset){
   const rows = document.getElementById('wsVRows');
   const top = document.getElementById('wsVTop');
   const bottom = document.getElementById('wsVBottom');
-  if (rows) rows.innerHTML = wsRowsHtml(kind, keys, selected, start, end);
+  if (rows) rows.innerHTML = wsRowsHtml(kind, keys, selected, start, end, false);
   if (top) top.style.height = (start * WS_ROW_H) + 'px';
   if (bottom) bottom.style.height = ((n - end) * WS_ROW_H) + 'px';
 }

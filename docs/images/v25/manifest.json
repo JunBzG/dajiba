@@ -1,6 +1,6 @@
 {
-  "version": "V2.5.1",
-  "generated": "2026-12-31T15:43:33.912Z",
+  "version": "V2.5.2",
+  "generated": "2026-12-31T16:35:15.027Z",
   "shots": [
     {
       "name": "v25-home-desktop.png",
@@ -54,13 +54,13 @@
       "name": "v25-workspace.png",
       "w": 1280,
       "h": 900,
-      "kb": 116
+      "kb": 118
     },
     {
       "name": "v25-picker.png",
       "w": 1280,
       "h": 900,
-      "kb": 115
+      "kb": 120
     },
     {
       "name": "v25-batch.png",

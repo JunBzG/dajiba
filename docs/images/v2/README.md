@@ -1,4 +1,4 @@
-> **V2.0.0 历史图集**：当前版本为 V2.5.1，最新截图见 [images/v25/README.md](../v25/README.md)；V2.2.0 图集见 [images/v21/README.md](../v21/README.md)。本目录保留 V2.0.0 旧界面作为历史对照。
+> **V2.0.0 历史图集**：当前版本为 V2.5.2，最新截图见 [images/v25/README.md](../v25/README.md)；V2.2.0 图集见 [images/v21/README.md](../v21/README.md)。本目录保留 V2.0.0 旧界面作为历史对照。
 
 # V2.0.0 截图清单
 
