@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""把 courses/<课程>/ + tools/template.html 打包成 V2.5.1 单文件网页与静态站点资产。
+"""把 courses/<课程>/ + tools/template.html 打包成 V2.5.2 单文件网页与静态站点资产。
 
-V2.5.1 输出（默认一次全部生成）：
-    dist/期末大绩霸V2.5.1.html          全量版（全部官方课程预装，单文件）
-    dist/期末大绩霸V2.5.1-core.html     核心版（最近更新的 3 门官方课程预装，单文件）
-    dist/qimo-dajibaV2.5.1*.html        Release/Pages 直链文件名（与上面同源）
+V2.5.2 输出（默认一次全部生成）：
+    dist/期末大绩霸V2.5.2.html          全量版（全部官方课程预装，单文件）
+    dist/期末大绩霸V2.5.2-core.html     核心版（最近更新的 3 门官方课程预装，单文件）
+    dist/qimo-dajibaV2.5.2*.html        Release/Pages 直链文件名（与上面同源）
     dist/index.html                     Pages 首页（核心版 + manifest 链接）
     dist/full.html                      Pages 全量版（全量 + manifest 链接）
     dist/site.webmanifest + 图标        Pages 图标资产（来自 site/）
@@ -38,8 +38,8 @@ TPL = os.path.join(ROOT, 'tools', 'template.html')
 PLACEHOLDER = '__DATA__'
 TYPES = {'single', 'multi', 'judge', 'fill', 'calc', 'short'}
 
-APP_VERSION = '2.5.1'
-APP_LABEL = 'V2.5.1'
+APP_VERSION = '2.5.2'
+APP_LABEL = 'V2.5.2'
 RELEASED_AT = '2026-12-31'
 SITE_BASE = 'https://junbzg.github.io/dajiba/'
 REPO = 'https://github.com/JunBzG/dajiba'
@@ -382,7 +382,7 @@ def main():
         'registry': f'{SITE_BASE}registry.json',
         'courses': f'{SITE_BASE}packs/registry.json',
         'latest': f'{SITE_BASE}latest.json',
-        'notes': 'V2.5.1：修复列表编辑工作区无限滚动、宽度/筛选菜单宽度抽搐与移动端横向溢出（工作区宽度 100%、滚动锚定与横向溢出约束、滚动条槽稳定）；其余功能与 V2.5.0 相同。',
+        'notes': 'V2.5.2：修复工作区题干/元信息文字重叠（短列表自适应行高、公式完整；长列表行内约束）；并含 V2.5.1 的无限滚动/宽度抽搐/移动端溢出修复；其余功能与 V2.5.0 相同。',
     }
     write_json(os.path.join(ROOT, 'latest.json'), latest)
     # ---- 清理旧构建产物（只清本脚本管理的版本化文件）----
@@ -518,7 +518,7 @@ def main():
                         shutil.rmtree(dst)
                     shutil.copytree(src, dst)
         else:
-            errs.append('缺少 site/ 静态图标目录（V2.5.1 Pages 需要）')
+            errs.append('缺少 site/ 静态图标目录（V2.5.2 Pages 需要）')
         # packs / registry / latest
         dst_packs = os.path.join(DIST_DIR, 'packs')
         if os.path.isdir(dst_packs):
