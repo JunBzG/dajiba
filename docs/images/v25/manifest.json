@@ -1,6 +1,6 @@
 {
-  "version": "V2.6.1",
-  "generated": "2027-01-01T04:26:39.498Z",
+  "version": "V2.7.1",
+  "generated": "2027-01-01T11:49:06.963Z",
   "shots": [
     {
       "name": "v25-home-desktop.png",
@@ -78,7 +78,7 @@
       "name": "v25-batch.png",
       "w": 1280,
       "h": 900,
-      "kb": 123
+      "kb": 121
     },
     {
       "name": "v25-library.png",
@@ -90,7 +90,7 @@
       "name": "v25-updates.png",
       "w": 1280,
       "h": 900,
-      "kb": 201
+      "kb": 198
     }
   ]
 }

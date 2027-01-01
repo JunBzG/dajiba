@@ -373,7 +373,7 @@
 
 **本方向中文公开题库稀缺，优质资源集中在英文公开课与开源面试题库。**
 
-#### 2.7.0 `arthurwanggit/digital-ic-interview` —— 数字芯片设计面试题库（MIT 许可）
+#### 2.7.1 `arthurwanggit/digital-ic-interview` —— 数字芯片设计面试题库（MIT 许可）
 
 | 项目 | 说明 |
 |---|---|

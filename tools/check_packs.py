@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""校验 V2.7.0 课程包 / Registry / latest.json 的完整性与一致性。
+"""校验 V2.7.1 课程包 / Registry / latest.json 的完整性与一致性。
 
 检查：
   · packs/official 与 packs/community 的包格式、course/questions、作者/许可、sha；
@@ -21,7 +21,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PACKS = os.path.join(ROOT, 'packs')
 REGISTRY = os.path.join(PACKS, 'registry.json')
 LATEST = os.path.join(ROOT, 'latest.json')
-APP_VERSION = '2.7.0'
+APP_VERSION = '2.7.1'
 
 
 def canonical(obj):
@@ -50,7 +50,7 @@ def main():
             print('  ✗ ' + name + (('  -> ' + str(extra)) if extra else ''))
 
     reg = json.load(open(REGISTRY, encoding='utf-8'))
-    chk('Registry schema=1 且 appVersion=2.7.0', reg.get('schema') == 1 and reg.get('appVersion') == APP_VERSION, [reg.get('schema'), reg.get('appVersion')])
+    chk('Registry schema=1 且 appVersion=2.7.1', reg.get('schema') == 1 and reg.get('appVersion') == APP_VERSION, [reg.get('schema'), reg.get('appVersion')])
     chk('Registry 含 4 门官方 + 2 门社区（当前 6 包）', len(reg.get('packs') or []) == 6, [p.get('id') for p in reg.get('packs') or []])
     by_id = {}
     for entry in reg.get('packs') or []:
@@ -95,7 +95,7 @@ def main():
 
     latest = json.load(open(LATEST, encoding='utf-8'))
     app = latest.get('app') or {}
-    chk('latest.json 版本 2.7.0 / releasedAt / minApp', app.get('version') == APP_VERSION and app.get('versionLabel') == 'V' + APP_VERSION and bool(app.get('releasedAt')) and bool(app.get('minApp')), app)
+    chk('latest.json 版本 2.7.1 / releasedAt / minApp', app.get('version') == APP_VERSION and app.get('versionLabel') == 'V' + APP_VERSION and bool(app.get('releasedAt')) and bool(app.get('minApp')), app)
     dl = app.get('downloads') or {}
     dlf = app.get('downloadsFallback') or {}
     chk('latest 下载地址为 Gitee 主源（full/core），并带 GitHub 兜底', str(dl.get('full', '')).startswith('https://gitee.com/junbzg/qmdjb/releases/download/') and str(dl.get('core', '')).startswith('https://gitee.com/junbzg/qmdjb/releases/download/') and str(dlf.get('full', '')).startswith('https://junbzg.github.io/dajiba/') and str(dlf.get('core', '')).startswith('https://junbzg.github.io/dajiba/'), [dl, dlf])

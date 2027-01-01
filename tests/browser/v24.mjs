@@ -1,5 +1,5 @@
 /* ==================================================================
-   V2.7.0 专项浏览器测试
+   V2.7.1 专项浏览器测试
    覆盖：默认/排序/已有用户保留；core/full 与核心缺课；课程包来源/覆盖/信任；
         IndexedDB 持久化与旧 qmb_banks_v1 迁移；幽灵课程与进度存档缺课；
         完整备份/仅导出进度；数据管理与单课程重置/方向设置；删空/恢复；
@@ -12,8 +12,8 @@ import { readFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 
 const ROOT = fileURLToPath(new URL('../../', import.meta.url));
-const URL_FULL = pathToFileURL(join(ROOT, 'dist/期末大绩霸V2.7.0.html')).href;
-const URL_CORE = pathToFileURL(join(ROOT, 'dist/期末大绩霸V2.7.0-core.html')).href;
+const URL_FULL = pathToFileURL(join(ROOT, 'dist/期末大绩霸V2.7.1.html')).href;
+const URL_CORE = pathToFileURL(join(ROOT, 'dist/期末大绩霸V2.7.1-core.html')).href;
 const QMB_TEXT = readFileSync(join(ROOT, 'packs/official/qmb.qmb-bank.json'), 'utf8');
 const DEMO_TEXT = readFileSync(join(ROOT, 'packs/community/demo-course.qmb-bank.json'), 'utf8');
 const XIGAI_OBJ_TEXT = readFileSync(join(ROOT, 'packs/community/xigai-obj.qmb-bank.json'), 'utf8');
@@ -71,7 +71,7 @@ async function openPage(opts = {}){
       if (window.__failGitee && /gitee\.com/i.test(u)) throw new TypeError('模拟 Gitee 不可用');
       const okText = (text, type) => ({ ok: true, status: 200, text: async () => text, blob: async () => new Blob([text], { type: type || 'application/json' }) });
       if (u.endsWith('/qmb.qmb-bank.json') || u.endsWith('/packs/official/qmb.qmb-bank.json')) return okText(qmbText, 'application/json');
-      if (u.endsWith('/qimo-dajibaV2.7.0.html')) return okText('<!DOCTYPE html><html><head><title>App</title></head><body>app</body></html>', 'text/html');
+      if (u.endsWith('/qimo-dajibaV2.7.1.html')) return okText('<!DOCTYPE html><html><head><title>App</title></head><body>app</body></html>', 'text/html');
       if (u.endsWith('/demo-course.qmb-bank.json') || u.endsWith('/packs/community/demo-course.qmb-bank.json')) return okText(demoText, 'application/json');
       if (u.endsWith('/xigai-obj.qmb-bank.json') || u.endsWith('/packs/community/xigai-obj.qmb-bank.json')) return okText(xigaiObjText, 'application/json');
       if (u.endsWith('/registry.json')) return okText(registryText, 'application/json');
@@ -547,7 +547,7 @@ await test('手动检查更新 / 课程库刷新 / 不自动联网 / 下载直�
   eq([MANIFEST.start_url, MANIFEST.display], ['./', 'standalone'], 'manifest start_url/display 为快捷方式口径（无 SW/PWA 承诺）');
   const htmlIndex = readFileSync(join(ROOT, 'dist/index.html'), 'utf8');
   const htmlFull = readFileSync(join(ROOT, 'dist/full.html'), 'utf8');
-  const htmlStandalone = readFileSync(join(ROOT, 'dist/期末大绩霸V2.7.0.html'), 'utf8');
+  const htmlStandalone = readFileSync(join(ROOT, 'dist/期末大绩霸V2.7.1.html'), 'utf8');
   check(htmlIndex.includes('rel="manifest" href="site.webmanifest"') && htmlFull.includes('rel="manifest" href="site.webmanifest"'), 'Pages 入口 index/full 链接 manifest');
   check(!htmlStandalone.includes('rel="manifest"'), '离线单文件只保留 favicon，不引用外部 manifest');
   check(!/line truncated/.test(htmlIndex + htmlFull + htmlStandalone), '构建产物无 line truncated 截断');
@@ -580,11 +580,11 @@ await test('手动检查更新 / 课程库刷新 / 不自动联网 / 下载直�
   const up = await page.evaluate(() => ({ fetches: window.__fetches.slice(), view: document.body.dataset.view, text: (document.querySelector('#app').innerText || '').replace(/\s+/g, ' '), result: !!document.querySelector('[data-testid="update-result"]'), links: [...document.querySelectorAll('#app a[href]')].map(a => a.getAttribute('href')), latest: state.update.latest && state.update.latest.app.version }));
   eq(up.fetches.length, 1, '点击检查更新才联网读取 latest.json');
   check(/latest\.json/.test(up.fetches[0]), '请求的是静态 latest.json', up.fetches);
-  eq(up.latest, '2.7.0', '读取 latest 版本');
+  eq(up.latest, '2.7.1', '读取 latest 版本');
   check(up.result, '展示检查结果');
   includes(up.text, '已是最新', '当前版本等于 latest 时提示已是最新');
-  check(up.links.some(h => /gitee\.com\/junbzg\/qmdjb\/releases\/download\/v2\.7\.0\/qimo-dajibaV2\.7\.0\.html/.test(h)), '全量 App 直链指向 Gitee 主源', up.links.filter(h => /qimo/.test(h)));
-  check(up.links.some(h => /gitee\.com\/junbzg\/qmdjb\/releases\/download\/v2\.7\.0\/qimo-dajibaV2\.7\.0-core\.html/.test(h)), '核心 App 直链指向 Gitee 主源');
+  check(up.links.some(h => /gitee\.com\/junbzg\/qmdjb\/releases\/download\/v2\.7\.1\/qimo-dajibaV2\.7\.1\.html/.test(h)), '全量 App 直链指向 Gitee 主源', up.links.filter(h => /qimo/.test(h)));
+  check(up.links.some(h => /gitee\.com\/junbzg\/qmdjb\/releases\/download\/v2\.7\.1\/qimo-dajibaV2\.7\.1-core\.html/.test(h)), '核心 App 直链指向 Gitee 主源');
   includes(up.text, '更新前请先导出完整备份', '更新页提醒先导出完整备份');
   // 离线失败：给出错误与 Release 入口
   await page.evaluate(() => { window.__failFetch = true; });
@@ -608,7 +608,7 @@ await test('手动检查更新 / 课程库刷新 / 不自动联网 / 下载直�
   includes(libErr.error, '刷新课程列表失败', '离线刷新失败提示');
   includes(libErr.text, '内置课程库', '失败后仍可使用内置课程库');
   includes(await page.locator('#app').innerText(), '直接下载课程包', '课程包提供直接下载按钮');
-  check(await page.locator('#app a[href*="qimo-dajibaV2.7.0.html"]').count() >= 1, '课程库提供下载全量 App 直链');
+  check(await page.locator('#app a[href*="qimo-dajibaV2.7.1.html"]').count() >= 1, '课程库提供下载全量 App 直链');
 });
 
 await test('直接下载：fetch → Blob 保存，不打开原始 JSON；失败不跳转、可重试', async () => {
@@ -624,11 +624,11 @@ await test('直接下载：fetch → Blob 保存，不打开原始 JSON；失败
   const head = readFileSync(await dl.path(), 'utf8').slice(0, 80);
   check(/^\{[\s\S]*"format"\s*:\s*"qmb-bank"/.test(head), '保存的是课程包 JSON 内容', head.slice(0, 40));
   const fetched = await page.evaluate(() => window.__fetches.slice());
-  check(fetched.some(u => /gitee\.com\/junbzg\/qmdjb\/releases\/download\/v2\.7\.0\/qmb\.qmb-bank\.json/.test(u)), '下载经 fetch 读取 Gitee 课程包', fetched.slice(-2));
-  // 全量 App 直接下载：文件名不得重复 V（qimo-dajibaV2.7.0.html）
-  const [dlApp] = await Promise.all([ page.waitForEvent('download', { timeout: 15000 }), page.locator('#app a[download][href*="qimo-dajibaV2.7.0.html"]').first().click() ]);
+  check(fetched.some(u => /gitee\.com\/junbzg\/qmdjb\/releases\/download\/v2\.7\.1\/qmb\.qmb-bank\.json/.test(u)), '下载经 fetch 读取 Gitee 课程包', fetched.slice(-2));
+  // 全量 App 直接下载：文件名不得重复 V（qimo-dajibaV2.7.1.html）
+  const [dlApp] = await Promise.all([ page.waitForEvent('download', { timeout: 15000 }), page.locator('#app a[download][href*="qimo-dajibaV2.7.1.html"]').first().click() ]);
   await page.waitForTimeout(300);
-  eq(dlApp.suggestedFilename(), 'qimo-dajibaV2.7.0.html', '全量 App 下载文件名不出现重复 V');
+  eq(dlApp.suggestedFilename(), 'qimo-dajibaV2.7.1.html', '全量 App 下载文件名不出现重复 V');
   eq(await page.evaluate(() => location.href), before, '下载全量 App 不跳转页面');
   const badUrls = await page.evaluate(() => [...document.querySelectorAll('#app a[download]')].map(a => ({ href: a.getAttribute('href') || '', text: (a.innerText || '').replace(/\s+/g, ' ').trim() })).filter(x => /qimo-dajibaVV|qimo-dajibaV\.html|\/qimo-dajibaVV/.test(x.href)));
   eq(badUrls, [], '页面所有下载链接均无重复 V / 错误路径');
@@ -715,7 +715,7 @@ await test('集合安装：社区合集/官方全部不再被内部 busy 守卫�
   }
 });
 
-await test('公式完整显示/行高自适应/超宽公式可横向滑动（V2.7.0）', async () => {
+await test('公式完整显示/行高自适应/超宽公式可横向滑动（V2.7.1）', async () => {
   for (const vp of [{ width: 1280, height: 900 }, { width: 390, height: 844 }]){
     const { page } = await openPage({ vp });
     await page.evaluate(() => { S.course = 'math-analysis'; clearRoundsOnScopeChange(); save(true); render(); go('search'); });
@@ -765,7 +765,46 @@ await test('公式完整显示/行高自适应/超宽公式可横向滑动（V2.
   }
 });
 
-await test('移动端筛选：默认收起/浮层/固定查看按钮/清除保持展开（V2.7.0）', async () => {
+await test('移动端题库检索：默认展开筛选；输入法弹窗/键盘高度变化不收起输入（V2.7.1）', async () => {
+  const { page } = await openPage({ vp: { width: 390, height: 844 } });
+  await page.evaluate(() => { S.course = 'math-analysis'; clearRoundsOnScopeChange(); save(true); render(); go('search'); });
+  await page.waitForTimeout(800);
+  let st = await page.evaluate(() => ({ mode: state.picker.mode, open: state.picker.filterOpen, panel: !!document.querySelector('.ws-filter-panel'), apply: document.querySelector('.ws-filter-mobile-apply')?.innerText.trim(), top: document.querySelector('.list-workspace-top')?.innerText.replace(/\s+/g, ' ') }));
+  eq([st.mode, st.open, st.panel], ['search', true, true], '移动端题库检索默认展开筛选面板');
+  includes(st.apply, '查看筛选结果', '移动端检索筛选固定底部按钮');
+  includes(st.top, '题库检索', '检索顶栏保留');
+  // 聚焦关键词后模拟手机软键盘弹出：只改高度、不改宽度
+  await page.locator('#wsPickQuery').click(); await page.waitForTimeout(200);
+  eq(await page.evaluate(() => document.activeElement && document.activeElement.id), 'wsPickQuery', '点击关键词输入框获得焦点');
+  await page.setViewportSize({ width: 390, height: 520 }); await page.waitForTimeout(700);
+  st = await page.evaluate(() => ({ active: document.activeElement && document.activeElement.id, open: state.picker.filterOpen, panel: !!document.querySelector('.ws-filter-panel'), val: document.querySelector('#wsPickQuery')?.value }));
+  eq([st.active, st.open, st.panel], ['wsPickQuery', true, true], '键盘高度变化不收起输入法/筛选面板（焦点保留）');
+  await page.keyboard.type('极限'); await page.waitForTimeout(700);
+  st = await page.evaluate(() => ({ active: document.activeElement && document.activeElement.id, open: state.picker.filterOpen, q: state.picker.q, val: document.querySelector('#wsPickQuery')?.value, count: document.getElementById('wsCount')?.innerText || '', rows: document.querySelectorAll('.ws-row').length }));
+  eq([st.active, st.open, st.q, st.val], ['wsPickQuery', true, '极限', '极限'], '输入关键词后焦点/内容保留（可连续输入）');
+  includes(st.count, '184', '输入关键词实时筛出 184 题');
+  check(st.rows > 0, '关键词筛选后列表有结果', st.rows);
+  await page.keyboard.press('Enter'); await page.waitForTimeout(600);
+  st = await page.evaluate(() => ({ active: document.activeElement && document.activeElement.id, open: state.picker.filterOpen, hist: S.set.searchHistory || [], rows: document.querySelectorAll('.ws-row').length }));
+  eq([st.active, st.open, st.hist[0]], ['wsPickQuery', true, '极限'], '回车提交后仍可继续输入并记录最近搜索');
+  check(st.rows > 0, '回车后结果仍可见', st.rows);
+  await page.setViewportSize({ width: 390, height: 844 }); await page.waitForTimeout(500);   // 模拟键盘收起后再点“查看筛选结果”
+  await page.locator('[data-act="ws-filter-collapse"]').last().click(); await page.waitForTimeout(500);
+  st = await page.evaluate(() => ({ open: state.picker.filterOpen, panel: !!document.querySelector('.ws-filter-panel'), vh: Math.round(document.getElementById('wsVList').getBoundingClientRect().height), count: document.getElementById('wsCount')?.innerText || '' }));
+  eq([st.open, st.panel], [false, false], '查看筛选结果后收起浮层');
+  check(st.vh > 300, '收起后列表有完整高度', st.vh);
+  includes(st.count, '184', '收起后结果数保持');
+  // 添加页移动端仍默认收起（仅检索默认展开）
+  await page.setViewportSize({ width: 390, height: 844 }); await page.waitForTimeout(300);
+  await page.evaluate(() => { const c = COURSE_MAP['math-analysis']; createListFromKeys(c.qs.slice(0, 3).map(q => q.key), '检索修复检查', { source: 'manual', switchTo: false }); save(true); openEditor(S.lists[S.lists.length - 1].id); });
+  await page.waitForTimeout(600);
+  await page.locator('[data-act="ws-add"]').click(); await page.waitForTimeout(600);
+  st = await page.evaluate(() => ({ mode: state.picker.mode, open: state.picker.filterOpen, panel: !!document.querySelector('.ws-filter-panel') }));
+  eq([st.mode, st.open, st.panel], ['add', false, false], '添加页移动端保持默认收起');
+  await page.close();
+});
+
+await test('移动端筛选：默认收起/浮层/固定查看按钮/清除保持展开（V2.7.1）', async () => {
   const { page } = await openPage({ vp: { width: 390, height: 844 } });
   await page.evaluate(() => { const c = COURSE_MAP['math-analysis']; createListFromKeys(c.qs.slice(0, 20).map(q => q.key), '移动筛选', { source: 'manual', switchTo: false }); save(true); render(); openEditor(S.lists[S.lists.length - 1].id); });
   await page.waitForTimeout(650);
@@ -795,7 +834,7 @@ await test('移动端筛选：默认收起/浮层/固定查看按钮/清除保�
   await page.close();
 });
 
-await test('检索/添加共用选择器 + 全量可搜索标签（V2.7.0）', async () => {
+await test('检索/添加共用选择器 + 全量可搜索标签（V2.7.1）', async () => {
   const { page } = await openPage({ vp: { width: 1280, height: 900 } });
   await page.evaluate(() => { S.course = 'ai-cs-a'; clearRoundsOnScopeChange(); save(true); render(); go('search'); });
   await page.waitForTimeout(700);
@@ -833,7 +872,7 @@ await test('检索/添加共用选择器 + 全量可搜索标签（V2.7.0）', a
   await page.close();
 });
 
-await test('选题卡片：仅继续/切换+齿轮菜单、精简与工具条间距（V2.7.0）', async () => {
+await test('选题卡片：仅继续/切换+齿轮菜单、精简与工具条间距（V2.7.1）', async () => {
   for (const vp of [{ width: 1280, height: 900 }, { width: 390, height: 844 }]){
     const { page } = await openPage({ vp });
     await page.evaluate(() => { const c = COURSE_MAP['ai-cs-a']; createListFromKeys(c.qs.slice(0, 6).map(q => q.key), '卡片一', { source: 'manual', switchTo: false }); createListFromKeys(c.qs.slice(2, 9).map(q => q.key), '卡片二', { source: 'manual', switchTo: false }); save(true); render(); go('lists'); });
@@ -869,7 +908,7 @@ await test('选题卡片：仅继续/切换+齿轮菜单、精简与工具条间
   }
 });
 
-await test('全选/反选状态同步与关键词触发（V2.7.0）', async () => {
+await test('全选/反选状态同步与关键词触发（V2.7.1）', async () => {
   const { page } = await openPage({ vp: { width: 1280, height: 900 } });
   await page.evaluate(() => { const c = COURSE_MAP['math-analysis']; createListFromKeys(c.qs.slice(0, 20).map(q => q.key), '交互检查', { source: 'manual', switchTo: false }); save(true); render(); openEditor(S.lists[S.lists.length - 1].id); });
   await page.waitForTimeout(650);
@@ -915,7 +954,7 @@ await test('全选/反选状态同步与关键词触发（V2.7.0）', async () =
   await page.close();
 });
 
-await test('工作区行不重叠/题干与元信息不溢出行框（V2.7.0）', async () => {
+await test('工作区行不重叠/题干与元信息不溢出行框（V2.7.1）', async () => {
   for (const vp of [{ width: 1280, height: 900 }, { width: 390, height: 844 }]){
     const { page } = await openPage({ vp });
     await page.evaluate(() => { const c = COURSE_MAP['math-analysis']; createListFromKeys(c.qs.slice(0, 12).map(q => q.key), '公式重叠检查', { source: 'manual', switchTo: false }); save(true); render(); openEditor(S.lists[S.lists.length - 1].id); });
@@ -969,7 +1008,7 @@ await test('默认列表退场：未改动丢弃、改过转普通列表、旧 s
   eq(r.roundScope, 'dyn:all', '未改动默认列表的当前轮映射到动态全部');
 });
 
-await test('工作区滚动与宽度稳定：无无限滚动/宽度抽搐/移动端溢出（V2.7.0）', async () => {
+await test('工作区滚动与宽度稳定：无无限滚动/宽度抽搐/移动端溢出（V2.7.1）', async () => {
   for (const vp of [{ width: 1280, height: 900 }, { width: 390, height: 844 }]){
     const { page } = await openPage({ vp });
     await page.evaluate(() => { const c = COURSE_MAP['ai-cs-a']; createListFromKeys(c.qs.slice(0, 600).map(q => q.key), '滚动稳定', { source: 'manual', switchTo: false }); save(true); render(); openEditor(S.lists[S.lists.length - 1].id); });
@@ -1006,7 +1045,7 @@ await test('工作区滚动与宽度稳定：无无限滚动/宽度抽搐/移动
 
 await browser.close();
 console.log('\n====================');
-console.log(`V2.7.0 专项测试: ${passed} 通过 / ${failed} 失败（断言 ${totalChecks} 条）· 用例失败 ${failedTests}`);
+console.log(`V2.7.1 专项测试: ${passed} 通过 / ${failed} 失败（断言 ${totalChecks} 条）· 用例失败 ${failedTests}`);
 for (const r of results) console.log(`  ${r.ok ? '✓' : '✗'} ${r.name}（${r.checks} 条）${r.ok ? '' : ' → ' + r.error}`);
 if (failed || failedTests){ for (const f of failures) console.log('  FAIL: ' + f); process.exit(1); }
 process.exit(0);

@@ -39,7 +39,7 @@ function wsPickerState(init){
     selected: {}, q: '', source: 'all', course: (c && c.id) || 'all', dir: '', type: '', status: '',
     tags: [], tagQuery: '', tagShowAll: false,
     andOr: 'and', sort: 'list',
-    filterOpen: (init.filterOpen !== undefined ? !!init.filterOpen : !wsIsMobile()),
+    filterOpen: (init.filterOpen !== undefined ? !!init.filterOpen : (init.mode === 'search' || !wsIsMobile())),
     overview: false, _qApplied: '', _viewKeys: []
   };
   Object.keys(init).forEach(k => { if (k !== 'selected' && k !== 'tags' && k !== 'mode') o[k] = init[k]; });
@@ -48,7 +48,7 @@ function wsPickerState(init){
   o._qApplied = String(o.q || '');
   return o;
 }
-function wsSearchState(init){ return wsPickerState(Object.assign({ mode: 'search' }, init || {})); }
+function wsSearchState(init){ return wsPickerState(Object.assign({ mode: 'search', filterOpen: true }, init || {})); }
 function wsKind(){ return (view === 'builder' || view === 'search') ? 'pick' : 'edit'; }
 function wsObj(kind){ return kind === 'pick' ? state.picker : state.ws; }
 function wsFilterActive(o){
@@ -356,12 +356,18 @@ function wsAfterRender(){
   setTimeout(measure, 120);
 }
 let wsResizeTimer = null;
+let wsResizeW = window.innerWidth;
 window.addEventListener('resize', () => {
+  // 只处理宽度变化（横竖屏/窗口宽度）；移动端软键盘只改变高度，
+  // 若在这里 render，会把正在输入的 #wsPickQuery / #wsQuery 替换掉，导致键盘/输入弹窗自动收起。
+  if (window.innerWidth === wsResizeW) return;
   clearTimeout(wsResizeTimer);
   wsResizeTimer = setTimeout(() => {
+    if (window.innerWidth === wsResizeW) return;
     if (view !== 'editor' && view !== 'builder' && view !== 'search') return;
     const o = view === 'editor' ? state.ws : state.picker;
     if (!o) return;
+    wsResizeW = window.innerWidth;
     o._h = {}; o._hW = window.innerWidth;
     render();
   }, 180);

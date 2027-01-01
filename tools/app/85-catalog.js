@@ -8,22 +8,22 @@
    ================================================================== */
 'use strict';
 
-const APP_LABEL = 'V' + String(APP_VERSION || '2.7.0').replace(/^V/, '');
+const APP_LABEL = 'V' + String(APP_VERSION || '2.7.1').replace(/^V/, '');
 const SITE = (DATA && DATA.site && typeof DATA.site === 'object') ? DATA.site : {
   base: 'https://junbzg.github.io/dajiba/',
   repo: 'https://github.com/JunBzG/dajiba',
-  release: 'https://gitee.com/junbzg/qmdjb/releases/tag/v2.7.0',
-  releaseFallback: 'https://github.com/JunBzG/dajiba/releases/tag/v2.7.0',
-  latest: 'https://gitee.com/junbzg/qmdjb/releases/download/v2.7.0/latest.json',
+  release: 'https://gitee.com/junbzg/qmdjb/releases/tag/v2.7.1',
+  releaseFallback: 'https://github.com/JunBzG/dajiba/releases/tag/v2.7.1',
+  latest: 'https://gitee.com/junbzg/qmdjb/releases/download/v2.7.1/latest.json',
   latestFallback: 'https://junbzg.github.io/dajiba/latest.json',
-  registry: 'https://gitee.com/junbzg/qmdjb/releases/download/v2.7.0/registry.json',
+  registry: 'https://gitee.com/junbzg/qmdjb/releases/download/v2.7.1/registry.json',
   registryFallback: 'https://junbzg.github.io/dajiba/registry.json',
-  fullApp: 'https://gitee.com/junbzg/qmdjb/releases/download/v2.7.0/qimo-dajibaV2.7.0.html',
-  fullAppFallback: 'https://junbzg.github.io/dajiba/qimo-dajibaV2.7.0.html',
-  coreApp: 'https://gitee.com/junbzg/qmdjb/releases/download/v2.7.0/qimo-dajibaV2.7.0-core.html',
-  coreAppFallback: 'https://junbzg.github.io/dajiba/qimo-dajibaV2.7.0-core.html',
-  authorKit: 'https://gitee.com/junbzg/qmdjb/releases/download/v2.7.0/qimo-dajiba-author-kit-V2.7.0.zip',
-  authorKitFallback: 'https://github.com/JunBzG/dajiba/releases/download/v2.7.0/qimo-dajiba-author-kit-V2.7.0.zip',
+  fullApp: 'https://gitee.com/junbzg/qmdjb/releases/download/v2.7.1/qimo-dajibaV2.7.1.html',
+  fullAppFallback: 'https://junbzg.github.io/dajiba/qimo-dajibaV2.7.1.html',
+  coreApp: 'https://gitee.com/junbzg/qmdjb/releases/download/v2.7.1/qimo-dajibaV2.7.1-core.html',
+  coreAppFallback: 'https://junbzg.github.io/dajiba/qimo-dajibaV2.7.1-core.html',
+  authorKit: 'https://gitee.com/junbzg/qmdjb/releases/download/v2.7.1/qimo-dajiba-author-kit-V2.7.1.zip',
+  authorKitFallback: 'https://github.com/JunBzG/dajiba/releases/download/v2.7.1/qimo-dajiba-author-kit-V2.7.1.zip',
   gitee: 'https://gitee.com/junbzg/qmdjb'
 };
 let REGISTRY_LIVE = null;

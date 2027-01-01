@@ -21,7 +21,7 @@
        MARKER_ATTRS，由 JS 写出供 CSS/测试读取的状态属性列在 OUTPUT_ATTRS。
      · 枚举：5 种刷法、4 个主导航、3 套主题（各带深浅）、sprite 图标全部核对。
 
-   用法：node tools/check_view.mjs [dist/期末大绩霸V2.7.0.html]
+   用法：node tools/check_view.mjs [dist/期末大绩霸V2.7.1.html]
    退出码：0 全通过；1 有失败项。 */
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -29,7 +29,7 @@ import path from 'node:path';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const arg = process.argv[2];
-const file = arg ? path.resolve(arg) : path.join(root, 'dist', '期末大绩霸V2.7.0.html');
+const file = arg ? path.resolve(arg) : path.join(root, 'dist', '期末大绩霸V2.7.1.html');
 const html = fs.readFileSync(file, 'utf8');
 
 // 直接检查构建产物：模板壳（head + body，到 DATA 之前）与拼接后的 app 脚本
