@@ -51,3 +51,6 @@ Thumbs.db
 docs/design/mockups/
 docs/handoff/**/*.zip
 docs/handoff/**/期末大绩霸*.html
+
+# 本地测试用 node_modules 软链（worktree 共用主工作区依赖）
+tests/browser/node_modules
