@@ -326,6 +326,50 @@ def scan_forbidden_text(obj, tag, errs):
             scan_forbidden_text(v, tag, errs)
 
 
+def validate_dynamic_fill(q, tag, errs, warns):
+    """V2.8 动态挖空：sentence + blankPool；静态 stem/blanks 仍是回退。"""
+    if q.get('type') != 'fill':
+        errs.append(f'{tag}: blankPool/sentence 只能用于 fill')
+        return
+    s = str(q.get('sentence') or '')
+    if not s.strip():
+        errs.append(f'{tag}: 动态填空题缺 sentence'); return
+    pool = q.get('blankPool')
+    if not isinstance(pool, list) or not pool:
+        errs.append(f'{tag}: 动态填空题缺 blankPool'); return
+    spans = []
+    seen = set()
+    for i, it in enumerate(pool):
+        if not isinstance(it, dict) or not str(it.get('text') or '').strip():
+            errs.append(f'{tag}: blankPool[{i}] 缺 text'); continue
+        t = str(it.get('text')).strip()
+        if t in seen:
+            errs.append(f'{tag}: blankPool 文本重复：{t[:40]}'); continue
+        seen.add(t)
+        if s.count(t) != 1:
+            errs.append(f'{tag}: blankPool 短语在 sentence 中出现 {s.count(t)} 次（必须恰好 1 次）：{t[:40]}')
+        pos = s.find(t)
+        if pos >= 0: spans.append((pos, pos + len(t), t))
+        acc = it.get('accept')
+        if not isinstance(acc, list) or not acc or not all(isinstance(x, str) and x.strip() for x in acc):
+            errs.append(f'{tag}: blankPool[{i}].accept 必须是非空字符串数组')
+    spans.sort()
+    for a, b in zip(spans, spans[1:]):
+        if b[0] < a[1]:
+            errs.append(f'{tag}: blankPool 短语重叠：{a[2]!r} / {b[2]!r}')
+    if len(pool) < 2:
+        warns.append(f'{tag}: 动态填空题只有 1 个可挖空短语，普通模式无法做到 1–2 空变化')
+    draw = q.get('draw')
+    if draw is not None:
+        if not isinstance(draw, dict):
+            errs.append(f'{tag}: draw 必须是对象')
+        else:
+            bl = draw.get('blanks')
+            if not isinstance(bl, list) or len(bl) != 2 or not all(isinstance(x, int) for x in bl) or bl[0] < 1 or bl[1] < bl[0]:
+                errs.append(f'{tag}: draw.blanks 需为 [min,max] 且 min>=1')
+            elif bl[1] > len(pool):
+                warns.append(f'{tag}: draw.blanks 上限 {bl[1]} 大于 blankPool {len(pool)}，实际会截断')
+
 def validate_dynamic_question(q, tag, meta, errs, warns):
     """V2.8 动态选项池：points/optionPool/draw/propositionId 的可选集校验。"""
     pid = q.get('propositionId')
@@ -501,6 +545,8 @@ def validate_questions(data, path, meta, seen_ids, seen_stems, course_dir_keys, 
             warns.append(f'{tag}: 主观题没有 points，将退化为“答对了/没答对”二选')
         if q.get('optionPool') or q.get('propositionId'):
             validate_dynamic_question(q, tag, meta, errs, warns)
+        if q.get('blankPool') or q.get('sentence'):
+            validate_dynamic_fill(q, tag, errs, warns)
         # forbidden images / embedded html/script/svg/pdf
         found_img = [k for k in q if str(k).lower() in IMAGE_KEYS]
         for k in found_img:

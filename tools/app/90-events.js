@@ -120,6 +120,7 @@ document.addEventListener('click', e => {
     if (act === 'home-edit-list'){ homeEditList(); return; }
     if (act === 'home-toggle-unseen'){ homeToggleUnseen(); return; }
     if (act === 'home-toggle-weakfirst'){ homeToggleWeakFirst(); return; }
+    if (act === 'home-toggle-autocard'){ homeToggleAutoCard(); return; }
     if (act === 'home-set-order'){ homeSetOrder(actEl.getAttribute('data-order')); return; }
     if (act === 'home-set-sec'){ homeSetSec(actEl.getAttribute('data-sec')); return; }
     if (act === 'home-set-size'){ homeSetSize(actEl.getAttribute('data-size')); return; }
@@ -343,10 +344,22 @@ document.addEventListener('click', e => {
       S.set.examRevealMode[c.id] = actEl.getAttribute('data-reveal') === 'after' ? 'after' : 'immediate';
       save(true); render(); return;
     }
+    if (act === 'exam-toggle-autocard'){
+      const c = curCourse();
+      S.set.examAutoCard = S.set.examAutoCard || {};
+      S.set.examAutoCard[c.id] = !examAutoCard(c);
+      save(true); render(); return;
+    }
     if (act === 'exam-again'){ examAgain(); return; }
     if (act === 'report-wrong-list'){ reportWrongList(); return; }
     if (act === 'exam-wrong-list'){ examWrongList(); return; }
     if (act === 'back-to-practice'){ go('practice'); return; }
+    if (act === 'show-card'){
+      const key = actEl.getAttribute('data-key') || '';
+      const q = (key && BY_KEY[key]) || (sess && activeQ());
+      if (q && typeof openFlashcard === 'function') openFlashcard(q);
+      return;
+    }
     // 我的 / 存档 / 日志
     if (act === 'theme-style'){ setThemeStyle(actEl.getAttribute('data-style')); render(); return; }
     if (act === 'theme-mode'){ setThemePref(actEl.getAttribute('data-mode')); render(); return; }

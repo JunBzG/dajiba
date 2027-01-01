@@ -162,6 +162,9 @@ function homeConfigHtml(mode){
     const sec = Number(opts.sec) || 15;
     rows += homeSettingRow('每题限时', `<div class="segmented" role="group" aria-label="每题限时">${[10, 15, 20, 30].map(n => `<button type="button" class="seg ${sec === n ? 'on' : ''}" data-act="home-set-sec" data-sec="${n}" aria-pressed="${sec === n}">${n} 秒</button>`).join('')}</div>`);
   }
+  if ((mode === 'seq' || mode === 'rand' || mode === 'quick') && scopeHasPropositionCards()){
+    rows += homeSettingRow('答题后展示闪记卡', `<button type="button" class="switch ${opts.autoCard ? 'on' : ''}" role="switch" aria-checked="${!!opts.autoCard}" aria-label="答题后展示闪记卡" data-act="home-toggle-autocard"></button>`);
+  }
   return `<section class="home-config" data-testid="home-config" aria-label="当前模式设置">
     <div class="settings-list">${rows}</div>
   </section>`;
@@ -280,6 +283,13 @@ function homeToggleWeakFirst(){
   const mode = currentMode();
   const cur = getModeOpts(mode);
   setModeOpts(mode, Object.assign({}, cur, { weakFirst: !cur.weakFirst }));
+  render();
+}
+function homeToggleAutoCard(){
+  const mode = currentMode();
+  if (mode !== 'seq' && mode !== 'rand' && mode !== 'quick') return;
+  const cur = getModeOpts(mode);
+  setModeOpts(mode, Object.assign({}, cur, { autoCard: !cur.autoCard }));
   render();
 }
 function homeSetOrder(order){

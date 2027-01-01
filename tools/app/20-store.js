@@ -396,6 +396,7 @@ function defaultSettings(){
     mixWeights: {},
     examBlueprint: {},
     examRevealMode: {},
+    examAutoCard: {},
     examTemplates: {},
     courseOrder: [],
     removedBundled: [],
@@ -404,11 +405,11 @@ function defaultSettings(){
   };
 }
 function defaultModeOpts(mode){
-  if (mode === 'seq') return { weakFirst: false };
-  if (mode === 'rand') return {};
+  if (mode === 'seq') return { weakFirst: false, autoCard: true };
+  if (mode === 'rand') return { autoCard: true };
   if (mode === 'remember') return { order: 'due' };
   if (mode === 'overview') return { order: 'original' };
-  if (mode === 'quick') return { sec: 15 };
+  if (mode === 'quick') return { sec: 15, autoCard: true };
   return {};
 }
 function normalizeModeOpts(mode, o){
@@ -416,6 +417,7 @@ function normalizeModeOpts(mode, o){
   const src = (o && typeof o === 'object') ? o : {};
   const out = Object.assign({}, base);
   if ('weakFirst' in base) out.weakFirst = !!src.weakFirst;
+  if ('autoCard' in base) out.autoCard = src.autoCard !== false;
   if ('order' in base){
     const allowed = mode === 'remember' ? ['due', 'original', 'random'] : ['original', 'random'];
     out.order = allowed.indexOf(src.order) >= 0 ? src.order : base.order;
@@ -804,6 +806,17 @@ function scopeBaseKeysFor(st, scope, cid){
   return [];
 }
 function scopeBaseKeys(scope, cid){ return scopeBaseKeysFor(S, scope, cid); }
+/** 当前范围是否至少有一道可解析到命题卡的题（只见 propositionId，不把普通 points 当卡） */
+function scopeHasPropositionCards(scope, st){
+  const keys = scopeBaseKeysFor(st || S, scope || currentScope(), S.course) || [];
+  for (const k of keys){
+    const q = BY_KEY[k];
+    if (!q || !q.propositionId) continue;
+    const c = courseOf(q);
+    if (c && c.propositions && c.propositions[q.propositionId]) return true;
+  }
+  return false;
+}
 
 /** 当前模式设置快照（用于轮次、变更比较） */
 function roundSettingsSnapshotFor(st, mode, scope){
@@ -1049,7 +1062,7 @@ function isWrongBook(key){ const p = progressOf(key); return !!(p && p.wrongBook
 function recordHistory(q, correct, sec, mode, answer, disp){
   if (!q) return;
   const inst = q._instance || (sess && sess.instances && sess.instances[q.key]) || null;
-  const dyn = !!(inst && (q.optionPool || inst.optionMeta));
+  const dyn = !!(inst && (q.optionPool || q.blankPool || inst.optionMeta || inst.blankMeta));
   let target;
   if (dyn){
     S.historyDynamic = Array.isArray(S.historyDynamic) ? S.historyDynamic : [];

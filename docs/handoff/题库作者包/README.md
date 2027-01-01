@@ -125,7 +125,8 @@ python3 validate_bank.py my-course-preview.json --strict --stats
 - `optionPool`：`wrong` / `confusing` / `irrelevant`，每项 `text` + `why`；
 - `draw`：`correct`、`wrong`、`confusing`、`irrelevant`、`total` 的 `[min,max]`；
 - `propositionId`：引用 `course.propositions` 中的命题卡，共享完整要点；
-- `course.propositions`：可选的命题卡映射，每张卡有 `title`、`points`、`explain`。
+- `course.propositions`：可选的命题卡映射，每张卡有 `title`、`points`、`explain`；
+- 动态填空：`sentence` + `blankPool`（`text` / `accept` / `why`）+ `draw.blanks`，必须保留 `stem`/`blanks` 静态回退。
 
 当前仓库内 `validate_bank.py` 已支持 4–10 选项、动态多选 ≥1 正确项，并检查动态字段、命题卡引用、`why` 与池子唯一性。旧版 App 会忽略这些字段并使用静态回退；旧作者包如果仍只校验 4–5 选项/多选 ≥2，请使用仓库中的新版校验器或升级作者包，不要据此判定动态题不合法。
 

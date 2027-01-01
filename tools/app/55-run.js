@@ -105,12 +105,24 @@ function activeQ(){
   const base = sess && sess.list && sess.list[sess.i] ? sess.list[sess.i] : null;
   if (!base) return null;
   const qv = dynamicView(base);
-  if (!isDynamicQuestion(qv)) return qv;
   sess.instances = sess.instances || {};
-  let inst = sess.instances[base.key];
-  if (!inst){ inst = makeDynamicInstance(qv); if (inst) sess.instances[base.key] = inst; }
-  if (!inst) return qv;
-  return Object.assign({}, qv, inst, { _instance: inst });
+  if (isDynamicQuestion(qv)){
+    let inst = sess.instances[base.key];
+    if (!inst){ inst = makeDynamicInstance(qv); if (inst) sess.instances[base.key] = inst; }
+    if (!inst) return qv;
+    return Object.assign({}, qv, inst, { _instance: inst });
+  }
+  if (isDynamicFill(qv)){
+    const forceAll = sess.mode === 'remember' || sess.mode === 'overview';
+    let inst = sess.instances[base.key];
+    if (!inst || (forceAll && (!inst.blankMeta || inst.blankMeta.length !== qv.blankPool.length))){
+      inst = makeDynamicFillInstance(qv, forceAll);
+      if (inst) sess.instances[base.key] = inst;
+    }
+    if (!inst) return qv;
+    return Object.assign({}, qv, inst, { _instance: inst });
+  }
+  return qv;
 }
 function examFeedbackOn(){ return !sess || sess.mode !== 'exam' || sess.revealMode !== 'after'; }
 function isAfterExamEditable(){ return !!(sess && sess.mode === 'exam' && sess.revealMode === 'after' && sess.phase !== 'grading'); }
@@ -368,8 +380,39 @@ function flashAnswer(q){
 }
 
 /* ---- 闪记 ---- */
+/** 闪记：命题卡题只看命题卡，不再显示干扰选项；全部正确要点、why 折叠 */
+function rememberCardHtml(q){
+  const answered = sess.answers[q.key] != null;
+  const revealed = state.reveal || answered;
+  const resp = answered ? sess.answers[q.key] : null;
+  const ratingText = answered ? (resp.rating === 0 ? '不会 · 1 天后再见' : resp.rating === 1 ? '模糊 · 3 天后再见' : '会了 · 7 天后再见') : '';
+  const answeredCount = sess.list.filter(x => sess.answers[x.key] != null).length;
+  return `<div class="run-shell" data-run-mode="remember">
+    ${qheadHtml(q)}
+    <div class="qcard qcard-flashcard">
+      ${propositionCardHtml(q, { revealed, checkable: true, disabled: answered, showExplain: true })}
+      ${propsCardNote(q, revealed)}
+      ${answered ? `<div class="banner success compact" style="margin-top:10px"><span class="banner-icon">${icon('check-circle', 'sm')}</span><div class="banner-body"><div class="banner-text">已记录：${ratingText}</div></div></div>` : ''}
+    </div>
+    ${footerNote(answeredCount)}
+  </div>`;
+}
+function propsCardNote(q, revealed){
+  return `<div class="tiny flashcard-note">${icon('info', 'sm')} 卡片只包含本命题的正确要点；${revealed ? '勾选你回忆到的条目。' : '先回忆，再显示全部要点。'}</div>`;
+}
+function overviewCardHtml(q){
+  return `<div class="run-shell" data-run-mode="overview">
+    ${qheadHtml(q, '<span class="chip">速览 · 不记分</span>')}
+    <div class="qcard qcard-flashcard">
+      ${propositionCardHtml(q, { revealed: true, checkable: false, showExplain: true })}
+      <div class="tiny flashcard-note">${icon('info', 'sm')} 速览直接显示全部正确要点；不含干扰项。</div>
+    </div>
+    ${footerNote()}
+  </div>`;
+}
 function rememberHtml(){
   const q = activeQ(); if (!q) return '';
+  if (isPropositionCardQ(q)) return rememberCardHtml(q);
   const answered = sess.answers[q.key] != null;
   const revealed = state.reveal || answered;
   const resp = answered ? sess.answers[q.key] : null;
@@ -385,6 +428,7 @@ function rememberHtml(){
       ${!revealed && q.type === 'fill' ? '<div class="hint-line">不区分大小写与全半角；数字按数值判分。</div>' : ''}
       ${revealed ? `
         ${answerBody(q, false)}
+        ${q.type === 'fill' ? fillFullSentenceHtml(q) : ''}
         ${q.explain ? `<div class="answerbox explain-box"><div class="tiny" style="margin-bottom:6px">解析</div><div class="body">${rich(remapLetters(q.explain, opt))}</div></div>` : ''}
         ${fullPointsHtml(q)}
         ${optionAnalysisHtml(q, opt)}
@@ -402,12 +446,14 @@ function rememberHtml(){
 /* ---- 速览 ---- */
 function overviewHtml(){
   const q = activeQ(); if (!q) return '';
+  if (isPropositionCardQ(q)) return overviewCardHtml(q);
   const answeredCount = 0;
   return `<div class="run-shell" data-run-mode="overview">
     ${qheadHtml(q, '<span class="chip">速览 · 不记分</span>')}
     <div class="qcard">
       ${questionContext(q, true, false)}
       ${answerBody(q, false)}
+      ${q.type === 'fill' ? fillFullSentenceHtml(q) : ''}
       ${q.explain ? `<div class="answerbox explain-box"><div class="tiny" style="margin-bottom:6px">解析</div><div class="body">${rich(remapLetters(q.explain, opt))}</div></div>` : ''}
       ${fullPointsHtml(q)}
       ${optionAnalysisHtml(q, opt)}
@@ -452,8 +498,10 @@ function expBox(q, resp, correct){
       ${q.type === 'fill' && !correct && sess && sess.mode !== 'exam' ? `<div class="overridebar"><button type="button" class="btn sm primary" data-act="fillaccept">将本次填写答案记为正确</button></div>` : ''}
       ${!correct && sess && sess.mode !== 'exam' ? '<div class="wrongtip bad">已加入错题本；连续答对 <b>3</b> 次后自动移出。</div>' : ''}
       ${q.explain ? `<div class="tiny" style="margin:10px 0 4px;font-weight:700;letter-spacing:.04em">解析</div><div class="body">${rich(remapLetters(q.explain, opt))}</div>` : ''}
+      ${q.type === 'fill' ? fillFullSentenceHtml(q) : ''}
       ${fullPointsHtml(q)}
       ${optionAnalysisHtml(q, opt)}
+      ${isPropositionCardQ(q) && sess && sess.mode !== 'remember' && sess.mode !== 'overview' ? `<div class="card-reopen"><button type="button" class="btn sm secondary" data-act="show-card" data-key="${esc(q.key || '')}">${icon('book', 'sm')} 看闪记卡</button></div>` : ''}
       ${q.tags && q.tags.length ? `<div class="tags">${q.tags.slice(0, 8).map(t => '<span class="chip subtle">' + esc(t) + '</span>').join('')}</div>` : ''}
       <div class="src">
         <span class="chip ${q.source.type === 'exam' ? 'warn' : (q.source.type === 'web' ? 'on' : '')}">${q.source.type === 'exam' ? '往年真题' : q.source.type === 'web' ? '公开题目改写' : (q.source.type === 'course' ? '课程课件' : '按考纲原创')}</span>
@@ -748,6 +796,20 @@ function beep(ok){
   }catch(e){}
 }
 
+/** 当前题是否应自动弹出闪记卡：仅命题卡题；闪记/速览已经直接看卡；考试仅 immediate */
+function shouldAutoCard(q){
+  if (!q || !isPropositionCardQ(q) || !sess) return false;
+  if (sess.mode === 'remember' || sess.mode === 'overview') return false;
+  if (sess.mode === 'exam'){
+    return sess.revealMode === 'immediate' && !isAfterExamEditable() && (typeof examAutoCard !== 'function' || examAutoCard(courseOf(q)));
+  }
+  if (sess.mode !== 'seq' && sess.mode !== 'rand' && sess.mode !== 'quick') return false;
+  return !(sess.opt && sess.opt.autoCard === false);
+}
+function maybeAutoCard(q, opts){
+  if (!shouldAutoCard(q)) return false;
+  return openFlashcard(q, opts || {});
+}
 function doAnswer(resp, timeout){
   if (!sess) return;
   const q = activeQ();
@@ -781,7 +843,15 @@ function doAnswer(resp, timeout){
   else if (ok && sess.mode !== 'exam') beep(true);
   persistCurrentSession();
   paintRun();
-  if (ok && S.set.autoNext && sess.mode !== 'exam' && Array.isArray(resp) && sess.i < sess.list.length - 1){
+  const willAutoNext = ok && S.set.autoNext && sess.mode !== 'exam' && Array.isArray(resp) && sess.i < sess.list.length - 1 && (sess.mode === 'seq' || sess.mode === 'rand' || sess.mode === 'quick' || sess.mode === 'remember');
+  const cardShown = maybeAutoCard(q, {
+    onClose: willAutoNext ? () => {
+      setTimeout(() => {
+        if (sess && sess.mode !== 'exam' && sess.list[sess.i] && sess.list[sess.i].key === q.key && sess.answers[q.key] != null && (sess.mode === 'seq' || sess.mode === 'rand' || sess.mode === 'quick' || sess.mode === 'remember')) nextQ(1);
+      }, 60);
+    } : null
+  });
+  if (willAutoNext && !cardShown){
     const key = q.key;
     const delay = Math.max(250, Number(S.set.autoDelay) || 900);
     setTimeout(() => {

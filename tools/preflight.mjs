@@ -58,7 +58,7 @@ if (withBrowser) {
   steps.push({ id: 'browser_run', label: '浏览器端到端测试', cmd: 'node', argv: ['tests/browser/run.mjs'], needsBuild: true });
   steps.push({ id: 'browser_compat', label: '存档兼容性测试', cmd: 'node', argv: ['tests/browser/compat.mjs'], needsBuild: true });
   steps.push({ id: 'browser_v24', label: 'V2.4 专项浏览器测试', cmd: 'node', argv: ['tests/browser/v24.mjs'], needsBuild: true });
-  steps.push({ id: 'browser_dynamic', label: '动态选项池专项浏览器测试', cmd: 'node', argv: ['tests/browser/dynamic.mjs'], needsBuild: true });
+  steps.push({ id: 'browser_dynamic', label: '动态选项池/闪记卡专项浏览器测试', cmd: 'node', argv: ['tests/browser/dynamic.mjs'], needsBuild: true });
 }
 
 console.log(`[preflight] 目标产物：${relHtml}（全量） + ${relCore}（核心）`);

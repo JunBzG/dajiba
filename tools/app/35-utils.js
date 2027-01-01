@@ -112,6 +112,103 @@ function ensureDynamicInstance(q, map){
   if (inst && map) map[q.key] = inst;
   return inst;
 }
+/** 命题卡：仅 points（正确要点），不含 optionPool 干扰项 */
+function propositionForQ(q){
+  if (!q || !q.propositionId) return null;
+  try{
+    const c = courseOf(q);
+    return (c && c.propositions && c.propositions[q.propositionId]) || null;
+  }catch(_){ return null; }
+}
+function isPropositionCardQ(q){ return !!propositionForQ(q); }
+function propositionCardHtml(q, o){
+  o = o || {};
+  const card = propositionForQ(q);
+  if (!card) return '';
+  const pts = (Array.isArray(card.points) ? card.points : []).map(x => ({ text: String((x && (x.text || x.full)) || ''), full: String((x && (x.full || x.text)) || ''), why: String((x && x.why) || ''), mnemonic: String((x && x.mnemonic) || '') })).filter(x => x.text);
+  const revealed = o.revealed !== false;
+  const checkable = !!o.checkable;
+  const disabled = !!o.disabled;
+  const top = o.hideBadge ? '' : `<span class="flashcard-badge">闪记卡</span>`;
+  const pointHtml = pts.map((p, i) => {
+    const check = checkable ? `<label class="flashcard-check"><input type="checkbox" name="rememberpoint" value="${i}" ${disabled ? 'disabled' : ''} aria-label="第 ${i + 1} 个正确要点"><span class="flashcard-num">${i + 1}</span></label>` : `<span class="flashcard-num">${i + 1}</span>`;
+    const why = p.why ? `<details class="flashcard-why"><summary>看解释</summary><div class="flashcard-why-body">${rich(p.why)}</div></details>` : '';
+    return `<div class="flashcard-point">${check}<div class="flashcard-point-main"><div class="flashcard-point-text">${rich(p.full || p.text || '')}</div>${p.mnemonic ? `<div class="flashcard-mnemonic"><span class="chip subtle">口诀：${esc(p.mnemonic)}</span></div>` : ''}${why}</div></div>`;
+  }).join('');
+  const body = revealed
+    ? `<div class="flashcard-points">${pointHtml || '<div class="flashcard-empty">本命题暂无正确要点</div>'}</div>`
+    : `<div class="flashcard-front"><div class="flashcard-prompt">先回忆这个命题的全部正确要点，再显示答案。</div><div class="flashcard-hidden">${pts.length} 个正确要点已遮住</div></div>`;
+  const explain = (card.explain && o.showExplain !== false) ? `<details class="flashcard-explain"><summary>命题解析</summary><div class="flashcard-explain-body">${rich(card.explain)}</div></details>` : '';
+  return `<section class="flashcard" data-testid="flashcard">
+    <div class="flashcard-top">${top}<span class="chip subtle">${esc(dirLabel(q))}</span><span class="flashcard-count">${pts.length} 个正确要点</span></div>
+    <h3 class="flashcard-title">${rich(card.title || '')}</h3>
+    ${body}
+    ${explain}
+  </section>`;
+}
+/** 动态填空：blankPool + sentence；普通模式抽 1–2 空，闪记/速览强制全部空 */
+function isDynamicFill(q){ return !!(q && q.type === 'fill' && q.sentence && Array.isArray(q.blankPool) && q.blankPool.length); }
+function makeDynamicFillInstance(q, forceAll){
+  if (!isDynamicFill(q)) return null;
+  const sentence = String(q.sentence || '');
+  const pool = [];
+  for (const x of (q.blankPool || [])){
+    const text = String((x && x.text) || '').trim();
+    if (!text || !sentence.includes(text)) continue;
+    const accept = (Array.isArray(x && x.accept) ? x.accept : [text]).map(v => String(v).trim()).filter(Boolean);
+    pool.push({ text, accept: accept.length ? accept : [text], why: String((x && x.why) || ''), pos: sentence.indexOf(text) });
+  }
+  if (!pool.length) return null;
+  const allOk = pool.every((x, i) => pool.every((y, j) => i === j || x.pos + x.text.length <= y.pos || y.pos + y.text.length <= x.pos));
+  let chosen;
+  if (forceAll || !allOk){
+    chosen = pool.slice();
+  } else {
+    const r = dynRange(q.draw && q.draw.blanks, [1, 2]);
+    const lo = Math.max(1, Math.min(r[0], pool.length));
+    const hi = Math.max(lo, Math.min(r[1], pool.length));
+    const n = dynRandInt(lo, hi);
+    chosen = shuffle(pool.slice()).slice(0, n);
+  }
+  chosen.sort((a, b) => a.pos - b.pos);
+  let stem = sentence;
+  for (let i = chosen.length - 1; i >= 0; i--){
+    const it = chosen[i];
+    stem = stem.slice(0, it.pos) + '{{' + (i + 1) + '}}' + stem.slice(it.pos + it.text.length);
+  }
+  const blanks = chosen.map(it => ({ accept: it.accept.slice(), kind: 'text' }));
+  return { stem, blanks, sentence, blankMeta: chosen.map(x => ({ text: x.text, accept: x.accept.slice(), why: x.why })), drawMeta: { blanks: chosen.length, total: pool.length } };
+}
+function fillFullSentence(q){
+  if (!q) return '';
+  if (q.sentence) return String(q.sentence);
+  let s = String(q.stem || '');
+  (q.blanks || []).forEach((b, i) => {
+    const ans = (b && b.accept && b.accept[0]) || '';
+    s = s.split('{{' + (i + 1) + '}}').join(ans);
+  });
+  return s;
+}
+function fillFullSentenceHtml(q){
+  const full = fillFullSentence(q);
+  if (!full) return '';
+  return `<div class="answerbox fillsentence"><div class="tiny" style="margin-bottom:6px">完整句子</div><div class="body">${rich(full)}</div></div>`;
+}
+/** 答题后自动闪记卡：只展示命题卡的正确要点；手动重开也走这里 */
+function openFlashcard(q, opts){
+  opts = opts || {};
+  const card = propositionForQ(q);
+  if (!card) return false;
+  openModal({
+    title: '闪记卡',
+    sub: `${dirLabel(q)} · 仅正确要点`,
+    cls: 'flashcard-modal',
+    body: propositionCardHtml(q, { revealed: true, hideBadge: true, showExplain: true }),
+    foot: `<button type="button" class="btn primary grow" data-close="1">继续答题</button>`,
+    onClose: opts.onClose || null
+  });
+  return true;
+}
 function fullPointsHtml(q){
   const pts = Array.isArray(q && q.points) ? q.points : [];
   if (!pts.length) return '';

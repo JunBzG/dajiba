@@ -14,6 +14,7 @@ function customExamBP(c){
 function examRevealMode(c){
   return (S.set && S.set.examRevealMode && S.set.examRevealMode[c.id]) || (c.exam && c.exam.revealMode) || 'immediate';
 }
+function examAutoCard(c){ return !(S.set && S.set.examAutoCard && S.set.examAutoCard[c.id] === false); }
 function examPool(c, b){
   return practicePool(c).filter(q => q.type === b.type
     && (!b.kind || q.kind === b.kind)
@@ -179,6 +180,7 @@ function tplExam(){
                 <button type="button" class="seg ${reveal === 'immediate' ? 'on' : ''}" data-act="exam-reveal" data-reveal="immediate">立即显示</button>
                 <button type="button" class="seg ${reveal === 'after' ? 'on' : ''}" data-act="exam-reveal" data-reveal="after">交卷后统一</button>
               </div></div></div>
+            ${reveal === 'immediate' && scopeHasPropositionCards() ? `<div class="setting-row"><div class="setting-main"><div class="setting-title">答题后展示闪记卡</div><div class="setting-sub">含命题卡的题答完后，自动弹出完整正确要点</div></div><div class="setting-control"><button type="button" class="switch ${examAutoCard(c) ? 'on' : ''}" role="switch" aria-checked="${examAutoCard(c)}" aria-label="答题后展示闪记卡" data-act="exam-toggle-autocard"></button></div></div>` : ''}
           </div>
           ${hiddenNote}
           <div class="exam-actions">
