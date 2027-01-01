@@ -42,9 +42,9 @@ node tools/smoke2.mjs               # 71 断言：真实浏览器烟测
 | `check_view.mjs` | **87** | 视图静态检查（class/action/toggle/sprite/data 属性闭环、V2.4 入口、V2.5 工作区/Hub/默认列表退场、V2.6 共用选择器/标签/移动筛选/卡片） |
 | `check_packs.py` | **28** | 课程包/Registry/latest/dist 一致性与完整 |
 | `check_icons.py` | 离线/Pages 均 PASS | favicon 解码、无 line truncated、图标尺寸/总大小、manifest、链接闭合 |
-| `preflight.mjs --browser` | **14/14（418.1s）** | validate×2 + build + verify×2 + check_view×2 + check_icons×2 + check_packs + smoke2 + run + compat + v24 |
+| `preflight.mjs --browser` | **14/14（430.0s）** | validate×2 + build + verify×2 + check_view×2 + check_icons×2 + check_packs + smoke2 + run + compat + v24 |
 
-> 断言数字：v24 **20/346**、run **27/478**、compat 95、smoke 71、verify 220/202、check_view 87、check_packs 28；V2.7.1 新增 Gitee 主源下载与失败回退；V2.6.1 公式完整性；V2.6.0 移动端筛选/检索标签/卡片；`verify_html` 2 项回退页检查保留。preflight 14/14（418.1s）。实际以 `tests/artifacts/<time>/report.json`、`compat-report.json` 和 preflight 日志为准。
+> 断言数字：v24 **20/346**、run **27/478**、compat 95、smoke 71、verify 220/202、check_view 87、check_packs 28；V2.7.1 新增 Gitee 主源下载与失败回退；V2.6.1 公式完整性；V2.6.0 移动端筛选/检索标签/卡片；`verify_html` 2 项回退页检查保留。preflight 14/14（430.0s）。实际以 `tests/artifacts/<time>/report.json`、`compat-report.json` 和 preflight 日志为准。
 
 ## V2.4 / V2.5 / V2.6 专项（`v24.mjs`）覆盖
 
