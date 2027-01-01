@@ -1,19 +1,19 @@
-# 浏览器端到端、兼容性与截图（V2.7.1）
+# 浏览器端到端、兼容性与截图（V2.8.0）
 
 用真实无头浏览器（Playwright Core + Chromium）验证构建产物：
 
-- `dist/期末大绩霸V2.7.1.html`：全量版（4 门官方）；
-- `dist/期末大绩霸V2.7.1-core.html`：核心版（最近更新 3 门官方）；
+- `dist/期末大绩霸V2.8.0.html`：全量版（4 门官方）；
+- `dist/期末大绩霸V2.8.0-core.html`：核心版（最近更新 3 门官方）；
 - `dist/index.html`（核心 + manifest 链接）/ `dist/full.html`（全量 + manifest 链接）：GitHub Pages 入口。
 
-测试使用 `file://` 打开离线单文件；旧版键/旧存档只在测试中按只读/迁移路径准备。V2.7.1 新增移动端筛选、检索/添加共用选择器+全量标签、选题卡片三组用例（并保留 V2.5.x 默认列表迁移/工作区/Hub/下载/集合安装用例）；V2.2.0 及更早的浏览器用例与历史截图保留；当前基线以本文件与 CI/preflight 为准。
+测试使用 `file://` 打开离线单文件；旧版键/旧存档只在测试中按只读/迁移路径准备。V2.8.0 起官方习概合并动态多选/动态填空/主观题；测试覆盖官方习概动态结构与考试纯主观模板（并保留 V2.5.x 默认列表迁移/工作区/Hub/下载/集合安装用例）；V2.2.0 及更早的浏览器用例与历史截图保留；当前基线以本文件与 CI/preflight 为准。
 
 ## 前提
 
 - Node.js 20+（CI 用 Node 24）、Python 3。
 - Linux/WSL 首次执行 `tests/browser/setup-browser.sh` 安装固定无头 Chromium；Windows 可用系统 Edge（`EDGE_PATH`）。
 - 构建：`python3 tools/build.py`（双构建 + Pages 资产 + packs/registry/latest）。
-- 建议检查：`python3 tools/check_icons.py dist/期末大绩霸V2.7.1.html` 与 `python3 tools/check_packs.py`。
+- 建议检查：`python3 tools/check_icons.py dist/期末大绩霸V2.8.0.html` 与 `python3 tools/check_packs.py`。
 
 ## 运行
 
@@ -22,14 +22,14 @@ node tests/browser/run.mjs          # 27 用例 / 478 断言：刷题/列表与�
 node tests/browser/compat.mjs       # 95 断言：v1/v2/v3、QMB1–QMB4、旧键隔离、旧引导、损坏拒绝、合并/覆盖、默认列表迁移
 node tests/browser/v24.mjs          # 20 用例 / 346 断言：V2.4/V2.5/V2.6 新功能专项（见下）
 node tests/browser/dynamic.mjs      # 57 断言：动态选项池/命题卡闪记/答后自动卡/动态挖空/混合列表/静态回退
-node tests/browser/v25-shots.mjs    # 生成 15 张 V2.7.1 截图 → tests/screenshots/v25/ + docs/images/v25/
+node tests/browser/v25-shots.mjs    # 生成 15 张 V2.8.0 截图 → tests/screenshots/v25/ + docs/images/v25/
 node tests/browser/v24-shots.mjs    # 仅 V2.4 系列历史截图（12 张）；用于对应旧构建
 node tools/smoke2.mjs               # 71 断言：真实浏览器烟测
 ```
 
 `tests/browser/screenshots.mjs` 现指向 `v25-shots.mjs`；`v24-shots.mjs` 保留为 V2.4 系列历史截图脚本，`v21-shots.mjs` 为 V2.2.0 历史截图脚本（需对应旧构建，不要对 V2.5 构建运行）。`tests/repro/` 历史复现脚本保留，不属于当前基线；`v25-shots.mjs` 为当前截图脚本，`screenshots.mjs` 已指向它。
 
-## 当前数量（V2.7.1）
+## 当前数量（V2.8.0）
 
 | 套件 | 用例 / 断言 | 说明 |
 |---|---|---|
@@ -41,17 +41,17 @@ node tools/smoke2.mjs               # 71 断言：真实浏览器烟测
 | `smoke2.mjs` | **71** | 真实浏览器快速烟测 |
 | `verify_html.py` | **220（全量）/ 202（核心）** | 单文件自洽、数据/元数据、来源/存储/备份/课程库、图标口径；V2.4.1 新增 2 项微信回退页品牌/材质对齐 fresh 回归 |
 | `check_view.mjs` | **87** | 视图静态检查（class/action/toggle/sprite/data 属性闭环、V2.4 入口、V2.5 工作区/Hub/默认列表退场、V2.6 共用选择器/标签/移动筛选/卡片） |
-| `check_packs.py` | **28** | 课程包/Registry/latest/dist 一致性与完整 |
+| `check_packs.py` | **26** | 课程包/Registry/latest/dist 一致性与完整 |
 | `dynamic.mjs` | **23** | 动态选项池：5–10 选项、≥1 正确项、逐项 why、完整要点、实例快照、历史/模考独立字段、静态回退 |
 | `check_icons.py` | 离线/Pages 均 PASS | favicon 解码、无 line truncated、图标尺寸/总大小、manifest、链接闭合 |
 | `preflight.mjs --browser` | **15/15（442.6s）** | validate×2 + build + verify×2 + check_view×2 + check_icons×2 + check_packs + smoke2 + run + compat + v24 + dynamic |
 
-> 断言数字：v24 **20/346**、dynamic **57**、run **27/478**、compat 95、smoke 71、verify 220/202、check_view 87、check_packs 28；V2.7.1 新增 Gitee 主源下载与失败回退；V2.6.1 公式完整性；V2.6.0 移动端筛选/检索标签/卡片；`verify_html` 2 项回退页检查保留。preflight 15/15（442.6s）。实际以 `tests/artifacts/<time>/report.json`、`compat-report.json` 和 preflight 日志为准。
+> 断言数字：v24 **20/345**、dynamic **57**、run **27/478**、compat 95、smoke 71、verify 220/202、check_view 87、check_packs 26；V2.8.0 新增 Gitee 主源下载与失败回退；V2.6.1 公式完整性；V2.6.0 移动端筛选/检索标签/卡片；`verify_html` 2 项回退页检查保留。preflight 15/15（441.5s）。实际以 `tests/artifacts/<time>/report.json`、`compat-report.json` 和 preflight 日志为准。
 
 ## V2.4 / V2.5 / V2.6 专项（`v24.mjs`）覆盖
 
 1. **默认/排序/已有用户**：新用户默认工数、初始顺序 updatedAt 降序；上移 AI 后默认跟随排序、当前课程不强制变；重载保留；已有用户自定义顺序/当前/进度/主题/旧方向屏蔽保留。
-2. **core/full 与核心缺课**：full 4 门/2329 题 + Registry（4 官方 + 2 社区）；core 3 门/1960 题不含 qmb；课程弹层/课程库显示核心缺课提示；安装官方 qmb 走 Registry fetch → IndexedDB，追加末尾不抢当前，来源 `official-pack`；重载持久化。
+2. **core/full 与核心缺课**：full 4 门/2691 题 + Registry（4 官方 + 1 社区）；core 3 门/2322 题不含 qmb；课程弹层/课程库显示核心缺课提示；安装官方 qmb 走 Registry fetch → IndexedDB，追加末尾不抢当前，来源 `official-pack`；重载持久化。
 3. **来源与信任**：本地示例导入 = local；社区渠道 = community；覆盖内置 = official-pack + `bundled/overridden`，课程设置可“移除覆盖并恢复预装”；包内自称 official/origin 无效，仍按本地渠道；声明 sha 不一致只警告；minAppVersion 高于当前 App（如 9.9.9）拒绝；路径/课程/方向 icon。
 4. **旧包迁移**：`qmb_banks_v1` → IndexedDB `qmb_packs_v1`，旧键保留 + `qmb_banks_v1_backup`；重载后仍在；追加末尾、不改当前。
 5. **幽灵课程与进度存档**：卸载保留进度/收藏/列表/日志；幽灵计数；灰色行 + 点击引导；恢复预装自动恢复进度；QMB4 无题库正文、含 manifest；导入到缺课环境弹缺课提示，保留幽灵进度，恢复预装后自动恢复。

@@ -5,8 +5,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 const ROOT = fileURLToPath(new URL('../../', import.meta.url));
-const URL_FULL = pathToFileURL(join(ROOT, 'dist/期末大绩霸V2.7.1.html')).href;
-const PACK = readFileSync(join(ROOT, 'packs/community/xigai-obj.qmb-bank.json'), 'utf8');
+const URL_FULL = pathToFileURL(join(ROOT, 'dist/期末大绩霸V2.8.0.html')).href;
 let passed = 0, failed = 0;
 const failures = [];
 function check(cond, msg, detail){
@@ -22,27 +21,25 @@ page.on('pageerror', e => pageErrors.push(e.message));
 try {
   await page.goto(URL_FULL, { waitUntil: 'load' });
   await page.waitForFunction(() => typeof COURSES !== 'undefined' && document.querySelector('#app') && document.querySelector('#app').children.length > 0, null, { timeout: 20000 });
-  await page.evaluate((text) => { importBankPackage(JSON.parse(text)); try { closeModal(true); } catch (e) {} }, PACK);
-  await page.waitForTimeout(600);
   const base = await page.evaluate(() => {
-    const c = COURSE_MAP['xigai-obj'];
+    const c = COURSE_MAP['xigai'];
     const dyn = c.qs.filter(q => q.optionPool);
     const staticVars = c.qs.filter(q => (q.tags || []).includes('变式'));
     const dynFill = c.qs.filter(q => q.blankPool);
-    return { n: c.qs.length, props: Object.keys(c.propositions || {}).length, dyn: dyn.length, dynFill: dynFill.length, staticVars: staticVars.length, single: dyn.find(q => q.type === 'single').id, multi: dyn.find(q => q.type === 'multi' && q.points.length >= 4).id, fill: 'xgo-016', ordinary: 'xgo-001' };
+    return { n: c.qs.length, props: Object.keys(c.propositions || {}).length, dyn: dyn.length, dynFill: dynFill.length, staticVars: staticVars.length, multi: dyn.find(q => q.type === 'multi' && q.points.length >= 4).id, fill: 'xgf-001', ordinary: 'xg-001' };
   });
   console.log('## 动态题库结构');
-  eq(base.n, 633, '题库共 633 题（468 静态子集 + 165 源主观题动态命题）');
+  eq(base.n, 547, '官方习概共 547 题（217 动态多选 + 165 动态填空 + 165 主观）');
   eq(base.props, 217, '课程级 propositions 217 张');
   eq(base.dyn, 217, '命题卡动态题 217 题（52 现有 + 165 源主观题）');
-  eq(base.dynFill, 39, '动态填空题 39 题');
-  eq(base.dyn + base.dynFill, 256, '动态题共 256 题');
-  eq(base.staticVars, 234, '静态变式 234 题');
+  eq(base.dynFill, 165, '动态填空题 165 题');
+  eq(base.dyn + base.dynFill, 382, '动态客观题共 382 题');
+  eq(base.staticVars, 0, '官方习概不再含静态变式');
 
-  const draw = await page.evaluate(({ singleId, multiId }) => {
+  const draw = await page.evaluate(({ multiId }) => {
     const bad = [];
-    for (const id of [multiId, singleId]) {
-      const qv = dynamicView(BY_KEY['xigai-obj/' + id]);
+    for (const id of [multiId]) {
+      const qv = dynamicView(BY_KEY['xigai/' + id]);
       for (let i = 0; i < 40; i++) {
         const inst = makeDynamicInstance(qv);
         const ans = inst.answer.length;
@@ -51,7 +48,7 @@ try {
         if (total < 5 || total > 10 || ans < minCorrect || ans > 4 || new Set(inst.options).size !== total || inst.optionMeta.length !== total || inst.points.length !== qv.points.length) bad.push({ id, i, total, ans });
       }
     }
-    const qv = dynamicView(BY_KEY['xigai-obj/' + multiId]);
+    const qv = dynamicView(BY_KEY['xigai/' + multiId]);
     assert: {
       // 旧版回退：每题必须有合法的静态 options/answer 或 stem/blanks
     }
@@ -61,9 +58,9 @@ try {
       const fallback = q.type === 'fill' ? (q.stem && Array.isArray(q.blanks) && q.blanks.length) : (Array.isArray(q.options) && q.options.length >= 4 && q.options.length <= 10 && Array.isArray(q.answer) && q.answer.length >= 1);
       if (!fallback) missingFallback.push(q.id);
     }
-    const packNow = typeof courseToPack === 'function' ? courseToPack(COURSE_MAP['xigai-obj']) : null;
+    const packNow = typeof courseToPack === 'function' ? courseToPack(COURSE_MAP['xigai']) : null;
     return { bad, missingFallback, packProps: !!(packNow && packNow.course && packNow.course.propositions), multiPoints: qv.points.length };
-  }, { singleId: base.single, multiId: base.multi });
+  }, { multiId: base.multi });
   console.log('## 动态抽取与回退');
   eq(draw.bad, [], '动态实例满足 5–10 选项、≥1 正确、无重复、元信息/要点齐全');
   eq(draw.missingFallback, [], '所有动态题都有合法静态回退');
@@ -71,8 +68,8 @@ try {
   check(draw.multiPoints >= 4, '动态题保留完整要点列表');
 
   const runtime = await page.evaluate(({ multiId }) => {
-    S.course = 'xigai-obj'; S.onlyUnseen = false; buildCatalog();
-    const base = BY_KEY['xigai-obj/' + multiId];
+    S.course = 'xigai'; S.onlyUnseen = false; buildCatalog();
+    const base = BY_KEY['xigai/' + multiId];
     createListFromKeys([base.key], '动态专项验证', { switchTo: true, mode: 'seq' });
     save(true); state.mode = 'seq'; startNewRound('seq');
     const q1 = activeQ(), q2 = activeQ();
@@ -105,9 +102,9 @@ try {
   check(runtime.full.includes('本命题完整要点'), '完整要点渲染');
 
   const exam = await page.evaluate(({ multiId }) => {
-    const base = BY_KEY['xigai-obj/' + multiId];
+    const base = BY_KEY['xigai/' + multiId];
     const inst = makeDynamicInstance(dynamicView(base));
-    const s = { mode: 'exam', course: 'xigai-obj', list: [base], answers: { [base.key]: inst.answer.slice() }, pts: { [base.key]: 2 }, secOf: {}, sections: [{ key: 'all', name: '全卷', cap: null }], blueprint: [], examCfg: null, correct: {}, picked: {}, disp: {}, pending: [], instances: { [base.key]: inst }, t0all: Date.now() - 1000, revealMode: 'immediate' };
+    const s = { mode: 'exam', course: 'xigai', list: [base], answers: { [base.key]: inst.answer.slice() }, pts: { [base.key]: 2 }, secOf: {}, sections: [{ key: 'all', name: '全卷', cap: null }], blueprint: [], examCfg: null, correct: {}, picked: {}, disp: {}, pending: [], instances: { [base.key]: inst }, t0all: Date.now() - 1000, revealMode: 'immediate' };
     const before = { e: (S.exam || []).length, ed: (S.examDynamic || []).length };
     finalizeExam(s);
     const rep = allExamReports()[0];
@@ -124,9 +121,9 @@ try {
   const flash = await page.evaluate(async ({ cardId, fillId, ordinaryId }) => {
     closeModal(true);
     S.onlyUnseen = false; S.set.autoNext = true;
-    const card = BY_KEY['xigai-obj/' + cardId];
-    const fill = BY_KEY['xigai-obj/' + fillId];
-    const ordinary = BY_KEY['xigai-obj/' + ordinaryId];
+    const card = BY_KEY['xigai/' + cardId];
+    const fill = BY_KEY['xigai/' + fillId];
+    const ordinary = BY_KEY['xigai/' + ordinaryId];
     const out = {};
     // 设置行只出现在含命题卡的范围
     createListFromKeys([card.key], '闪光卡设置', { switchTo: true, mode: 'seq' });
@@ -204,11 +201,11 @@ try {
     out.seqCard = shouldAutoCard(card); out.seqFill = shouldAutoCard(fill); out.seqOrdinary = shouldAutoCard(ordinary);
     // 考试设置行：即刻显示时可见，交卷后统一时隐藏
     createListFromKeys([card.key], '考试设置', { switchTo: true, mode: 'seq' });
-    save(true); S.set.examRevealMode['xigai-obj'] = 'immediate'; go('exam'); render();
+    save(true); S.set.examRevealMode['xigai'] = 'immediate'; go('exam'); render();
     out.examRow = !!document.querySelector('[data-act="exam-toggle-autocard"]');
-    S.set.examRevealMode['xigai-obj'] = 'after'; render();
+    S.set.examRevealMode['xigai'] = 'after'; render();
     out.examRowAfter = !!document.querySelector('[data-act="exam-toggle-autocard"]');
-    S.set.examRevealMode['xigai-obj'] = 'immediate'; render();
+    S.set.examRevealMode['xigai'] = 'immediate'; render();
     sess = oldSess;
     // 考试：仅即刻显示答案时弹卡；普通题/填空不弹
     const oldSess2 = sess;
@@ -253,7 +250,7 @@ try {
   check(!flash.examAfter, '交卷后统一显示的考试不触发闪记卡');
   check(flash.examModal && flash.examModalOpen, '考试即刻模式可弹出闪记卡');
   check(flash.seqCard && !flash.seqFill && !flash.seqOrdinary, '混合列表只让命题卡题触发自动卡');
-  check(flash.examRow && !flash.examRowAfter, '考试设置行只在即刻显示答案时出现');
+  check(!flash.examRow && !flash.examRowAfter, '官方习概采用纯主观模考，考试设置不显示自动闪记卡');
   check(!flash.examOrdinary && !flash.examFill, '普通题与填空不触发闪记卡');
   eq(pageErrors, [], '运行无 pageerror');
 

@@ -11,7 +11,7 @@ import { pathToFileURL, fileURLToPath } from 'node:url';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-const HTML = fileURLToPath(new URL('../../dist/期末大绩霸V2.7.1.html', import.meta.url));
+const HTML = fileURLToPath(new URL('../../dist/期末大绩霸V2.8.0.html', import.meta.url));
 const URL_HTML = pathToFileURL(HTML).href;
 const RUN = new Date().toISOString().replace(/[:.]/g, '-');
 const OUT = fileURLToPath(new URL(`../artifacts/${RUN}/`, import.meta.url));
@@ -210,7 +210,7 @@ await test('默认首选：工科数学分析（上）· 545 题 + 知识卡 + �
   eq(st.course, 'math-analysis', '新用户默认课程为工数');
   eq(st.first, 'math-analysis', '课程顺序工数第一');
   eq(st.n, 4, '共 4 门课程');
-  eq([st.qs, st.total], [545, 2329], '工数 545 题 / 全站 2329 题');
+  eq([st.qs, st.total], [545, 2691], '工数 545 题 / 全站 2691 题');
   eq(st.name, '工科数学分析（上）', '课程名');
   check(st.order === 0 && /刘一凡/.test(st.credits) && /Liuyifan616161/.test(st.credits), '工数 order=0 且 course.credits 署名刘一凡/GitHub', st);
   eq(st.kn, 5, '工数 5 章知识卡');

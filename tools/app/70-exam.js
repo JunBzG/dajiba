@@ -158,6 +158,7 @@ function tplExam(){
     </button>`;
   }).join('')}</div>` : `<div class="empty-state compact"><div class="empty-illus" aria-hidden="true">${icon('award', 'lg')}</div><div class="empty-title">还没有模考记录</div><div class="empty-desc">完成模考后，报告会保存在这里。</div></div>`;
 
+  const examHasCardTypes = bp.length ? bp.some(b => b.type === 'multi' || b.type === 'single') : scopeHasPropositionCards();
   return `<div class="exam-page" data-view-root="exam">
     <header class="page-head">
       <div class="page-head-main">
@@ -180,7 +181,7 @@ function tplExam(){
                 <button type="button" class="seg ${reveal === 'immediate' ? 'on' : ''}" data-act="exam-reveal" data-reveal="immediate">立即显示</button>
                 <button type="button" class="seg ${reveal === 'after' ? 'on' : ''}" data-act="exam-reveal" data-reveal="after">交卷后统一</button>
               </div></div></div>
-            ${reveal === 'immediate' && scopeHasPropositionCards() ? `<div class="setting-row"><div class="setting-main"><div class="setting-title">答题后展示闪记卡</div><div class="setting-sub">含命题卡的题答完后，自动弹出完整正确要点</div></div><div class="setting-control"><button type="button" class="switch ${examAutoCard(c) ? 'on' : ''}" role="switch" aria-checked="${examAutoCard(c)}" aria-label="答题后展示闪记卡" data-act="exam-toggle-autocard"></button></div></div>` : ''}
+            ${reveal === 'immediate' && examHasCardTypes && scopeHasPropositionCards() ? `<div class="setting-row"><div class="setting-main"><div class="setting-title">答题后展示闪记卡</div><div class="setting-sub">含命题卡的题答完后，自动弹出完整正确要点</div></div><div class="setting-control"><button type="button" class="switch ${examAutoCard(c) ? 'on' : ''}" role="switch" aria-checked="${examAutoCard(c)}" aria-label="答题后展示闪记卡" data-act="exam-toggle-autocard"></button></div></div>` : ''}
           </div>
           ${hiddenNote}
           <div class="exam-actions">
