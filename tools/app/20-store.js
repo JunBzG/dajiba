@@ -16,7 +16,7 @@ const BUILTIN = (DATA.courses || []).slice().sort((a, b) => (a.order ?? 99) - (b
 const KNOWLEDGE = DATA.knowledge || {};
 const BUILTIN_KNOWLEDGE = Object.assign({}, KNOWLEDGE);
 
-const APP_VERSION = 'V2.5.3';
+const APP_VERSION = 'V2.6.0';
 const BANK_VERSION = '多学科';
 const AUTHOR = 'JunBzG';
 const REPO_URL = 'https://github.com/JunBzG/dajiba';

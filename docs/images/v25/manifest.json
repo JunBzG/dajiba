@@ -1,6 +1,6 @@
 {
-  "version": "V2.5.3",
-  "generated": "2027-01-01T00:47:35.140Z",
+  "version": "V2.6.0",
+  "generated": "2027-01-01T02:23:30.791Z",
   "shots": [
     {
       "name": "v25-home-desktop.png",
@@ -48,25 +48,37 @@
       "name": "v25-lists.png",
       "w": 1280,
       "h": 900,
-      "kb": 109
+      "kb": 106
     },
     {
       "name": "v25-workspace.png",
       "w": 1280,
       "h": 900,
-      "kb": 119
+      "kb": 128
     },
     {
       "name": "v25-picker.png",
       "w": 1280,
       "h": 900,
-      "kb": 125
+      "kb": 139
+    },
+    {
+      "name": "v25-search.png",
+      "w": 1280,
+      "h": 900,
+      "kb": 171
+    },
+    {
+      "name": "v25-mobile-filter.png",
+      "w": 390,
+      "h": 844,
+      "kb": 89
     },
     {
       "name": "v25-batch.png",
       "w": 1280,
       "h": 900,
-      "kb": 135
+      "kb": 123
     },
     {
       "name": "v25-library.png",

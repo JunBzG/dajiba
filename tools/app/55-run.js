@@ -83,7 +83,7 @@ function render(){
   else if (view === 'tools') html = tplTools();
   else if (view === 'about') html = tplAbout();
   else if (view === 'history') html = tplHistory();
-  else if (view === 'search') html = bannerHtml() + tplSearch();
+  else if (view === 'search') html = bannerHtml() + tplSearchWorkspace();
   else if (view === 'welcome') html = tplWelcome();
   else if (view === 'bankdoc') html = tplBankDoc();
   else if (view === 'library') html = bannerHtml() + tplLibrary();

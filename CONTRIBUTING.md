@@ -9,7 +9,7 @@
 - **代码/界面**：bug 修复、离线体验、无障碍、移动端、性能、测试。
 - **文档**：使用说明、题库格式、设计记录、翻译/校对。
 - **测试**：补充浏览器测试、兼容性、数据校验样例。
-- **课程包/社区课程**：提交课程包、模板/校验器改进、社区示例或文档；需明确作者/许可/来源与授权说明（见 [packs/community/README.md](packs/community/README.md) 与 [作者包](docs/handoff/题库作者包/README.md)）。作者包 Release 资产 V2.5.3 起为 `qimo-dajiba-author-kit-V2.5.3.zip`（全课程通用；V2.2 的 `math-analysis` 前缀只适用当时）。
+- **课程包/社区课程**：提交课程包、模板/校验器改进、社区示例或文档；需明确作者/许可/来源与授权说明（见 [packs/community/README.md](packs/community/README.md) 与 [作者包](docs/handoff/题库作者包/README.md)）。作者包 Release 资产 V2.6.0 起为 `qimo-dajiba-author-kit-V2.6.0.zip`（全课程通用；V2.2 的 `math-analysis` 前缀只适用当时）。
 
 ## 开发环境
 
@@ -20,13 +20,13 @@
 ```bash
 # 构建（全量 + 核心 + Pages 资产 + packs/registry/latest）
 python3 tools/build.py
-# -> dist/期末大绩霸V2.5.3.html（全量）/ dist/期末大绩霸V2.5.3-core.html（核心）
+# -> dist/期末大绩霸V2.6.0.html（全量）/ dist/期末大绩霸V2.6.0-core.html（核心）
 
 # 快速校验
 python3 tools/validate_course.py --all
 python3 tools/validate_blank_kinds.py
-node tools/smoke2.mjs dist/期末大绩霸V2.5.3.html
-node tools/check_view.mjs dist/期末大绩霸V2.5.3.html
+node tools/smoke2.mjs dist/期末大绩霸V2.6.0.html
+node tools/check_view.mjs dist/期末大绩霸V2.6.0.html
 python3 tools/check_packs.py
 node tests/browser/run.mjs
 node tests/browser/compat.mjs
@@ -53,8 +53,8 @@ node tools/preflight.mjs --python python3 --browser
 7. 测试：
    - 涉及功能/数据/界面 → 更新 `tests/browser/run.mjs` 与 `tools/smoke2.mjs`；
    - 涉及存档格式/迁移/导入导出 → 更新 `tests/browser/compat.mjs`（旧版夹具见 `tests/fixtures/legacy/`）与 `tools/smoke2.mjs` 的预览/合并/校验用例；
-   - 涉及课程模型/来源/IndexedDB/完整备份/幽灵/重置/更新/图标、默认列表迁移/工作区/并集交集/Hub/下载/集合安装 → 更新 `tests/browser/v24.mjs` 与 `run.mjs`；
-   - 运行 `python3 tools/validate_course.py --all`、`python3 tools/check_packs.py`、`node tools/smoke2.mjs dist/期末大绩霸V2.5.3.html` 与浏览器测试（`run.mjs`、`compat.mjs`、`v24.mjs`）；截图用 `tests/browser/v25-shots.mjs`。
+   - 涉及课程模型/来源/IndexedDB/完整备份/幽灵/重置/更新/图标、默认列表迁移/工作区/并集交集/Hub/下载/集合安装、检索/标签/移动筛选/卡片 → 更新 `tests/browser/v24.mjs` 与 `run.mjs`；
+   - 运行 `python3 tools/validate_course.py --all`、`python3 tools/check_packs.py`、`node tools/smoke2.mjs dist/期末大绩霸V2.6.0.html` 与浏览器测试（`run.mjs`、`compat.mjs`、`v24.mjs`）；截图用 `tests/browser/v25-shots.mjs`。
 8. 更新文档：功能/数据/接口变化时同步 `docs/`（使用说明、题库包格式、存档兼容性、已知问题等）；用户可见变化写入 `CHANGELOG.md`；当前版本/测试/截图数字不要写旧值；历史发布/截图保留并标注历史。
 9. 提交信息建议采用 Conventional Commits：`fix: ...`、`feat: ...`、`docs: ...`、`test: ...`、`chore: ...`。PR 中写清 `Fixes #N`、测试结果、影响范围与截图（UI 改动）。
 
@@ -71,7 +71,7 @@ node tools/preflight.mjs --python python3 --browser
 python3 tools/validate_course.py --all
 python3 tools/build.py
 python3 tools/check_packs.py
-node tools/smoke2.mjs dist/期末大绩霸V2.5.3.html
+node tools/smoke2.mjs dist/期末大绩霸V2.6.0.html
 ```
 
 - 如果题目可能引发版权/事实争议，请在 PR 中单独说明，便于人工复核。

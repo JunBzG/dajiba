@@ -222,8 +222,8 @@ document.addEventListener('click', e => {
     }
     if (act === 'knowledge-examples'){ openExamplesList(actEl.getAttribute('data-dir') || ''); return; }
     if (act === 'practice-examples'){ practiceExamples(); return; }
-    if (act === 'open-question'){ openQuestionDetail(key); return; }
-    if (act === 'open-editor'){ openEditor(listId || (getCurrentList() || {}).id); return; }
+    if (act === 'open-question'){ e.preventDefault(); openQuestionDetail(key); return; }
+    if (act === 'open-editor'){ closeModal(true); openEditor(listId || (getCurrentList() || {}).id); return; }
     if (act === 'new-list'){ openBuilder({ mode: 'new' }); return; }
     if (act === 'legacy-guide-dismiss'){ legacyGuideDismiss(); return; }
     if (act === 'legacy-guide-import'){ legacyGuideImport(); return; }

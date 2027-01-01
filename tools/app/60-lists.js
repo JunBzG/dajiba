@@ -95,15 +95,13 @@ function tplLists(){
     const cc = listCourseColor(l);
     const courseText = mix ? '多学科' : listCourseLabel(l);
     const srcText = listSourceLabel(l);
-    return `<article class="card list-card ${isSel ? 'selected' : ''} ${isCur ? 'current' : ''}" data-testid="list-card" data-list-id="${esc(l.id)}" data-list-name="${esc(l.name)}">
-      <div class="list-card-head">
+    return `<article class="card list-card ${isSel ? 'selected' : ''} ${isCur ? 'current' : ''} ${manage ? 'managing' : ''}" data-testid="list-card" data-list-id="${esc(l.id)}" data-list-name="${esc(l.name)}">
+      <div class="list-card-top">
         ${manage ? `<button type="button" class="list-select ${isSel ? 'on' : ''}" data-act="list-select" data-list-id="${esc(l.id)}" aria-label="选择列表 ${esc(l.name)}" aria-pressed="${isSel}">${icon(isSel ? 'check' : 'layers', 'sm')}</button>` : ''}
         <div class="list-card-title-wrap">
           <div class="list-title-row">
             <span class="list-course-dot ${mix ? 'mix' : ''}" style="${cc ? '--cc:' + esc(cc) : ''}" title="${mix ? '多学科' : esc(courseText)}" aria-hidden="true"></span>
             <span class="list-card-name">${esc(l.name)}</span>
-            <button type="button" class="list-rename-btn" data-act="list-rename" data-list-id="${esc(l.id)}" aria-label="重命名列表 ${esc(l.name)}" title="重命名">${icon('edit', 'sm')}</button>
-            ${isCur ? badge('当前', 'brand') : ''}
             ${sm.missing ? badge('含未安装题', 'warn') : ''}
           </div>
           <div class="list-card-meta">
@@ -112,12 +110,10 @@ function tplLists(){
             ${srcText && srcText !== '自建列表' ? `<span class="list-meta-sep">·</span><span>${esc(srcText)}</span>` : ''}
           </div>
         </div>
+        ${manage ? '' : `<button type="button" class="btn sm primary list-primary-btn" data-act="list-open" data-list-id="${esc(l.id)}">${icon(isCur ? 'arrow-right' : 'play', 'sm')} ${isCur ? '继续刷题' : '切换'}</button>
+        <button type="button" class="list-gear-btn" data-act="list-menu" data-list-id="${esc(l.id)}" aria-label="列表操作：${esc(l.name)}" title="列表操作">${icon('settings', 'sm')}</button>`}
       </div>
       <div class="list-progress"><i style="width:${sm.pct}%"></i></div>
-      <div class="list-card-actions">
-        <button type="button" class="btn sm primary" data-act="list-open" data-list-id="${esc(l.id)}">${icon(isCur ? 'arrow-right' : 'play', 'sm')} ${isCur ? '继续刷题' : '开始刷题'}</button>
-        <button type="button" class="btn sm secondary" data-act="open-editor" data-list-id="${esc(l.id)}">${icon('edit', 'sm')} 编辑</button>
-      </div>
     </article>`;
   }
   const listHtml = shown.length
@@ -218,8 +214,9 @@ function openListMenu(listId){
     sub: listSourceLabel(l) + ' · ' + listValidKeys(l).length + ' 题 · ' + listCourseLabel(l),
     cls: 'narrow list-menu-modal',
     body: `<div class="menu-list">
-      <button type="button" class="menu-row" data-act="list-open" data-list-id="${esc(l.id)}">${icon(isCur ? 'arrow-right' : 'play')}<span><b>${isCur ? '继续刷题' : '开始刷题'}</b></span>${icon('chevron-right', 'sm')}</button>
+      <button type="button" class="menu-row" data-act="list-open" data-list-id="${esc(l.id)}">${icon(isCur ? 'arrow-right' : 'play')}<span><b>${isCur ? '继续刷题' : '切换到此列表'}</b></span>${icon('chevron-right', 'sm')}</button>
       <button type="button" class="menu-row" data-act="open-editor" data-list-id="${esc(l.id)}">${icon('edit')}<span><b>编辑题目</b></span>${icon('chevron-right', 'sm')}</button>
+      <button type="button" class="menu-row" data-act="list-rename" data-list-id="${esc(l.id)}">${icon('edit')}<span><b>重命名</b></span>${icon('chevron-right', 'sm')}</button>
       <button type="button" class="menu-row danger" data-act="list-delete" data-list-id="${esc(l.id)}">${icon('trash')}<span><b>删除列表</b><small>作答统计与错题记录会保留</small></span>${icon('chevron-right', 'sm')}</button>
     </div>`,
     foot: `<button type="button" class="btn secondary grow" data-close="1">关闭</button>`
