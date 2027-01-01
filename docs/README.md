@@ -1,26 +1,26 @@
 # 文档索引
 
-> 当前版本 **V2.5.3**（2026-12-31；默认列表退场、统一列表工作区、我的 Hub + 子页、下载/集合安装修复）。历史发布说明、旧设计记录与旧截图保留作历史，不删除；阅读时请看标题/文首的版本标注。当前行为以 [使用与原理说明](使用与原理说明.md)、[题库包格式](题库包格式.md)、[存档兼容性](存档兼容性.md) 与代码为准。
+> 当前版本 **V2.6.0**（2027-01-01；检索与添加统一、全量标签检索、移动端筛选、选题卡片精简）。历史发布说明、旧设计记录与旧截图保留作历史，不删除；阅读时请看标题/文首的版本标注。当前行为以 [使用与原理说明](使用与原理说明.md)、[题库包格式](题库包格式.md)、[存档兼容性](存档兼容性.md) 与代码为准。
 >
-> Gitee 镜像/发行版已上线（`junbzg/qmdjb`，当前 v2.5.3；v2.4.2 保留历史）；V2.5.3 于 2026-12-31 同步并验证。Gitee Pages 不可用；腾讯云/EdgeOne 本轮暂缓，在线版仍以 GitHub Pages 为准。
+> Gitee 镜像/发行版已上线（`junbzg/qmdjb`，当前 v2.5.3；v2.4.2/v2.5.3 保留历史）；**V2.6.0 发布后同步**。Gitee Pages 不可用；腾讯云/EdgeOne 本轮暂缓，在线版仍以 GitHub Pages 为准。
 
 ## 当前文档
 
 | 文档 | 内容 |
 |---|---|
-| [使用与原理说明.md](使用与原理说明.md) | V2.5.3 使用方法：四入口、默认列表退场、选题页与列表工作区、列表×模式、我的 Hub/子页、课程库/检查更新、完整备份、幽灵/缺课、数据管理与单课程重置、方向设置、存储、题库、JS 入门与构建 |
+| [使用与原理说明.md](使用与原理说明.md) | V2.6.0 使用方法：四入口、默认列表退场、选题页与列表工作区、共用检索/添加选择器与全量标签、移动端筛选、列表×模式、我的 Hub/子页、课程库/检查更新、完整备份、幽灵/缺课、数据管理与单课程重置、方向设置、存储、题库、JS 入门与构建 |
 | [题库包格式.md](题库包格式.md) | `qmb-bank` V2.4：`formatVersion 1/2`、新元数据、`sha256` 计算、Registry/collection、来源/信任边界、兼容、本地/官方/社区、备份口径、示例 |
 | [存档兼容性.md](存档兼容性.md) | 存储键（`qmb_v21_*` + IndexedDB `qmb_packs_v1`）、v4 结构、v1–v3 迁移、旧 `qmb_banks_v1` 迁移、**默认列表退场/旧备份与轮次迁移**、QMB1–QMB4、完整备份与合并/覆盖语义 |
-| [已知问题.md](已知问题.md) | 当前已知限制（V2.5.3）、IndexedDB/浏览器边界、SW/PWA 未做、Gitee 已上线/腾讯云暂缓、已修复问题（含 V2.5.3 默认列表迁移/集合安装/下载、V2.4.2 作者包命名、V2.4.1 回退页视觉、V2.4.0 图标截断与 dead icon） |
+| [已知问题.md](已知问题.md) | 当前已知限制（V2.6.0）、IndexedDB/浏览器边界、SW/PWA 未做、Gitee 已上线/腾讯云暂缓、已修复问题（含 V2.6.0 检索/标签/移动筛选/卡片、V2.5.x 默认列表迁移/集合安装/下载、V2.4.x 修复） |
 | [design/题库编写接口与能力限制.md](design/题库编写接口与能力限制.md) | 通用题库编写接口、能力边界（证明/符号填空/图片/知识卡/模考/导入/课程包元数据）与验收；课程编写者先读 |
-| [handoff/题库作者包/README.md](handoff/题库作者包/README.md) | 作者包 V2.5.3：模板/校验器/预览器/示例/`pack_meta.md`/许可与信任边界；模板与示例源 |
+| [handoff/题库作者包/README.md](handoff/题库作者包/README.md) | 作者包 V2.6.0：模板/校验器/预览器/示例/`pack_meta.md`/许可与信任边界；模板与示例源 |
 | [handoff/题库编写接口与能力限制-单文件版.md](handoff/题库编写接口与能力限制-单文件版.md) | 可直接转发的接口文档（含工科数学分析附录）；与作者包配套，由 author-kit 维护 |
 | [Gitee与国内入口同步清单.md](Gitee与国内入口同步清单.md) | Gitee 镜像/发行版附件（**已上线**）与腾讯云/EdgeOne 国内入口（**本轮暂缓**）；Gitee Pages 已下线 |
 | [MAINTAINING.md](MAINTAINING.md) | 维护、版本发布、Pages/Release 流程、模块布局、测试与截图约定 |
 | [依赖升级与发版检查.md](依赖升级与发版检查.md) | Dependabot 关闭后的发版前依赖升级清单、Actions/测试依赖基线与升级原则 |
 | [question-bank-sources.md](question-bank-sources.md) | 建库早期公开题库资源调研、许可探测与来源记录（历史调研，复用前核对原站条款） |
 | [../README.md](../README.md) | 项目主页：版本/下载/功能/数据/许可/贡献 |
-| [../CHANGELOG.md](../CHANGELOG.md) | 版本更新日志（V2.5.3 顶部） |
+| [../CHANGELOG.md](../CHANGELOG.md) | 版本更新日志（V2.6.0 顶部） |
 | [../NOTICE.md](../NOTICE.md) | 第三方来源、社区/本地包、完整备份与图标权利/使用边界 |
 | [../CONTRIBUTING.md](../CONTRIBUTING.md) / [../SECURITY.md](../SECURITY.md) / [../CODE_OF_CONDUCT.md](../CODE_OF_CONDUCT.md) | 贡献流程 / 安全问题报告与威胁模型 / 社区行为准则 |
 | [../LICENSE](../LICENSE) / [../LICENSE-CONTENT](../LICENSE-CONTENT) | 代码（MIT）与内容（CC BY-NC-SA 4.0）许可 |
@@ -29,11 +29,14 @@
 
 **当前：**
 
-- [V2.5.3](releases/V2.5.3.md) — 修复列表工作区无限滚动/宽度抽搐/移动端横向溢出（当前补丁版；数据格式不变）
-- [V2.5.0](releases/V2.5.0.md) — 默认列表退场（默认练习=动态全部；旧默认列表/备份迁移）、选题页重构、统一列表工作区（虚拟列表/筛选/显式保存）、我的 Hub + 子页、文案精简；修复集合安装自锁与直接下载（fetch→Blob）；资产 V2.5.3；Gitee 已上线（V2.5.3 已同步）；可直接作 Release 正文
+- [V2.6.0](releases/V2.6.0.md) — 检索与添加统一为全屏题目选择器；全量标签检索（常用 18/全部含内部/搜索全部标签）；移动端筛选浮层；选题卡片仅主按钮+齿轮；保留 V2.5.1/2/3 修复；数据/存档不变；资产 V2.6.0；Gitee 已上线（V2.6.0 发布后同步）；可直接作 Release 正文
 
 **历史（保留，不删除）：**
 
+- [V2.5.3](releases/V2.5.3.md) — 移除重复“并入”、全选/反选状态同步、关键词触发修复；数据格式不变
+- [V2.5.2](releases/V2.5.2.md) — 工作区题干/元信息重叠修复 + 自适应行高；含 V2.5.1 滚动/宽度修复
+- [V2.5.1](releases/V2.5.1.md) — 列表工作区无限滚动/宽度抖动/移动端横向溢出修复
+- [V2.5.0](releases/V2.5.0.md) — 默认列表退场（默认练习=动态全部；旧默认列表/备份迁移）、选题页重构、统一列表工作区（虚拟列表/筛选/显式保存）、我的 Hub + 子页、文案精简；修复集合安装自锁与直接下载（fetch→Blob）
 - [V2.4.2](releases/V2.4.2.md) — 作者包资产更名：V2.2 的 `math-analysis-author-kit-*` 为历史遗留，V2.4.2 起统一 `qimo-dajiba-author-kit-V2.4.2.zip`（全课程通用、与 App 同前缀）；App 功能/格式/存档/数据同 V2.4.1
 - [V2.4.1](releases/V2.4.1.md) — 只修微信文件预览回退页视觉（对齐默认 fresh 清爽蓝白 + 品牌标志/文案/深色）；其余功能同 V2.4.0；作者包旧名已就地更正为 `qimo-dajiba-author-kit-V2.4.1.zip`
 - [V2.4.0](releases/V2.4.0.md) — 课程库与去中心化课程模型、核心/全量双构建、IndexedDB、完整备份、幽灵/单课程重置、方向迁移、图标修复、来源/信任、作者包与社区（V2.4 系列首个大版本）
@@ -49,10 +52,10 @@
 
 这些文档记录“为什么这样设计”，不是使用说明；实现可能已随版本变化，以代码/CHANGELOG/当前发布说明为准。
 
-**V2.4/V2.5 系列（V2.4.0 为历史设计基线；当前 V2.5.3 默认列表退场/列表工作区/Hub；实现见 [V2.5.3 发布说明](releases/V2.5.3.md)）：**
+**V2.4/V2.5/V2.6 系列（V2.4.0 为历史设计基线；当前 V2.6.0 检索/添加统一、全量标签、移动筛选、卡片精简；实现见 [V2.6.0 发布说明](releases/V2.6.0.md)）：**
 
 - [V2.4.0 需求大对齐与待办清单](design/V2.4.0需求大对齐与待办清单.md) — 开发前唯一需求基线（M1–M5、8A/Q17B/E2A 等最终口径）；**已实现**，保留作历史设计记录；实际实现以 [V2.4.0 发布说明](releases/V2.4.0.md) 为准
-- [V2.4.0 发布说明](releases/V2.4.0.md) — V2.4.0 最终实现/验收/资产/限制（历史；V2.4.1/V2.4.2 见对应发布说明，当前见 [V2.5.3](releases/V2.5.3.md)）
+- [V2.4.0 发布说明](releases/V2.4.0.md) — V2.4.0 最终实现/验收/资产/限制（历史；V2.4.1/V2.4.2 见对应发布说明，当前见 [V2.6.0](releases/V2.6.0.md)）
 
 **V2.1.x / V2.0.0（历史）：**
 
@@ -80,19 +83,19 @@
 
 | 目录 | 版本 | 说明 |
 |---|---|---|
-| [images/v25/](images/v25/README.md) | **V2.5.3（当前）** | 13 张真实构建截图：首页、我的 Hub（桌面/移动）、数据管理、设置、记录与工具、关于、选题、列表工作区、新增选择器、批量管理、课程库、检查更新；由 `tests/browser/v25-shots.mjs` 生成 |
+| [images/v25/](images/v25/README.md) | **V2.6.0（当前）** | 15 张真实构建截图：首页、我的 Hub（桌面/移动）、数据管理、设置、记录与工具、关于、选题、列表工作区、添加选择器、题库检索（全量标签）、移动端筛选、批量管理、课程库、检查更新；由 `tests/browser/v25-shots.mjs` 生成 |
 | [images/v24/](images/v24/README.md) | V2.4.2（历史） | 12 张：首页、课程与幽灵、课程设置、课程库、检查更新、完整备份预览、幽灵引导、数据管理、空状态、方向设置、重置确认、缺课提示；保留作历史对照 |
 | [images/v21/](images/v21/README.md) | V2.2.0（历史） | 26 张；保留作历史对照 |
 | [images/v2/](images/v2/README.md) | V2.0.0（历史） | 30 张 + `compare-before-after.png`；保留作历史对照 |
-| [images/wechat-preview.png](images/wechat-preview.png) | **V2.5.3（当前）** | 微信文件预览回退页：材质/品牌标志/文案已对齐默认 fresh 清爽蓝白（1280×900）；深色模式已人工验证；V2.4.1 起生效、V2.5.3 沿用；由维护者更新 |
+| [images/wechat-preview.png](images/wechat-preview.png) | **V2.6.0（当前）** | 微信文件预览回退页：材质/品牌标志/文案已对齐默认 fresh 清爽蓝白（1280×900）；深色模式已人工验证；V2.4.1 起生效、V2.6.0 沿用；由维护者更新 |
 | `images/home-desktop.png` / `home-mobile.png` | V1.x（历史） | 旧首页截图；仅归档 |
 
-> 截图均由真实 Chromium 从当前/对应版本构建渲染；桌面 1280×900（`v25-me-mobile` 为 390×844）；V2.5.3（v25）截图为全量版；`wechat-preview.png` 为 V2.4.1 起回退页示意（V2.5.3 沿用，由维护者提供）。旧版本截图不删除。
+> 截图均由真实 Chromium 从当前/对应版本构建渲染；桌面 1280×900（`v25-me-mobile` 为 390×844）；V2.6.0（v25）截图为全量版；`wechat-preview.png` 为 V2.4.1 起回退页示意（V2.6.0 沿用，由维护者提供）。旧版本截图不删除。
 
 ## 作者包 / 课程包
 
 - 源码与说明：[handoff/题库作者包/README.md](handoff/题库作者包/README.md)、[pack_meta.md](handoff/题库作者包/pack_meta.md)；模板 `course.template.json` / `course.meta.template.json`；示例 `sample-bank.json`；校验器 `validate_bank.py`、预览器 `pack_preview.py`。
-- 完整 zip 作为 Release 资产 **`qimo-dajiba-author-kit-V2.5.3.zip`**（全课程通用；与 App 资产同前缀），**不入库**；仓库只保留脚本/模板/文档源；作者包格式/元数据口径同 V2.4.0（`formatVersion 2`、`minAppVersion 2.4.0` 保留）。**命名说明**：`math-analysis-author-kit-*` 为 V2.2“只服务工数”时期旧名（只适用当时）；V2.4.1 旧名已更正为 `qimo-dajiba-author-kit-V2.4.1.zip`；V2.4.0 历史旧名保留；V2.4.2 起统一 `qimo-dajiba-author-kit-*`，V2.5.3 沿用。
+- 完整 zip 作为 Release 资产 **`qimo-dajiba-author-kit-V2.6.0.zip`**（全课程通用；与 App 资产同前缀），**不入库**；仓库只保留脚本/模板/文档源；作者包格式/元数据口径同 V2.4.0（`formatVersion 2`、`minAppVersion 2.4.0` 保留）。**命名说明**：`math-analysis-author-kit-*` 为 V2.2“只服务工数”时期旧名（只适用当时）；V2.4.1 旧名已更正为 `qimo-dajiba-author-kit-V2.4.1.zip`；V2.4.0 历史旧名保留；V2.4.2 起统一 `qimo-dajiba-author-kit-*`，V2.6.0 沿用。
 - 官方课程包与 Registry 在仓库根 `packs/`（`packs/official/`、`packs/community/`、`packs/registry.json`）；由 `tools/build.py` 生成；`latest.json` 供检查更新。社区投稿/下架规则见 [packs/community/README.md](../packs/community/README.md) 与 [NOTICE.md](../NOTICE.md)。
 
 > 原始问卷、课件、用户笔记、内部排查记录、发布草稿与审核清单不随仓库公开；需要时请向维护者说明用途。题库来源与许可边界见 [NOTICE.md](../NOTICE.md)。

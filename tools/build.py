@@ -40,7 +40,7 @@ TYPES = {'single', 'multi', 'judge', 'fill', 'calc', 'short'}
 
 APP_VERSION = '2.6.0'
 APP_LABEL = 'V2.6.0'
-RELEASED_AT = '2026-12-31'
+RELEASED_AT = '2027-01-01'
 SITE_BASE = 'https://junbzg.github.io/dajiba/'
 REPO = 'https://github.com/JunBzG/dajiba'
 RELEASE_TAG = f'{REPO}/releases/tag/v{APP_VERSION}'
