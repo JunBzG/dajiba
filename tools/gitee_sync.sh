@@ -40,6 +40,9 @@ ASSETS=(
   "latest.json"
   "packs/registry.json"
 )
+for f in packs/official/*.qmb-bank.json packs/community/*.qmb-bank.json; do
+  [ -f "$f" ] && ASSETS+=("$f")
+done
 if [ ! -f "dist/qimo-dajibaV${VERSION}.html" ] || [ ! -f "dist/qimo-dajibaV${VERSION}-core.html" ]; then
   echo "缺少构建产物；请先运行 python3 tools/build.py 并完成发布构建。" >&2
   exit 1

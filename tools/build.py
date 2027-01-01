@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""把 courses/<课程>/ + tools/template.html 打包成 V2.6.1 单文件网页与静态站点资产。
+"""把 courses/<课程>/ + tools/template.html 打包成 V2.7.0 单文件网页与静态站点资产。
 
-V2.6.1 输出（默认一次全部生成）：
-    dist/期末大绩霸V2.6.1.html          全量版（全部官方课程预装，单文件）
-    dist/期末大绩霸V2.6.1-core.html     核心版（最近更新的 3 门官方课程预装，单文件）
-    dist/qimo-dajibaV2.6.1*.html        Release/Pages 直链文件名（与上面同源）
+V2.7.0 输出（默认一次全部生成）：
+    dist/期末大绩霸V2.7.0.html          全量版（全部官方课程预装，单文件）
+    dist/期末大绩霸V2.7.0-core.html     核心版（最近更新的 3 门官方课程预装，单文件）
+    dist/qimo-dajibaV2.7.0*.html        Release/Pages 直链文件名（与上面同源）
     dist/index.html                     Pages 首页（核心版 + manifest 链接）
     dist/full.html                      Pages 全量版（全量 + manifest 链接）
     dist/site.webmanifest + 图标        Pages 图标资产（来自 site/）
@@ -38,13 +38,18 @@ TPL = os.path.join(ROOT, 'tools', 'template.html')
 PLACEHOLDER = '__DATA__'
 TYPES = {'single', 'multi', 'judge', 'fill', 'calc', 'short'}
 
-APP_VERSION = '2.6.1'
-APP_LABEL = 'V2.6.1'
+APP_VERSION = '2.7.0'
+APP_LABEL = 'V2.7.0'
 RELEASED_AT = '2027-01-01'
 SITE_BASE = 'https://junbzg.github.io/dajiba/'
 REPO = 'https://github.com/JunBzG/dajiba'
 RELEASE_TAG = f'{REPO}/releases/tag/v{APP_VERSION}'
 AUTHOR_KIT_URL = f'{REPO}/releases/download/v{APP_VERSION}/qimo-dajiba-author-kit-{APP_LABEL}.zip'
+# 国内主源：Gitee Release 附件（CORS 可用）；GitHub Pages/Release 仅作自动兜底。
+GITEE_REPO = 'https://gitee.com/junbzg/qmdjb'
+GITEE_RELEASE_TAG = f'{GITEE_REPO}/releases/tag/v{APP_VERSION}'
+GITEE_RELEASE_DL = f'{GITEE_REPO}/releases/download/v{APP_VERSION}/'
+GITEE_AUTHOR_KIT_URL = f'{GITEE_RELEASE_DL}qimo-dajiba-author-kit-{APP_LABEL}.zip'
 CORE_SIZE = 3
 PACK_FORMAT_VERSION = 2
 
@@ -218,7 +223,7 @@ def load_community_packs(errs):
     return out
 
 
-def registry_entry(pack, status, download):
+def registry_entry(pack, status, download, download_fallback=''):
     course = pack.get('course') or {}
     return {
         'id': course.get('id'),
@@ -240,6 +245,7 @@ def registry_entry(pack, status, download):
         'status': status,
         'summary': course.get('desc', ''),
         'download': download,
+        'downloadFallback': download_fallback,
     }
 
 
@@ -308,14 +314,14 @@ def main():
         size = write_json(os.path.join(PACKS_DIR, 'official', filename), pack, compact=True)
         pack['_size'] = size
         official_packs.append(pack)
-        entry = registry_entry(pack, 'official', rel)
+        entry = registry_entry(pack, 'official', GITEE_RELEASE_DL + filename, SITE_BASE + rel)
         official_registry.append(entry)
 
     community_packs = load_community_packs(errs)
     community_registry = []
     for pack in community_packs:
         rel = f'packs/community/{pack["_file"]}'
-        entry = registry_entry(pack, 'community', rel)
+        entry = registry_entry(pack, 'community', GITEE_RELEASE_DL + pack['_file'], SITE_BASE + rel)
         community_registry.append(entry)
     if errs:
         print(f'社区包/注册表自检发现 {len(errs)} 个问题：')
@@ -373,16 +379,25 @@ def main():
             'releasedAt': RELEASED_AT,
             'minApp': '2.4.0',
             'downloads': {
+                'full': f'{GITEE_RELEASE_DL}qimo-dajibaV{APP_VERSION}.html',
+                'core': f'{GITEE_RELEASE_DL}qimo-dajibaV{APP_VERSION}-core.html',
+            },
+            'downloadsFallback': {
                 'full': f'{SITE_BASE}qimo-dajibaV{APP_VERSION}.html',
                 'core': f'{SITE_BASE}qimo-dajibaV{APP_VERSION}-core.html',
             },
-            'release': RELEASE_TAG,
+            'release': GITEE_RELEASE_TAG,
+            'releaseFallback': RELEASE_TAG,
         },
-        'authorKit': AUTHOR_KIT_URL,
-        'registry': f'{SITE_BASE}registry.json',
-        'courses': f'{SITE_BASE}packs/registry.json',
-        'latest': f'{SITE_BASE}latest.json',
-        'notes': 'V2.6.1：移除重复的“并入”（来源选用户列表即可并入）；按钮“新增”改“添加”，添加页筛选默认展开、默认当前课程；修复全选/反选后勾选状态不同步；修复关键词回车/点击空白/IME 触发。',
+        'authorKit': GITEE_AUTHOR_KIT_URL,
+        'authorKitFallback': AUTHOR_KIT_URL,
+        'registry': f'{GITEE_RELEASE_DL}registry.json',
+        'registryFallback': f'{SITE_BASE}registry.json',
+        'courses': f'{GITEE_RELEASE_DL}registry.json',
+        'coursesFallback': f'{SITE_BASE}packs/registry.json',
+        'latest': f'{GITEE_RELEASE_DL}latest.json',
+        'latestFallback': f'{SITE_BASE}latest.json',
+        'notes': 'V2.7.0：更新/下载/课程包安装改为 Gitee 主源 + GitHub 自动兜底；Gitee Release 增加 6 个课程包附件；Gitee 不可用时自动回退 GitHub。',
     }
     write_json(os.path.join(ROOT, 'latest.json'), latest)
     # ---- 清理旧构建产物（只清本脚本管理的版本化文件）----
@@ -421,12 +436,19 @@ def main():
             'site': {
                 'base': SITE_BASE,
                 'repo': REPO,
-                'release': RELEASE_TAG,
-                'latest': f'{SITE_BASE}latest.json',
-                'registry': f'{SITE_BASE}registry.json',
-                'fullApp': f'{SITE_BASE}qimo-dajibaV{APP_VERSION}.html',
-                'coreApp': f'{SITE_BASE}qimo-dajibaV{APP_VERSION}-core.html',
-                'authorKit': AUTHOR_KIT_URL,
+                'release': GITEE_RELEASE_TAG,
+                'releaseFallback': RELEASE_TAG,
+                'latest': f'{GITEE_RELEASE_DL}latest.json',
+                'latestFallback': f'{SITE_BASE}latest.json',
+                'registry': f'{GITEE_RELEASE_DL}registry.json',
+                'registryFallback': f'{SITE_BASE}registry.json',
+                'fullApp': f'{GITEE_RELEASE_DL}qimo-dajibaV{APP_VERSION}.html',
+                'fullAppFallback': f'{SITE_BASE}qimo-dajibaV{APP_VERSION}.html',
+                'coreApp': f'{GITEE_RELEASE_DL}qimo-dajibaV{APP_VERSION}-core.html',
+                'coreAppFallback': f'{SITE_BASE}qimo-dajibaV{APP_VERSION}-core.html',
+                'authorKit': GITEE_AUTHOR_KIT_URL,
+                'authorKitFallback': AUTHOR_KIT_URL,
+                'gitee': GITEE_REPO,
             },
         }
 
@@ -518,7 +540,7 @@ def main():
                         shutil.rmtree(dst)
                     shutil.copytree(src, dst)
         else:
-            errs.append('缺少 site/ 静态图标目录（V2.6.1 Pages 需要）')
+            errs.append('缺少 site/ 静态图标目录（V2.7.0 Pages 需要）')
         # packs / registry / latest
         dst_packs = os.path.join(DIST_DIR, 'packs')
         if os.path.isdir(dst_packs):

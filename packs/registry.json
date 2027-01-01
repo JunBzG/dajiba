@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "appVersion": "2.6.1",
+  "appVersion": "2.7.0",
   "updatedAt": "2027-01-01",
   "packs": [
     {
@@ -22,7 +22,8 @@
       "packFormatVersion": 2,
       "status": "official",
       "summary": "工科数学分析（上）课程题库（历年期末真题、2026 模拟卷、教材综合例题与习题、串讲例题、习题集证明题）",
-      "download": "packs/official/math-analysis.qmb-bank.json"
+      "download": "https://gitee.com/junbzg/qmdjb/releases/download/v2.7.0/math-analysis.qmb-bank.json",
+      "downloadFallback": "https://junbzg.github.io/dajiba/packs/official/math-analysis.qmb-bank.json"
     },
     {
       "id": "ai-cs-a",
@@ -43,7 +44,8 @@
       "packFormatVersion": 2,
       "status": "official",
       "summary": "北京理工大学《人工智能与计算科学 A》期末复习 · 按考试大纲九章组织 · 含参考资料、文档补充与 Office 补充",
-      "download": "packs/official/ai-cs-a.qmb-bank.json"
+      "download": "https://gitee.com/junbzg/qmdjb/releases/download/v2.7.0/ai-cs-a.qmb-bank.json",
+      "downloadFallback": "https://junbzg.github.io/dajiba/packs/official/ai-cs-a.qmb-bank.json"
     },
     {
       "id": "xigai",
@@ -64,7 +66,8 @@
       "packFormatVersion": 2,
       "status": "official",
       "summary": "北京理工大学《习近平新时代中国特色社会主义思想概论》期末复习 · 按周组织 · 简答/材料/论述",
-      "download": "packs/official/xigai.qmb-bank.json"
+      "download": "https://gitee.com/junbzg/qmdjb/releases/download/v2.7.0/xigai.qmb-bank.json",
+      "downloadFallback": "https://junbzg.github.io/dajiba/packs/official/xigai.qmb-bank.json"
     },
     {
       "id": "qmb",
@@ -85,7 +88,8 @@
       "packFormatVersion": 2,
       "status": "official",
       "summary": "北京理工大学睿信书院 · 科技百科知识竞赛 · 七大方向 + 校史校情",
-      "download": "packs/official/qmb.qmb-bank.json"
+      "download": "https://gitee.com/junbzg/qmdjb/releases/download/v2.7.0/qmb.qmb-bank.json",
+      "downloadFallback": "https://junbzg.github.io/dajiba/packs/official/qmb.qmb-bank.json"
     },
     {
       "id": "demo-course",
@@ -106,7 +110,8 @@
       "packFormatVersion": 2,
       "status": "community",
       "summary": "六种题型 + 证明 + 知识卡示例，导入后可随时移除",
-      "download": "packs/community/demo-course.qmb-bank.json"
+      "download": "https://gitee.com/junbzg/qmdjb/releases/download/v2.7.0/demo-course.qmb-bank.json",
+      "downloadFallback": "https://junbzg.github.io/dajiba/packs/community/demo-course.qmb-bank.json"
     },
     {
       "id": "xigai-obj",
@@ -127,7 +132,8 @@
       "packFormatVersion": 2,
       "status": "community",
       "summary": "【免责声明】题型不符合北京理工大学2026届2026-2027学年第二学期习概课程考纲，仅供复习参考 · 客观题专项（单选/多选/判断/填空）· 覆盖十三讲",
-      "download": "packs/community/xigai-obj.qmb-bank.json"
+      "download": "https://gitee.com/junbzg/qmdjb/releases/download/v2.7.0/xigai-obj.qmb-bank.json",
+      "downloadFallback": "https://junbzg.github.io/dajiba/packs/community/xigai-obj.qmb-bank.json"
     }
   ],
   "collections": [

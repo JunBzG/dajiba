@@ -8,16 +8,23 @@
    ================================================================== */
 'use strict';
 
-const APP_LABEL = 'V' + String(APP_VERSION || '2.6.1').replace(/^V/, '');
+const APP_LABEL = 'V' + String(APP_VERSION || '2.7.0').replace(/^V/, '');
 const SITE = (DATA && DATA.site && typeof DATA.site === 'object') ? DATA.site : {
   base: 'https://junbzg.github.io/dajiba/',
   repo: 'https://github.com/JunBzG/dajiba',
-  release: 'https://github.com/JunBzG/dajiba/releases/tag/v2.6.1',
-  latest: 'https://junbzg.github.io/dajiba/latest.json',
-  registry: 'https://junbzg.github.io/dajiba/registry.json',
-  fullApp: 'https://junbzg.github.io/dajiba/qimo-dajibaV2.6.1.html',
-  coreApp: 'https://junbzg.github.io/dajiba/qimo-dajibaV2.6.1-core.html',
-  authorApp: 'https://github.com/JunBzG/dajiba/releases/download/v2.6.1/qimo-dajiba-author-kit-V2.6.1.zip'
+  release: 'https://gitee.com/junbzg/qmdjb/releases/tag/v2.7.0',
+  releaseFallback: 'https://github.com/JunBzG/dajiba/releases/tag/v2.7.0',
+  latest: 'https://gitee.com/junbzg/qmdjb/releases/download/v2.7.0/latest.json',
+  latestFallback: 'https://junbzg.github.io/dajiba/latest.json',
+  registry: 'https://gitee.com/junbzg/qmdjb/releases/download/v2.7.0/registry.json',
+  registryFallback: 'https://junbzg.github.io/dajiba/registry.json',
+  fullApp: 'https://gitee.com/junbzg/qmdjb/releases/download/v2.7.0/qimo-dajibaV2.7.0.html',
+  fullAppFallback: 'https://junbzg.github.io/dajiba/qimo-dajibaV2.7.0.html',
+  coreApp: 'https://gitee.com/junbzg/qmdjb/releases/download/v2.7.0/qimo-dajibaV2.7.0-core.html',
+  coreAppFallback: 'https://junbzg.github.io/dajiba/qimo-dajibaV2.7.0-core.html',
+  authorKit: 'https://gitee.com/junbzg/qmdjb/releases/download/v2.7.0/qimo-dajiba-author-kit-V2.7.0.zip',
+  authorKitFallback: 'https://github.com/JunBzG/dajiba/releases/download/v2.7.0/qimo-dajiba-author-kit-V2.7.0.zip',
+  gitee: 'https://gitee.com/junbzg/qmdjb'
 };
 let REGISTRY_LIVE = null;
 let REGISTRY_FETCHED_AT = 0;
@@ -32,6 +39,38 @@ function resolveSiteUrl(rel){
   if (!rel) return '';
   if (/^https?:\/\//i.test(String(rel))) return String(rel);
   return siteBase() + String(rel).replace(/^\/+/, '');
+}
+function isGiteeReleaseUrl(url){ return /^https:\/\/gitee\.com\/junbzg\/qmdjb\/releases\/download\//i.test(String(url || '')); }
+function appDownloadUrl(kind){ return kind === 'core' ? (SITE.coreApp || resolveSiteUrl('qimo-dajiba' + APP_LABEL + '-core.html')) : (SITE.fullApp || resolveSiteUrl('qimo-dajiba' + APP_LABEL + '.html')); }
+function appDownloadFallback(kind){ return kind === 'core' ? (SITE.coreAppFallback || '') : (SITE.fullAppFallback || ''); }
+function fallbackDownloadFor(url){
+  url = String(url || '');
+  if (!url) return '';
+  if (SITE.fullApp && url === SITE.fullApp) return SITE.fullAppFallback || '';
+  if (SITE.coreApp && url === SITE.coreApp) return SITE.coreAppFallback || '';
+  if (SITE.authorKit && url === SITE.authorKit) return SITE.authorKitFallback || '';
+  if (isGiteeReleaseUrl(url)){
+    const name = url.split('/').pop();
+    // 未来版本的 App / 作者包：Gitee Release 文件按同名回退 GitHub Pages / GitHub Release
+    if (/^qimo-dajibaV.*\.html$/i.test(name)) return SITE.base + name;
+    if (/^qimo-dajiba-author-kit-.*\.zip$/i.test(name)) return SITE.authorKitFallback || '';
+    try{
+      const hit = registryPacks().find(e => e && (e.download === url || (e.download && e.download.split('/').pop() === name)));
+      if (hit && hit.downloadFallback) return hit.downloadFallback;
+    }catch(e){}
+  }
+  return '';
+}
+async function fetchJsonCandidates(urls, opts){
+  let lastErr = null;
+  const seen = {};
+  for (const u of (urls || [])){
+    if (!u || seen[u]) continue;
+    seen[u] = 1;
+    try{ return { data: await fetchJson(u, opts), url: u }; }
+    catch(e){ lastErr = e; }
+  }
+  throw lastErr || new Error('网络不可用');
 }
 function registryData(){ return REGISTRY_LIVE || (DATA && DATA.registry) || { packs: [], collections: [] }; }
 function registryPacks(){ return (registryData().packs || []).slice(); }
@@ -48,7 +87,8 @@ function registryEntryForCollection(col){
   });
   return out;
 }
-function registryPackUrl(entry){ return entry ? resolveSiteUrl(entry.download || ('packs/' + (entry.status === 'community' ? 'community' : 'official') + '/' + entry.id + '.qmb-bank.json')) : ''; }
+function registryPackUrl(entry){ return entry ? (entry.download || resolveSiteUrl('packs/' + (entry.status === 'community' ? 'community' : 'official') + '/' + entry.id + '.qmb-bank.json')) : ''; }
+function registryPackFallbackUrl(entry){ return entry ? (entry.downloadFallback || resolveSiteUrl('packs/' + (entry.status === 'community' ? 'community' : 'official') + '/' + entry.id + '.qmb-bank.json')) : ''; }
 function registryDownloadFor(id){
   const e = findRegistryEntry(id);
   return e ? registryPackUrl(e) : '';
@@ -413,7 +453,8 @@ function exportCoursePack(id){
    已带 Content-Disposition: attachment 的 Release 资产（zip）保持直接链接。 */
 const DOWNLOAD_INFLIGHT = new Set();
 function isAttachmentDownloadUrl(url){
-  return /^https?:\/\/github\.com\/[^/]+\/[^/]+\/releases\/download\//i.test(url) || /\.zip(?:[?#]|$)/i.test(url);
+  // GitHub Release zip 直链；Gitee 附件改走 fetch→Blob 以便失败时自动回退 GitHub
+  return /^https?:\/\/github\.com\/[^/]+\/[^/]+\/releases\/download\//i.test(url) || (/\.zip(?:[?#]|$)/i.test(url) && !isGiteeReleaseUrl(url));
 }
 function filenameFromDownloadUrl(url){
   try{
@@ -438,51 +479,57 @@ function copyDownloadUrl(text){
     navigator.clipboard.writeText(text).then(ok, fallback);
   } else fallback();
 }
-function openDownloadErrorDialog(url, filename, reason){
+function openDownloadErrorDialog(url, filename, reason, fallbackUrl){
   openModal({
     title: '下载未开始',
     sub: '未自动打开原始文件；可重试或复制链接',
     cls: 'narrow download-error-modal',
     body: `<div class="import-error" data-testid="download-error" role="alert"><span class="import-error-icon">${icon('alert')}</span><div><b>${esc(filename)} 未能直接保存</b><div class="import-error-msg">${esc(reason || '网络不可用或浏览器不允许下载')}</div><div class="tiny">没有写入任何文件，也没有跳转到原始 JSON / 网页。常见原因：当前离线、网络被拦截、跨域限制或浏览器不允许脚本保存文件。</div></div></div>
       <div class="stack" style="margin-top:10px">
-        <button type="button" class="btn primary block" data-act="download-retry" data-url="${esc(url)}" data-name="${esc(filename)}">${icon('download')} 重试下载</button>
+        <button type="button" class="btn primary block" data-act="download-retry" data-url="${esc(url)}" data-fallback="${esc(fallbackUrl || '')}" data-name="${esc(filename)}">${icon('download')} 重试下载（自动尝试备用源）</button>
         <button type="button" class="btn secondary block" data-act="download-copy" data-url="${esc(url)}">${icon('copy')} 复制下载链接</button>
       </div>
-      <div class="source-note" style="margin-top:8px">${icon('info', 'sm')} <span>复制链接后可在联网时打开；若浏览器仍直接显示文件内容，请使用浏览器菜单「另存为」。在线时优先重试；课程包也可在课程库重新安装/下载。</span></div>`,
+      <div class="source-note" style="margin-top:8px">${icon('info', 'sm')} <span>已自动尝试 Gitee 主源与 GitHub 备用源。复制链接后可在联网时打开；若浏览器仍直接显示文件内容，请使用浏览器菜单「另存为」。课程包也可在课程库重新安装/下载。</span></div>`,
     foot: `<button type="button" class="btn secondary grow" data-close="1">关闭</button>`
   });
 }
-async function downloadRemoteToFile(url, filename){
+async function downloadRemoteToFile(url, filename, fallbackUrl){
   filename = filename || filenameFromDownloadUrl(url);
   if (DOWNLOAD_INFLIGHT.has(url)){ notify('正在准备下载，请稍候…', 'info', { duration: 1500 }); return false; }
   DOWNLOAD_INFLIGHT.add(url);
   notify('正在获取 ' + filename + ' …', 'info', { duration: 1600 });
-  let timer = null, ctrl = null;
-  try{
-    if (typeof fetch !== 'function') throw new Error('当前浏览器不支持联网下载');
-    try{ ctrl = new AbortController(); }catch(e){}
-    if (ctrl) timer = setTimeout(() => { try{ ctrl.abort(); }catch(e){} }, 90000);
-    const res = await fetch(url, { method: 'GET', cache: 'no-store', signal: ctrl ? ctrl.signal : undefined });
-    if (!res || res.ok === false) throw new Error('HTTP ' + (res && res.status || '错误'));
-    const blob = await res.blob();
-    if (!blob || !blob.size) throw new Error('文件为空');
-    const objUrl = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = objUrl; a.download = filename; a.style.display = 'none'; a.rel = 'noopener';
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    setTimeout(() => { try{ URL.revokeObjectURL(objUrl); }catch(e){} }, 60000);
-    notify('已开始下载：' + filename + (navigator.userAgent && /iPhone|iPad|iPod/i.test(navigator.userAgent) ? '（若浏览器打开预览，请用分享/存储到文件）' : ''), 'success', { duration: 2400 });
-    return true;
-  }catch(e){
-    const reason = e && e.name === 'AbortError' ? '请求超时（90 秒）' : (e && e.message ? e.message : '网络不可用');
-    openDownloadErrorDialog(url, filename, reason);
-    return false;
-  }finally{
-    if (timer) clearTimeout(timer);
-    DOWNLOAD_INFLIGHT.delete(url);
+  const fallback = fallbackUrl || fallbackDownloadFor(url);
+  const candidates = [url, fallback].filter((u, i, arr) => u && arr.indexOf(u) === i);
+  let lastReason = '网络不可用';
+  for (const u of candidates){
+    let timer = null, ctrl = null;
+    try{
+      if (typeof fetch !== 'function') throw new Error('当前浏览器不支持联网下载');
+      try{ ctrl = new AbortController(); }catch(e){}
+      if (ctrl) timer = setTimeout(() => { try{ ctrl.abort(); }catch(e){} }, 90000);
+      const res = await fetch(u, { method: 'GET', cache: 'no-store', signal: ctrl ? ctrl.signal : undefined });
+      if (!res || res.ok === false) throw new Error('HTTP ' + (res && res.status || '错误'));
+      const blob = await res.blob();
+      if (!blob || !blob.size) throw new Error('文件为空');
+      const objUrl = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = objUrl; a.download = filename; a.style.display = 'none'; a.rel = 'noopener';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => { try{ URL.revokeObjectURL(objUrl); }catch(e){} }, 60000);
+      notify('已开始下载：' + filename + (u === url && /gitee\.com/i.test(u) ? '（Gitee 主源）' : (fallback ? '（已回退 GitHub 备用源）' : '')) + (navigator.userAgent && /iPhone|iPad|iPod/i.test(navigator.userAgent) ? '（若浏览器打开预览，请用分享/存储到文件）' : ''), 'success', { duration: 2600 });
+      DOWNLOAD_INFLIGHT.delete(url);
+      return true;
+    }catch(e){
+      lastReason = e && e.name === 'AbortError' ? '请求超时（90 秒）' : (e && e.message ? e.message : '网络不可用');
+    }finally{
+      if (timer) clearTimeout(timer);
+    }
   }
+  openDownloadErrorDialog(url, filename, lastReason, fallback);
+  DOWNLOAD_INFLIGHT.delete(url);
+  return false;
 }
 function interceptDownloadAnchor(a, ev){
   if (!a) return false;
@@ -491,7 +538,7 @@ function interceptDownloadAnchor(a, ev){
   if (isAttachmentDownloadUrl(href)) return false;        // Release zip 自带 attachment；直接链接即可
   if (ev && (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey || ev.button !== 0)) return false;
   ev.preventDefault();
-  downloadRemoteToFile(href, a.getAttribute('download') || filenameFromDownloadUrl(href));
+  downloadRemoteToFile(href, a.getAttribute('download') || filenameFromDownloadUrl(href), a.getAttribute('data-fallback') || fallbackDownloadFor(href));
   return true;
 }
 
@@ -688,7 +735,7 @@ function collectionCardHtml(col){
     <div class="pack-card-head"><span class="icon-tile ${col.status === 'official' ? 'brand' : 'purple'}">${icon(col.status === 'official' ? 'layers' : 'sparkles')}</span><div class="grow"><div class="pack-title">${esc(col.title || title)} ${status}</div><div class="tiny">${esc(col.description || '')}</div><div class="tiny">${entries.length} 门课程 · 约 ${Math.max(1, Math.round(total / 1024))} KB · 作者：${esc(col.author || '见课程')} · 许可：${esc(col.license || '见各课程')}</div></div></div>
     <div class="btn-row" style="margin-top:8px">
       <button type="button" class="btn sm primary" data-act="install-collection" data-collection="${esc(col.id)}" ${state.library.collectionBusy === col.id ? 'disabled' : ''}>${icon('download', 'sm')} ${esc(state.library.collectionBusy === col.id ? '安装中…' : (col.id === 'all-official' ? '安装全部官方课程包' : '安装社区合集'))}</button>
-      ${col.id === 'all-official' ? `<a class="btn sm secondary" href="${esc(resolveSiteUrl('qimo-dajiba' + APP_LABEL + '.html'))}" download="qimo-dajiba${esc(APP_LABEL)}.html" rel="noopener noreferrer">${icon('download', 'sm')} 下载全量 App</a>` : ''}
+      ${col.id === 'all-official' ? `<a class="btn sm secondary" href="${esc(appDownloadUrl('full'))}" download="qimo-dajiba${esc(APP_LABEL)}.html" rel="noopener noreferrer">${icon('download', 'sm')} 下载全量 App</a>` : ''}
     </div>
     <div class="pack-note tiny">${col.id === 'all-official' ? '仅安装缺少/可更新的官方课程包；失败可下载或本地导入。' : '社区内容按作者许可收录，未验证；不进入预装/核心/默认。'}</div>
   </article>`;
@@ -751,12 +798,14 @@ async function refreshRegistryManual(){
   state.library.error = '';
   if (view === 'library') render();
   try{
-    const data = await fetchJson(resolveSiteUrl('registry.json'));
+    const r = await fetchJsonCandidates([SITE.registry, SITE.registryFallback]);
+    const data = r.data;
     if (!data || data.schema !== 1 || !Array.isArray(data.packs)) throw new Error('registry.json 格式不符合预期');
     REGISTRY_LIVE = data;
     REGISTRY_FETCHED_AT = Date.now();
-    state.library.registrySource = '在线刷新（' + fmtDateTime(REGISTRY_FETCHED_AT) + '）';
-    notify('已刷新官方/社区课程列表', 'success', { duration: 1800 });
+    const src = /gitee\.com/i.test(r.url) ? 'Gitee' : 'GitHub';
+    state.library.registrySource = '在线刷新 · ' + src + '（' + fmtDateTime(REGISTRY_FETCHED_AT) + '）';
+    notify('已刷新官方/社区课程列表（' + src + '）', 'success', { duration: 1800 });
   }catch(e){
     state.library.error = '刷新课程列表失败：' + (e && e.message ? e.message : '网络不可用') + '。';
     notify('刷新失败，仍使用内置离线课程库', 'warn', { duration: 2800 });
@@ -789,14 +838,21 @@ async function installRegistryPack(id, opts){
   state.library.busy = id;
   if (view === 'library') render();
   try{
-    const url = registryPackUrl(entry);
-    const obj = await fetchJson(url);
-    if (!obj || obj.format !== 'qmb-bank') throw new Error('下载内容不是课程包（缺少 format:qmb-bank）');
-    if (!obj.course || obj.course.id !== id) throw new Error('课程包 id 与 Registry 不一致');
-    if (entry.sha256){
-      const actual = packSha256(obj);
-      if (actual !== String(entry.sha256).toLowerCase()) throw new Error('课程包 SHA-256 完整性校验失败（文件可能不完整或被修改）');
+    const candidates = [registryPackUrl(entry), registryPackFallbackUrl(entry)].filter(Boolean);
+    let url = '', obj = null, lastErr = null;
+    for (const u of candidates){
+      try{
+        const o = await fetchJson(u);
+        if (!o || o.format !== 'qmb-bank') throw new Error('下载内容不是课程包（缺少 format:qmb-bank）');
+        if (!o.course || o.course.id !== id) throw new Error('课程包 id 与 Registry 不一致');
+        if (entry.sha256){
+          const actual = packSha256(o);
+          if (actual !== String(entry.sha256).toLowerCase()) throw new Error('课程包 SHA-256 完整性校验失败（文件可能不完整或被修改）');
+        }
+        obj = o; url = u; break;
+      }catch(e){ lastErr = e; }
     }
+    if (!obj) throw lastErr || new Error('网络不可用或课程包文件不存在');
     const r = installPackObject(obj, { origin: entry.status === 'official' ? 'official-pack' : 'community', sourceUrl: url, registryId: id, expectedSha: entry.sha256 || '', verifySha: true, size: entry.size || 0 });
     if (!r || !r.ok) throw new Error(((r && r.errors) || ['安装失败']).join('；'));
     return { ok: true, result: r, entry };
@@ -861,14 +917,16 @@ async function checkUpdateManual(){
   state.update.status = 'checking'; state.update.error = '';
   if (view === 'updates') render();
   try{
-    const data = await fetchJson(resolveSiteUrl('latest.json'));
+    const r = await fetchJsonCandidates([SITE.latest, SITE.latestFallback]);
+    const data = r.data;
     if (!data || !data.app || !data.app.version) throw new Error('latest.json 缺少 app.version');
     if (!data.app.downloads || !data.app.downloads.full || !data.app.downloads.core) throw new Error('latest.json 缺少 downloads');
     LATEST_CACHE = data;
     state.update.latest = data;
+    state.update.source = /gitee\.com/i.test(r.url) ? 'Gitee' : 'GitHub';
     state.update.status = 'done';
     state.update.checkedAt = Date.now();
-    notify('已读取最新版本信息：V' + data.app.version, 'success', { duration: 2000 });
+    notify('已读取最新版本信息：V' + data.app.version + '（' + state.update.source + '）', 'success', { duration: 2000 });
   }catch(e){
     state.update.status = 'error';
     state.update.error = e && e.message ? e.message : '网络不可用';

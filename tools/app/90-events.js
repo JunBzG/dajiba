@@ -135,9 +135,10 @@ document.addEventListener('click', e => {
     }
     if (act === 'download-retry'){
       const url = actEl.getAttribute('data-url') || '';
+      const fb = actEl.getAttribute('data-fallback') || '';
       const name = actEl.getAttribute('data-name') || '';
       closeModal(true);
-      if (url) downloadRemoteToFile(url, name);
+      if (url) downloadRemoteToFile(url, name, fb);
       return;
     }
     if (act === 'download-copy'){
