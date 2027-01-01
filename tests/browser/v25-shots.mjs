@@ -1,4 +1,4 @@
-/* V2.5.2 界面截图：我的 Hub、数据/设置/工具/关于、选题、列表工作区、新增选择器、
+/* V2.5.3 界面截图：我的 Hub、数据/设置/工具/关于、选题、列表工作区、新增选择器、
    批量并/交、课程库、检查更新、首页、移动端我的。
    输出：tests/screenshots/v25/ + docs/images/v25/ + README 清单 + manifest.json
    用法：node tests/browser/v25-shots.mjs */
@@ -8,7 +8,7 @@ import { mkdirSync, writeFileSync, copyFileSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 const ROOT = fileURLToPath(new URL('../../', import.meta.url));
-const HTML = pathToFileURL(join(ROOT, 'dist/期末大绩霸V2.5.2.html')).href;
+const HTML = pathToFileURL(join(ROOT, 'dist/期末大绩霸V2.5.3.html')).href;
 const OUT = join(ROOT, 'tests/screenshots/v25/');
 const DOCS = join(ROOT, 'docs/images/v25/');
 mkdirSync(OUT, { recursive: true }); mkdirSync(DOCS, { recursive: true });
@@ -136,8 +136,7 @@ async function prep(p){
   const { ctx, p } = await pageFor();
   await prep(p);
   await p.evaluate(() => { openEditor(S.lists[0].id); }); await wait(450);
-  await p.locator('[data-act="ws-add"]').click(); await wait(550);
-  await p.locator('[data-act="ws-filter-toggle"]').click(); await wait(350);
+  await p.locator('[data-act="ws-add"]').click(); await wait(600);
   await p.locator('[data-ws-check]').nth(0).check(); await p.locator('[data-ws-check]').nth(1).check(); await wait(250);
   await snap(p, 'v25-picker');
   await ctx.close();
@@ -171,12 +170,12 @@ async function prep(p){
   await ctx.close();
 }
 
-const meta = { version: 'V2.5.2', generated: new Date().toISOString(), shots };
+const meta = { version: 'V2.5.3', generated: new Date().toISOString(), shots };
 writeFileSync(join(OUT, 'manifest.json'), JSON.stringify(meta, null, 2));
 writeFileSync(join(DOCS, 'manifest.json'), JSON.stringify(meta, null, 2));
 const readme = [
-  '# 期末大绩霸 V2.5.2 截图清单', '',
-  '> 由 `node tests/browser/v25-shots.mjs` 生成；当前构建 `dist/期末大绩霸V2.5.2.html`（全量版，含全部官方课程）。旧版截图保留在 `docs/images/v24`、`docs/images/v21`、`docs/images/v2` 作为历史对照。', '',
+  '# 期末大绩霸 V2.5.3 截图清单', '',
+  '> 由 `node tests/browser/v25-shots.mjs` 生成；当前构建 `dist/期末大绩霸V2.5.3.html`（全量版，含全部官方课程）。旧版截图保留在 `docs/images/v24`、`docs/images/v21`、`docs/images/v2` 作为历史对照。', '',
   '| 截图 | 画面 | 尺寸 |', '|---|---|---|',
   ...shots.map(s => `| [${s.name}](${s.name}) | ${({
     'v25-home-desktop.png': '首页（工数默认课程，带进度与自建列表）',

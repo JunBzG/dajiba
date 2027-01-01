@@ -4,7 +4,7 @@
  * 可选：--browser 追加真实浏览器端到端测试（run.mjs）与存档兼容性测试（compat.mjs）。
  *
  * 用法：
- *   node tools/preflight.mjs                              # 默认检查 dist/期末大绩霸V2.5.2.html（全量）+ core（核心）
+ *   node tools/preflight.mjs                              # 默认检查 dist/期末大绩霸V2.5.3.html（全量）+ core（核心）
  *   node tools/preflight.mjs --html dist/xxx.html         # 指定构建产物路径（build.py 输出到该路径）
  *   node tools/preflight.mjs --python python3             # 指定 Python（默认 python3，可用环境变量 PYTHON）
  *   node tools/preflight.mjs --browser                    # 追加 Playwright 浏览器测试（需已安装浏览器）
@@ -27,8 +27,8 @@ const get = (k, d) => {
 };
 const has = k => args.includes(k);
 const py = get('--python', process.env.PYTHON || 'python3');
-const htmlArg = get('--html', path.join('dist', '期末大绩霸V2.5.2.html'));
-const coreArg = get('--core', path.join('dist', '期末大绩霸V2.5.2-core.html'));
+const htmlArg = get('--html', path.join('dist', '期末大绩霸V2.5.3.html'));
+const coreArg = get('--core', path.join('dist', '期末大绩霸V2.5.3-core.html'));
 const html = path.isAbsolute(htmlArg) ? htmlArg : path.resolve(ROOT, htmlArg);
 const withBrowser = has('--browser');
 const noBuild = has('--no-build');
