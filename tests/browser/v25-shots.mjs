@@ -1,4 +1,4 @@
-/* V2.5.3 界面截图：我的 Hub、数据/设置/工具/关于、选题、列表工作区、新增选择器、
+/* V2.6.0 界面截图：我的 Hub、数据/设置/工具/关于、选题、列表工作区、新增选择器、
    批量并/交、课程库、检查更新、首页、移动端我的。
    输出：tests/screenshots/v25/ + docs/images/v25/ + README 清单 + manifest.json
    用法：node tests/browser/v25-shots.mjs */
@@ -8,7 +8,7 @@ import { mkdirSync, writeFileSync, copyFileSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 const ROOT = fileURLToPath(new URL('../../', import.meta.url));
-const HTML = pathToFileURL(join(ROOT, 'dist/期末大绩霸V2.5.3.html')).href;
+const HTML = pathToFileURL(join(ROOT, 'dist/期末大绩霸V2.6.0.html')).href;
 const OUT = join(ROOT, 'tests/screenshots/v25/');
 const DOCS = join(ROOT, 'docs/images/v25/');
 mkdirSync(OUT, { recursive: true }); mkdirSync(DOCS, { recursive: true });
@@ -126,7 +126,6 @@ async function prep(p){
   const { ctx, p } = await pageFor();
   await prep(p);
   await p.evaluate(() => { openEditor(S.lists[0].id); }); await wait(500);
-  await p.locator('[data-act="ws-filter-toggle"]').click(); await wait(350);
   await p.locator('[data-ws-check]').nth(0).check(); await wait(250);
   await snap(p, 'v25-workspace');
   await ctx.close();
@@ -139,6 +138,26 @@ async function prep(p){
   await p.locator('[data-act="ws-add"]').click(); await wait(600);
   await p.locator('[data-ws-check]').nth(0).check(); await p.locator('[data-ws-check]').nth(1).check(); await wait(250);
   await snap(p, 'v25-picker');
+  await ctx.close();
+}
+// 10b. 检索（共用选择器 + 全量标签）
+{
+  const { ctx, p } = await pageFor();
+  await prep(p);
+  await p.evaluate(() => go('search')); await wait(650);
+  await p.locator('[data-act="ws-tag-all"]').click(); await wait(450);
+  await p.locator('#wsTagSearch').fill('IEEE754'); await wait(400);
+  await p.locator('#wsTagSearch').fill(''); await wait(300);
+  await snap(p, 'v25-search');
+  await ctx.close();
+}
+// 10c. 移动端筛选浮层（默认收起 → 展开；固定查看筛选结果）
+{
+  const { ctx, p } = await pageFor({ width: 390, height: 844 });
+  await prep(p);
+  await p.evaluate(() => go('search')); await wait(650);
+  await p.locator('[data-act="ws-filter-toggle"]').click(); await wait(500);
+  await snap(p, 'v25-mobile-filter');
   await ctx.close();
 }
 // 11. 批量管理（并集/交集/删除）
@@ -170,12 +189,12 @@ async function prep(p){
   await ctx.close();
 }
 
-const meta = { version: 'V2.5.3', generated: new Date().toISOString(), shots };
+const meta = { version: 'V2.6.0', generated: new Date().toISOString(), shots };
 writeFileSync(join(OUT, 'manifest.json'), JSON.stringify(meta, null, 2));
 writeFileSync(join(DOCS, 'manifest.json'), JSON.stringify(meta, null, 2));
 const readme = [
-  '# 期末大绩霸 V2.5.3 截图清单', '',
-  '> 由 `node tests/browser/v25-shots.mjs` 生成；当前构建 `dist/期末大绩霸V2.5.3.html`（全量版，含全部官方课程）。旧版截图保留在 `docs/images/v24`、`docs/images/v21`、`docs/images/v2` 作为历史对照。', '',
+  '# 期末大绩霸 V2.6.0 截图清单', '',
+  '> 由 `node tests/browser/v25-shots.mjs` 生成；当前构建 `dist/期末大绩霸V2.6.0.html`（全量版，含全部官方课程）。旧版截图保留在 `docs/images/v24`、`docs/images/v21`、`docs/images/v2` 作为历史对照。', '',
   '| 截图 | 画面 | 尺寸 |', '|---|---|---|',
   ...shots.map(s => `| [${s.name}](${s.name}) | ${({
     'v25-home-desktop.png': '首页（工数默认课程，带进度与自建列表）',
@@ -187,7 +206,9 @@ const readme = [
     'v25-about.png': '帮助与关于子页（帮助、反馈、折叠许可/鸣谢）',
     'v25-lists.png': '选题页（仅自建列表；卡片紧凑、铅笔改名、无快捷动作区）',
     'v25-workspace.png': '统一列表工作区（编辑；连续虚拟列表、可折叠筛选、底部操作）',
-    'v25-picker.png': '新增题目选择器（筛选 + 全选/反选/确定添加）',
+    'v25-picker.png': '添加题目选择器（筛选 + 标签搜索 + 全选/反选/确定添加）',
+    'v25-search.png': '题库检索（与添加共用选择器；全量标签含内部标签）',
+    'v25-mobile-filter.png': '移动端筛选浮层（默认收起；固定“查看筛选结果”）',
     'v25-batch.png': '批量管理（合并（并集）/取共同题（交集）/删除）',
     'v25-library.png': '更多课程（精简文案）',
     'v25-updates.png': '检查更新（手动读取 latest；精简提示）',

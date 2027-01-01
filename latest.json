@@ -1,19 +1,19 @@
 {
   "schema": 1,
   "app": {
-    "version": "2.5.3",
-    "versionLabel": "V2.5.3",
+    "version": "2.6.0",
+    "versionLabel": "V2.6.0",
     "releasedAt": "2026-12-31",
     "minApp": "2.4.0",
     "downloads": {
-      "full": "https://junbzg.github.io/dajiba/qimo-dajibaV2.5.3.html",
-      "core": "https://junbzg.github.io/dajiba/qimo-dajibaV2.5.3-core.html"
+      "full": "https://junbzg.github.io/dajiba/qimo-dajibaV2.6.0.html",
+      "core": "https://junbzg.github.io/dajiba/qimo-dajibaV2.6.0-core.html"
     },
-    "release": "https://github.com/JunBzG/dajiba/releases/tag/v2.5.3"
+    "release": "https://github.com/JunBzG/dajiba/releases/tag/v2.6.0"
   },
-  "authorKit": "https://github.com/JunBzG/dajiba/releases/download/v2.5.3/qimo-dajiba-author-kit-V2.5.3.zip",
+  "authorKit": "https://github.com/JunBzG/dajiba/releases/download/v2.6.0/qimo-dajiba-author-kit-V2.6.0.zip",
   "registry": "https://junbzg.github.io/dajiba/registry.json",
   "courses": "https://junbzg.github.io/dajiba/packs/registry.json",
   "latest": "https://junbzg.github.io/dajiba/latest.json",
-  "notes": "V2.5.3：移除重复的“并入”（来源选用户列表即可并入）；按钮“新增”改“添加”，添加页筛选默认展开、默认当前课程；修复全选/反选后勾选状态不同步；修复关键词回车/点击空白/IME 触发。"
+  "notes": "V2.6.0：移除重复的“并入”（来源选用户列表即可并入）；按钮“新增”改“添加”，添加页筛选默认展开、默认当前课程；修复全选/反选后勾选状态不同步；修复关键词回车/点击空白/IME 触发。"
 }

@@ -604,6 +604,7 @@ function go(v, opts){
   }
   if (opts.listId) setCurrentListAndMode(opts.listId, opts.mode);
   view = v;
+  if (v === 'search' && (!state.picker || state.picker.mode !== 'search') && typeof wsSearchState === 'function') state.picker = wsSearchState(opts.search || {});
   if (opts.flash) state.flash = { msg: opts.flash, type: opts.flashType || 'success' };
   else state.flash = null;
   state.homeMenuOpen = false;
@@ -657,8 +658,13 @@ function setCourse(id, opts){
   if (view === 'editor' || view === 'builder' || view === 'summary' || view === 'examreport' || view === 'history' || view === 'welcome' || view === 'bankdoc' || view === 'data' || view === 'settings' || view === 'tools' || view === 'about'){
     go('practice', { flash: '已切换到「' + COURSE_MAP[id].short + '」' });
   }else if (view === 'search'){
-    state.search.picked = {};
-    state.search.page = 1;
+    if (state.picker && state.picker.mode === 'search'){
+      state.picker.selected = {};
+      state.picker.course = id;
+      state.picker.dir = '';
+      state.picker._qApplied = '';
+      state.picker._viewKeys = [];
+    }
     render();
   }else{
     render();

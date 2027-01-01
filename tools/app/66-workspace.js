@@ -12,6 +12,9 @@ const WS_ROW_H = 110;
 const WS_WINDOW = 24;
 const WS_AUTO_MAX = 100;
 let wsQueryTimer = null;
+const WS_TAG_META = new Set(['睿科','参考资料','居白多','居白多整理','无答案补充','文档补充','文档补充2','doc2','乐学题库','回忆重构','章节练习','Office','单选','多选','判断','填空','计算','综合']);
+function wsTagMeta(t){ return WS_TAG_META.has(t) || /^doc\d/i.test(String(t || '')); }
+function wsIsMobile(){ return typeof window !== 'undefined' && window.innerWidth <= 719; }
 
 function wsDefaultState(list){
   const edit = !!list;
@@ -23,21 +26,37 @@ function wsDefaultState(list){
     keys: edit ? (list.keys || []).slice() : [],
     origKeys: edit ? (list.keys || []).slice() : [],
     selected: {}, q: '', source: 'all', course: 'all', dir: '', type: '', status: '',
-    andOr: 'and', sort: 'list', filterOpen: false, overview: false, _qApplied: '', _viewKeys: []
+    tags: [], tagQuery: '', tagShowAll: false,
+    andOr: 'and', sort: 'list', filterOpen: !wsIsMobile(), overview: false, _qApplied: '', _viewKeys: []
   };
 }
-function wsPickerState(){
+function wsPickerState(init){
+  init = init || {};
   const c = curCourse();
-  return { selected: {}, q: '', source: 'all', course: (c && c.id) || 'all', dir: '', type: '', status: '', andOr: 'and', sort: 'list', filterOpen: true, _qApplied: '', _viewKeys: [] };
+  const o = {
+    mode: init.mode === 'search' ? 'search' : 'add',
+    selected: {}, q: '', source: 'all', course: (c && c.id) || 'all', dir: '', type: '', status: '',
+    tags: [], tagQuery: '', tagShowAll: false,
+    andOr: 'and', sort: 'list',
+    filterOpen: (init.filterOpen !== undefined ? !!init.filterOpen : !wsIsMobile()),
+    overview: false, _qApplied: '', _viewKeys: []
+  };
+  Object.keys(init).forEach(k => { if (k !== 'selected' && k !== 'tags' && k !== 'mode') o[k] = init[k]; });
+  if (init.selected) o.selected = Object.assign({}, init.selected);
+  if (Array.isArray(init.tags)) o.tags = init.tags.slice();
+  o._qApplied = String(o.q || '');
+  return o;
 }
-function wsKind(){ return view === 'builder' ? 'pick' : 'edit'; }
+function wsSearchState(init){ return wsPickerState(Object.assign({ mode: 'search' }, init || {})); }
+function wsKind(){ return (view === 'builder' || view === 'search') ? 'pick' : 'edit'; }
 function wsObj(kind){ return kind === 'pick' ? state.picker : state.ws; }
 function wsFilterActive(o){
   if (!o) return false;
-  return !!(String(o.q || '').trim() || o.source !== 'all' || o.course !== 'all' || o.dir || o.type || o.status || o.sort !== 'list');
+  return !!(String(o.q || '').trim() || o.source !== 'all' || o.course !== 'all' || o.dir || o.type || o.status || (o.tags && o.tags.length) || o.sort !== 'list');
 }
-function wsClearFilters(o){
-  o.q = ''; o.source = 'all'; o.course = 'all'; o.dir = ''; o.type = ''; o.status = ''; o.sort = 'list'; o.andOr = 'and'; o.filterOpen = false; o._qApplied = '';
+function wsClearFilters(o, keepOpen){
+  o.q = ''; o.source = 'all'; o.course = 'all'; o.dir = ''; o.type = ''; o.status = ''; o.sort = 'list'; o.andOr = 'and'; o.tags = []; o.tagQuery = ''; o.tagShowAll = false; o._qApplied = '';
+  if (!keepOpen) o.filterOpen = false;
 }
 function wsSourceSet(source, excludeId){
   if (!source || source === 'all') return null;
@@ -94,6 +113,7 @@ function wsFilterSummary(o){
   if (o.type) n++;
   if (o.status) n++;
   if (o.sort !== 'list') n++;
+  if (o.tags && o.tags.length) n++;
   return '已筛选 ' + n + ' 项';
 }
 function wsFilterHtml(o, kind){
@@ -103,13 +123,17 @@ function wsFilterHtml(o, kind){
   const typeOpts = TYPE_ORDER.filter(t => TYPE_LABEL[t]);
   const sel = (v, cur) => v === cur ? 'selected' : '';
   const qId = pre + 'Query';
+  const active = wsFilterActive(o);
+  const resultN = (o._viewKeys || []).length;
   return `<div class="ws-filter">
-    <button type="button" class="ws-filter-toggle" data-act="ws-filter-toggle" aria-expanded="${!!o.filterOpen}">
-      ${icon('filter', 'sm')} <span>筛选</span><span class="ws-filter-summary">${esc(wsFilterSummary(o))}</span>${icon(o.filterOpen ? 'chevron-up' : 'chevron-down', 'sm')}
+    <button type="button" class="ws-filter-toggle ${active ? 'has-active' : ''}" data-act="ws-filter-toggle" aria-expanded="${!!o.filterOpen}">
+      ${icon('filter', 'sm')} <span class="ws-filter-label">筛选题目</span><span class="ws-filter-summary">${esc(wsFilterSummary(o))}</span>${icon(o.filterOpen ? 'chevron-up' : 'chevron-down', 'sm')}
     </button>
     ${o.filterOpen ? `<div class="ws-filter-panel">
+      <div class="ws-filter-mobile-head"><b>筛选题目</b><span class="tiny">结果 ${fmtInt(resultN)} 题</span><button type="button" class="btn sm ghost" data-act="ws-filter-collapse">收起</button></div>
+      <div class="ws-filter-body">
       <div class="ws-filter-grid">
-        <label class="field-inline"><span>关键词</span><input class="input" id="${qId}" type="search" data-ws-filter="q" value="${esc(o.q || '')}" placeholder="题干、解析、知识点、题号" autocomplete="off"></label>
+        <label class="field-inline"><span>关键词</span><input class="input" id="${qId}" type="search" data-ws-filter="q" value="${esc(o.q || '')}" placeholder="题干、解析、知识点、题号、标签" autocomplete="off"></label>
         <label class="field-inline"><span>来源（包含于）</span><select class="select" data-ws-filter="source">${sourceOpts.map(x => `<option value="${esc(x.value)}" ${sel(x.value, o.source)}>${esc(x.label)}</option>`).join('')}</select></label>
         <label class="field-inline"><span>课程</span><select class="select" data-ws-filter="course"><option value="all" ${sel('all', o.course)}>全部课程</option>${COURSES.map(c => `<option value="${esc(c.id)}" ${sel(c.id, o.course)}>${esc(c.short)}</option>`).join('')}</select></label>
         <label class="field-inline"><span>方向</span><select class="select" data-ws-filter="dir"><option value="" ${sel('', o.dir)}>全部方向</option>${dirOpts.map(x => `<option value="${esc(x.value)}" ${sel(x.value, o.dir)}>${esc(x.label)}</option>`).join('')}</select></label>
@@ -117,23 +141,26 @@ function wsFilterHtml(o, kind){
         <label class="field-inline"><span>状态</span><select class="select" data-ws-filter="status"><option value="" ${sel('', o.status)}>全部状态</option><option value="unseen" ${sel('unseen', o.status)}>未刷</option><option value="wrong" ${sel('wrong', o.status)}>错题 / 薄弱</option><option value="mastered" ${sel('mastered', o.status)}>已掌握</option><option value="fav" ${sel('fav', o.status)}>已收藏</option></select></label>
         <label class="field-inline"><span>排序</span><select class="select" data-ws-filter="sort"><option value="list" ${sel('list', o.sort)}>列表顺序</option><option value="balanced" ${sel('balanced', o.sort)}>薄弱优先</option><option value="wrongCount" ${sel('wrongCount', o.sort)}>错误次数</option><option value="recentWrong" ${sel('recentWrong', o.sort)}>最近错误</option><option value="mastery" ${sel('mastery', o.sort)}>掌握度从低到高</option><option value="dueReview" ${sel('dueReview', o.sort)}>到期复习优先</option><option value="difficulty" ${sel('difficulty', o.sort)}>难度从高到低</option><option value="type" ${sel('type', o.sort)}>按题型</option></select></label>
       </div>
+      ${wsTagFieldHtml(kind, o)}
       <div class="ws-filter-foot">
         <div class="segmented" role="group" aria-label="条件组合方式">
           <button type="button" class="seg ${o.andOr === 'and' ? 'on' : ''}" data-act="ws-andor" data-andor="and" aria-pressed="${o.andOr === 'and'}">满足全部</button>
           <button type="button" class="seg ${o.andOr === 'or' ? 'on' : ''}" data-act="ws-andor" data-andor="or" aria-pressed="${o.andOr === 'or'}">满足任一</button>
         </div>
         <span class="tiny">来源＝题目包含于所选范围或列表；选用户列表即可并入当前列表</span>
-        ${wsFilterActive(o) ? `<button type="button" class="btn sm ghost" data-act="ws-clear-filter">${icon('refresh', 'sm')} 清除筛选</button>` : ''}
+        ${active ? `<button type="button" class="btn sm ghost" data-act="ws-clear-filter">${icon('refresh', 'sm')} 清除筛选</button>` : ''}
       </div>
+      </div>
+      <div class="ws-filter-mobile-apply"><button type="button" class="btn primary" data-act="ws-filter-collapse">查看筛选结果（${fmtInt(resultN)} 题）</button></div>
     </div>` : ''}
   </div>`;
 }
+
 function wsBaseKeys(kind, o){
   if (kind === 'pick') return ALLQ.map(q => q.key);
   return (state.ws && state.ws.keys || []).filter(validKey);
 }
-function wsViewKeys(kind, o){
-  const base = wsBaseKeys(kind, o);
+function wsNonTagConditions(o){
   const conds = [];
   const toks = String(o.q || '').trim().toLowerCase().split(/\s+/).filter(Boolean);
   if (toks.length){
@@ -163,10 +190,73 @@ function wsViewKeys(kind, o){
       return true;
     });
   }
-  let keys = base.filter(k => !conds.length || (o.andOr === 'or' ? conds.some(f => f(k)) : conds.every(f => f(k))));
+  return conds;
+}
+function wsPass(k, conds, andOr){
+  return !conds.length || (andOr === 'or' ? conds.some(f => f(k)) : conds.every(f => f(k)));
+}
+function wsViewKeys(kind, o){
+  const base = wsBaseKeys(kind, o);
+  const conds = wsNonTagConditions(o);
+  if (o.tags && o.tags.length){
+    conds.push(k => {
+      const qt = (BY_KEY[k] && BY_KEY[k].tags) || [];
+      return o.andOr === 'or' ? o.tags.some(t => qt.indexOf(t) >= 0) : o.tags.every(t => qt.indexOf(t) >= 0);
+    });
+  }
+  let keys = base.filter(k => wsPass(k, conds, o.andOr));
   if (o.sort && o.sort !== 'list') keys = sortedKeysBy(keys, o.sort);
   return keys;
 }
+function wsTagIndex(kind, o){
+  const base = wsBaseKeys(kind, o);
+  const conds = wsNonTagConditions(o);
+  const pool = base.filter(k => wsPass(k, conds, o.andOr));
+  const map = {};
+  pool.forEach(k => {
+    const q = BY_KEY[k]; if (!q) return;
+    (q.tags || []).forEach(t => { if (t) map[t] = (map[t] || 0) + 1; });
+  });
+  return Object.keys(map).sort((a, b) => map[b] - map[a] || String(a).localeCompare(String(b), 'zh-Hans-CN')).map(t => ({ t, n: map[t], meta: wsTagMeta(t) }));
+}
+function wsTagOptionsHtml(kind, o){
+  const idx = wsTagIndex(kind, o);
+  const selected = o.tags || [];
+  const q = String(o.tagQuery || '').trim().toLowerCase();
+  let list = idx;
+  if (q) list = list.filter(x => x.t.toLowerCase().indexOf(q) >= 0);
+  else if (!o.tagShowAll) list = list.filter(x => !x.meta);
+  const limit = q ? 500 : (o.tagShowAll ? 1000 : 18);
+  const shown = list.slice(0, limit);
+  const rest = list.length - shown.length;
+  if (!idx.length) return '<span class="muted tiny">当前范围暂无标签</span>';
+  if (!list.length) return '<span class="muted tiny">没有匹配的标签</span>';
+  return shown.map(x => `<button type="button" class="tag-chip ws-tag-chip ${selected.indexOf(x.t) >= 0 ? 'on' : ''} ${x.meta ? 'meta' : ''}" data-act="ws-tag-toggle" data-tag="${esc(x.t)}">${esc(x.t)} <small>${x.n}</small>${x.meta ? '<em>内部</em>' : ''}</button>`).join('') + (rest > 0 ? `<span class="tiny ws-tag-more">还有 ${rest} 个，输入标签名搜索</span>` : '');
+}
+function wsTagFootHtml(kind, o){
+  const idx = wsTagIndex(kind, o);
+  const q = String(o.tagQuery || '').trim();
+  if (q) return `<span class="tiny">在全部 ${fmtInt(idx.length)} 个标签中搜索「${esc(q)}」</span><button type="button" class="btn sm ghost" data-act="ws-tag-query-clear">清除标签搜索</button>`;
+  if (o.tagShowAll) return `<span class="tiny">全部 ${fmtInt(idx.length)} 个标签（含内部标签）</span><button type="button" class="btn sm ghost" data-act="ws-tag-all">只看常用标签</button>`;
+  return `<span class="tiny">常用 ${Math.min(18, idx.filter(x => !x.meta).length)} 个，共 ${fmtInt(idx.length)} 个</span><button type="button" class="btn sm ghost" data-act="ws-tag-all">全部标签（含内部）</button>`;
+}
+function wsTagFieldHtml(kind, o){
+  const selected = o.tags || [];
+  const idx = wsTagIndex(kind, o);
+  return `<div class="ws-tag-field">
+    <div class="ws-tag-head"><b>标签</b><span class="tiny">${selected.length ? '已选 ' + selected.length : '可搜索全部 ' + fmtInt(idx.length) + ' 个'}</span></div>
+    ${selected.length ? `<div class="ws-tag-selected">${selected.map(t => `<button type="button" class="tag-chip ws-tag-chip on" data-act="ws-tag-toggle" data-tag="${esc(t)}" aria-label="移除标签 ${esc(t)}">${esc(t)} ×</button>`).join('')}</div>` : ''}
+    <input class="input ws-tag-search" id="wsTagSearch" data-ws-tag-search type="search" value="${esc(o.tagQuery || '')}" placeholder="搜索全部标签（${fmtInt(idx.length)} 个）" autocomplete="off" aria-label="搜索标签">
+    <div class="ws-tag-options" id="wsTagOptions">${wsTagOptionsHtml(kind, o)}</div>
+    <div class="ws-tag-foot" id="wsTagFoot">${wsTagFootHtml(kind, o)}</div>
+  </div>`;
+}
+function wsRefreshTagField(kind){
+  const o = wsObj(kind); if (!o) return;
+  const opts = document.getElementById('wsTagOptions'); if (opts) opts.innerHTML = wsTagOptionsHtml(kind, o);
+  const foot = document.getElementById('wsTagFoot'); if (foot) foot.innerHTML = wsTagFootHtml(kind, o);
+}
+
 function wsRowHtml(kind, key, idx, selected, auto){
   const q = BY_KEY[key]; if (!q) return '';
   const previewStem = auto ? String(q.stem || q.id || '') : String(q.stem || q.id || '').replace(/\$\$([\s\S]*?)\$\$/g, '$$$1$');
@@ -176,7 +266,7 @@ function wsRowHtml(kind, key, idx, selected, auto){
     <input class="ws-check" type="checkbox" data-ws-check="${esc(key)}" ${on ? 'checked' : ''}>
     <span class="ws-row-index">${idx + 1}</span>
     <span class="ws-row-main"><span class="ws-row-stem">${rich(previewStem)}</span>
-      <span class="ws-row-meta">${typeBadgeFor(q)}<span class="chip subtle">${esc(c.short)}</span><span class="chip subtle">${esc(d.short || d.name)}</span>${q.topic ? `<span class="tiny">${esc(q.topic)}</span>` : ''}</span>
+      <span class="ws-row-meta">${typeBadgeFor(q)}<span class="chip subtle">${esc(c.short)}</span><span class="chip subtle">${esc(d.short || d.name)}</span>${q.topic ? `<span class="tiny">${esc(q.topic)}</span>` : ''}<button type="button" class="ws-row-view" data-act="open-question" data-key="${esc(key)}" aria-label="查看题目">${icon('eye', 'sm')} 查看</button></span>
     </span>
   </label>`;
 }
@@ -211,7 +301,7 @@ function wsTopHtml(kind, o){
   if (kind === 'pick'){
     return `<div class="list-workspace-top">
       <button type="button" class="btn sm ghost ws-back" data-act="ws-pick-cancel">${icon('chevron-left', 'sm')} 返回</button>
-      <div class="ws-title-wrap"><b class="ws-title-text">添加题目</b><span class="ws-count" id="wsCount">${esc(wsCountText(kind, o))}</span></div>
+      <div class="ws-title-wrap"><b class="ws-title-text">${o.mode === 'search' ? '题库检索' : '添加题目'}</b><span class="ws-count" id="wsCount">${esc(wsCountText(kind, o))}</span></div>
     </div>`;
   }
   return `<div class="list-workspace-top">
@@ -226,6 +316,19 @@ function wsTopHtml(kind, o){
 function wsBottomHtml(kind, o){
   const sel = Object.keys(o.selected || {}).filter(validKey).length;
   if (kind === 'pick'){
+    if (o.mode === 'search'){
+      const cur = currentListScope();
+      return `<div class="list-workspace-bottom ws-search-bottom">
+        <button type="button" class="btn sm secondary" data-act="ws-select-all">全选</button>
+        <button type="button" class="btn sm secondary" data-act="ws-invert">反选</button>
+        <span class="ws-sel-count" id="wsSelCount">已选 ${sel}</span>
+        <span class="ws-grow"></span>
+        ${sel ? `<button type="button" class="btn sm ghost" data-act="ws-search-clear">清空选择</button>` : ''}
+        ${cur ? `<button type="button" class="btn sm secondary" id="wsSearchAdd" data-act="ws-search-add-current" ${sel ? '' : 'disabled'}>加入当前列表</button>` : ''}
+        <button type="button" class="btn sm primary" id="wsSearchNew" data-act="ws-search-new-list" ${sel ? '' : 'disabled'}>用所选新建列表</button>
+        <button type="button" class="btn sm ghost" data-act="ws-pick-cancel">返回</button>
+      </div>`;
+    }
     return `<div class="list-workspace-bottom">
       <button type="button" class="btn sm secondary" data-act="ws-select-all">全选</button>
       <button type="button" class="btn sm secondary" data-act="ws-invert">反选</button>
@@ -263,22 +366,35 @@ function tplEditor(){
     ${wsBottomHtml('edit', ws)}
   </div>`;
 }
-function tplBuilder(){
+function wsSearchHistoryHtml(o){
+  if (!o || o.mode !== 'search') return '';
+  const hist = (S.set.searchHistory || []).slice(0, 8);
+  if (!hist.length) return '';
+  return `<div class="ws-search-hist"><span class="tiny">最近搜索</span>${hist.map(q => `<button type="button" class="chip chip-button" data-act="ws-search-history" data-q="${esc(q)}">${esc(q)}</button>`).join('')}<button type="button" class="text-link small" data-act="ws-search-history-clear">清空</button></div>`;
+}
+function wsPickerHtml(root){
   const pk = state.picker;
   if (!pk){
-    return `<div class="list-workspace" data-view-root="builder"><div class="list-workspace-top"><button type="button" class="btn sm ghost" data-act="ws-pick-cancel">${icon('chevron-left', 'sm')} 返回</button></div><div class="ws-empty"><b>没有可添加的候选题目</b>请从编辑页点击“新增”。</div></div>`;
+    return `<div class="list-workspace" data-view-root="${root}"><div class="list-workspace-top"><button type="button" class="btn sm ghost" data-act="ws-pick-cancel">${icon('chevron-left', 'sm')} 返回</button></div><div class="ws-empty"><b>没有可添加的候选题目</b>请从编辑页点击“添加”。</div></div>`;
   }
   const keys = wsViewKeys('pick', pk);
   pk._viewKeys = keys;
-  return `<div class="list-workspace" data-view-root="builder">
+  const isSearch = root === 'search';
+  return `<div class="list-workspace" data-view-root="${root}">
     ${wsTopHtml('pick', pk)}
     <div class="list-workspace-body"><div class="list-workspace-inner">
       ${wsFilterHtml(pk, 'pick')}
-      <div class="ws-summary"><span id="wsSummary">${esc(wsCountText('pick', pk))}</span><span>来源选用户列表即可并入；勾选后点“确定添加”</span></div>
+      ${isSearch ? wsSearchHistoryHtml(pk) : ''}
+      <div class="ws-summary"><span id="wsSummary">${esc(wsCountText('pick', pk))}</span><span>${isSearch ? '勾选后可用所选新建列表，或加入当前列表' : '来源选用户列表即可并入；勾选后点“确定添加”'}</span></div>
       ${wsVirtualHtml('pick', pk, keys)}
     </div></div>
     ${wsBottomHtml('pick', pk)}
   </div>`;
+}
+function tplBuilder(){ return wsPickerHtml('builder'); }
+function tplSearchWorkspace(){
+  if (!state.picker || state.picker.mode !== 'search') state.picker = wsSearchState();
+  return wsPickerHtml('search');
 }
 function openEditor(listId, opts){
   const l = listById(listId) || getCurrentList();
@@ -300,7 +416,7 @@ function openAddPicker(){
     if (target){ state.ws = wsDefaultState(target); state.editor = state.ws; }
     else { notify('请先新建或编辑一个列表', 'warn'); return; }
   }
-  state.picker = wsPickerState();
+  state.picker = wsPickerState({ mode: 'add' });
   state.editor = state.ws;
   go('builder');
 }
@@ -385,9 +501,59 @@ function wsPickConfirm(){
   if (added.length) notify('已添加 ' + fmtInt(added.length) + ' 题' + (skipped ? '（跳过 ' + skipped + ' 题已在列表中）' : ''), 'success', { duration: 2000 });
   else notify('所选题目已在列表中', 'info', { duration: 1800 });
 }
-function wsPickCancel(){
+function openSearchPicker(init){
+  if (!state.picker || state.picker.mode !== 'search') state.picker = wsSearchState(init || {});
+  else if (init) Object.assign(state.picker, init);
+  go('search');
+}
+function wsRecordSearch(q){
+  q = String(q || '').trim();
+  if (!q) return;
+  const arr = (S.set.searchHistory || []).filter(x => x !== q);
+  arr.unshift(q);
+  S.set.searchHistory = arr.slice(0, 8);
+  save(true);
+}
+function wsSearchClear(){
+  const o = state.picker; if (!o) return;
+  o.selected = {};
+  render();
+}
+function wsSearchNewList(){
+  const o = state.picker;
+  if (!o || o.mode !== 'search') return;
+  const keys = wsBaseKeys('pick', o).filter(k => o.selected[k]);
+  if (!keys.length){ notify('请先勾选题目', 'info'); return; }
+  const name = uniqueListName('检索选题 · ' + fmtDate() + ' · ' + keys.length + ' 题');
+  const m = currentMode();
+  const list = createListFromKeys(keys, name, { source: 'manual', switchTo: true, mode: m });
+  if (!list){ notify('创建失败', 'error'); return; }
   state.picker = null;
-  go('editor');
+  state.mode = m;
+  save(true);
+  go('practice', { flash: '已用检索到的 ' + keys.length + ' 道题创建列表「' + list.name + '」。' });
+  notify('已创建列表「' + list.name + '」', 'success', { duration: 1800 });
+}
+function wsSearchAddCurrent(){
+  const o = state.picker;
+  if (!o || o.mode !== 'search') return;
+  const list = currentListScope();
+  if (!list){ notify('当前是动态范围，请先切到用户列表，或用所选新建列表', 'info'); return; }
+  const keys = wsBaseKeys('pick', o).filter(k => o.selected[k]);
+  if (!keys.length){ notify('请先勾选题目', 'info'); return; }
+  const existing = new Set(list.keys);
+  const add = keys.filter(k => !existing.has(k));
+  if (!add.length){ notify('所选题目都已经在当前列表里了', 'info'); return; }
+  updateListKeys(list, list.keys.concat(add));
+  o.selected = {};
+  save(true);
+  render();
+  notify('已把 ' + add.length + ' 题加入当前列表「' + list.name + '」' + (add.length < keys.length ? '（跳过 ' + (keys.length - add.length) + ' 道重复题）' : ''), 'success', { duration: 2200 });
+}
+function wsPickCancel(){
+  const o = state.picker;
+  state.picker = null;
+  if (o && o.mode === 'search') go('lists'); else go('editor');
 }
 function wsToggleAll(kind, invert){
   const o = wsObj(kind);
@@ -443,6 +609,8 @@ function wsUpdateCounts(kind){
   if (sv) sv.textContent = o.overview ? '确认保存' : '保存';
   const rm = document.querySelector('[data-act="ws-remove-selected"]');
   if (rm) rm.disabled = !sel;
+  const sn = document.getElementById('wsSearchNew'); if (sn) sn.disabled = !sel;
+  const sa = document.getElementById('wsSearchAdd'); if (sa) sa.disabled = !sel;
 }
 function wsRenderWindow(kind, o, reset){
   const vl = document.getElementById('wsVList');
@@ -501,7 +669,7 @@ function wsAfterQuery(kind, restoreFocus){
 }
 function wsFindKindFromTarget(t){
   if (!t || !t.closest) return '';
-  if (t.closest('.list-workspace[data-view-root="builder"]')) return 'pick';
+  if (t.closest('.list-workspace[data-view-root="builder"]') || t.closest('.list-workspace[data-view-root="search"]')) return 'pick';
   if (t.closest('.list-workspace[data-view-root="editor"]')) return 'edit';
   return '';
 }
@@ -519,8 +687,40 @@ document.addEventListener('click', e => {
   if (act === 'ws-pick-confirm'){ e.preventDefault(); wsPickConfirm(); return; }
   if (act === 'ws-add'){ e.preventDefault(); openAddPicker(); return; }
   if (act === 'ws-filter-toggle'){ e.preventDefault(); const o = wsObj(kind); if (o){ o.filterOpen = !o.filterOpen; render(); } return; }
-  if (act === 'ws-clear-filter'){ e.preventDefault(); const o = wsObj(kind); if (o){ wsClearFilters(o); o.overview = false; render(); } return; }
+  if (act === 'ws-clear-filter'){ e.preventDefault(); const o = wsObj(kind); if (o){ wsClearFilters(o, true); o.filterOpen = true; o.overview = false; render(); } return; }
+  if (act === 'ws-filter-collapse'){ e.preventDefault(); const o = wsObj(kind); if (o){ o.filterOpen = false; render(); } return; }
   if (act === 'ws-andor'){ e.preventDefault(); const o = wsObj(kind); if (o){ o.andOr = actEl.getAttribute('data-andor') === 'or' ? 'or' : 'and'; o.overview = false; render(); } return; }
+  if (act === 'ws-tag-toggle'){
+    e.preventDefault(); const o = wsObj(kind); if (!o) return;
+    const tag = actEl.getAttribute('data-tag') || '';
+    if (!tag) return;
+    const i = (o.tags || []).indexOf(tag);
+    if (i >= 0) o.tags.splice(i, 1); else (o.tags = o.tags || []).push(tag);
+    o.overview = false;
+    const body = document.querySelector('.ws-filter-body'); const sc = body ? body.scrollTop : 0;
+    render();
+    const body2 = document.querySelector('.ws-filter-body'); if (body2) body2.scrollTop = sc;
+    return;
+  }
+  if (act === 'ws-tag-all'){
+    e.preventDefault(); const o = wsObj(kind); if (!o) return;
+    o.tagShowAll = !o.tagShowAll; o.tagQuery = '';
+    const body = document.querySelector('.ws-filter-body'); const sc = body ? body.scrollTop : 0;
+    render();
+    const body2 = document.querySelector('.ws-filter-body'); if (body2) body2.scrollTop = sc;
+    return;
+  }
+  if (act === 'ws-tag-query-clear'){ e.preventDefault(); const o = wsObj(kind); if (o){ o.tagQuery = ''; render(); } return; }
+  if (act === 'ws-search-clear'){ e.preventDefault(); wsSearchClear(); return; }
+  if (act === 'ws-search-new-list'){ e.preventDefault(); wsSearchNewList(); return; }
+  if (act === 'ws-search-add-current'){ e.preventDefault(); wsSearchAddCurrent(); return; }
+  if (act === 'ws-search-history'){
+    e.preventDefault(); const o = wsObj(kind); if (!o) return;
+    o.q = actEl.getAttribute('data-q') || ''; o._qApplied = ''; wsRecordSearch(o.q);
+    o.filterOpen = false; render();
+    return;
+  }
+  if (act === 'ws-search-history-clear'){ e.preventDefault(); S.set.searchHistory = []; save(true); render(); return; }
   if (act === 'ws-select-all'){ e.preventDefault(); wsToggleAll(kind, false); return; }
   if (act === 'ws-invert'){ e.preventDefault(); wsToggleAll(kind, true); return; }
   if (act === 'ws-remove-selected'){ e.preventDefault(); wsRemoveSelected(); return; }
@@ -556,6 +756,13 @@ document.addEventListener('change', e => {
 document.addEventListener('input', e => {
   const t = e.target;
   if (!t || !t.matches) return;
+  if (t.matches('[data-ws-tag-search]')){
+    const kind = wsFindKindFromTarget(t) || wsKind();
+    const o = wsObj(kind); if (!o) return;
+    o.tagQuery = t.value || '';
+    wsRefreshTagField(kind);
+    return;
+  }
   if (t.matches('[data-ws-filter="q"]')){
     if (e.isComposing) return;
     const kind = wsFindKindFromTarget(t) || wsKind();
@@ -582,6 +789,7 @@ document.addEventListener('keydown', e => {
   if (!o) return;
   o.q = t.value || '';
   clearTimeout(wsQueryTimer);
+  if (kind === 'pick' && o.mode === 'search') wsRecordSearch(o.q);
   wsAfterQuery(kind, true);
 });
 document.addEventListener('compositionend', e => {
