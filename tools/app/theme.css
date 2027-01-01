@@ -4257,3 +4257,18 @@ html[data-theme="dark"] .mat-badge { background: var(--purple); color: var(--on-
 
 /* 记录与工具 */
 .tools-page .me-links { padding: 4px 14px; }
+
+/* 动态题：完整要点与逐项解析 */
+.answerbox.fullpoints { background: var(--brand-tint); border-color: var(--brand-line); border-left-color: var(--brand); }
+.answerbox.fullpoints .fullpoint { display: flex; flex-wrap: wrap; gap: 6px; align-items: baseline; padding: 5px 0; border-bottom: 1px dashed var(--line-soft); }
+.answerbox.fullpoints .fullpoint:last-child { border-bottom: 0; }
+.answerbox.fullpoints .fullpoint .chip { margin-left: 4px; }
+.answerbox.optwhy { background: var(--surface); border-color: var(--line-soft); border-left-color: var(--ink-2); }
+.optwhy-row { padding: 7px 0; border-bottom: 1px dashed var(--line-soft); }
+.optwhy-row:last-child { border-bottom: 0; }
+.optwhy-line { display: flex; flex-wrap: wrap; gap: 5px; align-items: baseline; }
+.optwhy-line .optwhy-mark { font-weight: 800; }
+.optwhy-row.ok .optwhy-mark { color: var(--ok); }
+.optwhy-row.bad .optwhy-mark { color: var(--bad); }
+.optwhy-why { margin: 3px 0 0 1.35em; font-size: 12.5px; line-height: 1.7; color: var(--ink-2); }
+.optwhy-text { flex: 1 1 auto; min-width: 0; }

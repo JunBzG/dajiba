@@ -1008,8 +1008,8 @@ document.addEventListener('keydown', e => {
     onJudgeClick((k === '1' || k === 'T' || k === 'A') ? 'T' : 'F');
     return;
   }
-  if ((q.type === 'single' || q.type === 'multi') && (/^[1-5]$/.test(k) || /^[A-E]$/.test(k))){
-    const pos = /^[1-5]$/.test(k) ? Number(k) - 1 : LET.indexOf(k);
+  if ((q.type === 'single' || q.type === 'multi') && (/^[1-9]$/.test(k) || k === '0' || /^[A-J]$/.test(k))){
+    const pos = /^[0-9]$/.test(k) ? (Number(k) - 1 + 10) % 10 : LET.indexOf(k);
     const orig = opt && opt.order ? opt.order[pos] : null;
     if (orig == null || pos >= q.options.length) return;
     onOptionClick(LET[orig]);

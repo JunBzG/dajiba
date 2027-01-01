@@ -21,6 +21,7 @@
 node tests/browser/run.mjs          # 27 用例 / 478 断言：刷题/列表与工作区/检索/标签/模考/存档/交互/视觉回归
 node tests/browser/compat.mjs       # 95 断言：v1/v2/v3、QMB1–QMB4、旧键隔离、旧引导、损坏拒绝、合并/覆盖、默认列表迁移
 node tests/browser/v24.mjs          # 20 用例 / 346 断言：V2.4/V2.5/V2.6 新功能专项（见下）
+node tests/browser/dynamic.mjs      # 57 断言：动态选项池/命题卡闪记/答后自动卡/动态挖空/混合列表/静态回退
 node tests/browser/v25-shots.mjs    # 生成 15 张 V2.7.1 截图 → tests/screenshots/v25/ + docs/images/v25/
 node tests/browser/v24-shots.mjs    # 仅 V2.4 系列历史截图（12 张）；用于对应旧构建
 node tools/smoke2.mjs               # 71 断言：真实浏览器烟测
@@ -34,17 +35,18 @@ node tools/smoke2.mjs               # 71 断言：真实浏览器烟测
 |---|---|---|
 | `run.mjs` | **27 / 478** | 每用例独立 context，监听 pageerror/console error，失败保存 `FAIL-*.png` |
 | `compat.mjs` | **95** | 旧版到 v4 映射、QMB4、旧键隔离、引导、损坏、合并/覆盖、旧主题保留 |
-| `v24.mjs` | **18 / 312** | V2.4/V2.5/V2.6 专项（核心/全量、来源/覆盖/信任、IDB 迁移、幽灵/缺课、完整备份、数据管理、空状态、更新/课程库、直接下载、集合安装、默认列表退场、移动端筛选、检索/标签共用、选题卡片、全选反选、行不重叠、滚动/宽度） |
+| `v24.mjs` | **19 / 332** | V2.4/V2.5/V2.6 专项（核心/全量、来源/覆盖/信任、IDB 迁移、幽灵/缺课、完整备份、数据管理、空状态、更新/课程库、直接下载、集合安装、默认列表退场、移动端筛选、检索/标签共用、选题卡片、全选反选、行不重叠、滚动/宽度） |
 | `v25-shots.mjs` | 15 张截图 | 首页、我的 Hub（桌面/移动）、数据、设置、工具、关于、选题、工作区、添加选择器、题库检索（全量标签）、移动端筛选、批量管理、课程库、检查更新 |
 | `v24-shots.mjs` | 12 张截图（历史） | V2.4 系列：首页、课程/幽灵、课程设置、课程库、检查更新、完整备份预览、幽灵引导、数据管理、空状态、方向设置、重置确认、缺课提示 |
 | `smoke2.mjs` | **71** | 真实浏览器快速烟测 |
 | `verify_html.py` | **220（全量）/ 202（核心）** | 单文件自洽、数据/元数据、来源/存储/备份/课程库、图标口径；V2.4.1 新增 2 项微信回退页品牌/材质对齐 fresh 回归 |
 | `check_view.mjs` | **87** | 视图静态检查（class/action/toggle/sprite/data 属性闭环、V2.4 入口、V2.5 工作区/Hub/默认列表退场、V2.6 共用选择器/标签/移动筛选/卡片） |
 | `check_packs.py` | **28** | 课程包/Registry/latest/dist 一致性与完整 |
+| `dynamic.mjs` | **23** | 动态选项池：5–10 选项、≥1 正确项、逐项 why、完整要点、实例快照、历史/模考独立字段、静态回退 |
 | `check_icons.py` | 离线/Pages 均 PASS | favicon 解码、无 line truncated、图标尺寸/总大小、manifest、链接闭合 |
-| `preflight.mjs --browser` | **14/14（430.0s）** | validate×2 + build + verify×2 + check_view×2 + check_icons×2 + check_packs + smoke2 + run + compat + v24 |
+| `preflight.mjs --browser` | **15/15（442.8s）** | validate×2 + build + verify×2 + check_view×2 + check_icons×2 + check_packs + smoke2 + run + compat + v24 + dynamic |
 
-> 断言数字：v24 **20/346**、run **27/478**、compat 95、smoke 71、verify 220/202、check_view 87、check_packs 28；V2.7.1 新增 Gitee 主源下载与失败回退；V2.6.1 公式完整性；V2.6.0 移动端筛选/检索标签/卡片；`verify_html` 2 项回退页检查保留。preflight 14/14（430.0s）。实际以 `tests/artifacts/<time>/report.json`、`compat-report.json` 和 preflight 日志为准。
+> 断言数字：v24 **20/346**、dynamic **57**、run **27/478**、compat 95、smoke 71、verify 220/202、check_view 87、check_packs 28；V2.7.1 新增 Gitee 主源下载与失败回退；V2.6.1 公式完整性；V2.6.0 移动端筛选/检索标签/卡片；`verify_html` 2 项回退页检查保留。preflight 15/15（442.8s）。实际以 `tests/artifacts/<time>/report.json`、`compat-report.json` 和 preflight 日志为准。
 
 ## V2.4 / V2.5 / V2.6 专项（`v24.mjs`）覆盖
 

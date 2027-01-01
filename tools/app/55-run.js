@@ -101,7 +101,17 @@ function render(){
 /* ---------------------------------------------------------------
    2. 导航锁与共用辅助
    --------------------------------------------------------------- */
-function activeQ(){ return sess && sess.list && sess.list[sess.i] ? sess.list[sess.i] : null; }
+function activeQ(){
+  const base = sess && sess.list && sess.list[sess.i] ? sess.list[sess.i] : null;
+  if (!base) return null;
+  const qv = dynamicView(base);
+  if (!isDynamicQuestion(qv)) return qv;
+  sess.instances = sess.instances || {};
+  let inst = sess.instances[base.key];
+  if (!inst){ inst = makeDynamicInstance(qv); if (inst) sess.instances[base.key] = inst; }
+  if (!inst) return qv;
+  return Object.assign({}, qv, inst, { _instance: inst });
+}
 function examFeedbackOn(){ return !sess || sess.mode !== 'exam' || sess.revealMode !== 'after'; }
 function isAfterExamEditable(){ return !!(sess && sess.mode === 'exam' && sess.revealMode === 'after' && sess.phase !== 'grading'); }
 function freeNavMode(mode){ return mode === 'exam' || mode === 'remember' || mode === 'overview'; }
@@ -157,7 +167,7 @@ function persistCurrentSession(){
     startedAt: sess.startedAt || Date.now(), updatedAt: Date.now(),
     completed: !!sess.completed, ended: !!sess.ended, endedAt: sess.endedAt || 0,
     combo: state.combo || 0, comboBest: state.comboBest || 0,
-    opt: sess.opt, roundSize: sess.roundSize
+    opt: sess.opt, roundSize: sess.roundSize, instances: sess.instances || {}
   };
   setRound(sess.mode, data, { noSave: true });
   save();
@@ -196,7 +206,7 @@ function enterRound(mode){
     submitted: rd.submitted || {}, pointCur: rd.pointCur || {}, pointExpanded: rd.pointExpanded || {}, pointSnap: rd.pointSnap || {},
     startedAt: rd.startedAt || Date.now(), t0: Date.now(),
     completed: false, ended: false, endedAt: 0,
-    opt: rd.opt, roundSize: rd.roundSize,
+    opt: rd.opt, roundSize: rd.roundSize, instances: rd.instances || {},
     quickSec: m === 'quick' ? (Number((rd.opt || {}).sec) || 15) : 0,
     combo: rd.combo || 0, comboBest: rd.comboBest || 0
   };
@@ -376,6 +386,8 @@ function rememberHtml(){
       ${revealed ? `
         ${answerBody(q, false)}
         ${q.explain ? `<div class="answerbox explain-box"><div class="tiny" style="margin-bottom:6px">解析</div><div class="body">${rich(remapLetters(q.explain, opt))}</div></div>` : ''}
+        ${fullPointsHtml(q)}
+        ${optionAnalysisHtml(q, opt)}
         ${plist.length ? `<div class="pointsbox"><div class="tiny" style="margin-bottom:6px">勾选你回忆到的要点</div>
           ${plist.map((p, i) => `<label class="point"><input type="checkbox" name="rememberpoint" value="${i}" ${psel.indexOf(i) >= 0 ? 'checked' : ''} ${answered ? 'disabled' : ''}> <span>${rich(p.text || '')}</span><span class="chip">${Number(p.weight) || 1} 分</span></label>`).join('')}
           <div class="tiny" style="margin-top:8px">覆盖 <b id="remembercov">${Math.round(cov * 100)}%</b> · <span id="rememberstars">${pointStars(cov)}</span></div>
@@ -397,6 +409,8 @@ function overviewHtml(){
       ${questionContext(q, true, false)}
       ${answerBody(q, false)}
       ${q.explain ? `<div class="answerbox explain-box"><div class="tiny" style="margin-bottom:6px">解析</div><div class="body">${rich(remapLetters(q.explain, opt))}</div></div>` : ''}
+      ${fullPointsHtml(q)}
+      ${optionAnalysisHtml(q, opt)}
     </div>
     ${footerNote(answeredCount)}
   </div>`;
@@ -438,6 +452,8 @@ function expBox(q, resp, correct){
       ${q.type === 'fill' && !correct && sess && sess.mode !== 'exam' ? `<div class="overridebar"><button type="button" class="btn sm primary" data-act="fillaccept">将本次填写答案记为正确</button></div>` : ''}
       ${!correct && sess && sess.mode !== 'exam' ? '<div class="wrongtip bad">已加入错题本；连续答对 <b>3</b> 次后自动移出。</div>' : ''}
       ${q.explain ? `<div class="tiny" style="margin:10px 0 4px;font-weight:700;letter-spacing:.04em">解析</div><div class="body">${rich(remapLetters(q.explain, opt))}</div>` : ''}
+      ${fullPointsHtml(q)}
+      ${optionAnalysisHtml(q, opt)}
       ${q.tags && q.tags.length ? `<div class="tags">${q.tags.slice(0, 8).map(t => '<span class="chip subtle">' + esc(t) + '</span>').join('')}</div>` : ''}
       <div class="src">
         <span class="chip ${q.source.type === 'exam' ? 'warn' : (q.source.type === 'web' ? 'on' : '')}">${q.source.type === 'exam' ? '往年真题' : q.source.type === 'web' ? '公开题目改写' : (q.source.type === 'course' ? '课程课件' : '按考纲原创')}</span>
@@ -989,7 +1005,7 @@ function fillAccept(){
   if (!q || q.type !== 'fill' || !sess || sess.mode === 'exam') return;
   const resp = sess.answers && sess.answers[q.key];
   if (!resp || sess.correct[q.key]) return;
-  const h = (S.history || []).slice().reverse().find(e => e && e.id === q.key && !e.ok && e.answer && sameFillValues(e.answer.values, resp));
+  const h = allHistory().slice().reverse().find(e => e && e.id === q.key && !e.ok && e.answer && sameFillValues(e.answer.values, resp));
   if (!h){ notify('没有找到本次作答记录', 'warn'); return; }
   h.ok = true; h.override = true; h.overrideAt = Date.now();
   const rec = ensureProgress(q.key);
@@ -1308,12 +1324,11 @@ function collectAfterExamObjective(s){
       const old = s.pending.find(p => p.id === q.key);
       if (old){
         old.correct = correct;
-        if (Array.isArray(S.history)){
-          for (let i = S.history.length - 1; i >= 0; i--){
-            const h = S.history[i];
-            if (h.id === q.key && h.mode === 'exam'){
-              h.ok = correct; h.answer = answerSnapshot(q, resp); break;
-            }
+        const hist = [].concat(Array.isArray(S.history) ? S.history : [], Array.isArray(S.historyDynamic) ? S.historyDynamic : []);
+        for (let i = hist.length - 1; i >= 0; i--){
+          const h = hist[i];
+          if (h && h.id === q.key && h.mode === 'exam'){
+            h.ok = correct; h.answer = answerSnapshot(q, resp); break;
           }
         }
       }

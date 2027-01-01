@@ -117,6 +117,18 @@ python3 validate_bank.py my-course-preview.json --strict --stats
 
 > 如果预览中发现“界面/公式/交互”问题，请随交付报告一起记录；正式构建与浏览器测试由维护方执行。
 
+## 动态题（V2.8 草案）
+
+动态选项池在静态题基础上增加可选字段（**必须同时保留 `options`/`answer` 或 fill 的 `stem`/`blanks` 作为旧版回退**）：
+
+- `points`：完整正确要点；每项建议 `text`、`full`、`why`；
+- `optionPool`：`wrong` / `confusing` / `irrelevant`，每项 `text` + `why`；
+- `draw`：`correct`、`wrong`、`confusing`、`irrelevant`、`total` 的 `[min,max]`；
+- `propositionId`：引用 `course.propositions` 中的命题卡，共享完整要点；
+- `course.propositions`：可选的命题卡映射，每张卡有 `title`、`points`、`explain`。
+
+当前仓库内 `validate_bank.py` 已支持 4–10 选项、动态多选 ≥1 正确项，并检查动态字段、命题卡引用、`why` 与池子唯一性。旧版 App 会忽略这些字段并使用静态回退；旧作者包如果仍只校验 4–5 选项/多选 ≥2，请使用仓库中的新版校验器或升级作者包，不要据此判定动态题不合法。
+
 ## 校验器说明（`validate_bank.py`）
 
 ```bash

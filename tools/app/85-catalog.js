@@ -115,11 +115,11 @@ function courseDataStatsInStore(st, cid){
     // 默认列表已退场；所有自建/例题/检索/合并列表都算用户列表进度。
     if (l.courseId === cid || (l.keys || []).some(pref)) lists++;
   });
-  (st.exam || []).forEach(e => {
+  [].concat(st.exam || [], st.examDynamic || []).forEach(e => {
     if (!e) return;
     if (e.course === cid || (e.rows || []).some(r => r && pref(r.id))) exam++;
   });
-  (st.history || []).forEach(e => { if (e && (e.course === cid || pref(e.id))) history++; });
+  [].concat(st.history || [], st.historyDynamic || []).forEach(e => { if (e && (e.course === cid || pref(e.id))) history++; });
   const rounds = (st.course === cid) ? MODE_KEYS.filter(m => st.rounds && st.rounds[m]).length : 0;
   return { done, wrong, fav, notes, lists, exam, history, rounds, total: done + wrong + fav + notes + lists + exam + history };
 }
@@ -133,12 +133,12 @@ function courseDataIdsInStore(st){
     if (l.courseId && l.courseId !== '__mix__') ids.add(l.courseId);
     (l.keys || []).forEach(k => { if (typeof k === 'string' && k.indexOf('/') > 0) ids.add(k.split('/')[0]); });
   });
-  (st.exam || []).forEach(e => {
+  [].concat(st.exam || [], st.examDynamic || []).forEach(e => {
     if (!e) return;
     if (e.course) ids.add(e.course);
     (e.rows || []).forEach(r => { if (r && typeof r.id === 'string' && r.id.indexOf('/') > 0) ids.add(r.id.split('/')[0]); });
   });
-  (st.history || []).forEach(e => { if (e && e.course) ids.add(e.course); if (e && typeof e.id === 'string' && e.id.indexOf('/') > 0) ids.add(e.id.split('/')[0]); });
+  [].concat(st.history || [], st.historyDynamic || []).forEach(e => { if (e && e.course) ids.add(e.course); if (e && typeof e.id === 'string' && e.id.indexOf('/') > 0) ids.add(e.id.split('/')[0]); });
   (st.packs || []).forEach(p => { if (p && p.id) ids.add(p.id); });
   return Array.from(ids);
 }
@@ -555,17 +555,21 @@ function resetCourseData(cid, opts){
     const obj = S[field] || {};
     Object.keys(obj).forEach(k => { if (isPref(k)){ delete obj[k]; removed++; } });
   });
-  S.exam = (S.exam || []).filter(e => {
-    if (!e) return false;
-    const hit = e.course === cid || (e.rows || []).some(r => r && isPref(r && r.id));
-    if (hit) removed++;
-    return !hit;
+  ['exam', 'examDynamic'].forEach(field => {
+    S[field] = (S[field] || []).filter(e => {
+      if (!e) return false;
+      const hit = e.course === cid || (e.rows || []).some(r => r && isPref(r && r.id));
+      if (hit) removed++;
+      return !hit;
+    });
   });
-  S.history = (S.history || []).filter(e => {
-    if (!e) return false;
-    const hit = e.course === cid || isPref(e.id);
-    if (hit) removed++;
-    return !hit;
+  ['history', 'historyDynamic'].forEach(field => {
+    S[field] = (S[field] || []).filter(e => {
+      if (!e) return false;
+      const hit = e.course === cid || isPref(e.id);
+      if (hit) removed++;
+      return !hit;
+    });
   });
   if (S.course === cid){
     S.rounds = {};
@@ -603,7 +607,7 @@ function resetCourseData(cid, opts){
     });
   }
   if (ghost){
-    const left = courseDataStatsInStore({ progress: S.progress, fav: S.fav, notes: S.notes, lists: S.lists, exam: S.exam, history: S.history, course: S.course, rounds: {} }, cid);
+    const left = courseDataStatsInStore({ progress: S.progress, fav: S.fav, notes: S.notes, lists: S.lists, exam: S.exam, examDynamic: S.examDynamic, history: S.history, historyDynamic: S.historyDynamic, course: S.course, rounds: {} }, cid);
     if (!left.total) removeGhostManifest(cid);
   }
   S = normalizeStore(S);

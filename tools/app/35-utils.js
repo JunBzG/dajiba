@@ -13,6 +13,122 @@ function prepareOptions(q, doShuffle){
   return { order, posOf: orig => order.indexOf(orig), letterOf, origOf };
 }
 
+/** 动态题：points + optionPool + draw；返回一次作答的选项实例。 */
+function isDynamicQuestion(q){ return !!(q && Array.isArray(q.points) && q.points.length && q.optionPool && typeof q.optionPool === 'object'); }
+function dynamicView(q){
+  if (!q) return q;
+  if (q.propositionId && typeof courseOf === 'function'){
+    const c = courseOf(q);
+    const prop = c && c.propositions && c.propositions[q.propositionId];
+    if (prop){
+      const out = Object.assign({}, q);
+      if (!Array.isArray(out.points) || !out.points.length) out.points = prop.points || [];
+      if (!out.explain) out.explain = prop.explain || '';
+      out._proposition = prop;
+      return out;
+    }
+  }
+  return q;
+}
+function dynRange(v, def){
+  if (Array.isArray(v) && v.length >= 2){ const a = Math.max(0, Number(v[0]) || 0), b = Math.max(a, Number(v[1]) || a); return [a, b]; }
+  return def.slice();
+}
+function dynRandInt(a, b){ a = Math.max(0, Math.floor(a)); b = Math.max(a, Math.floor(b)); return a + Math.floor(Math.random() * (b - a + 1)); }
+function dynPick(arr){ return arr.length ? arr[Math.floor(Math.random() * arr.length)] : null; }
+function dynNormPoolItem(x){ return (typeof x === 'string') ? { text: x, why: '' } : ((x && typeof x === 'object') ? { text: String(x.text || ''), why: String(x.why || '') } : null); }
+function makeDynamicInstance(q){
+  if (!isDynamicQuestion(q)) return null;
+  const points = (q.points || []).map(x => dynNormPoolItem(x)).filter(x => x && x.text);
+  if (!points.length) return null;
+  const draw = (q.draw && typeof q.draw === 'object') ? q.draw : {};
+  const pool = q.optionPool || {};
+  const cats = ['wrong', 'confusing', 'irrelevant'];
+  const catPools = {};
+  const usedText = new Set(points.map(x => x.text));
+  let allDist = [];
+  cats.forEach(c => {
+    const arr = (Array.isArray(pool[c]) ? pool[c] : []).map(dynNormPoolItem).filter(x => x && x.text && !usedText.has(x.text));
+    const seen = new Set();
+    catPools[c] = arr.filter(x => { if (seen.has(x.text)) return false; seen.add(x.text); usedText.add(x.text); return true; });
+    allDist = allDist.concat(catPools[c].map(x => Object.assign({}, x, { category: c })));
+  });
+  const cRange = dynRange(draw.correct, q.type === 'single' ? [1, 1] : [2, Math.min(4, points.length)]);
+  const tRange = dynRange(draw.total, q.type === 'single' ? [4, 10] : [5, 10]);
+  let maxTotal = Math.min(10, tRange[1], points.length + allDist.length);
+  let minC = q.type === 'multi' ? Math.max(1, cRange[0]) : 1;
+  let maxC = Math.min(points.length, cRange[1], maxTotal - 1);
+  if (maxC < 1) return null;
+  minC = Math.min(minC, maxC);
+  const cCount = dynRandInt(minC, maxC);
+  let minTotal = Math.max(cCount + 1, Math.min(tRange[0], maxTotal));
+  let total = dynRandInt(minTotal, Math.max(minTotal, maxTotal));
+  let dCount = Math.max(0, total - cCount);
+  // 正确项：随机抽点，按原顺序保留
+  const pIdx = shuffle(points.map((_, i) => i));
+  const chosenIdx = pIdx.slice(0, cCount).sort((a, b) => a - b);
+  const correct = chosenIdx.map(i => points[i]);
+  // 干扰项：先满足每类下限，再随机补足
+  const chosen = [];
+  const countOf = Object.create(null);
+  const shuffledCats = {};
+  cats.forEach(c => { shuffledCats[c] = shuffle(catPools[c].slice()); });
+  cats.forEach(c => {
+    const r = dynRange(draw[c], [0, catPools[c].length]);
+    const want = Math.min(r[0], catPools[c].length, dCount);
+    for (let k = 0; k < want; k++){
+      const it = shuffledCats[c].shift(); if (!it) break;
+      chosen.push(Object.assign({}, it, { category: c })); countOf[c] = (countOf[c] || 0) + 1;
+    }
+  });
+  while (chosen.length < dCount){
+    const cand = cats.filter(c => shuffledCats[c].length && (countOf[c] || 0) < (dynRange(draw[c], [0, catPools[c].length])[1] || catPools[c].length));
+    let c = null;
+    if (cand.length) c = dynPick(cand);
+    else { const any = cats.filter(c => shuffledCats[c].length); c = any.length ? dynPick(any) : null; }
+    if (!c) break;
+    const it = shuffledCats[c].shift(); if (!it) break;
+    chosen.push(Object.assign({}, it, { category: c })); countOf[c] = (countOf[c] || 0) + 1;
+  }
+  if (!chosen.length) return null;
+  dCount = chosen.length;
+  // 组合：正确项 + 干扰项，随机打乱一次；prepareOptions 之后仍会再做展示乱序
+  const items = [];
+  correct.forEach(p => items.push({ text: p.text, correct: true, category: 'correct', why: p.why || '' }));
+  chosen.forEach(d => items.push({ text: d.text, correct: false, category: d.category, why: d.why || '' }));
+  shuffle(items);
+  const options = items.map(x => x.text);
+  const answer = items.map((x, i) => x.correct ? LET[i] : null).filter(Boolean);
+  return {
+    options, answer, optionMeta: items,
+    points: points.map(p => Object.assign({}, p)),
+    drawMeta: { correct: cCount, total: items.length, categories: countOf }
+  };
+}
+function ensureDynamicInstance(q, map){
+  if (!isDynamicQuestion(q)) return null;
+  if (map && map[q.key]) return map[q.key];
+  const inst = makeDynamicInstance(q);
+  if (inst && map) map[q.key] = inst;
+  return inst;
+}
+function fullPointsHtml(q){
+  const pts = Array.isArray(q && q.points) ? q.points : [];
+  if (!pts.length) return '';
+  return `<div class="answerbox fullpoints"><div class="tiny" style="margin-bottom:6px">本命题完整要点（${pts.length} 条）</div><div class="body">${pts.map((p, i) => `<div class="fullpoint"><b>${i + 1}.</b> ${rich(p.full || p.text || '')}${p.mnemonic ? `<span class="chip subtle">口诀：${esc(p.mnemonic)}</span>` : ''}</div>`).join('')}</div></div>`;
+}
+function optionAnalysisHtml(q, o){
+  const meta = Array.isArray(q && q.optionMeta) ? q.optionMeta : null;
+  if (!meta || !meta.length) return '';
+  const n = meta.length;
+  const order = (o && Array.isArray(o.order) && o.order.length === n) ? o.order : meta.map((_, i) => i);
+  const catLabel = { correct: '正确', wrong: '错误', confusing: '混淆', irrelevant: '无关' };
+  return `<div class="answerbox optwhy"><div class="tiny" style="margin-bottom:6px">本题选项解析</div><div class="body">${order.map((oi, di) => {
+    const it = meta[oi] || {}; const ok = !!it.correct; const label = catLabel[it.category] || (ok ? '正确' : '错误');
+    return `<div class="optwhy-row ${ok ? 'ok' : 'bad'}"><div class="optwhy-line"><b>${LET[di]}.</b> <span class="optwhy-mark">${ok ? '✓' : '✗'}</span> <span class="optwhy-text">${rich(it.text || '')}</span> <span class="chip subtle">${label}</span></div>${it.why ? `<div class="optwhy-why">${rich(it.why)}</div>` : ''}</div>`;
+  }).join('')}</div></div>`;
+}
+
 /** 轻量富文本：KaTeX 公式 → 转义 → 代码块 → **加粗** → `行内代码` */
 function rich(src){
   const raw = String(src == null ? '' : src);
@@ -206,17 +322,19 @@ function histAnswerHtml(q, h){
   return '<div class="histessay">' + esc(txt).replace(/\n/g, '<br>') + '</div>';
 }
 function historyBox(q){
-  const rows = (S.history || []).filter(h => h && h.id === q.key).sort((a, b) => (b.at || 0) - (a.at || 0));
+  const rows = allHistory().filter(h => h && h.id === q.key).sort((a, b) => (b.at || 0) - (a.at || 0));
   if (!rows.length) return '';
   const latest = rows[0];
-  const lo = histOutcome(q, latest);
+  const hqOf = h => (h && h.instance) ? Object.assign({}, q, h.instance) : q;
+  const lo = histOutcome(hqOf(latest), latest);
   const modeName = m => ({ practice: '练习', exam: '模考', quick: '极速', remember: '闪记', overview: '速览', seq: '顺序', rand: '随机' })[m] || '';
   const items = rows.slice(0, 8).map((h, idx) => {
-    const o = histOutcome(q, h);
+    const hq = hqOf(h);
+    const o = histOutcome(hq, h);
     const open = o.cls === 'ok' ? '' : ' open';
     return `<details class="histitem ${o.cls}"${open}>
       <summary><span class="histdot ${o.cls}"></span><span class="histwhen">${esc(histWhen(h.at))}</span><span class="histbadge ${o.cls}">${o.label}</span>${h.override ? '<span class="manualmark">人工认可</span>' : ''}<span class="histmeta">第 ${rows.length - idx} 次${modeName(h.mode) ? ' · ' + modeName(h.mode) : ''}</span></summary>
-      <div class="histbody"><div class="histlabel">你的答案</div>${histAnswerHtml(q, h)}</div>
+      <div class="histbody"><div class="histlabel">你的答案</div>${histAnswerHtml(hq, h)}</div>
     </details>`;
   }).join('');
   return `<section class="histbox" aria-label="本题作答记录">
