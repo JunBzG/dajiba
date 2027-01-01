@@ -12,7 +12,7 @@
 |---|---|
 | Gitee 仓库 `junbzg/qmdjb` | 公开；默认分支 `main`；`main` 与 tags（含 v2.7.0）从 GitHub 镜像 |
 | 推送方式 | 维护者账户 SSH 公钥（`git@gitee.com:junbzg/qmdjb.git`）；token 仅在本机 `~/.config/dajiba/gitee.env`（不入库、不写进文档） |
-| Gitee 发行版 `v2.7.0` | 当前发行版；**11 个附件**：全量、核心、作者包、latest、registry + 6 个课程包 |
+| Gitee 发行版 `v2.7.0` | 当前发行版（id `1556095`）；**11 个附件**已验证 HTTP 200；全量、核心、作者包、latest、registry + 6 个课程包 |
 | 历史发行版 | v2.6.1（公式修复，5 附件）、v2.6.0（共用选择器/标签/筛选/卡片）、v2.5.3、v2.5.2、v2.5.1、v2.5.0、v2.4.2 |
 | Gitee Pages | 不可用；不提供在线网页（在线版仍 GitHub Pages） |
 | 腾讯云 / EdgeOne | 本轮暂缓；需要账号实名、自定义域名与备案 |
@@ -64,5 +64,5 @@ Gitee 无 Pages，国内在线网页入口只能另选静态托管。本轮暂�
 
 - 2026-12-31：Gitee 账户 SSH 公钥验证；推送 `main` 与 tags（`v1.0.0` … `v2.4.2`）；V2.5.0–V2.5.3 发行版与 5 附件。
 - 2027-01-01：V2.6.0 / V2.6.1 发布并同步 Gitee（id `1554960` / `1555435`）。
-- 2027-01-01：V2.7.0 发布；Gitee `main`/tags 推送，发行版上传 11 个附件（全量/核心/作者包/latest/registry + 6 课程包），验证 HTTP 200 与大小。
+- 2027-01-01：V2.7.0 发布；Gitee `main`/tags 推送，发行版 `v2.7.0`（id `1556095`）上传 11 个附件（全量/核心/作者包/latest/registry + 6 课程包），验证 HTTP 200 与大小；真实 App 实测检查更新来源=Gitee、社区包 demo-course 从 Gitee 安装成功。
 - 2027-01-01：腾讯云/EdgeOne 本轮暂缓，待账号/域名/备案后另开任务。

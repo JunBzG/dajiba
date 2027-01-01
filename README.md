@@ -199,7 +199,7 @@ node tests/browser/compat.mjs   # 95 条断言：旧存档兼容（v1/v2/v3、QM
 node tests/browser/v24.mjs      # 19 个用例 / 332 条断言：V2.4/V2.5/V2.6 专项（核心全量、来源、IDB、幽灵、完整备份、Hub、下载、集合安装、默认列表迁移、检索/标签、移动端筛选、卡片）
 ```
 
-> 本轮验证：主测试 **27 个用例 / 478 条断言**、`compat.mjs` **95 条**、`v24.mjs` **19 个用例 / 332 条断言**均通过；完整 `preflight --browser` **14/14 通过**（416.1s，含构建/双结构/图标/包校验/烟测/三套浏览器测试）；最终以 CI / `preflight` 日志及 `tests/artifacts/` 为准。
+> 本轮验证：主测试 **27 个用例 / 478 条断言**、`compat.mjs` **95 条**、`v24.mjs` **19 个用例 / 332 条断言**均通过；完整 `preflight --browser` **14/14 通过**（418.1s，含构建/双结构/图标/包校验/烟测/三套浏览器测试）；最终以 CI / `preflight` 日志及 `tests/artifacts/` 为准。
 
 ### 一键发布前检查
 
