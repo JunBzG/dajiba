@@ -5,6 +5,7 @@
 - 新增社区课程包 `packs/community/xigai-obj.qmb-bank.json`：课程 id `xigai-obj`，234 题（单选 91、多选 52、判断 52、填空 39），覆盖十三讲；作者 **BzGJun**，许可 CC BY-NC-SA 4.0。
 - 依据 JunBzG 的《习概-课程包-V1.0.0》与配套复习资料改写；19 道填空题保留自原包 fill 题，其余为客观题新编/改写；来源与题号对应见 `packs/community/xigai-obj.CREDITS.md`。
 - 包内提供 80 题（100 分）客观题模考蓝图；`packs/registry.json` 与社区集合更新为 **4 官方 + 2 社区**；社区入口同时展示 `demo-course` 与 `xigai-obj`（均未验证）。
+- **V1.0.1**：新增免责声明——题型不符合北京理工大学2026届2026-2027学年第二学期习概课程考纲，仅供复习参考。
 - 校验：作者包校验器 `--strict --stats` 通过（0 错误 0 警告）；仓库 `check_packs` 与 Registry 同步更新。
 
 ## V2.6.1 — 公式完整显示 / 变高虚拟列表 / 超宽公式横向滑动（2027-01-01，补丁版）

@@ -8,4 +8,4 @@
 - 作者必须提供 `author`、`license` 与来源说明；提交即表示同意在项目中按该许可分发。版权归作者，维护者可依举报下架。
 - 单包沿用 ≤3 MB / ≤3000 题的初始限制；`packs/registry.json` 由 `tools/build.py` 汇总生成，不手工维护重复条目。
 
-当前含**示例课程** `demo-course`（原创 7 题 + 知识卡，作者 JunBzG，CC BY-NC-SA 4.0），用于验证“社区集合 → 安装进同一 App”的完整链路，不代表真实社区投稿；以及**习概客观题** `xigai-obj`（234 题，单选/多选/判断/填空，作者 BzGJun，CC BY-NC-SA 4.0，依据 JunBzG 的习概课程包与配套复习资料改写，来源与改写说明见 `xigai-obj.CREDITS.md`）。投稿请开 Issue 或 PR，附课程包文件、作者/许可与内容来源说明；审核规则见根目录 `CONTRIBUTING.md` / `NOTICE.md`。
+当前含**示例课程** `demo-course`（原创 7 题 + 知识卡，作者 JunBzG，CC BY-NC-SA 4.0），用于验证“社区集合 → 安装进同一 App”的完整链路，不代表真实社区投稿；以及**习概客观题** `xigai-obj`（234 题，单选/多选/判断/填空，作者 BzGJun，CC BY-NC-SA 4.0，依据 JunBzG 的习概课程包与配套复习资料改写；**题型不符合北京理工大学2026届2026-2027学年第二学期习概课程考纲，仅供复习参考**；来源与改写说明见 `xigai-obj.CREDITS.md`）。投稿请开 Issue 或 PR，附课程包文件、作者/许可与内容来源说明；审核规则见根目录 `CONTRIBUTING.md` / `NOTICE.md`。
