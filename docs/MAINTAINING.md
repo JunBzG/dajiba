@@ -47,7 +47,7 @@ Pages 工作流：`main` 更新/手动触发 → `node tools/preflight.mjs --pyt
 - Release：资产含 full、core、作者包 zip（`qimo-dajiba-author-kit-VX.Y.Z.zip`）；`latest.json` 的 `authorKit` URL 与实际资产名一致（V2.4.1 旧名已替换为 `qimo-dajiba-author-kit-V2.4.1.zip`；V2.4.0 历史旧名保留）；`registry.json` 的 sha/size 与包文件一致。
 - App 内：检查更新读到 `latest.json`；课程库列出官方/社区；核心版可安装启明杯；完整备份可恢复；图标/manifest 生效（非截断）。
 - 历史：`docs/images/v21/`、`docs/images/v2/`、旧发布说明保留；历史截图目录不要删。
-- Gitee：**已上线**（2026-12-31，<https://gitee.com/junbzg/qmdjb>；当前 v2.5.3，**V2.6.0 发布后同步**；镜像 + 发行版附件；Gitee Pages 已下线，无在线网页）；后续版本用 `tools/gitee_sync.sh` 同步；腾讯云/EdgeOne 本轮暂缓。详见 [Gitee 与国内入口同步清单](Gitee与国内入口同步清单.md)。
+- Gitee：**已上线**（2026-12-31，<https://gitee.com/junbzg/qmdjb>；当前 v2.6.0，**V2.6.0 已同步（2027-01-01）**；镜像 + 发行版附件；Gitee Pages 已下线，无在线网页）；后续版本用 `tools/gitee_sync.sh` 同步；腾讯云/EdgeOne 本轮暂缓。详见 [Gitee 与国内入口同步清单](Gitee与国内入口同步清单.md)。
 
 ## 4. 源码与构建布局
 
