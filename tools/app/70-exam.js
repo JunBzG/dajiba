@@ -374,6 +374,7 @@ function startPendingTimer(){
 }
 function stopPendingTimer(){ clearInterval(pendingTimer); pendingTimer = null; }
 function afterRender(){
+  if (typeof wsAfterRender === 'function') wsAfterRender();
   if (view === 'exam') startPendingTimer(); else stopPendingTimer();
   if (view === 'run' && sess && sess.mode === 'exam' && sess.phase !== 'grading') updateExamTimerUi();
 }

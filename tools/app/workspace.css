@@ -194,3 +194,16 @@ body[data-view="search"] .topbar, body[data-view="search"] .bottom-nav { display
 .ws-search-bottom { flex-wrap: wrap; row-gap: 6px; }
 .ws-search-bottom .ws-grow { flex: 1; }
 @media (max-width: 719px) { .ws-search-bottom .btn.sm { min-height: 38px; padding-inline: 9px; font-size: 12px; } .ws-search-bottom .ws-sel-count { width: auto; text-align: left; } }
+
+
+/* V2.6.1：公式完整 + 行高自适应 + 超宽公式横向滑动（变高虚拟列表） */
+.ws-row { height: auto; align-items: flex-start; overflow: visible; }
+.ws-row-main { display: flex; flex-direction: column; min-height: 0; }
+.ws-row-stem { display: block; flex: none; min-height: 0; max-width: 100%; max-height: none; overflow: visible; }
+.ws-stem-scroll { display: block; max-width: 100%; overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; padding: 1px 0 3px; scrollbar-width: thin; }
+.ws-stem-scroll .katex-display { margin: 4px 0; }
+.ws-row-meta { flex: none; margin-top: 4px; }
+.ws-vlist.ws-auto .ws-row { height: auto; overflow: visible; align-items: flex-start; }
+.ws-vlist.ws-auto .ws-row-main { display: flex; }
+.ws-vlist.ws-auto .ws-row-stem { flex: none; max-height: none; overflow: visible; }
+@media (max-width: 719px) { .ws-row { height: auto; } }

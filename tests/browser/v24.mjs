@@ -1,5 +1,5 @@
 /* ==================================================================
-   V2.6.0 专项浏览器测试
+   V2.6.1 专项浏览器测试
    覆盖：默认/排序/已有用户保留；core/full 与核心缺课；课程包来源/覆盖/信任；
         IndexedDB 持久化与旧 qmb_banks_v1 迁移；幽灵课程与进度存档缺课；
         完整备份/仅导出进度；数据管理与单课程重置/方向设置；删空/恢复；
@@ -12,10 +12,11 @@ import { readFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 
 const ROOT = fileURLToPath(new URL('../../', import.meta.url));
-const URL_FULL = pathToFileURL(join(ROOT, 'dist/期末大绩霸V2.6.0.html')).href;
-const URL_CORE = pathToFileURL(join(ROOT, 'dist/期末大绩霸V2.6.0-core.html')).href;
+const URL_FULL = pathToFileURL(join(ROOT, 'dist/期末大绩霸V2.6.1.html')).href;
+const URL_CORE = pathToFileURL(join(ROOT, 'dist/期末大绩霸V2.6.1-core.html')).href;
 const QMB_TEXT = readFileSync(join(ROOT, 'packs/official/qmb.qmb-bank.json'), 'utf8');
 const DEMO_TEXT = readFileSync(join(ROOT, 'packs/community/demo-course.qmb-bank.json'), 'utf8');
+const XIGAI_OBJ_TEXT = readFileSync(join(ROOT, 'packs/community/xigai-obj.qmb-bank.json'), 'utf8');
 const REGISTRY_TEXT = readFileSync(join(ROOT, 'packs/registry.json'), 'utf8');
 const LATEST_TEXT = readFileSync(join(ROOT, 'latest.json'), 'utf8');
 const MANIFEST = JSON.parse(readFileSync(join(ROOT, 'site/site.webmanifest'), 'utf8'));
@@ -58,7 +59,7 @@ async function openPage(opts = {}){
       }catch(e){}
     }, { seed: opts.seed || null, old: opts.old || null, oldBanks: opts.oldBanks || null });
   }
-  await context.addInitScript(({ qmbText, demoText, registryText, latestText }) => {
+  await context.addInitScript(({ qmbText, demoText, xigaiObjText, registryText, latestText }) => {
     window.__fetches = [];
     window.__failFetch = false;
     const orig = window.fetch;
@@ -68,13 +69,14 @@ async function openPage(opts = {}){
       if (window.__failFetch) throw new TypeError('模拟离线');
       const okText = (text, type) => ({ ok: true, status: 200, text: async () => text, blob: async () => new Blob([text], { type: type || 'application/json' }) });
       if (u.endsWith('/packs/official/qmb.qmb-bank.json')) return okText(qmbText, 'application/json');
-      if (u.endsWith('/qimo-dajibaV2.6.0.html')) return okText('<!DOCTYPE html><html><head><title>App</title></head><body>app</body></html>', 'text/html');
+      if (u.endsWith('/qimo-dajibaV2.6.1.html')) return okText('<!DOCTYPE html><html><head><title>App</title></head><body>app</body></html>', 'text/html');
       if (u.endsWith('/packs/community/demo-course.qmb-bank.json')) return okText(demoText, 'application/json');
+      if (u.endsWith('/packs/community/xigai-obj.qmb-bank.json')) return okText(xigaiObjText, 'application/json');
       if (u.endsWith('/registry.json')) return okText(registryText, 'application/json');
       if (u.endsWith('/latest.json')) return okText(latestText, 'application/json');
       return orig ? orig(u, init) : Promise.reject(new Error('no fetch'));
     };
-  }, { qmbText: QMB_TEXT, demoText: DEMO_TEXT, registryText: REGISTRY_TEXT, latestText: LATEST_TEXT });
+  }, { qmbText: QMB_TEXT, demoText: DEMO_TEXT, xigaiObjText: XIGAI_OBJ_TEXT, registryText: REGISTRY_TEXT, latestText: LATEST_TEXT });
   const page = await context.newPage();
   page.setDefaultTimeout(12000);
   const errors = [];
@@ -159,8 +161,8 @@ await test('core / full 构建、核心缺课与安装官方 qmb（IDB 持久化
   eq(f.edition, 'full', '全量 App edition=full');
   eq(f.ids, ['math-analysis', 'ai-cs-a', 'xigai', 'qmb'], '全量 App 预装 4 门官方');
   eq(f.n, 2329, '全量 2329 题');
-  eq(f.packs.map(x => x[0]), ['math-analysis', 'ai-cs-a', 'xigai', 'qmb', 'demo-course'], 'Registry 含 4 官方 + 1 社区示例');
-  eq(f.cols, [['all-official', 4], ['community', 1]], 'Registry 集合：官方全量 / 社区合集');
+  eq(f.packs.map(x => x[0]), ['math-analysis', 'ai-cs-a', 'xigai', 'qmb', 'demo-course', 'xigai-obj'], 'Registry 含 4 官方 + 2 社区');
+  eq(f.cols, [['all-official', 4], ['community', 2]], 'Registry 集合：官方全量 / 社区合集');
 
   const { page } = await openPage({ core: true });
   const c = await page.evaluate(() => ({ ids: COURSES.map(c => c.id), edition: DATA.edition, n: ALLQ.length, cur: S.course, order: S.set.courseOrder, fetchN: window.__fetches.length }));
@@ -543,7 +545,7 @@ await test('手动检查更新 / 课程库刷新 / 不自动联网 / 下载直�
   eq([MANIFEST.start_url, MANIFEST.display], ['./', 'standalone'], 'manifest start_url/display 为快捷方式口径（无 SW/PWA 承诺）');
   const htmlIndex = readFileSync(join(ROOT, 'dist/index.html'), 'utf8');
   const htmlFull = readFileSync(join(ROOT, 'dist/full.html'), 'utf8');
-  const htmlStandalone = readFileSync(join(ROOT, 'dist/期末大绩霸V2.6.0.html'), 'utf8');
+  const htmlStandalone = readFileSync(join(ROOT, 'dist/期末大绩霸V2.6.1.html'), 'utf8');
   check(htmlIndex.includes('rel="manifest" href="site.webmanifest"') && htmlFull.includes('rel="manifest" href="site.webmanifest"'), 'Pages 入口 index/full 链接 manifest');
   check(!htmlStandalone.includes('rel="manifest"'), '离线单文件只保留 favicon，不引用外部 manifest');
   check(!/line truncated/.test(htmlIndex + htmlFull + htmlStandalone), '构建产物无 line truncated 截断');
@@ -576,11 +578,11 @@ await test('手动检查更新 / 课程库刷新 / 不自动联网 / 下载直�
   const up = await page.evaluate(() => ({ fetches: window.__fetches.slice(), view: document.body.dataset.view, text: (document.querySelector('#app').innerText || '').replace(/\s+/g, ' '), result: !!document.querySelector('[data-testid="update-result"]'), links: [...document.querySelectorAll('#app a[href]')].map(a => a.getAttribute('href')), latest: state.update.latest && state.update.latest.app.version }));
   eq(up.fetches.length, 1, '点击检查更新才联网读取 latest.json');
   check(/latest\.json/.test(up.fetches[0]), '请求的是静态 latest.json', up.fetches);
-  eq(up.latest, '2.6.0', '读取 latest 版本');
+  eq(up.latest, '2.6.1', '读取 latest 版本');
   check(up.result, '展示检查结果');
   includes(up.text, '已是最新', '当前版本等于 latest 时提示已是最新');
-  check(up.links.some(h => /qimo-dajibaV2\.6\.0\.html/.test(h)), '全量 App 直链存在', up.links.filter(h => /qimo/.test(h)));
-  check(up.links.some(h => /qimo-dajibaV2\.6\.0-core\.html/.test(h)), '核心 App 直链存在');
+  check(up.links.some(h => /qimo-dajibaV2\.6\.1\.html/.test(h)), '全量 App 直链存在', up.links.filter(h => /qimo/.test(h)));
+  check(up.links.some(h => /qimo-dajibaV2\.6\.1-core\.html/.test(h)), '核心 App 直链存在');
   includes(up.text, '更新前请先导出完整备份', '更新页提醒先导出完整备份');
   // 离线失败：给出错误与 Release 入口
   await page.evaluate(() => { window.__failFetch = true; });
@@ -604,7 +606,7 @@ await test('手动检查更新 / 课程库刷新 / 不自动联网 / 下载直�
   includes(libErr.error, '刷新课程列表失败', '离线刷新失败提示');
   includes(libErr.text, '内置课程库', '失败后仍可使用内置课程库');
   includes(await page.locator('#app').innerText(), '直接下载课程包', '课程包提供直接下载按钮');
-  check(await page.locator('#app a[href*="qimo-dajibaV2.6.0.html"]').count() >= 1, '课程库提供下载全量 App 直链');
+  check(await page.locator('#app a[href*="qimo-dajibaV2.6.1.html"]').count() >= 1, '课程库提供下载全量 App 直链');
 });
 
 await test('直接下载：fetch → Blob 保存，不打开原始 JSON；失败不跳转、可重试', async () => {
@@ -621,10 +623,10 @@ await test('直接下载：fetch → Blob 保存，不打开原始 JSON；失败
   check(/^\{[\s\S]*"format"\s*:\s*"qmb-bank"/.test(head), '保存的是课程包 JSON 内容', head.slice(0, 40));
   const fetched = await page.evaluate(() => window.__fetches.slice());
   check(fetched.some(u => u.endsWith('/packs/official/qmb.qmb-bank.json')), '下载经 fetch 读取静态文件（file://→Pages CORS）', fetched.slice(-2));
-  // 全量 App 直接下载：文件名不得重复 V（qimo-dajibaV2.6.0.html）
-  const [dlApp] = await Promise.all([ page.waitForEvent('download', { timeout: 15000 }), page.locator('#app a[download][href*="qimo-dajibaV2.6.0.html"]').first().click() ]);
+  // 全量 App 直接下载：文件名不得重复 V（qimo-dajibaV2.6.1.html）
+  const [dlApp] = await Promise.all([ page.waitForEvent('download', { timeout: 15000 }), page.locator('#app a[download][href*="qimo-dajibaV2.6.1.html"]').first().click() ]);
   await page.waitForTimeout(300);
-  eq(dlApp.suggestedFilename(), 'qimo-dajibaV2.6.0.html', '全量 App 下载文件名不出现重复 V');
+  eq(dlApp.suggestedFilename(), 'qimo-dajibaV2.6.1.html', '全量 App 下载文件名不出现重复 V');
   eq(await page.evaluate(() => location.href), before, '下载全量 App 不跳转页面');
   const badUrls = await page.evaluate(() => [...document.querySelectorAll('#app a[download]')].map(a => ({ href: a.getAttribute('href') || '', text: (a.innerText || '').replace(/\s+/g, ' ').trim() })).filter(x => /qimo-dajibaVV|qimo-dajibaV\.html|\/qimo-dajibaVV/.test(x.href)));
   eq(badUrls, [], '页面所有下载链接均无重复 V / 错误路径');
@@ -660,17 +662,19 @@ await test('集合安装：社区合集/官方全部不再被内部 busy 守卫�
     await col.click(); await waitModal(page);
     includes(await page.locator('#modalRoot').innerText(), '安装社区课程集合', '社区合集先确认再安装');
     await page.locator('[data-act="confirm-ok"]').click();
-    await page.waitForFunction(() => typeof COURSE_MAP !== 'undefined' && !!COURSE_MAP['demo-course'], null, { timeout: 20000 });
+    await page.waitForFunction(() => typeof COURSE_MAP !== 'undefined' && !!COURSE_MAP['demo-course'] && !!COURSE_MAP['xigai-obj'], null, { timeout: 20000 });
     await page.waitForTimeout(700);
     const r = await page.evaluate(() => ({
-      installed: !!COURSE_MAP['demo-course'],
-      rec: PACK_RECORDS.some(p => p.id === 'demo-course'),
+      installed: !!COURSE_MAP['demo-course'] && !!COURSE_MAP['xigai-obj'],
+      rec: PACK_RECORDS.some(p => p.id === 'demo-course') && PACK_RECORDS.some(p => p.id === 'xigai-obj'),
       busy: state.library.collectionBusy,
       fail: /部分课程安装失败/.test((document.querySelector('#modalRoot')?.innerText || '')),
-      fetches: window.__fetches.filter(u => u.includes('demo-course.qmb-bank.json')).length
+      fetches: window.__fetches.filter(u => u.includes('demo-course.qmb-bank.json')).length,
+      fetches2: window.__fetches.filter(u => u.includes('xigai-obj.qmb-bank.json')).length
     }));
-    check(r.installed, '社区合集安装 demo-course 成功', r);
+    check(r.installed, '社区合集安装 demo-course 与 xigai-obj 成功', r);
     check(r.rec, '社区合集写入用户课程包记录');
+    check(r.fetches2 >= 1, '社区合集确实经 fetch 获取 xigai-obj 课程包', r.fetches2);
     eq(r.busy, '', '社区合集结束后 collectionBusy 清空');
     check(!r.fail, '社区合集没有出现部分课程安装失败弹窗');
     check(r.fetches >= 1, '社区合集确实经 fetch 获取课程包', r.fetches);
@@ -701,7 +705,57 @@ await test('集合安装：社区合集/官方全部不再被内部 busy 守卫�
   }
 });
 
-await test('移动端筛选：默认收起/浮层/固定查看按钮/清除保持展开（V2.6.0）', async () => {
+await test('公式完整显示/行高自适应/超宽公式可横向滑动（V2.6.1）', async () => {
+  for (const vp of [{ width: 1280, height: 900 }, { width: 390, height: 844 }]){
+    const { page } = await openPage({ vp });
+    await page.evaluate(() => { S.course = 'math-analysis'; clearRoundsOnScopeChange(); save(true); render(); go('search'); });
+    await page.waitForTimeout(900);
+    const g = await page.evaluate(() => {
+      const rows = [...document.querySelectorAll('.ws-row')];
+      return {
+        rows: rows.slice(0, 8).map(r => {
+          const rr = r.getBoundingClientRect(), st = r.querySelector('.ws-stem-scroll'), meta = r.querySelector('.ws-row-meta').getBoundingClientRect();
+          return { h: Math.round(rr.height), sh: st.scrollHeight, ch: st.clientHeight, ox: getComputedStyle(st).overflowX, metaOver: Math.round(meta.bottom - rr.bottom), metaGap: Math.round(meta.top - st.getBoundingClientRect().bottom) };
+        }),
+        docW: document.documentElement.scrollWidth, winW: innerWidth
+      };
+    });
+    check(g.rows.length >= 4 && g.rows.every(x => x.sh <= x.ch + 1), `${vp.width}px 公式纵向不被裁剪（scrollHeight ≤ clientHeight）`, g.rows);
+    check(g.rows.every(x => x.metaOver <= 0 && x.metaGap >= 0), `${vp.width}px 元信息在本行内、不压公式`, g.rows);
+    check(g.rows.some(x => x.h > 120), `${vp.width}px 行高随公式自适应（不再固定 104px）`, g.rows.map(x => x.h));
+    check(g.rows.every(x => x.ox === 'auto'), `${vp.width}px 公式区可横向滑动（overflow-x:auto）`);
+    check(g.docW <= g.winW, `${vp.width}px 公式行不产生页面横向溢出`, { docW: g.docW, winW: g.winW });
+    await page.close();
+  }
+  // 320px 窄屏：宽公式（katex-display / 行内公式）可横向滑动看到右侧
+  {
+    const { page } = await openPage({ vp: { width: 320, height: 800 } });
+    await page.evaluate(() => { S.course = 'math-analysis'; clearRoundsOnScopeChange(); save(true); render(); go('search'); });
+    await page.waitForTimeout(900);
+    const hs = await page.evaluate(() => {
+      const rows = [...document.querySelectorAll('.ws-row')];
+      for (const r of rows){
+        const els = [r.querySelector('.ws-stem-scroll'), ...r.querySelectorAll('.katex-display, .math-display')];
+        for (const el of els){
+          if (el && el.scrollWidth > el.clientWidth + 2){
+            const meta = r.querySelector('.ws-row-meta').getBoundingClientRect(), rr = r.getBoundingClientRect(), st = r.querySelector('.ws-stem-scroll');
+            const before = { cls: el.className, sw: el.scrollWidth, cw: el.clientWidth, left: el.scrollLeft, rowIdx: r.querySelector('.ws-row-index')?.innerText, h: Math.round(rr.height), sh: st.scrollHeight, ch: st.clientHeight, metaOver: Math.round(meta.bottom - rr.bottom), docW: document.documentElement.scrollWidth, winW: innerWidth };
+            el.scrollLeft = 9999;
+            return { before, left: Math.round(el.scrollLeft), max: Math.round(el.scrollWidth - el.clientWidth) };
+          }
+        }
+      }
+      return null;
+    });
+    check(!!hs && hs.before.sw > hs.before.cw + 2, '320px 宽公式超出题干区（可横向滑动）', hs);
+    eq(!!hs && hs.left > 0 && hs.left <= hs.max + 1, true, '横向滑动可到公式右侧');
+    check(!!hs && hs.before.sh <= hs.before.ch + 1 && hs.before.metaOver <= 0, '横向滑动不破坏纵向完整/元信息', hs && hs.before);
+    check(!!hs && hs.before.docW <= hs.before.winW, '320px 无页面级横向溢出', hs && { docW: hs.before.docW, winW: hs.before.winW });
+    await page.close();
+  }
+});
+
+await test('移动端筛选：默认收起/浮层/固定查看按钮/清除保持展开（V2.6.1）', async () => {
   const { page } = await openPage({ vp: { width: 390, height: 844 } });
   await page.evaluate(() => { const c = COURSE_MAP['math-analysis']; createListFromKeys(c.qs.slice(0, 20).map(q => q.key), '移动筛选', { source: 'manual', switchTo: false }); save(true); render(); openEditor(S.lists[S.lists.length - 1].id); });
   await page.waitForTimeout(650);
@@ -731,7 +785,7 @@ await test('移动端筛选：默认收起/浮层/固定查看按钮/清除保�
   await page.close();
 });
 
-await test('检索/添加共用选择器 + 全量可搜索标签（V2.6.0）', async () => {
+await test('检索/添加共用选择器 + 全量可搜索标签（V2.6.1）', async () => {
   const { page } = await openPage({ vp: { width: 1280, height: 900 } });
   await page.evaluate(() => { S.course = 'ai-cs-a'; clearRoundsOnScopeChange(); save(true); render(); go('search'); });
   await page.waitForTimeout(700);
@@ -769,7 +823,7 @@ await test('检索/添加共用选择器 + 全量可搜索标签（V2.6.0）', a
   await page.close();
 });
 
-await test('选题卡片：仅继续/切换+齿轮菜单、精简与工具条间距（V2.6.0）', async () => {
+await test('选题卡片：仅继续/切换+齿轮菜单、精简与工具条间距（V2.6.1）', async () => {
   for (const vp of [{ width: 1280, height: 900 }, { width: 390, height: 844 }]){
     const { page } = await openPage({ vp });
     await page.evaluate(() => { const c = COURSE_MAP['ai-cs-a']; createListFromKeys(c.qs.slice(0, 6).map(q => q.key), '卡片一', { source: 'manual', switchTo: false }); createListFromKeys(c.qs.slice(2, 9).map(q => q.key), '卡片二', { source: 'manual', switchTo: false }); save(true); render(); go('lists'); });
@@ -805,7 +859,7 @@ await test('选题卡片：仅继续/切换+齿轮菜单、精简与工具条间
   }
 });
 
-await test('全选/反选状态同步与关键词触发（V2.6.0）', async () => {
+await test('全选/反选状态同步与关键词触发（V2.6.1）', async () => {
   const { page } = await openPage({ vp: { width: 1280, height: 900 } });
   await page.evaluate(() => { const c = COURSE_MAP['math-analysis']; createListFromKeys(c.qs.slice(0, 20).map(q => q.key), '交互检查', { source: 'manual', switchTo: false }); save(true); render(); openEditor(S.lists[S.lists.length - 1].id); });
   await page.waitForTimeout(650);
@@ -826,7 +880,10 @@ await test('全选/反选状态同步与关键词触发（V2.6.0）', async () =
   await page.waitForTimeout(650);
   await page.locator('[data-act="ws-select-all"]').click(); await page.waitForTimeout(350);
   st = await page.evaluate(() => ({ sel: Object.keys(state.ws.selected).length, checked: document.querySelectorAll('[data-ws-check]:checked').length, rows: document.querySelectorAll('.ws-row').length, text: document.getElementById('wsSelCount')?.innerText }));
-  eq([st.sel, st.checked, st.rows, st.text], [600, 24, 24, '已选 600'], '虚拟列表全选同步可见行 checkbox');
+  eq(st.sel, 600, '虚拟列表已选全量 600 题');
+  eq([st.checked, st.rows], [st.rows, st.rows], '虚拟列表全选同步可见窗口 checkbox');
+  check(st.rows >= 5 && st.rows <= 36, '变高虚拟列表只渲染可见窗口', st.rows);
+  eq(st.text, '已选 600', '计数显示全量已选');
   await page.locator('[data-act="ws-invert"]').click(); await page.waitForTimeout(350);
   eq(await page.evaluate(() => [Object.keys(state.ws.selected).length, document.querySelectorAll('[data-ws-check]:checked').length]), [0, 0], '虚拟列表反选同步可见行 checkbox');
   // 关键词：回车触发
@@ -848,7 +905,7 @@ await test('全选/反选状态同步与关键词触发（V2.6.0）', async () =
   await page.close();
 });
 
-await test('工作区行不重叠/题干与元信息不溢出行框（V2.6.0）', async () => {
+await test('工作区行不重叠/题干与元信息不溢出行框（V2.6.1）', async () => {
   for (const vp of [{ width: 1280, height: 900 }, { width: 390, height: 844 }]){
     const { page } = await openPage({ vp });
     await page.evaluate(() => { const c = COURSE_MAP['math-analysis']; createListFromKeys(c.qs.slice(0, 12).map(q => q.key), '公式重叠检查', { source: 'manual', switchTo: false }); save(true); render(); openEditor(S.lists[S.lists.length - 1].id); });
@@ -902,7 +959,7 @@ await test('默认列表退场：未改动丢弃、改过转普通列表、旧 s
   eq(r.roundScope, 'dyn:all', '未改动默认列表的当前轮映射到动态全部');
 });
 
-await test('工作区滚动与宽度稳定：无无限滚动/宽度抽搐/移动端溢出（V2.6.0）', async () => {
+await test('工作区滚动与宽度稳定：无无限滚动/宽度抽搐/移动端溢出（V2.6.1）', async () => {
   for (const vp of [{ width: 1280, height: 900 }, { width: 390, height: 844 }]){
     const { page } = await openPage({ vp });
     await page.evaluate(() => { const c = COURSE_MAP['ai-cs-a']; createListFromKeys(c.qs.slice(0, 600).map(q => q.key), '滚动稳定', { source: 'manual', switchTo: false }); save(true); render(); openEditor(S.lists[S.lists.length - 1].id); });
@@ -939,7 +996,7 @@ await test('工作区滚动与宽度稳定：无无限滚动/宽度抽搐/移动
 
 await browser.close();
 console.log('\n====================');
-console.log(`V2.6.0 专项测试: ${passed} 通过 / ${failed} 失败（断言 ${totalChecks} 条）· 用例失败 ${failedTests}`);
+console.log(`V2.6.1 专项测试: ${passed} 通过 / ${failed} 失败（断言 ${totalChecks} 条）· 用例失败 ${failedTests}`);
 for (const r of results) console.log(`  ${r.ok ? '✓' : '✗'} ${r.name}（${r.checks} 条）${r.ok ? '' : ' → ' + r.error}`);
 if (failed || failedTests){ for (const f of failures) console.log('  FAIL: ' + f); process.exit(1); }
 process.exit(0);

@@ -8,16 +8,16 @@
    ================================================================== */
 'use strict';
 
-const APP_LABEL = 'V' + String(APP_VERSION || '2.6.0').replace(/^V/, '');
+const APP_LABEL = 'V' + String(APP_VERSION || '2.6.1').replace(/^V/, '');
 const SITE = (DATA && DATA.site && typeof DATA.site === 'object') ? DATA.site : {
   base: 'https://junbzg.github.io/dajiba/',
   repo: 'https://github.com/JunBzG/dajiba',
-  release: 'https://github.com/JunBzG/dajiba/releases/tag/v2.6.0',
+  release: 'https://github.com/JunBzG/dajiba/releases/tag/v2.6.1',
   latest: 'https://junbzg.github.io/dajiba/latest.json',
   registry: 'https://junbzg.github.io/dajiba/registry.json',
-  fullApp: 'https://junbzg.github.io/dajiba/qimo-dajibaV2.6.0.html',
-  coreApp: 'https://junbzg.github.io/dajiba/qimo-dajibaV2.6.0-core.html',
-  authorApp: 'https://github.com/JunBzG/dajiba/releases/download/v2.6.0/qimo-dajiba-author-kit-V2.6.0.zip'
+  fullApp: 'https://junbzg.github.io/dajiba/qimo-dajibaV2.6.1.html',
+  coreApp: 'https://junbzg.github.io/dajiba/qimo-dajibaV2.6.1-core.html',
+  authorApp: 'https://github.com/JunBzG/dajiba/releases/download/v2.6.1/qimo-dajiba-author-kit-V2.6.1.zip'
 };
 let REGISTRY_LIVE = null;
 let REGISTRY_FETCHED_AT = 0;

@@ -8,8 +8,9 @@
    ================================================================== */
 'use strict';
 
-const WS_ROW_H = 110;
-const WS_WINDOW = 24;
+const WS_ROW_EST = 100;   // 初始估算行高（含间距），测量后以真实高度为准
+const WS_ROW_GAP = 6;
+const WS_WINDOW = 20;
 const WS_AUTO_MAX = 100;
 let wsQueryTimer = null;
 const WS_TAG_META = new Set(['睿科','参考资料','居白多','居白多整理','无答案补充','文档补充','文档补充2','doc2','乐学题库','回忆重构','章节练习','Office','单选','多选','判断','填空','计算','综合']);
@@ -259,13 +260,12 @@ function wsRefreshTagField(kind){
 
 function wsRowHtml(kind, key, idx, selected, auto){
   const q = BY_KEY[key]; if (!q) return '';
-  const previewStem = auto ? String(q.stem || q.id || '') : String(q.stem || q.id || '').replace(/\$\$([\s\S]*?)\$\$/g, '$$$1$');
   const on = !!selected[key];
   const c = courseOf(q), d = dirOf(q);
   return `<label class="ws-row ${on ? 'on' : ''}">
     <input class="ws-check" type="checkbox" data-ws-check="${esc(key)}" ${on ? 'checked' : ''}>
     <span class="ws-row-index">${idx + 1}</span>
-    <span class="ws-row-main"><span class="ws-row-stem">${rich(previewStem)}</span>
+    <span class="ws-row-main"><span class="ws-row-stem"><span class="ws-stem-scroll">${rich(String(q.stem || q.id || ''))}</span></span>
       <span class="ws-row-meta">${typeBadgeFor(q)}<span class="chip subtle">${esc(c.short)}</span><span class="chip subtle">${esc(d.short || d.name)}</span>${q.topic ? `<span class="tiny">${esc(q.topic)}</span>` : ''}<button type="button" class="ws-row-view" data-act="open-question" data-key="${esc(key)}" aria-label="查看题目">${icon('eye', 'sm')} 查看</button></span>
     </span>
   </label>`;
@@ -275,27 +275,97 @@ function wsRowsHtml(kind, keys, selected, start, end, auto){
   for (let i = start; i < end && i < keys.length; i++) out += wsRowHtml(kind, keys[i], i, selected, auto);
   return out;
 }
+function wsRowGapOf(o, key){
+  const h = o && o._h && o._h[key];
+  return h ? h : WS_ROW_EST;
+}
+function wsBuildPrefix(o, keys){
+  const p = [0];
+  for (let i = 0; i < keys.length; i++) p.push(p[i] + wsRowGapOf(o, keys[i]));
+  o._prefix = p;
+  return p;
+}
+function wsFindStart(prefix, y){
+  let lo = 0, hi = prefix.length - 2;
+  while (lo < hi){
+    const mid = (lo + hi + 1) >> 1;
+    if (prefix[mid] <= y) lo = mid; else hi = mid - 1;
+  }
+  return lo;
+}
 function wsVirtualHtml(kind, o, keys){
   if (!keys.length){
     o._auto = false;
-    return `<div class="ws-empty"><b>${kind === 'pick' ? '没有符合条件的题目' : '列表还是空的'}</b>${kind === 'pick' ? '换一个筛选条件，或清除筛选。' : '点下方“新增”，从题库里挑选题目。'}</div>`;
+    o._prefix = [0]; o._winStart = 0; o._winEnd = 0;
+    return `<div class="ws-empty"><b>${kind === 'pick' ? '没有符合条件的题目' : '列表还是空的'}</b>${kind === 'pick' ? '换一个筛选条件，或清除筛选。' : '点下方“添加”，从题库里挑选题目。'}</div>`;
   }
   const selected = kind === 'pick' ? (state.picker ? state.picker.selected : {}) : (state.ws ? state.ws.selected : {});
-  // 短列表全量渲染、行高自适应：公式完整，无重叠，也不浪费固定行高。
   if (keys.length <= WS_AUTO_MAX){
     o._auto = true;
+    o._prefix = null; o._winStart = 0; o._winEnd = keys.length;
     return `<div class="ws-vlist ws-auto" id="wsVList">
       <div class="ws-vrows" id="wsVRows">${wsRowsHtml(kind, keys, selected, 0, keys.length, true)}</div>
     </div>`;
   }
   o._auto = false;
+  const prefix = wsBuildPrefix(o, keys);
+  const total = prefix[keys.length];
   const end = Math.min(keys.length, WS_WINDOW);
+  o._winStart = 0; o._winEnd = end;
   return `<div class="ws-vlist" id="wsVList">
     <div class="ws-vspacer" id="wsVTop" style="height:0px"></div>
     <div class="ws-vrows" id="wsVRows">${wsRowsHtml(kind, keys, selected, 0, end, false)}</div>
-    <div class="ws-vspacer" id="wsVBottom" style="height:${(keys.length - end) * WS_ROW_H}px"></div>
+    <div class="ws-vspacer" id="wsVBottom" style="height:${Math.max(0, total - prefix[end])}px"></div>
   </div>`;
 }
+function wsMeasureVirtual(kind, o){
+  if (!o || o._auto) return;
+  const vl = document.getElementById('wsVList');
+  if (!vl) return;
+  const rows = Array.from(vl.querySelectorAll('.ws-row'));
+  if (!rows.length) return;
+  const keys = o._viewKeys || [];
+  if (!o._h) o._h = {};
+  let changed = false;
+  rows.forEach(r => {
+    const cb = r.querySelector('[data-ws-check]');
+    if (!cb) return;
+    const key = cb.getAttribute('data-ws-check');
+    const hh = Math.ceil(r.getBoundingClientRect().height) + WS_ROW_GAP;
+    if (o._h[key] !== hh){ o._h[key] = hh; changed = true; }
+  });
+  if (!changed) return;
+  const prefix = wsBuildPrefix(o, keys);
+  const total = prefix[keys.length] || 0;
+  const start = o._winStart || 0;
+  const end = Math.min(keys.length, start + rows.length);
+  const top = document.getElementById('wsVTop');
+  const bottom = document.getElementById('wsVBottom');
+  if (top) top.style.height = prefix[start] + 'px';
+  if (bottom) bottom.style.height = Math.max(0, total - prefix[end]) + 'px';
+}
+function wsAfterRender(){
+  if (view !== 'editor' && view !== 'builder' && view !== 'search') return;
+  const o = view === 'editor' ? state.ws : state.picker;
+  if (!o) return;
+  if (o._hW !== window.innerWidth){ o._h = {}; o._hW = window.innerWidth; }
+  const kind = view === 'editor' ? 'edit' : 'pick';
+  const measure = () => wsMeasureVirtual(kind, o);
+  measure();
+  requestAnimationFrame(measure);
+  setTimeout(measure, 120);
+}
+let wsResizeTimer = null;
+window.addEventListener('resize', () => {
+  clearTimeout(wsResizeTimer);
+  wsResizeTimer = setTimeout(() => {
+    if (view !== 'editor' && view !== 'builder' && view !== 'search') return;
+    const o = view === 'editor' ? state.ws : state.picker;
+    if (!o) return;
+    o._h = {}; o._hW = window.innerWidth;
+    render();
+  }, 180);
+});
 
 function wsTopHtml(kind, o){
   if (kind === 'pick'){
@@ -619,27 +689,44 @@ function wsRenderWindow(kind, o, reset){
   const n = keys.length;
   if (!n) return;
   const selected = kind === 'pick' ? (state.picker ? state.picker.selected : {}) : (state.ws ? state.ws.selected : {});
-  let start, end;
+  const prefix = wsBuildPrefix(o, keys);
+  const total = prefix[n];
+  let start;
   if (reset){
-    start = 0; end = Math.min(n, WS_WINDOW); vl.scrollTop = 0;
+    start = 0; vl.scrollTop = 0;
   } else {
-    const st = vl.scrollTop;
-    start = Math.max(0, Math.floor(st / WS_ROW_H) - 4);
-    end = Math.min(n, start + WS_WINDOW);
+    start = wsFindStart(prefix, vl.scrollTop);
   }
+  start = Math.max(0, start - 3);
+  let end = Math.min(n, start + WS_WINDOW);
+  // 尽量填满视口 + 一屏缓冲（按估算高度；测量后会再校正）
+  const need = (vl.clientHeight || 600) + 500;
+  while (end < n && prefix[end] - prefix[start] < need && end - start < 36) end++;
   const rows = document.getElementById('wsVRows');
   const top = document.getElementById('wsVTop');
   const bottom = document.getElementById('wsVBottom');
   if (rows) rows.innerHTML = wsRowsHtml(kind, keys, selected, start, end, false);
-  if (top) top.style.height = (start * WS_ROW_H) + 'px';
-  if (bottom) bottom.style.height = ((n - end) * WS_ROW_H) + 'px';
+  if (top) top.style.height = prefix[start] + 'px';
+  if (bottom) bottom.style.height = Math.max(0, total - prefix[end]) + 'px';
+  o._winStart = start; o._winEnd = end;
+  wsMeasureVirtual(kind, o);
 }
 function wsOnScroll(e){
   if (!e || !e.target || e.target.id !== 'wsVList') return;
+  const vl = e.target;
   const kind = wsKind();
   const o = wsObj(kind);
-  if (o) wsRenderWindow(kind, o, false);
+  if (!o || o._auto) return;
+  const atBottom = vl.scrollTop + vl.clientHeight >= vl.scrollHeight - 4;
+  wsRenderWindow(kind, o, false);
+  if (atBottom){
+    // 变高行测量后总高会变化：保持“到底”意图，避免一次滚动停在倒数一屏
+    vl.scrollTop = vl.scrollHeight;
+    wsMeasureVirtual(kind, o);
+    vl.scrollTop = vl.scrollHeight;
+  }
 }
+
 function wsSetFilter(kind, field, value){
   const o = wsObj(kind);
   if (!o) return;
