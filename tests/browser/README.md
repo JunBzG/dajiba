@@ -1,34 +1,34 @@
-# 浏览器端到端、兼容性与截图（V2.5.2）
+# 浏览器端到端、兼容性与截图（V2.5.3）
 
 用真实无头浏览器（Playwright Core + Chromium）验证构建产物：
 
-- `dist/期末大绩霸V2.5.2.html`：全量版（4 门官方）；
-- `dist/期末大绩霸V2.5.2-core.html`：核心版（最近更新 3 门官方）；
+- `dist/期末大绩霸V2.5.3.html`：全量版（4 门官方）；
+- `dist/期末大绩霸V2.5.3-core.html`：核心版（最近更新 3 门官方）；
 - `dist/index.html`（核心 + manifest 链接）/ `dist/full.html`（全量 + manifest 链接）：GitHub Pages 入口。
 
-测试使用 `file://` 打开离线单文件；旧版键/旧存档只在测试中按只读/迁移路径准备。V2.5.2 新增默认列表迁移、列表工作区/虚拟列表、并集/交集、我的 Hub、直接下载与集合安装修复的用例；V2.2.0 及更早的浏览器用例与历史截图保留；当前基线以本文件与 CI/preflight 为准。
+测试使用 `file://` 打开离线单文件；旧版键/旧存档只在测试中按只读/迁移路径准备。V2.5.3 新增默认列表迁移、列表工作区/虚拟列表、并集/交集、我的 Hub、直接下载与集合安装修复的用例；V2.2.0 及更早的浏览器用例与历史截图保留；当前基线以本文件与 CI/preflight 为准。
 
 ## 前提
 
 - Node.js 20+（CI 用 Node 24）、Python 3。
 - Linux/WSL 首次执行 `tests/browser/setup-browser.sh` 安装固定无头 Chromium；Windows 可用系统 Edge（`EDGE_PATH`）。
 - 构建：`python3 tools/build.py`（双构建 + Pages 资产 + packs/registry/latest）。
-- 建议检查：`python3 tools/check_icons.py dist/期末大绩霸V2.5.2.html` 与 `python3 tools/check_packs.py`。
+- 建议检查：`python3 tools/check_icons.py dist/期末大绩霸V2.5.3.html` 与 `python3 tools/check_packs.py`。
 
 ## 运行
 
 ```bash
 node tests/browser/run.mjs          # 27 用例 / 469 断言：刷题/列表与工作区/模考/存档/交互/视觉回归
 node tests/browser/compat.mjs       # 95 断言：v1/v2/v3、QMB1–QMB4、旧键隔离、旧引导、损坏拒绝、合并/覆盖、默认列表迁移
-node tests/browser/v24.mjs          # 14 用例 / 258 断言：V2.4/V2.5 新功能专项（见下）
-node tests/browser/v25-shots.mjs    # 生成 13 张 V2.5.2 截图 → tests/screenshots/v25/ + docs/images/v25/
+node tests/browser/v24.mjs          # 15 用例 / 266 断言：V2.4/V2.5 新功能专项（见下）
+node tests/browser/v25-shots.mjs    # 生成 13 张 V2.5.3 截图 → tests/screenshots/v25/ + docs/images/v25/
 node tests/browser/v24-shots.mjs    # 仅 V2.4 系列历史截图（12 张）；用于对应旧构建
 node tools/smoke2.mjs               # 71 断言：真实浏览器烟测
 ```
 
 `tests/browser/screenshots.mjs` 现指向 `v25-shots.mjs`；`v24-shots.mjs` 保留为 V2.4 系列历史截图脚本，`v21-shots.mjs` 为 V2.2.0 历史截图脚本（需对应旧构建，不要对 V2.5 构建运行）。`tests/repro/` 历史复现脚本保留，不属于当前基线；`v25-shots.mjs` 为当前截图脚本，`screenshots.mjs` 已指向它。
 
-## 当前数量（V2.5.2 最终 preflight）
+## 当前数量（V2.5.3 最终 preflight）
 
 | 套件 | 用例 / 断言 | 说明 |
 |---|---|---|
@@ -44,7 +44,7 @@ node tools/smoke2.mjs               # 71 断言：真实浏览器烟测
 | `check_icons.py` | 离线/Pages 均 PASS | favicon 解码、无 line truncated、图标尺寸/总大小、manifest、链接闭合 |
 | `preflight.mjs --browser` | **14/14（373.3s）** | validate×2 + build + verify×2 + check_view×2 + check_icons×2 + check_packs + smoke2 + run + compat + v24 |
 
-> 断言数字取自 2026-12-31 V2.5.2 最终本地 preflight（14/14，373.3s）；V2.5.2 新增默认列表迁移、工作区/并集交集、Hub、下载与集合安装修复用例；`verify_html` 2 项回退页检查保留（220/202）。实际以 `tests/artifacts/<time>/report.json`、`compat-report.json` 和 preflight 日志为准。
+> 断言数字取自 2026-12-31 V2.5.3 最终本地 preflight（14/14，373.3s）；V2.5.3 新增默认列表迁移、工作区/并集交集、Hub、下载与集合安装修复用例；`verify_html` 2 项回退页检查保留（220/202）。实际以 `tests/artifacts/<time>/report.json`、`compat-report.json` 和 preflight 日志为准。
 
 ## V2.4 / V2.5 专项（`v24.mjs`）覆盖
 

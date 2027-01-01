@@ -1,6 +1,6 @@
-# 期末大绩霸 V2.5.2 截图清单
+# 期末大绩霸 V2.5.3 截图清单
 
-> 由 `node tests/browser/v25-shots.mjs` 生成；当前构建 `dist/期末大绩霸V2.5.2.html`（全量版，含全部官方课程）。旧版截图保留在 `docs/images/v24`、`docs/images/v21`、`docs/images/v2` 作为历史对照。
+> 由 `node tests/browser/v25-shots.mjs` 生成；当前构建 `dist/期末大绩霸V2.5.3.html`（全量版，含全部官方课程）。旧版截图保留在 `docs/images/v24`、`docs/images/v21`、`docs/images/v2` 作为历史对照。
 
 | 截图 | 画面 | 尺寸 |
 |---|---|---|

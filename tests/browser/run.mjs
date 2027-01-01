@@ -11,7 +11,7 @@ import { pathToFileURL, fileURLToPath } from 'node:url';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-const HTML = fileURLToPath(new URL('../../dist/期末大绩霸V2.5.2.html', import.meta.url));
+const HTML = fileURLToPath(new URL('../../dist/期末大绩霸V2.5.3.html', import.meta.url));
 const URL_HTML = pathToFileURL(HTML).href;
 const RUN = new Date().toISOString().replace(/[:.]/g, '-');
 const OUT = fileURLToPath(new URL(`../artifacts/${RUN}/`, import.meta.url));
@@ -582,7 +582,7 @@ await test('列表新建、批量并/交、编辑移除与删除', async () => {
   const after = await page.evaluate(() => listById(currentScope().id).keys.length);
   eq(after, before - 1, '工作区移除 1 题并显式保存');
   // 再建一个列表：并集/交集均保留原列表
-  await page.evaluate(() => { const c = COURSE_MAP['math-analysis']; createListFromKeys(c.qs.slice(1, 4).map(q => q.key), '列表B', { source: 'manual', switchTo: false }); save(true); render(); });
+  await page.evaluate(() => { const c = COURSE_MAP['math-analysis']; const ai = COURSE_MAP['ai-cs-a']; createListFromKeys(ai.qs.slice(1, 4).map(q => q.key), '列表B', { source: 'manual', switchTo: false }); save(true); render(); });
   await page.waitForTimeout(350);
   await page.locator('[data-act="lists-manage"]').click(); await page.waitForTimeout(250);
   await page.locator('[data-testid="list-card"][data-list-name="手动两题"] [data-act="list-select"]').click();
@@ -818,17 +818,17 @@ await test('新增回归：横滑渐隐/仅点击滚入、禁用引导、IME、�
     const { page } = await fresh({}, { width: 1280, height: 900 });
     await nav(page, 'lists'); await page.locator('[data-act="new-list"]').first().click(); await waitView(page, 'editor');
     await page.locator('[data-act="ws-add"]').click(); await waitView(page, 'builder');
-    await page.locator('[data-act="ws-filter-toggle"]').click(); await page.waitForTimeout(350);
+    await page.waitForTimeout(350);
     await page.evaluate(() => { const el = document.querySelector('#wsPickQuery'); el.dataset.ident = 'keep'; el.focus(); el.dispatchEvent(new CompositionEvent('compositionstart', { bubbles: true, data: '' })); el.value = "tu'l"; el.dispatchEvent(new InputEvent('input', { bubbles: true, data: "tu'l", isComposing: true, inputType: 'insertCompositionText' })); });
     await page.waitForTimeout(550);
     const during = await page.evaluate(() => { const el = document.querySelector('#wsPickQuery'); return { val: el && el.value, ident: el && el.dataset.ident, summary: document.getElementById('wsSummary')?.innerText || '' }; });
     eq([during.val, during.ident], ["tu'l", 'keep'], '拼音组合期间输入框未重建');
-    includes(during.summary, '2,329', '组合期间不提前筛选');
+    includes(during.summary, '1,230', '组合期间不提前筛选');
     await page.evaluate(() => { const el = document.querySelector('#wsPickQuery'); el.value = '图灵'; el.dispatchEvent(new CompositionEvent('compositionend', { bubbles: true, data: '图灵' })); el.dispatchEvent(new InputEvent('input', { bubbles: true, data: '图灵', inputType: 'insertCompositionText' })); });
     await page.waitForTimeout(800);
     const after = await page.evaluate(() => ({ val: document.querySelector('#wsPickQuery')?.value, summary: document.getElementById('wsSummary')?.innerText || '' }));
     eq(after.val, '图灵', '组合结束后保留最终中文');
-    includes(after.summary, '找到 27 题', '组合结束后按最终关键词筛选');
+    includes(after.summary, '找到 25 题', '组合结束后按最终关键词筛选');
   }
   // 导入：切换合并/覆盖原位刷新，不重建弹层、不丢滚动位置
   {
@@ -1056,7 +1056,7 @@ await test('V2.4.2：知识卡章节筛选、最近列表课程色点、旧列�
   includes(await appText(page), '列表还是空的', '新建列表从空工作区开始');
   await page.locator('[data-act="ws-add"]').click(); await waitView(page, 'builder');
   const bt = await page.evaluate(() => ({ text: document.querySelector('#app').innerText, rows: document.querySelectorAll('.ws-row').length }));
-  includes(bt.text, '添加题目', '新增进入候选题目页');
+  includes(bt.text, '添加题目', '添加进入候选题目页');
   check(!/多学科混刷/.test(bt.text), '旧 8 来源/多学科混刷入口已下架');
   check(bt.rows > 0, '候选页有题目可勾选');
 });

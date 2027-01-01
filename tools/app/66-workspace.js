@@ -23,11 +23,12 @@ function wsDefaultState(list){
     keys: edit ? (list.keys || []).slice() : [],
     origKeys: edit ? (list.keys || []).slice() : [],
     selected: {}, q: '', source: 'all', course: 'all', dir: '', type: '', status: '',
-    andOr: 'and', sort: 'list', filterOpen: false, overview: false, _viewKeys: []
+    andOr: 'and', sort: 'list', filterOpen: false, overview: false, _qApplied: '', _viewKeys: []
   };
 }
-function wsPickerState(fromLists){
-  return { selected: {}, q: '', source: 'all', course: 'all', dir: '', type: '', status: '', andOr: 'and', sort: 'list', filterOpen: !!fromLists, fromLists: !!fromLists, _viewKeys: [] };
+function wsPickerState(){
+  const c = curCourse();
+  return { selected: {}, q: '', source: 'all', course: (c && c.id) || 'all', dir: '', type: '', status: '', andOr: 'and', sort: 'list', filterOpen: true, _qApplied: '', _viewKeys: [] };
 }
 function wsKind(){ return view === 'builder' ? 'pick' : 'edit'; }
 function wsObj(kind){ return kind === 'pick' ? state.picker : state.ws; }
@@ -36,7 +37,7 @@ function wsFilterActive(o){
   return !!(String(o.q || '').trim() || o.source !== 'all' || o.course !== 'all' || o.dir || o.type || o.status || o.sort !== 'list');
 }
 function wsClearFilters(o){
-  o.q = ''; o.source = 'all'; o.course = 'all'; o.dir = ''; o.type = ''; o.status = ''; o.sort = 'list'; o.andOr = 'and'; o.filterOpen = false;
+  o.q = ''; o.source = 'all'; o.course = 'all'; o.dir = ''; o.type = ''; o.status = ''; o.sort = 'list'; o.andOr = 'and'; o.filterOpen = false; o._qApplied = '';
 }
 function wsSourceSet(source, excludeId){
   if (!source || source === 'all') return null;
@@ -121,7 +122,7 @@ function wsFilterHtml(o, kind){
           <button type="button" class="seg ${o.andOr === 'and' ? 'on' : ''}" data-act="ws-andor" data-andor="and" aria-pressed="${o.andOr === 'and'}">满足全部</button>
           <button type="button" class="seg ${o.andOr === 'or' ? 'on' : ''}" data-act="ws-andor" data-andor="or" aria-pressed="${o.andOr === 'or'}">满足任一</button>
         </div>
-        <span class="tiny">来源＝题目包含于所选范围或列表</span>
+        <span class="tiny">来源＝题目包含于所选范围或列表；选用户列表即可并入当前列表</span>
         ${wsFilterActive(o) ? `<button type="button" class="btn sm ghost" data-act="ws-clear-filter">${icon('refresh', 'sm')} 清除筛选</button>` : ''}
       </div>
     </div>` : ''}
@@ -237,8 +238,7 @@ function wsBottomHtml(kind, o){
   return `<div class="list-workspace-bottom">
     <button type="button" class="btn sm secondary" data-act="ws-select-all">全选</button>
     <button type="button" class="btn sm secondary" data-act="ws-invert">反选</button>
-    <button type="button" class="btn sm primary" data-act="ws-add">${icon('plus', 'sm')} 新增</button>
-    <button type="button" class="btn sm secondary" data-act="ws-import">${icon('archive', 'sm')} 并入</button>
+    <button type="button" class="btn sm primary" data-act="ws-add">${icon('plus', 'sm')} 添加</button>
     <button type="button" class="btn sm danger" data-act="ws-remove-selected" ${sel ? '' : 'disabled'}>移除所选</button>
     <span class="ws-sel-count" id="wsSelCount">已选 ${sel}</span>
   </div>`;
@@ -274,7 +274,7 @@ function tplBuilder(){
     ${wsTopHtml('pick', pk)}
     <div class="list-workspace-body"><div class="list-workspace-inner">
       ${wsFilterHtml(pk, 'pick')}
-      <div class="ws-summary"><span id="wsSummary">${esc(wsCountText('pick', pk))}</span><span>${pk.fromLists ? '来源可选其他列表；勾选后点“确定添加”' : '勾选后点“确定添加”'}</span></div>
+      <div class="ws-summary"><span id="wsSummary">${esc(wsCountText('pick', pk))}</span><span>来源选用户列表即可并入；勾选后点“确定添加”</span></div>
       ${wsVirtualHtml('pick', pk, keys)}
     </div></div>
     ${wsBottomHtml('pick', pk)}
@@ -294,13 +294,13 @@ function openNewList(){
   state.picker = null;
   go('editor');
 }
-function openAddPicker(opts){
+function openAddPicker(){
   if (!state.ws){
     const target = getCurrentList();
     if (target){ state.ws = wsDefaultState(target); state.editor = state.ws; }
     else { notify('请先新建或编辑一个列表', 'warn'); return; }
   }
-  state.picker = wsPickerState(!!(opts && opts.fromLists));
+  state.picker = wsPickerState();
   state.editor = state.ws;
   go('builder');
 }
@@ -394,7 +394,18 @@ function wsToggleAll(kind, invert){
   if (!o) return;
   const keys = o._viewKeys || [];
   keys.forEach(k => { if (invert) { if (o.selected[k]) delete o.selected[k]; else o.selected[k] = 1; } else o.selected[k] = 1; });
-  wsRenderWindow(kind, o, false);
+  if (o._auto){
+    // 短列表不走虚拟 window 重绘，必须同步可见行的 checkbox / 选中样式
+    document.querySelectorAll('.ws-row').forEach(row => {
+      const cb = row.querySelector('[data-ws-check]');
+      if (!cb) return;
+      const on = !!o.selected[cb.getAttribute('data-ws-check')];
+      cb.checked = on;
+      row.classList.toggle('on', on);
+    });
+  } else {
+    wsRenderWindow(kind, o, false);
+  }
   wsUpdateCounts(kind);
 }
 function wsRemoveSelected(){
@@ -474,13 +485,19 @@ function wsSetFilter(kind, field, value){
   o.overview = false;
   render();
 }
-function wsAfterQuery(kind){
-  const o = wsObj(kind);
-  if (!o) return;
-  render();
+function wsFocusQuery(kind){
   const id = kind === 'pick' ? 'wsPickQuery' : 'wsQuery';
   const el = document.getElementById(id);
   if (el){ try{ el.focus(); el.setSelectionRange(el.value.length, el.value.length); }catch(e){} }
+}
+function wsAfterQuery(kind, restoreFocus){
+  const o = wsObj(kind);
+  if (!o) return;
+  o.overview = false;
+  if (o._qApplied === o.q){ if (restoreFocus) wsFocusQuery(kind); return; }
+  o._qApplied = o.q;
+  render();
+  if (restoreFocus) wsFocusQuery(kind);
 }
 function wsFindKindFromTarget(t){
   if (!t || !t.closest) return '';
@@ -501,7 +518,6 @@ document.addEventListener('click', e => {
   if (act === 'ws-pick-cancel'){ e.preventDefault(); wsPickCancel(); return; }
   if (act === 'ws-pick-confirm'){ e.preventDefault(); wsPickConfirm(); return; }
   if (act === 'ws-add'){ e.preventDefault(); openAddPicker(); return; }
-  if (act === 'ws-import'){ e.preventDefault(); openAddPicker({ fromLists: true }); return; }
   if (act === 'ws-filter-toggle'){ e.preventDefault(); const o = wsObj(kind); if (o){ o.filterOpen = !o.filterOpen; render(); } return; }
   if (act === 'ws-clear-filter'){ e.preventDefault(); const o = wsObj(kind); if (o){ wsClearFilters(o); o.overview = false; render(); } return; }
   if (act === 'ws-andor'){ e.preventDefault(); const o = wsObj(kind); if (o){ o.andOr = actEl.getAttribute('data-andor') === 'or' ? 'or' : 'and'; o.overview = false; render(); } return; }
@@ -515,7 +531,14 @@ document.addEventListener('change', e => {
   if (t.matches('[data-ws-filter]')){
     const kind = wsFindKindFromTarget(t) || wsKind();
     const field = t.getAttribute('data-ws-filter');
-    if (field === 'q') return; // 关键词由 input 防抖处理；blur 的 change 不再触发整页重绘
+    if (field === 'q'){
+      const o = wsObj(kind); if (!o) return;
+      o.q = t.value || ''; o.overview = false;
+      clearTimeout(wsQueryTimer);
+      // 延迟到 click 之后再应用，避免点击“保存/确定”等操作时先重绘把点击目标换掉
+      wsQueryTimer = setTimeout(() => wsAfterQuery(kind, false), 0);
+      return;
+    }
     wsSetFilter(kind, field, t.value || '');
     return;
   }
@@ -541,12 +564,35 @@ document.addEventListener('input', e => {
     o.q = t.value || '';
     o.overview = false;
     clearTimeout(wsQueryTimer);
-    wsQueryTimer = setTimeout(() => wsAfterQuery(kind), 240);
+    wsQueryTimer = setTimeout(() => wsAfterQuery(kind, true), 240);
     return;
   }
   if (t.id === 'wsName' && state.ws){
     state.ws.name = t.value;
     state.ws.overview = false;
   }
+});
+document.addEventListener('keydown', e => {
+  const t = e.target;
+  if (!t || !t.matches || e.key !== 'Enter') return;
+  if (!t.matches('[data-ws-filter="q"]')) return;
+  e.preventDefault();
+  const kind = wsFindKindFromTarget(t) || wsKind();
+  const o = wsObj(kind);
+  if (!o) return;
+  o.q = t.value || '';
+  clearTimeout(wsQueryTimer);
+  wsAfterQuery(kind, true);
+});
+document.addEventListener('compositionend', e => {
+  const t = e.target;
+  if (!t || !t.matches || !t.matches('[data-ws-filter="q"]')) return;
+  const kind = wsFindKindFromTarget(t) || wsKind();
+  const o = wsObj(kind);
+  if (!o) return;
+  o.q = t.value || '';
+  o.overview = false;
+  clearTimeout(wsQueryTimer);
+  wsQueryTimer = setTimeout(() => wsAfterQuery(kind, true), 0);
 });
 document.addEventListener('scroll', wsOnScroll, true);
