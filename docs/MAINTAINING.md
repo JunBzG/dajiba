@@ -29,7 +29,7 @@
 ```bash
 # 1) 全量检查（会构建 full/core + Pages 资产）
 node tools/preflight.mjs --python python3 --browser
-#    非浏览器 11 步 + 浏览器 3 套（run/compat/v24）；当前基线：结构 220/202、视图 87、pack 26、烟测 71、兼容 95、主 27 用例/478 断言、V2.4/V2.5/V2.6 19 用例/329 断言
+#    非浏览器 11 步 + 浏览器 3 套（run/compat/v24）；当前基线：结构 220/202、视图 87、pack 28、烟测 71、兼容 95、主 27 用例/478 断言、V2.4/V2.5/V2.6 19 用例/329 断言
 # 2) 更新版本号/文档/CHANGELOG/发布说明/截图；确认 stores 与许可
 # 3) 从最新 main 拉发布分支（如 release/v2.6.1）→ 提交 → PR → CI test 通过 → 合并
 # 4) 打 tag 并推送（触发 release.yml）
@@ -84,7 +84,7 @@ Pages 工作流：`main` 更新/手动触发 → `node tools/preflight.mjs --pyt
 - [ ] 版本号在所有默认路径、workflow、tests 中同步（`grep -rn "V2\.4\.0"`）
 - [ ] `LICENSE` / `LICENSE-CONTENT` / `NOTICE` / 课程许可随社区/本地/备份/图标变化更新
 - [ ] `python3 tools/validate_course.py --all`、`validate_blank_kinds.py`、`node tools/preflight.mjs --python python3 --browser` 通过
-- [ ] 结构 220/202、视图 87、pack 26、烟测 71、兼容 95、主 27/478、V2.4/V2.5/V2.6 19/329（以 CI 为准）
+- [ ] 结构 220/202、视图 87、pack 28、烟测 71、兼容 95、主 27/478、V2.4/V2.5/V2.6 19/329（以 CI 为准）
 - [ ] `dist/` 未入库；无原始 PDF/课件/用户数据/个人路径；`tests/artifacts/`、`node_modules/` 未入库；`packs/`/`latest.json` 与 build 一致
 - [ ] CI、Pages、Release 均成功；Release 资产名与 tag 一致（full/core/作者包）；Pages 首页=核心、`/full.html`=全量、图标/manifest/packs/latest 200
 - [ ] 历史发布说明/截图保留；`docs/images/v24/README.md` 与 12 张图一致

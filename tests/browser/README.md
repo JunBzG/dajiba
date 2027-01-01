@@ -42,9 +42,9 @@ node tools/smoke2.mjs               # 71 断言：真实浏览器烟测
 | `check_view.mjs` | **87** | 视图静态检查（class/action/toggle/sprite/data 属性闭环、V2.4 入口、V2.5 工作区/Hub/默认列表退场、V2.6 共用选择器/标签/移动筛选/卡片） |
 | `check_packs.py` | **28** | 课程包/Registry/latest/dist 一致性与完整 |
 | `check_icons.py` | 离线/Pages 均 PASS | favicon 解码、无 line truncated、图标尺寸/总大小、manifest、链接闭合 |
-| `preflight.mjs --browser` | **14/14（417.5s）** | validate×2 + build + verify×2 + check_view×2 + check_icons×2 + check_packs + smoke2 + run + compat + v24 |
+| `preflight.mjs --browser` | **14/14（416.1s）** | validate×2 + build + verify×2 + check_view×2 + check_icons×2 + check_packs + smoke2 + run + compat + v24 |
 
-> 断言数字：v24 **19/330**、run **27/478**、compat 95、smoke 71、verify 220/202、check_view 87、check_packs 28；V2.6.1 新增移动端筛选、检索/标签共用、选题卡片三组；`verify_html` 2 项回退页检查保留。preflight 14/14（417.5s）。实际以 `tests/artifacts/<time>/report.json`、`compat-report.json` 和 preflight 日志为准。
+> 断言数字：v24 **19/329**、run **27/478**、compat 95、smoke 71、verify 220/202、check_view 87、check_packs 28；V2.6.1 新增移动端筛选、检索/标签共用、选题卡片三组；`verify_html` 2 项回退页检查保留。preflight 14/14（416.1s）。实际以 `tests/artifacts/<time>/report.json`、`compat-report.json` 和 preflight 日志为准。
 
 ## V2.4 / V2.5 / V2.6 专项（`v24.mjs`）覆盖
 
