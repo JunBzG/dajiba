@@ -1,28 +1,28 @@
 {
   "schema": 1,
   "app": {
-    "version": "2.7.1",
-    "versionLabel": "V2.7.1",
-    "releasedAt": "2027-01-01",
+    "version": "2.8.0",
+    "versionLabel": "V2.8.0",
+    "releasedAt": "2027-01-02",
     "minApp": "2.4.0",
     "downloads": {
-      "full": "https://gitee.com/junbzg/qmdjb/releases/download/v2.7.1/qimo-dajibaV2.7.1.html",
-      "core": "https://gitee.com/junbzg/qmdjb/releases/download/v2.7.1/qimo-dajibaV2.7.1-core.html"
+      "full": "https://gitee.com/junbzg/qmdjb/releases/download/v2.8.0/qimo-dajibaV2.8.0.html",
+      "core": "https://gitee.com/junbzg/qmdjb/releases/download/v2.8.0/qimo-dajibaV2.8.0-core.html"
     },
     "downloadsFallback": {
-      "full": "https://junbzg.github.io/dajiba/qimo-dajibaV2.7.1.html",
-      "core": "https://junbzg.github.io/dajiba/qimo-dajibaV2.7.1-core.html"
+      "full": "https://junbzg.github.io/dajiba/qimo-dajibaV2.8.0.html",
+      "core": "https://junbzg.github.io/dajiba/qimo-dajibaV2.8.0-core.html"
     },
-    "release": "https://gitee.com/junbzg/qmdjb/releases/tag/v2.7.1",
-    "releaseFallback": "https://github.com/JunBzG/dajiba/releases/tag/v2.7.1"
+    "release": "https://gitee.com/junbzg/qmdjb/releases/tag/v2.8.0",
+    "releaseFallback": "https://github.com/JunBzG/dajiba/releases/tag/v2.8.0"
   },
-  "authorKit": "https://gitee.com/junbzg/qmdjb/releases/download/v2.7.1/qimo-dajiba-author-kit-V2.7.1.zip",
-  "authorKitFallback": "https://github.com/JunBzG/dajiba/releases/download/v2.7.1/qimo-dajiba-author-kit-V2.7.1.zip",
-  "registry": "https://gitee.com/junbzg/qmdjb/releases/download/v2.7.1/registry.json",
+  "authorKit": "https://gitee.com/junbzg/qmdjb/releases/download/v2.8.0/qimo-dajiba-author-kit-V2.8.0.zip",
+  "authorKitFallback": "https://github.com/JunBzG/dajiba/releases/download/v2.8.0/qimo-dajiba-author-kit-V2.8.0.zip",
+  "registry": "https://gitee.com/junbzg/qmdjb/releases/download/v2.8.0/registry.json",
   "registryFallback": "https://junbzg.github.io/dajiba/registry.json",
-  "courses": "https://gitee.com/junbzg/qmdjb/releases/download/v2.7.1/registry.json",
+  "courses": "https://gitee.com/junbzg/qmdjb/releases/download/v2.8.0/registry.json",
   "coursesFallback": "https://junbzg.github.io/dajiba/packs/registry.json",
-  "latest": "https://gitee.com/junbzg/qmdjb/releases/download/v2.7.1/latest.json",
+  "latest": "https://gitee.com/junbzg/qmdjb/releases/download/v2.8.0/latest.json",
   "latestFallback": "https://junbzg.github.io/dajiba/latest.json",
-  "notes": "V2.7.1：更新/下载/课程包安装改为 Gitee 主源 + GitHub 自动兜底；Gitee Release 增加 6 个课程包附件；Gitee 不可用时自动回退 GitHub。"
+  "notes": "V2.8.0：社区习概客观题转正并入官方预置课程 xigai（动态多选 217 + 动态填空 165 + 主观题 165）；保留原纯主观模考模板；静态单选/多选/判断/静态变式退场。"
 }

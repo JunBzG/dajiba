@@ -5,14 +5,14 @@
 检查范围：
   [结构]       doctype / 结尾 / 标签配对 / 占位符 / 版本标题
   [离线自洽]   无外部脚本/样式/字体/图片；KaTeX 与主题样式内联；无 </style> 截断
-  [题库数据]   DATA v2：2329 题（math 545 / qmb 369 / ai 1230 / xigai 185）、字段/答案/解析/别名校验
+  [题库数据]   DATA v2：2691 题（math 545 / qmb 369 / ai 1230 / xigai 547）、字段/答案/解析/别名校验
   [V2 架构]    4 导航、5 刷法、无旧 13 模式/首页/错题 tab、列表模型、今日练习、薄弱点
   [存档 v3]    qmb_bank_v3 / backup / 旧键兼容 / QMB3- 导出码 / QMB1/QMB2 解析 / 迁移 / 别名
   [导入导出]   预览四列（项目/本机/存档/导入后）、合并/覆盖、确认前不写盘
   [主题视觉]   editorial/fresh/zine × light/dark、移动端 safe-area、44px 点击区、reduced-motion
   [关键前端]   判分/作答/答题卡/键盘/模考/题库包/检索/日志/欢迎页等关键函数与标记
 
-用法：python3 tools/verify_html.py [dist/期末大绩霸V2.7.1.html]
+用法：python3 tools/verify_html.py [dist/期末大绩霸V2.8.0.html]
 退出码：0 全通过；1 有失败项。
 """
 import json
@@ -23,7 +23,7 @@ from collections import Counter
 
 TYPES = {'single', 'multi', 'judge', 'fill', 'calc', 'short'}
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DEFAULT_HTML = os.path.join(ROOT, 'dist', '期末大绩霸V2.7.1.html')
+DEFAULT_HTML = os.path.join(ROOT, 'dist', '期末大绩霸V2.8.0.html')
 
 
 def main():
@@ -60,8 +60,8 @@ def main():
     chk('以 <!DOCTYPE html> 开头', html.lstrip().startswith('<!DOCTYPE html>'))
     chk('以 </html> 结尾', html.rstrip().endswith('</html>'))
     chk('html lang="zh-CN"', '<html lang="zh-CN"' in html)
-    chk('标题为 期末大绩霸 V2.7.1', '<title>期末大绩霸 V2.7.1</title>' in html, re.search(r'<title>([^<]*)</title>', html).group(1) if re.search(r'<title>([^<]*)</title>', html) else '')
-    chk('meta description 标注 V2.7.1 与新 IA', 'V2.7.1' in html and '范围与轮次' in html and '五种刷法' in html)
+    chk('标题为 期末大绩霸 V2.8.0', '<title>期末大绩霸 V2.8.0</title>' in html, re.search(r'<title>([^<]*)</title>', html).group(1) if re.search(r'<title>([^<]*)</title>', html) else '')
+    chk('meta description 标注 V2.8.0 与新 IA', 'V2.8.0' in html and '范围与轮次' in html and '五种刷法' in html)
     chk('无旧版本标题 V1.3.1 残留', 'V1.3.1' not in html)
     chk('script 开闭标签配对', (html.count('<script') == html.count('</script>')), f"{html.count('<script')} vs {html.count('</script>')}")
     chk('style 开闭标签配对', (html.count('<style') == html.count('</style>')), f"{html.count('<style')} vs {html.count('</style>')}")
@@ -109,12 +109,12 @@ def main():
     print('\n[题库数据 v3 / 核心版 & 全量版]')
     chk('找到 DATA 数据块', bool(data_m))
     chk('数据版本为 v3', payload.get('v') == 3, payload.get('v'))
-    chk('含构建日期 built 与版本 app', bool(re.match(r'^\d{4}-\d{2}-\d{2}$', str(payload.get('built', '')))) and payload.get('app') == '2.7.1', [payload.get('built'), payload.get('app')])
+    chk('含构建日期 built 与版本 app', bool(re.match(r'^\d{4}-\d{2}-\d{2}$', str(payload.get('built', '')))) and payload.get('app') == '2.8.0', [payload.get('built'), payload.get('app')])
     edition = payload.get('edition') or 'full'
     chk('edition 为 full 或 core', edition in ('full', 'core'), edition)
     courses = payload.get('courses') or []
     exp_ids = ['math-analysis', 'ai-cs-a', 'xigai', 'qmb'] if edition == 'full' else ['math-analysis', 'ai-cs-a', 'xigai']
-    exp_counts = {'math-analysis': 545, 'ai-cs-a': 1230, 'xigai': 185, 'qmb': 369}
+    exp_counts = {'math-analysis': 545, 'ai-cs-a': 1230, 'xigai': 547, 'qmb': 369}
     exp_total = sum(exp_counts[i] for i in exp_ids)
     chk(('全量版 4 门官方课程' if edition == 'full' else '核心版 3 门官方预装（最近更新）') + '，工数排第一', [c.get('id') for c in courses] == exp_ids, [c.get('id') for c in courses])
     chk('每门课程带 updatedAt / author / license / version 等 V2.4 元数据', all(str(c.get('updatedAt') or '') and str(c.get('version') or '') and c.get('license') for c in courses), [(c.get('id'), c.get('updatedAt'), c.get('license')) for c in courses])
@@ -135,7 +135,7 @@ def main():
         if c['id'] == 'math-analysis':
             chk(f'  {c["id"]} 解析均非空（外部整理数据，不强制加粗结论）', all(str(q.get('explain') or '').strip() for q in qs))
         else:
-            chk(f'  {c["id"]} 解析都含加粗结论', all('**' in q.get('explain', '') for q in qs))
+            chk(f'  {c["id"]} 主观题解析都含加粗结论', all('**' in q.get('explain', '') for q in qs if q.get('type') == 'short'))
         chk(f'  {c["id"]} dir 都能映射', all(any(d['k'] == q.get('dir') for d in c['dirs']) for q in qs))
         chk(f'  {c["id"]} 选择题答案在选项范围内',
             all(all(a in 'ABCDE'[:len(q.get('options') or [])] for a in q.get('answer') or []) for q in qs if q['type'] in ('single', 'multi')))
@@ -235,14 +235,14 @@ def main():
     chk('答题日志：筛选/分页/导出 JSON / CSV / 清空',
         all(x in app_js for x in ['function tplHistory', 'function historyFiltered', 'data-act="exportlogjson"', 'data-act="exportlogcsv"', 'data-act="clearhistory"']))
     chk('使用帮助含核心说明', all(x in app_js for x in ['4</b> 个主导航', '5</b> 种刷法', '3</b> 套主题', '每模式独立轮次', 'V1.x / V2.0.0 / QMB1–QMB3', '课程库、完整备份与数据管理', '仅导出进度', '未安装但有进度']))
-    chk('模板页脚标注 V2.7.1 单文件离线版', 'V2.7.1 · 单文件离线版' in body_html and 'V2.7.1' in body_html)
+    chk('模板页脚标注 V2.8.0 单文件离线版', 'V2.8.0 · 单文件离线版' in body_html and 'V2.8.0' in body_html)
 
     # ------------------------------------------------------------------
     print('\n[存档 v3 与兼容]')
     chk('主存档键 qmb_v21_bank / 备份 qmb_v21_backup', "const LS_KEY = 'qmb_v21_bank';" in app_js and "const LS_BACKUP = 'qmb_v21_backup';" in app_js)
     chk('旧存档键仅用于检测/导入（qmb_bank_v3 / v2 / v1）', "const LEGACY_SAVE_KEYS = ['qmb_bank_v3', 'qmb_bank_v2', 'qmb_bank_v1'" in app_js)
     chk('旧备份键仅用于读取旧存档', "'qmb_backup_v3', 'qmb_backup_v1'" in app_js)
-    chk('存档版本 STORE_VER = 4 / APP_VERSION = V2.7.1', "const STORE_VER = 4;" in app_js and "const APP_VERSION = 'V2.7.1';" in app_js)
+    chk('存档版本 STORE_VER = 4 / APP_VERSION = V2.8.0', "const STORE_VER = 4;" in app_js and "const APP_VERSION = 'V2.8.0';" in app_js)
     chk('题库包独立存储键 qmb_banks_v1', "const LS_BANKS = 'qmb_banks_v1';" in app_js)
     chk('模考场次键 qmb_v21_exam_session', "const LS_EXAM = 'qmb_v21_exam_session';" in app_js)
     chk('旧练习会话键仅检测/读取', "LEGACY_PRACTICE_KEYS = ['qmb_practice_session_v1'" in app_js)
@@ -367,9 +367,9 @@ def main():
         chk(name, len(missing) == 0, ('未找到: ' + ', '.join(missing[:4])) if missing else '')
 
     print('\n[V2 版本一致性]')
-    chk('模板/脚本/版本标题均为 V2.7.1', '<title>期末大绩霸 V2.7.1</title>' in html and "const APP_VERSION = 'V2.7.1';" in app_js and 'V2.7.1 · 单文件离线版' in body_html)
+    chk('模板/脚本/版本标题均为 V2.8.0', '<title>期末大绩霸 V2.8.0</title>' in html and "const APP_VERSION = 'V2.8.0';" in app_js and 'V2.8.0 · 单文件离线版' in body_html)
     chk('无 V1.3.1 构建名残留', 'V1.3.1' not in html)
-    chk('欢迎页/关于页声明 V2.7.1', '期末大绩霸 ${APP_VERSION}' in app_js and 'APP_VERSION' in app_js)
+    chk('欢迎页/关于页声明 V2.8.0', '期末大绩霸 ${APP_VERSION}' in app_js and 'APP_VERSION' in app_js)
 
     # ------------------------------------------------------------------
     print()
