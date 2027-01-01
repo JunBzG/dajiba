@@ -579,8 +579,8 @@ await test('手动检查更新 / 课程库刷新 / 不自动联网 / 下载直�
   eq(up.latest, '2.5.3', '读取 latest 版本');
   check(up.result, '展示检查结果');
   includes(up.text, '已是最新', '当前版本等于 latest 时提示已是最新');
-  check(up.links.some(h => /qimo-dajibaV2\.5\.2\.html/.test(h)), '全量 App 直链存在', up.links.filter(h => /qimo/.test(h)));
-  check(up.links.some(h => /qimo-dajibaV2\.5\.2-core\.html/.test(h)), '核心 App 直链存在');
+  check(up.links.some(h => /qimo-dajibaV2\.5\.3\.html/.test(h)), '全量 App 直链存在', up.links.filter(h => /qimo/.test(h)));
+  check(up.links.some(h => /qimo-dajibaV2\.5\.3-core\.html/.test(h)), '核心 App 直链存在');
   includes(up.text, '更新前请先导出完整备份', '更新页提醒先导出完整备份');
   // 离线失败：给出错误与 Release 入口
   await page.evaluate(() => { window.__failFetch = true; });
