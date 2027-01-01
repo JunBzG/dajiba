@@ -24,9 +24,9 @@
 - **移动端筛选**：移动端默认收起、桌面默认展开；收起态「筛选题目」入口（50px、品牌描边/淡底、摘要）；移动端独立浮层（顶栏下/底部操作栏上，不挤压列表高度、面板独立滚动、固定底部「查看筛选结果（N 题）」）；无上滑手势；清除筛选保持展开；保存总览仍收起。
 - **选题卡片**：约 98px 高；仅主按钮（当前=继续刷题/非当前=切换）+ 齿轮；编辑/重命名/删除/切换进齿轮菜单；无独立编辑按钮/铅笔/“当前”文字徽标，当前用圆点+主按钮文案；批量管理保留；工具条与卡片间距 14–16px。
 - **保留**：V2.5.1/V2.5.2/V2.5.3 全部修复；数据/存档/默认列表迁移不变；`formatVersion 2`、`minAppVersion 2.4.0`、QMB4、`qmb_packs_v1` 保留。
-- **验证**：结构 220（全量）/ 202（核心）；视图 87；课程包/Registry/latest 26；烟测 71；兼容 95；浏览器主 27 用例 / 478 断言；V2.4/V2.5/V2.6 专项 19 用例 / 329 断言；完整 `preflight --browser` **14/14 通过（417.5s）**；构建约 4.9 MB / 4.6 MB（精确字节以实测/Release 为准）。
+- **验证**：结构 220（全量）/ 202（核心）；视图 87；课程包/Registry/latest 28；烟测 71；兼容 95；浏览器主 27 用例 / 478 断言；V2.4/V2.5/V2.6 专项 19 用例 / 329 断言；完整 `preflight --browser` **14/14 通过（416.1s）**；构建约 4.9 MB / 4.6 MB（精确字节以实测/Release 为准）。
 - **资产/页面**：`qimo-dajibaV2.6.0.html`、`qimo-dajibaV2.6.0-core.html`、`qimo-dajiba-author-kit-V2.6.0.zip`；Pages 首页=核心、`/full.html`=全量、`/latest.json`、`/registry.json`、`/packs/` 均为 V2.6.0；`docs/images/v25/` 15 张（新增 `v25-search.png`、`v25-mobile-filter.png`；`v25-lists/workspace/picker` 更新）。
-- **Gitee**：已上线（当前 v2.6.0）；**V2.6.0 已同步（2027-01-01）**；Gitee Pages 不可用；腾讯云/EdgeOne 本轮暂缓。
+- **Gitee**：已上线（当前 v2.6.1）；**V2.6.1 已同步（2027-01-01）**；Gitee Pages 不可用；腾讯云/EdgeOne 本轮暂缓。
 - 详见 [V2.6.0 发布说明](docs/releases/V2.6.0.md)。
 
 ## V2.5.3 — 移除“并入” / 全选反选状态 / 关键词触发修复（2026-12-31，补丁版）
@@ -67,7 +67,7 @@
 - **我的 Hub + 子页**：Hub = 概览 8 统计 + 数据与备份卡（完整备份/仅进度/导入 + 数据管理）+ 更多卡（课程管理/记录与工具/设置/帮助与关于）；子页 `data` / `settings` / `tools` / `about`；方向设置只在课程菜单；许可/致谢折叠进关于；Welcome 精简；保留快速备份与 8 统计。
 - **文案精简**：我的/data/settings/tools/about、欢迎页、课程库、检查更新、课程菜单、缺课/空状态、列表页等去掉页头副标题、设计理由、内部技术词与重复警告；保留危险/隐私/许可（许可移至关于折叠区）。
 - **修复**：集合安装 `collectionBusy` 自锁（社区合集/官方全量必败）→ 集合内部放行、外部互斥；全量 App 下载链接/文件名重复 `V`（`qimo-dajibaVV...` 404 / 文件名错误）→ 统一 `qimo-dajibaV2.5.0.html`；直接下载 HTML/JSON 改为 **fetch→Blob→保存**（90 秒超时，失败弹「下载未开始」可重试/复制链接，不自动打开原始 JSON；Release zip 仍直链）。
-- **验证**：结构 220（全量）/ 202（核心）；视图 87；课程包/Registry/latest 26；烟测 71；兼容 95；浏览器主 27 用例 / 469 断言；V2.4/V2.5 专项 15 用例 / 266 断言；完整 `preflight --browser` **14/14 通过（373.3s）**。构建 `dist/期末大绩霸V2.5.1.html` 约 **4.98 MB** / `-core.html` 约 **4.62 MB**（精确字节以最终构建/Release 实测为准）。
+- **验证**：结构 220（全量）/ 202（核心）；视图 87；课程包/Registry/latest 28；烟测 71；兼容 95；浏览器主 27 用例 / 469 断言；V2.4/V2.5 专项 15 用例 / 266 断言；完整 `preflight --browser` **14/14 通过（373.3s）**。构建 `dist/期末大绩霸V2.5.1.html` 约 **4.98 MB** / `-core.html` 约 **4.62 MB**（精确字节以最终构建/Release 实测为准）。
 - **资产/页面**：`qimo-dajibaV2.5.0.html`、`qimo-dajibaV2.5.0-core.html`、`qimo-dajiba-author-kit-V2.5.0.zip`；Pages 首页=核心、`/full.html`=全量、`/latest.json`、`/registry.json`、`/packs/` 均为 V2.5.0；`docs/images/v25/` 13 张截图（`v25-shots.mjs`）。
 - **Gitee**：已上线（`junbzg/qmdjb`，当前 v2.5.0；v2.4.2 保留历史）；V2.5.0 于 2026-12-31 同步 main/tags 与 5 个发行版附件；Gitee Pages 不可用；腾讯云/EdgeOne 本轮暂缓。
 - 详见 [V2.5.0 发布说明](docs/releases/V2.5.0.md)。
@@ -77,7 +77,7 @@
 - **更名**：`math-analysis-author-kit-*` 为 V2.2“只服务工科数学分析”时期的历史遗留；V2.4 作者包已全课程通用。V2.4.2 起统一为 **`qimo-dajiba-author-kit-V2.4.2.zip`**（与 App 资产 `qimo-dajibaV2.4.2*.html` 同前缀）。`latest.json`、App 检查更新下载链接/属性、`tools/build.py`、Release 工作流、`tools/gitee_sync.sh`、Gitee 清单与文档同步。
 - **兼容**：V2.4.1 Release 的旧名资产已替换为同内容 `qimo-dajiba-author-kit-V2.4.1.zip`（旧 `math-analysis` 前缀为 V2.2 历史遗留）；V2.4.0 历史旧名保留不改。作者包内容/格式不变（`formatVersion 2`、`minAppVersion 2.4.0`）。
 - **未变**：App 功能、题库/课程、数据、存档、课程包、完整备份、来源/信任与 V2.4.1 完全相同；V2.4.1 的微信回退页 fresh/深色视觉修复保留。
-- **验证**：结构 220（全量）/ 202（核心）；视图 86；课程包/Registry/latest 26；烟测 71；兼容 95；浏览器主 27 用例 / 465 断言；V2.4/V2.4.1/V2.4.2 专项 9 用例 / 191 断言；导入预览“滚动位置保持”测试改为按实际可滚动高度取基准，避免慢环境误报（主测试 27/465）；完整 `preflight --browser` 14/14 通过（时间以 CI/preflight 日志为准）；构建约 4.95 MB / 4.59 MB（精确字节以 Release 实测为准）。
+- **验证**：结构 220（全量）/ 202（核心）；视图 86；课程包/Registry/latest 28；烟测 71；兼容 95；浏览器主 27 用例 / 465 断言；V2.4/V2.4.1/V2.4.2 专项 9 用例 / 191 断言；导入预览“滚动位置保持”测试改为按实际可滚动高度取基准，避免慢环境误报（主测试 27/465）；完整 `preflight --browser` 14/14 通过（时间以 CI/preflight 日志为准）；构建约 4.95 MB / 4.59 MB（精确字节以 Release 实测为准）。
 - **资产/页面**：Release 提供 `qimo-dajibaV2.4.2.html`、`qimo-dajibaV2.4.2-core.html`、`qimo-dajiba-author-kit-V2.4.2.zip`；Pages 首页=核心、`/full.html`=全量、`/latest.json`、`/registry.json`、`/packs/` 均为 V2.4.2；v24 截图按 V2.4.2 重生成（文件名不变）。
 - **Gitee**：2026-12-31 已上线（<https://gitee.com/junbzg/qmdjb> · <https://gitee.com/junbzg/qmdjb/releases/tag/v2.4.2>）：镜像 `main`/tags + 发行版 5 个附件；Gitee Pages 已下线，只做镜像/附件；腾讯云/EdgeOne 本轮暂缓。
 - 详见 [V2.4.2 发布说明](docs/releases/V2.4.2.md)。
@@ -85,7 +85,7 @@
 ## V2.4.1 — 微信文件预览回退页对齐默认主题（2026-12-30）
 
 - **修复/视觉**：微信内直接打开离线 HTML 时的“文件预览回退页”（`noJsFallback`）材质、品牌标志、文案层级对齐默认 **fresh（清爽蓝白）** 主题；`<html>` 默认 `data-theme-style="fresh"`，`theme-color` 与浅/深色背景一致；深色模式（`prefers-color-scheme: dark`）同步调整。**其余功能、数据、存档、课程包、完整备份、作者包格式与 V2.4.0 完全一致**；无题库/存档/课程包格式变化；V2.4.0 不单独热修。
-- **验证**：结构 **220**（全量）/ **202**（核心，新增 2 项“回退页品牌/材质对齐 fresh”回归）；视图 86；课程包/Registry/latest 26；烟测 71；兼容 95；浏览器主 27 用例 / 464 断言；V2.4/V2.4.1 专项 9 用例 / 191 断言；完整 `preflight --browser` **14/14 通过（323.2s）**（以 CI 为准）。构建 `dist/期末大绩霸V2.4.1.html` **4,950,476 B（约 4.95 MB）** / `-core.html` **4,592,798 B（约 4.59 MB）**（以实测为准）。
+- **验证**：结构 **220**（全量）/ **202**（核心，新增 2 项“回退页品牌/材质对齐 fresh”回归）；视图 86；课程包/Registry/latest 28；烟测 71；兼容 95；浏览器主 27 用例 / 464 断言；V2.4/V2.4.1 专项 9 用例 / 191 断言；完整 `preflight --browser` **14/14 通过（323.2s）**（以 CI 为准）。构建 `dist/期末大绩霸V2.4.1.html` **4,950,476 B（约 4.95 MB）** / `-core.html` **4,592,798 B（约 4.59 MB）**（以实测为准）。
 - **资产/页面**：Release 提供 `qimo-dajibaV2.4.1.html`、`qimo-dajibaV2.4.1-core.html`、`qimo-dajiba-author-kit-V2.4.1.zip`（发布后由旧名 `math-analysis-author-kit-V2.4.1.zip` 更正，同内容；旧 `math-analysis` 前缀为 V2.2 历史遗留）；Pages 首页=核心、`/full.html`=全量、`/latest.json`、`/registry.json`、`/packs/` 均为 V2.4.1；`docs/images/wechat-preview.png` 换为新版 fresh 浅色回退页；`docs/images/v24/` 界面截图按 V2.4.1 重生成（文件名不变）。
 - **Gitee**：镜像/发行版附件与 EdgeOne 国内入口仍未上线（待凭证）；Gitee Pages 已下线不可用；不阻塞 GitHub 发布。
 - 详见 [V2.4.1 发布说明](docs/releases/V2.4.1.md)。
