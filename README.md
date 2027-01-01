@@ -77,7 +77,7 @@ V2.7.1 的 15 张真实构建截图（1280×900；`v25-me-mobile` 为 390×844�
 - **课程/方向 icon**：课程徽标优先用 `course.icon`（∫ / 🤖 / 📕 / 🏛️，最多 4 字符）否则首字；方向 icon 在知识卡方向芯片/章节、列表构建器/工作区方向筛选、方向设置/已屏蔽提示显示；旧 SVG UI sprite 保留。
 - **图标与 manifest**：单文件内只保留 32×32 favicon（约 2.6 KB PNG）；192/512/maskable/apple-touch/favicon.ico 作为 Pages 静态文件 + `site.webmanifest`（`display: standalone`）。**不做 Service Worker / 完整 PWA**；「添加到主屏幕/桌面快捷方式」以浏览器能力为准，不承诺与原生 App 相同体验。V2.2.0 的图标截断问题在 V2.4.0 修复（未热修 V2.2.0）。
 - **作者包 V2.7.1（全课程通用）**：`formatVersion 2`（V2.4.0 引入，旧 v1 继续可导入）；可选新元数据 `packVersion/updatedAt/author/authorUrl/license/homepage/credits/changelog/minAppVersion/packFormatVersion/sha256`；`course` 可含 `updatedAt/version/.../idAliases`；校验器/预览器/模板/示例/README 源码在 [docs/handoff/题库作者包/](docs/handoff/题库作者包/README.md)；完整 zip 是 Release 资产 [qimo-dajiba-author-kit-V2.7.1.zip](https://github.com/JunBzG/dajiba/releases/download/v2.7.1/qimo-dajiba-author-kit-V2.7.1.zip)、不入库；格式/元数据口径不变（`formatVersion 2`、`minAppVersion 2.4.0` 保留）。命名：V2.2 的 `math-analysis-author-kit-*` 只适用当时；V2.4.1 旧名已更正；V2.4.2 起统一 `qimo-dajiba-author-kit-*`。单包 ≤3 MB / ≤3000 题；只收 JSON/文本/LaTeX，禁 HTML/脚本/图片/SVG/PDF。
-- **社区**：同一仓库不同目录——`packs/official/`（由 `courses/` 生成，带 SHA-256）与 `packs/community/`（当前含示例 `demo-course`：原创 7 题 + 知识卡，作者 JunBzG；以及 `xigai-obj`：习概客观题 234 题，作者 BzGJun，依据 JunBzG 的习概课程包改写（题型不符合北京理工大学2026届2026-2027学年第二学期习概课程考纲，仅供复习参考）；均 CC BY-NC-SA 4.0，**未验证**，不进预装/核心/默认）；`packs/registry.json` 由构建生成（4 官方 + 2 社区，集合 `all-official` / `community`）。社区“全量”= 社区集合安装进同一 App，**不做社区 App**；举报/下架走 Issues；作者必须明确许可。
+- **社区**：同一仓库不同目录——`packs/official/`（由 `courses/` 生成，带 SHA-256）与 `packs/community/`（当前含示例 `demo-course`：原创 7 题 + 知识卡，作者 JunBzG；以及 `xigai-obj`：习概客观题 633 题（静态子集 468 题，含 52 道多选动态选项池与 39 道动态挖空；另有 165 道源主观题动态命题），作者 BzGJun，依据 JunBzG 的习概课程包改写（题型不符合北京理工大学2026届2026-2027学年第二学期习概课程考纲，仅供复习参考）；均 CC BY-NC-SA 4.0，**未验证**，不进预装/核心/默认）；`packs/registry.json` 由构建生成（4 官方 + 2 社区，集合 `all-official` / `community`）。社区“全量”= 社区集合安装进同一 App，**不做社区 App**；举报/下架走 Issues；作者必须明确许可。
 - **为备考保留的细节**：章节知识卡 / 易错提醒、例题集中练、错题连对 3 次移出、填空类型与算术符号条、人工认可、答题日志、笔记、全屏专注、KaTeX、方向屏蔽、选项乱序（内容/字母/解析区间重映射）、材料框、左右滑切题、证明题 `short+kind:"proof"`。
 - **进度模型（V2.1.0 起）**：`progress[key] = { done, mastery, right, wrong, attempts, wrongBook, streak, due, lastAt, lastResult, sec }`，跨列表/跨模式共享；`mastery = clamp(净答对×5, 0, 100)`；闪记只写 done/mastery/due/历史，不进正确率/错题本/连对；速览只读不写；错→次日、对→清除、闪记→1/3/7 天。
 - **四个一级入口**：**刷题 / 选题 / 模考 / 我的**，默认进入刷题；课程切换在顶栏/侧栏课程胶囊与「我的 → 课程管理」。首页（原刷题页）：课程概览（默认折叠、仅手动展开/收起）、动态范围 `全部 / 错题 / 收藏 / 薄弱 / 未刷`、最近自建列表、大卡片（模式下拉、范围信息、知识卡/例题入口、编辑入口）、本轮设置；开始/继续学习为底部悬浮胶囊。V2.7.1 保留 V2.1–V2.5 的刷题、模考与自评细节。
@@ -128,7 +128,7 @@ python3 tools/build.py
 │   ├── template.html      # 页面骨架（侧边栏/底栏、顶栏、运行栏、SVG sprite、占位符）
 │   ├── build.py           # 拼接模块、内联 CSS/数据/KaTeX，生成 full/core + Pages 资产 + packs/latest
 │   ├── check_icons.py     # 图标/manifest/单文件 favicon 检查（防截断/闭合/字节预算）
-│   ├── check_packs.py     # 课程包 / Registry / latest 一致性检查（26 项）
+│   ├── check_packs.py     # 课程包 / Registry / latest 一致性检查（28 项）
 │   ├── gitee_sync.sh      # Gitee 镜像推送 + 发行版附件同步脚本（见 Gitee 清单）
 │   └── katex/             # 内联 KaTeX 0.16.47（MIT，含 LICENSE）
 ├── courses/               # 官方课程源文件（JSON）与命题规范
@@ -197,9 +197,10 @@ cd ../..
 node tests/browser/run.mjs      # 27 个用例 / 478 条断言：首页、列表与工作区、检索/标签、并集/交集、模考、导入导出、Hub、默认列表迁移等
 node tests/browser/compat.mjs   # 95 条断言：旧存档兼容（v1/v2/v3、QMB1–QMB4、旧默认列表迁移、旧键隔离）
 node tests/browser/v24.mjs      # 20 个用例 / 346 条断言：V2.4/V2.5/V2.6 专项（核心全量、来源、IDB、幽灵、完整备份、Hub、下载、集合安装、默认列表迁移、检索/标签、移动端筛选、卡片）
+node tests/browser/dynamic.mjs  # 57 条断言：动态选项池、命题卡闪记/答后自动卡、动态挖空、混合列表、静态回退
 ```
 
-> 本轮验证：主测试 **27 个用例 / 478 条断言**、`compat.mjs` **95 条**、`v24.mjs` **20 个用例 / 346 条断言**均通过；完整 `preflight --browser` **14/14 通过**（430.0s，含构建/双结构/图标/包校验/烟测/三套浏览器测试）；最终以 CI / `preflight` 日志及 `tests/artifacts/` 为准。
+> 本轮验证：主测试 **27 个用例 / 478 条断言**、`compat.mjs` **95 条**、`v24.mjs` **20 个用例 / 346 条断言**、`dynamic.mjs` **57 条**均通过；完整 `preflight --browser` **15/15 通过**（442.6s；含构建/双结构/图标/包校验/烟测/四套浏览器测试）；最终以 CI / `preflight` 日志及 `tests/artifacts/` 为准。
 
 ### 一键发布前检查
 

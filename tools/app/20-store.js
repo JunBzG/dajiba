@@ -304,7 +304,7 @@ function esc(s){
     .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 }
 const bt = () => '<code class="inl">' + String.fromCharCode(96);
-const LET = 'ABCDE';
+const LET = 'ABCDEFGHIJ';
 function rngFrom(seed){
   let a = seed >>> 0;
   return function(){
@@ -396,6 +396,7 @@ function defaultSettings(){
     mixWeights: {},
     examBlueprint: {},
     examRevealMode: {},
+    examAutoCard: {},
     examTemplates: {},
     courseOrder: [],
     removedBundled: [],
@@ -404,11 +405,11 @@ function defaultSettings(){
   };
 }
 function defaultModeOpts(mode){
-  if (mode === 'seq') return { weakFirst: false };
-  if (mode === 'rand') return {};
+  if (mode === 'seq') return { weakFirst: false, autoCard: true };
+  if (mode === 'rand') return { autoCard: true };
   if (mode === 'remember') return { order: 'due' };
   if (mode === 'overview') return { order: 'original' };
-  if (mode === 'quick') return { sec: 15 };
+  if (mode === 'quick') return { sec: 15, autoCard: true };
   return {};
 }
 function normalizeModeOpts(mode, o){
@@ -416,6 +417,7 @@ function normalizeModeOpts(mode, o){
   const src = (o && typeof o === 'object') ? o : {};
   const out = Object.assign({}, base);
   if ('weakFirst' in base) out.weakFirst = !!src.weakFirst;
+  if ('autoCard' in base) out.autoCard = src.autoCard !== false;
   if ('order' in base){
     const allowed = mode === 'remember' ? ['due', 'original', 'random'] : ['original', 'random'];
     out.order = allowed.indexOf(src.order) >= 0 ? src.order : base.order;
@@ -442,6 +444,7 @@ function blankStore(){
     progress: {},                 // 题目级进度（全局共享）
     fav: {}, notes: {},
     exam: [], history: [],        // 模考报告 / 事件日志
+    examDynamic: [], historyDynamic: [], // 动态题实例；旧 App 不读取
     lists: [],
     scopeByCourse: {},            // 每门课记住当前范围
     recentListIds: [],            // 最近使用的列表（自建 + 被使用的默认）
@@ -649,6 +652,8 @@ function ensureDefaultLists(){
   if (!S.notes || typeof S.notes !== 'object') { S.notes = {}; changed = true; }
   if (!Array.isArray(S.exam)) { S.exam = []; changed = true; }
   if (!Array.isArray(S.history)) { S.history = []; changed = true; }
+  if (!Array.isArray(S.examDynamic)) { S.examDynamic = []; changed = true; }
+  if (!Array.isArray(S.historyDynamic)) { S.historyDynamic = []; changed = true; }
   // 旧临时今日列表在新版不再保留（主存档由导入转换时也会丢弃）；仅保留普通列表
   const ephemeral = S.lists.filter(l => l && l.ephemeral);
   if (ephemeral.length){
@@ -801,6 +806,17 @@ function scopeBaseKeysFor(st, scope, cid){
   return [];
 }
 function scopeBaseKeys(scope, cid){ return scopeBaseKeysFor(S, scope, cid); }
+/** 当前范围是否至少有一道可解析到命题卡的题（只见 propositionId，不把普通 points 当卡） */
+function scopeHasPropositionCards(scope, st){
+  const keys = scopeBaseKeysFor(st || S, scope || currentScope(), S.course) || [];
+  for (const k of keys){
+    const q = BY_KEY[k];
+    if (!q || !q.propositionId) continue;
+    const c = courseOf(q);
+    if (c && c.propositions && c.propositions[q.propositionId]) return true;
+  }
+  return false;
+}
 
 /** 当前模式设置快照（用于轮次、变更比较） */
 function roundSettingsSnapshotFor(st, mode, scope){
@@ -863,7 +879,7 @@ function normalizeRound(rd, mode){
     answers: obj(rd.answers), correct: obj(rd.correct), picked: obj(rd.picked),
     drafts: obj(rd.drafts), fillDrafts: obj(rd.fillDrafts), pointSel: obj(rd.pointSel), pointNo: obj(rd.pointNo),
     submitted: obj(rd.submitted), pointCur: obj(rd.pointCur), pointExpanded: obj(rd.pointExpanded), pointSnap: obj(rd.pointSnap),
-    ansSec: obj(rd.ansSec), disp: obj(rd.disp), seen: obj(rd.seen),
+    ansSec: obj(rd.ansSec), disp: obj(rd.disp), seen: obj(rd.seen), instances: obj(rd.instances),
     startedAt: Number(rd.startedAt) || Date.now(),
     updatedAt: Number(rd.updatedAt) || Date.now(),
     completed: !!rd.completed || (Number(rd.i) >= keys.length),
@@ -1045,13 +1061,24 @@ function isWrongBook(key){ const p = progressOf(key); return !!(p && p.wrongBook
 
 function recordHistory(q, correct, sec, mode, answer, disp){
   if (!q) return;
-  S.history = Array.isArray(S.history) ? S.history : [];
-  S.history.push({
+  const inst = q._instance || (sess && sess.instances && sess.instances[q.key]) || null;
+  const dyn = !!(inst && (q.optionPool || q.blankPool || inst.optionMeta || inst.blankMeta));
+  let target;
+  if (dyn){
+    S.historyDynamic = Array.isArray(S.historyDynamic) ? S.historyDynamic : [];
+    target = S.historyDynamic;
+  } else {
+    S.history = Array.isArray(S.history) ? S.history : [];
+    target = S.history;
+  }
+  const entry = {
     at: Date.now(), id: q.key, course: q.course || S.course,
     ok: !!correct, sec: sec || 0, mode: mode || (sess && sess.mode) || 'practice',
     answer: answerSnapshot(q, answer),
     disp: (Array.isArray(disp) && disp.length) ? disp.slice() : null
-  });
+  };
+  if (dyn && inst) entry.instance = deepClone(inst);
+  target.push(entry);
   trimHistory();
 }
 function answerSnapshot(q, resp){
@@ -1063,6 +1090,12 @@ function answerSnapshot(q, resp){
   }
   if (q.type === 'fill') return { values: Array.isArray(resp) ? resp.slice() : [] };
   return { picked: Array.isArray(resp) ? resp.slice() : [] };
+}
+function allHistory(){
+  return [].concat(Array.isArray(S.history) ? S.history : [], Array.isArray(S.historyDynamic) ? S.historyDynamic : []);
+}
+function allExamReports(){
+  return [].concat(Array.isArray(S.exam) ? S.exam : [], Array.isArray(S.examDynamic) ? S.examDynamic : []).filter(e => e && e.at).sort((a, b) => (b.at || 0) - (a.at || 0));
 }
 /** 客观/自评考试/普通答题：二值判定；写 right/wrong/attempts/错题本/连对/熟练度/due */
 function recordAnswer(q, correct, sec, mode, answer, skipHistory, disp){
@@ -1189,10 +1222,14 @@ function allOverall(){
 let saveTimer = null, savePending = false;
 function trimHistory(){
   if (!Array.isArray(S.history)) S.history = [];
+  if (!Array.isArray(S.historyDynamic)) S.historyDynamic = [];
   if (S.history.length > HISTORY_MAX) S.history.splice(0, S.history.length - HISTORY_MAX);
+  if (S.historyDynamic.length > HISTORY_MAX) S.historyDynamic.splice(0, S.historyDynamic.length - HISTORY_MAX);
   let raw = JSON.stringify(S);
-  while (S.history.length > 50 && raw.length > STORE_CHAR_BUDGET){
-    S.history.splice(0, Math.max(1, Math.ceil(S.history.length * 0.15)));
+  while ((S.history.length > 50 || S.historyDynamic.length > 50) && raw.length > STORE_CHAR_BUDGET){
+    if (S.historyDynamic.length >= S.history.length && S.historyDynamic.length > 20) S.historyDynamic.splice(0, Math.max(1, Math.ceil(S.historyDynamic.length * 0.2)));
+    else if (S.history.length > 20) S.history.splice(0, Math.max(1, Math.ceil(S.history.length * 0.2)));
+    else break;
     raw = JSON.stringify(S);
   }
 }
@@ -1208,8 +1245,10 @@ function writeStore(){
   let raw = JSON.stringify(S);
   let saved = safeSet(LS_KEY, raw);
   if (!saved && STORAGE_OK){
-    while (S.history.length > 20){
-      S.history.splice(0, Math.max(1, Math.ceil(S.history.length * 0.25)));
+    while (S.history.length > 20 || S.historyDynamic.length > 20){
+      if (S.historyDynamic.length >= S.history.length && S.historyDynamic.length > 20) S.historyDynamic.splice(0, Math.max(1, Math.ceil(S.historyDynamic.length * 0.25)));
+      else if (S.history.length > 20) S.history.splice(0, Math.max(1, Math.ceil(S.history.length * 0.25)));
+      else break;
       raw = JSON.stringify(S);
       if (safeSet(LS_KEY, raw)){ saved = true; break; }
     }
@@ -1364,9 +1403,14 @@ function normalizeStore(input){
   st.rounds = rounds;
   st.history = Array.isArray(st.history) ? st.history.filter(e => e && e.at && e.id) : [];
   if (st.history.length > HISTORY_MAX) st.history = st.history.slice(-HISTORY_MAX);
+  st.historyDynamic = Array.isArray(st.historyDynamic) ? st.historyDynamic.filter(e => e && e.at && e.id) : [];
+  if (st.historyDynamic.length > HISTORY_MAX) st.historyDynamic = st.historyDynamic.slice(-HISTORY_MAX);
   st.exam = Array.isArray(st.exam) ? st.exam.filter(e => e && e.at) : [];
   if (st.exam.length > EXAM_REPORT_MAX) st.exam.length = EXAM_REPORT_MAX;
   st.exam.sort((a, b) => b.at - a.at);
+  st.examDynamic = Array.isArray(st.examDynamic) ? st.examDynamic.filter(e => e && e.at) : [];
+  if (st.examDynamic.length > EXAM_REPORT_MAX) st.examDynamic.length = EXAM_REPORT_MAX;
+  st.examDynamic.sort((a, b) => b.at - a.at);
   // 幽灵课程/存档 manifest：只保留元数据，不存题库正文；旧存档无此字段则空
   st.packs = (Array.isArray(st.packs) ? st.packs : []).filter(p => p && p.id).map(p => ({
     id: String(p.id),
@@ -1578,8 +1622,12 @@ function applyIdAliases(st){
   if (st.notes && typeof st.notes === 'object'){
     Object.keys(st.notes).forEach(k => { const nk = map[k]; if (!nk) return; if (!st.notes[nk] || !String(st.notes[nk]).trim()) st.notes[nk] = st.notes[k]; delete st.notes[k]; changed++; });
   }
-  if (Array.isArray(st.history)) st.history.forEach(e => { if (e && e.id && map[e.id]){ e.id = map[e.id]; changed++; } });
-  if (Array.isArray(st.exam)) st.exam.forEach(r => (r && r.rows || []).forEach(row => { if (row && row.id && map[row.id]){ row.id = map[row.id]; changed++; } }));
+  ['history', 'historyDynamic'].forEach(field => {
+    if (Array.isArray(st[field])) st[field].forEach(e => { if (e && e.id && map[e.id]){ e.id = map[e.id]; changed++; } });
+  });
+  ['exam', 'examDynamic'].forEach(field => {
+    if (Array.isArray(st[field])) st[field].forEach(r => (r && r.rows || []).forEach(row => { if (row && row.id && map[row.id]){ row.id = map[row.id]; changed++; } }));
+  });
   if (Array.isArray(st.lists)) st.lists.forEach(l => {
     if (!l || !Array.isArray(l.keys)) return;
     l.keys = unique(l.keys.map(k => mk(k)));
@@ -1663,8 +1711,8 @@ function storeCounts(store){
   const review = Object.keys(s.progress).filter(k => s.progress[k] && (s.progress[k].due || 0) > 0).length;
   return {
     q, wrong, fav, notes, lists, rounds,
-    exam: Array.isArray(s.exam) ? s.exam.length : 0,
-    history: Array.isArray(s.history) ? s.history.length : 0,
+    exam: (Array.isArray(s.exam) ? s.exam.length : 0) + (Array.isArray(s.examDynamic) ? s.examDynamic.length : 0),
+    history: (Array.isArray(s.history) ? s.history.length : 0) + (Array.isArray(s.historyDynamic) ? s.historyDynamic.length : 0),
     review
   };
 }
@@ -1800,7 +1848,7 @@ function mergeStores(baseIn, incIn){
   });
   // 本机是否为空壳（首次导入/新手用户）：空壳合并应继承存档的当前范围、最近列表与各模式轮次
   const pristine = !Object.keys(base.progress || {}).length && !Object.keys(base.fav || {}).length
-    && !Object.keys(base.notes || {}).length && !(base.history || []).length && !(base.exam || []).length
+    && !Object.keys(base.notes || {}).length && !(base.history || []).length && !(base.historyDynamic || []).length && !(base.exam || []).length && !(base.examDynamic || []).length
     && !Object.keys(base.rounds || {}).length && !(base.recentListIds || []).length
     && !(base.lists || []).length;
   Object.keys(inc.progress || {}).forEach(k => {
@@ -1852,6 +1900,7 @@ function mergeStores(baseIn, incIn){
     // 完整备份通过 packs 显式安装/恢复，且覆盖模式直接采用存档状态。
     base.set.removedBundled = localRemoved;
     base.history = base.history || [];
+    base.historyDynamic = base.historyDynamic || [];
   } else {
     // 最近列表：保留本机；若本机为空，继承存档；其余追加至 8 个
     base.recentListIds = Array.isArray(base.recentListIds) ? base.recentListIds : [];
@@ -1876,20 +1925,26 @@ function mergeStores(baseIn, incIn){
       if (ir.scopeKey === curKey){ base.rounds[m] = deepClone(ir); report.roundsAdopted++; }
     });
   }
-  // 模考去重
-  (inc.exam || []).forEach(e => { if (e && e.at && !base.exam.some(x => x.at === e.at)) base.exam.push(e); });
-  base.exam.sort((a, b) => b.at - a.at);
-  if (base.exam.length > EXAM_REPORT_MAX) base.exam.length = EXAM_REPORT_MAX;
-  // 日志去重
-  const seenHist = new Set((base.history || []).map(e => e && (e.id + '|' + e.at + '|' + (e.mode || ''))));
-  (inc.history || []).forEach(e => {
-    if (!e || !e.at || !e.id) return;
-    const k = e.id + '|' + e.at + '|' + (e.mode || '');
-    if (seenHist.has(k)) return;
-    seenHist.add(k); base.history.push(e);
+  // 模考去重（静态 + 动态）
+  ['exam', 'examDynamic'].forEach(field => {
+    base[field] = base[field] || [];
+    (inc[field] || []).forEach(e => { if (e && e.at && !base[field].some(x => x.at === e.at)) base[field].push(e); });
+    base[field].sort((a, b) => b.at - a.at);
+    if (base[field].length > EXAM_REPORT_MAX) base[field].length = EXAM_REPORT_MAX;
   });
-  base.history.sort((a, b) => (a.at || 0) - (b.at || 0));
-  if (base.history.length > HISTORY_MAX) base.history = base.history.slice(-HISTORY_MAX);
+  // 日志去重（静态 + 动态）
+  ['history', 'historyDynamic'].forEach(field => {
+    base[field] = base[field] || [];
+    const seenHist = new Set((base[field] || []).map(e => e && (e.id + '|' + e.at + '|' + (e.mode || ''))));
+    (inc[field] || []).forEach(e => {
+      if (!e || !e.at || !e.id) return;
+      const k = e.id + '|' + e.at + '|' + (e.mode || '');
+      if (seenHist.has(k)) return;
+      seenHist.add(k); base[field].push(e);
+    });
+    base[field].sort((a, b) => (a.at || 0) - (b.at || 0));
+    if (base[field].length > HISTORY_MAX) base[field] = base[field].slice(-HISTORY_MAX);
+  });
   // 笔记：本机优先
   Object.keys(inc.notes || {}).forEach(k => {
     const v = inc.notes[k];

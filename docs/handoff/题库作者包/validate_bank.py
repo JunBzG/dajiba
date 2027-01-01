@@ -296,7 +296,11 @@ def validate_course(meta, errs, warns):
             ch = b['choose']
             if not isinstance(ch, dict) or not isinstance(ch.get('n'), int) or not isinstance(ch.get('from'), int) or ch['n'] <= 0 or ch['from'] < ch['n']:
                 warns.append(f'{tag}.choose 建议为 {{"n":要选数,"from":候选数}} 且 from>=n')
-    return {'id': cid, 'dirs': set(dir_keys), 'exam': exam, 'blueprint': bp}
+    props = meta.get('propositions')
+    if props is not None and not isinstance(props, dict):
+        errs.append('course.propositions 必须是对象')
+        props = {}
+    return {'id': cid, 'dirs': set(dir_keys), 'exam': exam, 'blueprint': bp, 'propositions': props or {}}
 
 
 def Number(v):
@@ -321,6 +325,124 @@ def scan_forbidden_text(obj, tag, errs):
         for v in obj:
             scan_forbidden_text(v, tag, errs)
 
+
+def validate_dynamic_fill(q, tag, errs, warns):
+    """V2.8 动态挖空：sentence + blankPool；静态 stem/blanks 仍是回退。"""
+    if q.get('type') != 'fill':
+        errs.append(f'{tag}: blankPool/sentence 只能用于 fill')
+        return
+    s = str(q.get('sentence') or '')
+    if not s.strip():
+        errs.append(f'{tag}: 动态填空题缺 sentence'); return
+    pool = q.get('blankPool')
+    if not isinstance(pool, list) or not pool:
+        errs.append(f'{tag}: 动态填空题缺 blankPool'); return
+    spans = []
+    seen = set()
+    for i, it in enumerate(pool):
+        if not isinstance(it, dict) or not str(it.get('text') or '').strip():
+            errs.append(f'{tag}: blankPool[{i}] 缺 text'); continue
+        t = str(it.get('text')).strip()
+        if t in seen:
+            errs.append(f'{tag}: blankPool 文本重复：{t[:40]}'); continue
+        seen.add(t)
+        if s.count(t) != 1:
+            errs.append(f'{tag}: blankPool 短语在 sentence 中出现 {s.count(t)} 次（必须恰好 1 次）：{t[:40]}')
+        pos = s.find(t)
+        if pos >= 0: spans.append((pos, pos + len(t), t))
+        acc = it.get('accept')
+        if not isinstance(acc, list) or not acc or not all(isinstance(x, str) and x.strip() for x in acc):
+            errs.append(f'{tag}: blankPool[{i}].accept 必须是非空字符串数组')
+    spans.sort()
+    for a, b in zip(spans, spans[1:]):
+        if b[0] < a[1]:
+            errs.append(f'{tag}: blankPool 短语重叠：{a[2]!r} / {b[2]!r}')
+    if len(pool) < 2:
+        warns.append(f'{tag}: 动态填空题只有 1 个可挖空短语，普通模式无法做到 1–2 空变化')
+    draw = q.get('draw')
+    if draw is not None:
+        if not isinstance(draw, dict):
+            errs.append(f'{tag}: draw 必须是对象')
+        else:
+            bl = draw.get('blanks')
+            if not isinstance(bl, list) or len(bl) != 2 or not all(isinstance(x, int) for x in bl) or bl[0] < 1 or bl[1] < bl[0]:
+                errs.append(f'{tag}: draw.blanks 需为 [min,max] 且 min>=1')
+            elif bl[1] > len(pool):
+                warns.append(f'{tag}: draw.blanks 上限 {bl[1]} 大于 blankPool {len(pool)}，实际会截断')
+
+def validate_dynamic_question(q, tag, meta, errs, warns):
+    """V2.8 动态选项池：points/optionPool/draw/propositionId 的可选集校验。"""
+    pid = q.get('propositionId')
+    prop = None
+    if pid:
+        props = meta.get('propositions') if isinstance(meta, dict) else None
+        prop = props.get(pid) if isinstance(props, dict) else None
+        if not isinstance(prop, dict):
+            errs.append(f'{tag}: propositionId={pid!r} 未在 course.propositions 中找到')
+    pts = q.get('points')
+    if not pts and prop: pts = prop.get('points')
+    if not isinstance(pts, list) or not pts:
+        errs.append(f'{tag}: 动态题需要 points 或可解析的 propositionId 命题卡')
+    else:
+        seen_pts = set()
+        for pi, p in enumerate(pts):
+            if not isinstance(p, dict) or not str(p.get('text') or '').strip():
+                errs.append(f'{tag}: 动态 points[{pi}] 缺 text'); continue
+            t = str(p.get('text'))
+            if t in seen_pts:
+                errs.append(f'{tag}: 动态 points 文本重复：{t[:50]}')
+            seen_pts.add(t)
+            if not str(p.get('why') or '').strip():
+                warns.append(f'{tag}: 动态 points[{pi}] 缺 why（逐项解析会不完整）')
+    pool = q.get('optionPool')
+    if not isinstance(pool, dict):
+        errs.append(f'{tag}: optionPool 必须是对象（wrong/confusing/irrelevant）')
+    else:
+        seen = set(str(p.get('text')) for p in (pts or []) if isinstance(p, dict))
+        whys = [str(p.get('why') or '') for p in (pts or []) if isinstance(p, dict)]
+        for cat in ('wrong', 'confusing', 'irrelevant'):
+            arr = pool.get(cat)
+            if not isinstance(arr, list):
+                errs.append(f'{tag}: optionPool.{cat} 必须是数组')
+                continue
+            for ii, it in enumerate(arr):
+                if not isinstance(it, dict) or not str(it.get('text') or '').strip():
+                    errs.append(f'{tag}: optionPool.{cat}[{ii}] 缺 text'); continue
+                t = str(it.get('text'))
+                if t in seen:
+                    errs.append(f'{tag}: optionPool.{cat}[{ii}] 与 points/其他池文本重复：{t[:50]}')
+                seen.add(t)
+                wy = str(it.get('why') or '')
+                if not wy.strip():
+                    errs.append(f'{tag}: optionPool.{cat}[{ii}] 缺 why')
+                whys.append(wy)
+        if pool.get('irrelevant') and not re.search(r'属于|包括|答案要点|要点|下列', str(q.get('stem') or '')):
+            warns.append(f'{tag}: 使用了 irrelevant 池但题干未限定“属于本命题/答案要点”，可能产生歧义')
+    for wy in whys:
+        if re.search(r'(?<![A-Za-z])[A-J](?![A-Za-z])', wy):
+            warns.append(f'{tag}: 选项 why 中出现选项字母引用，会随乱序/抽题错位：{wy[:40]}')
+    draw = q.get('draw')
+    if not isinstance(draw, dict):
+        errs.append(f'{tag}: 动态题缺 draw 对象')
+    else:
+        def rng(key):
+            v = draw.get(key)
+            if not isinstance(v, list) or len(v) != 2 or not all(isinstance(x, int) for x in v):
+                errs.append(f'{tag}: draw.{key} 需为两个整数 [min, max]'); return None
+            if v[0] < 0 or v[1] < v[0]:
+                errs.append(f'{tag}: draw.{key} 区间非法：{v}'); return None
+            return v
+        total = rng('total'); correct = rng('correct')
+        for k in ('wrong', 'confusing', 'irrelevant'): rng(k)
+        if total and total[1] > 10:
+            errs.append(f'{tag}: draw.total 上限超过 10')
+        if correct:
+            if correct[0] < 1:
+                errs.append(f'{tag}: draw.correct 下限不能小于 1')
+            if q.get('type') == 'single' and correct != [1, 1]:
+                warns.append(f'{tag}: single 题 draw.correct 建议为 [1,1]')
+        if q.get('type') == 'multi' and correct and correct[1] < 1:
+            errs.append(f'{tag}: 动态多选至少需要可抽 1 个正确项')
 
 def validate_questions(data, path, meta, seen_ids, seen_stems, course_dir_keys, errs, warns, pack_mode=False):
     name = os.path.basename(path)
@@ -360,20 +482,20 @@ def validate_questions(data, path, meta, seen_ids, seen_stems, course_dir_keys, 
         opts = q.get('options') or []
         ans = q.get('answer') or []
         if typ == 'single':
-            if not isinstance(opts, list) or len(opts) not in (4, 5):
-                errs.append(f'{tag}: 单选 options 必须 4–5 项')
+            if not isinstance(opts, list) or not (4 <= len(opts) <= 10):
+                errs.append(f'{tag}: 单选 options 必须 4–10 项')
             if not isinstance(ans, list) or len(ans) != 1:
                 errs.append(f'{tag}: 单选 answer 必须恰好 1 项')
-            elif isinstance(opts, list) and ans[0] not in 'ABCDE'[:len(opts)]:
+            elif isinstance(opts, list) and ans[0] not in 'ABCDEFGHIJ'[:len(opts)]:
                 errs.append(f'{tag}: 单选答案 {ans[0]} 超出选项范围')
         elif typ == 'multi':
-            if not isinstance(opts, list) or len(opts) not in (4, 5):
-                errs.append(f'{tag}: 多选 options 必须 4–5 项')
-            if not isinstance(ans, list) or len(ans) < 2:
-                errs.append(f'{tag}: 多选 answer 至少 2 项')
+            if not isinstance(opts, list) or not (4 <= len(opts) <= 10):
+                errs.append(f'{tag}: 多选 options 必须 4–10 项')
+            if not isinstance(ans, list) or len(ans) < 1:
+                errs.append(f'{tag}: 多选 answer 至少 1 项')
             elif len(set(ans)) != len(ans):
                 errs.append(f'{tag}: 多选 answer 有重复')
-            elif isinstance(opts, list) and any(a not in 'ABCDE'[:len(opts)] for a in ans):
+            elif isinstance(opts, list) and any(a not in 'ABCDEFGHIJ'[:len(opts)] for a in ans):
                 errs.append(f'{tag}: 多选答案超出选项范围')
         elif typ == 'judge':
             if ans not in (['T'], ['F']):
@@ -421,6 +543,10 @@ def validate_questions(data, path, meta, seen_ids, seen_stems, course_dir_keys, 
                         warns.append(f'{tag}: points[{pi}].weight={w} 偏大，建议 1–4')
         if typ in ('calc', 'short') and not pts:
             warns.append(f'{tag}: 主观题没有 points，将退化为“答对了/没答对”二选')
+        if q.get('optionPool') or q.get('propositionId'):
+            validate_dynamic_question(q, tag, meta, errs, warns)
+        if q.get('blankPool') or q.get('sentence'):
+            validate_dynamic_fill(q, tag, errs, warns)
         # forbidden images / embedded html/script/svg/pdf
         found_img = [k for k in q if str(k).lower() in IMAGE_KEYS]
         for k in found_img:

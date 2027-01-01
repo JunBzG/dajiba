@@ -14,6 +14,7 @@ function customExamBP(c){
 function examRevealMode(c){
   return (S.set && S.set.examRevealMode && S.set.examRevealMode[c.id]) || (c.exam && c.exam.revealMode) || 'immediate';
 }
+function examAutoCard(c){ return !(S.set && S.set.examAutoCard && S.set.examAutoCard[c.id] === false); }
 function examPool(c, b){
   return practicePool(c).filter(q => q.type === b.type
     && (!b.kind || q.kind === b.kind)
@@ -138,7 +139,8 @@ function tplExam(){
   const reveal = examRevealMode(c);
   const estimate = bp.length ? Math.max(10, Math.round(bp.reduce((a, b) => a + ((b.type === 'calc' || b.type === 'short') ? b.n * 15 : b.n * 0.8), 0))) : 0;
   const totalPts = bp.reduce((a, b) => a + Math.min(b.n * b.pts, b.cap != null ? Number(b.cap) : Infinity), 0);
-  const historyRows = S.exam.filter(e => (e.course || 'qmb') === c.id);
+  const examAll = allExamReports();
+  const historyRows = examAll.filter(e => (e.course || 'qmb') === c.id);
   const best = historyRows.length ? Math.max.apply(null, historyRows.map(e => Number(e.score) || 0)) : null;
   const hiddenNote = hiddenDirList(c.id).length ? `<div class="source-note">${icon('shield', 'sm')} 已屏蔽方向：${hiddenDirList(c.id).map(k => { const d = (c.dirs || []).find(x => x.k === k); return d ? d.short : k; }).join('、')}。</div>` : '';
   const bpRows = bp.map(b => `<div class="bp-row"><span class="bp-label">${esc(b.sectionName || TYPE_LABEL[b.type] || b.type)}${b.section ? ' · ' + esc(b.section) : ''}</span><span class="bp-value">${b.n} 题 × ${b.pts} 分${b.cap != null ? ' · 上限 ' + b.cap + ' 分' : ''}</span></div>`).join('');
@@ -147,7 +149,7 @@ function tplExam(){
       <div class="btn-row" style="margin-top:10px"><button type="button" class="btn primary grow" data-act="resumeexam">${icon('play')} 继续考试</button><button type="button" class="btn ghost grow" data-act="abandonexam">放弃这场</button></div>
     </section>` : '';
   const historyHtml = historyRows.length ? `<div class="exam-history">${historyRows.slice(0, 10).map((e, i) => {
-    const idx = S.exam.indexOf(e);
+    const idx = examAll.indexOf(e);
     const p = e.full ? Math.round(e.score / e.full * 100) : 0;
     return `<button type="button" class="exam-row" data-examrep="${idx}">
       <span class="exam-score ${p >= 75 ? 'ok' : p >= 60 ? 'warn' : 'bad'}">${fmtScore(e.score)}<small> / ${e.full}</small></span>
@@ -178,6 +180,7 @@ function tplExam(){
                 <button type="button" class="seg ${reveal === 'immediate' ? 'on' : ''}" data-act="exam-reveal" data-reveal="immediate">立即显示</button>
                 <button type="button" class="seg ${reveal === 'after' ? 'on' : ''}" data-act="exam-reveal" data-reveal="after">交卷后统一</button>
               </div></div></div>
+            ${reveal === 'immediate' && scopeHasPropositionCards() ? `<div class="setting-row"><div class="setting-main"><div class="setting-title">答题后展示闪记卡</div><div class="setting-sub">含命题卡的题答完后，自动弹出完整正确要点</div></div><div class="setting-control"><button type="button" class="switch ${examAutoCard(c) ? 'on' : ''}" role="switch" aria-checked="${examAutoCard(c)}" aria-label="答题后展示闪记卡" data-act="exam-toggle-autocard"></button></div></div>` : ''}
           </div>
           ${hiddenNote}
           <div class="exam-actions">
@@ -224,15 +227,17 @@ function tplExam(){
 function saveExamSession(){
   if (!sess || sess.mode !== 'exam') return;
   try{
+    const hasDyn = !!(sess.instances && Object.keys(sess.instances).length);
     const data = {
-      v: 3, at: Date.now(), course: sess.course, i: sess.i,
+      v: hasDyn ? 4 : 3, at: Date.now(), course: sess.course, i: sess.i,
       keys: (sess.list || []).map(q => q.key),
       answers: sess.answers || {}, ansSec: sess.ansSec || {}, drafts: sess.drafts || {}, fillDrafts: sess.fillDrafts || {},
       correct: sess.correct || {}, picked: sess.picked || {}, pointSel: sess.pointSel || {}, pointNo: sess.pointNo || {}, disp: sess.disp || {},
       submitted: sess.submitted || {}, pointCur: sess.pointCur || {}, pointExpanded: sess.pointExpanded || {}, pointSnap: sess.pointSnap || {},
       pending: sess.pending || [], pts: sess.pts || {}, secOf: sess.secOf || {}, sections: sess.sections || [],
       limit: sess.limit, t0all: sess.t0all || sess.startedAt, started: sess.startedAt || sess.t0all,
-      revealMode: sess.revealMode || 'immediate', phase: sess.phase || null, examCfg: sess.examCfg || null
+      revealMode: sess.revealMode || 'immediate', phase: sess.phase || null, examCfg: sess.examCfg || null,
+      instances: sess.instances || {}
     };
     safeSet(LS_EXAM, JSON.stringify(data));
   }catch(e){ console.warn('模考进度保存失败', e); }
@@ -244,14 +249,15 @@ function readExamSession(){
     if (!raw) return null;
     const d = JSON.parse(raw);
     const v = Number(d && d.v);
-    if (!d || (v !== 1 && v !== 2 && v !== 3) || !d.course || !Array.isArray(d.keys)) return null;
+    if (!d || (v !== 1 && v !== 2 && v !== 3 && v !== 4) || !d.course || !Array.isArray(d.keys)) return null;
     if (!COURSE_MAP[d.course]) return null;
-    d.v = 3;
+    d.v = v === 4 ? 4 : 3;
+    d.instances = d.instances || {};
     d.ansSec = d.ansSec || {}; d.drafts = d.drafts || {}; d.fillDrafts = d.fillDrafts || {}; d.pointSel = d.pointSel || {}; d.pointNo = d.pointNo || {};
     d.submitted = d.submitted || {}; d.pointCur = d.pointCur || {}; d.pointExpanded = d.pointExpanded || {}; d.pointSnap = d.pointSnap || {};
     d.pending = d.pending || []; d.sections = d.sections || []; d.revealMode = d.revealMode || 'immediate';
     d.phase = d.phase || null; d.examCfg = d.examCfg || null;
-    if (v !== 3){ try{ safeSet(LS_EXAM, JSON.stringify(d)); }catch(e){} }
+    if (v !== 3 && v !== 4){ try{ safeSet(LS_EXAM, JSON.stringify(d)); }catch(e){} }
     return d;
   }catch(e){ return null; }
 }
@@ -274,6 +280,7 @@ function restoreExamSession(d){
     pending: d.pending || [], pts: d.pts || {}, secOf: d.secOf || {}, sections: d.sections || [],
     limit, t0all, startedAt: Number(d.started) || t0all, t0: Date.now(),
     revealMode: d.revealMode || 'immediate', phase: d.phase || null, examCfg: d.examCfg || null,
+    instances: d.instances || {},
     listId: null, listName: '模拟考', opt: null, skipBefore: 0, quickSec: 0, completed: false, ended: false
   };
 }
@@ -469,18 +476,20 @@ function finalizeExam(s){
   let raw = 0, correctN = 0;
   const rows = [];
   s.list.forEach(q => {
+    const inst = s.instances && s.instances[q.key];
+    const iq = inst ? Object.assign({}, q, inst) : q;
     const resp = s.answers[q.key] != null ? s.answers[q.key] : [];
     const pts = (s.pts && s.pts[q.key]) || 1;
-    const got = scoreOf(q, resp, pts);
+    const got = scoreOf(iq, resp, pts);
     raw += got;
-    const ok = isCorrect(q, resp);
+    const ok = isCorrect(iq, resp);
     if (ok) correctN++;
-    const isSelf = (q.type === 'calc' || q.type === 'short');
+    const isSelf = (iq.type === 'calc' || iq.type === 'short');
     const dl = s.disp && s.disp[q.key];
     let pickedDisp = (!isSelf && Array.isArray(resp) && dl) ? resp.map(L => { const i = LET.indexOf(L); return i >= 0 && dl[i] ? dl[i] : L; }) : (isSelf ? [] : resp);
-    if (q.type === 'judge' && Array.isArray(pickedDisp)) pickedDisp = pickedDisp.map(v => v === 'T' ? '正确' : v === 'F' ? '错误' : v);
-    const ansDisp = (dl && q.type !== 'fill') ? answerLabel(q, { letterOf: dl }) : answerTextOf(q);
-    rows.push({ id: q.key, picked: resp, dPicked: pickedDisp, dAns: ansDisp, ok, score: got, full: pts, type: q.type, text: (resp && resp.text) || '', sec: (s.secOf && s.secOf[q.key]) || 'all' });
+    if (iq.type === 'judge' && Array.isArray(pickedDisp)) pickedDisp = pickedDisp.map(v => v === 'T' ? '正确' : v === 'F' ? '错误' : v);
+    const ansDisp = (dl && iq.type !== 'fill') ? answerLabel(iq, { letterOf: dl }) : answerTextOf(iq);
+    rows.push({ id: q.key, picked: resp, dPicked: pickedDisp, dAns: ansDisp, ok, score: got, full: pts, type: iq.type, text: (resp && resp.text) || '', sec: (s.secOf && s.secOf[q.key]) || 'all', instance: inst || null });
   });
   const secDefs = (s.sections && s.sections.length) ? s.sections : [{ key: 'all', name: '全卷', cap: null, order: 0 }];
   const secResults = secDefs.map(sec => {
@@ -507,8 +516,16 @@ function finalizeExam(s){
     }).filter(b => b.n)
   };
   recordBulk(s.pending || [], 'exam', true);
-  S.exam.unshift(rep);
-  if (S.exam.length > EXAM_REPORT_MAX) S.exam.length = EXAM_REPORT_MAX;
+  const hasDyn = rows.some(r => r.instance);
+  if (hasDyn){
+    rep.dynamic = true;
+    S.examDynamic = Array.isArray(S.examDynamic) ? S.examDynamic : [];
+    S.examDynamic.unshift(rep);
+    if (S.examDynamic.length > EXAM_REPORT_MAX) S.examDynamic.length = EXAM_REPORT_MAX;
+  } else {
+    S.exam.unshift(rep);
+    if (S.exam.length > EXAM_REPORT_MAX) S.exam.length = EXAM_REPORT_MAX;
+  }
   save(true);
   state.examReport = rep;
   state.summary = null;
@@ -574,7 +591,7 @@ function gradeSelf(dataGradeOk){
    6. 模考报告页
    --------------------------------------------------------------- */
 function tplExamReport(){
-  const rep = state.examReport || S.exam[0];
+  const rep = state.examReport || allExamReports()[0];
   if (!rep){
     return `<header class="page-head"><div class="page-head-main"><h1 class="page-title">还没有模考报告</h1><p class="page-sub">完成一次模拟考后，会在这里生成报告。</p></div></header>
       ${emptyState({ icon: 'award', title: '完成模考后查看报告', desc: '报告包含分数、各方向表现与错题回顾。', actions: `<button type="button" class="btn primary" data-go="exam">${icon('exam')} 去模考</button>` })}`;
@@ -617,7 +634,8 @@ function tplExamReport(){
     <section class="report-section">
       <div class="section-head"><div><div class="section-title">错题回顾 <span class="count-pill">${wrongs.length}</span></div></div>${wrongs.length ? `<button type="button" class="btn sm secondary" data-act="report-wrong-list">${icon('flag', 'sm')} 用错题建列表</button>` : ''}</div>
       ${wrongs.length ? `<div class="list">${wrongs.map(r => {
-        const q = BY_KEY[r.id]; if (!q) return '';
+        const base = BY_KEY[r.id]; if (!base) return '';
+        const q = r.instance ? Object.assign({}, base, r.instance) : base;
         return `<button type="button" class="li" data-act="open-question" data-key="${esc(r.id)}">
           <span class="li-no bad">${fmtScore(r.score)}</span>
           <span class="grow"><b>${rich(q.stem || q.id)}</b><span class="tiny">你的答案：${q.type === 'fill' ? esc((r.picked || []).join(' / ')) || '未答' : (q.type === 'calc' || q.type === 'short') ? esc(String(r.text || '').slice(0, 100)) || '未填写' : esc((r.dPicked || r.picked || []).join('')) || '未答'} · 正确答案：${rich(r.dAns || answerTextOf(q))} · ${esc(dirLabel(q))}</span></span>
@@ -632,13 +650,13 @@ function tplExamReport(){
   </div>`;
 }
 function examAgain(){
-  const rep = state.examReport || S.exam[0];
+  const rep = state.examReport || allExamReports()[0];
   if (rep && COURSE_MAP[rep.course] && rep.course !== S.course){ S.course = rep.course; }
   state.examReport = null;
   startExamNow(curCourse());
 }
 function reportWrongList(){
-  const rep = state.examReport || S.exam[0];
+  const rep = state.examReport || allExamReports()[0];
   if (!rep) return;
   const keys = (rep.rows || []).filter(r => !r.ok).map(r => r.id).filter(validKey);
   if (!keys.length){ notify('这场模考没有错题', 'info'); return; }
@@ -654,7 +672,7 @@ function examWrongList(){
   openBuilder({ mode: 'new', source: 'wrong' });
 }
 function openExamReport(idx){
-  const rep = S.exam[idx];
+  const rep = allExamReports()[idx];
   if (!rep){ notify('模考记录不存在', 'warn'); return; }
   state.examReport = rep;
   go('examreport');

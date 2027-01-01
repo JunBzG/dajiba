@@ -29,7 +29,7 @@
 ```bash
 # 1) 全量检查（会构建 full/core + Pages 资产）
 node tools/preflight.mjs --python python3 --browser
-#    非浏览器 11 步 + 浏览器 3 套（run/compat/v24）；当前基线：结构 220/202、视图 87、pack 28、烟测 71、兼容 95、主 27 用例/478 断言、V2.4/V2.5/V2.6 20 用例/346 断言
+#    非浏览器 11 步 + 浏览器 4 套（run/compat/v24/dynamic）；当前基线：结构 220/202、视图 87、pack 28、烟测 71、兼容 95、主 27 用例/478 断言、V2.4/V2.5/V2.6 20 用例/346 断言
 # 2) 更新版本号/文档/CHANGELOG/发布说明/截图；确认 stores 与许可
 # 3) 从最新 main 拉发布分支（如 release/v2.7.1）→ 提交 → PR → CI test 通过 → 合并
 # 4) 打 tag 并推送（触发 release.yml）
@@ -55,7 +55,7 @@ Pages 工作流：`main` 更新/手动触发 → `node tools/preflight.mjs --pyt
 - **当前 `module_order`**：`10-model / 20-store / 22-packs / 30-select / 35-utils / 40-shell / 50-practice / 55-run / 60-lists / 65-builder / 66-workspace / 68-search / 70-exam / 80-me / 85-catalog / 90-events` + `theme.css` / `workspace.css`（以 `tools/build.py` 为准）；V2.7.1 新增 `66-workspace.js` 与 `workspace.css`；新增模块请同步 build 顺序、[tools/README.md](../tools/README.md) 与本文。
 - **模板**：`tools/template.html` 是页面骨架（侧边栏/底部导航、顶栏、运行栏、SVG sprite、no-JS 提示、`__CSS__` / `__DATA__` / `__KATEX_CSS__` / `__KATEX_JS__` / `__APP__` / `__MANIFEST_LINK__` 占位符）；单文件内只保留 32 favicon；V2.7.1 桌面侧栏含「题库检索」入口。
 - **课程包**：`courses/` 是官方源；`packs/official/`、`packs/registry.json`、`latest.json` 由 build 生成；`packs/community/` 手工审核收录（当前示例）；`examples/示例题库.json` 为 V2 示例；作者包源在 `docs/handoff/题库作者包/`（zip 不入库）。
-- **测试**：`tools/smoke2.mjs`（Node 最小 DOM 桩/功能烟测）、`tools/check_view.mjs`（视图静态）、`tools/check_icons.py`（图标/manifest）、`tools/check_packs.py`（课程包/Registry/latest）、`tools/verify_html.py`（结构；220/202，含 2 项回退页回归）、`tests/browser/run.mjs`（真实浏览器端到端）、`tests/browser/compat.mjs`（旧存档兼容）、`tests/browser/v24.mjs`（V2.4/V2.5/V2.6 专项；20 用例/346 断言）、`tests/browser/v25-shots.mjs`（V2.6 截图）。当前数量见 [V2.7.1 发布说明](releases/V2.7.1.md)；实际以 CI/preflight 为准。
+- **测试**：`tools/smoke2.mjs`（Node 最小 DOM 桩/功能烟测）、`tools/check_view.mjs`（视图静态）、`tools/check_icons.py`（图标/manifest）、`tools/check_packs.py`（课程包/Registry/latest）、`tools/verify_html.py`（结构；220/202，含 2 项回退页回归）、`tests/browser/run.mjs`（真实浏览器端到端）、`tests/browser/compat.mjs`（旧存档兼容）、`tests/browser/v24.mjs`（V2.4/V2.5/V2.6 专项；20 用例/346 断言）、`tests/browser/dynamic.mjs`（动态选项池/完整要点/命题卡闪记/自动卡/动态挖空；57 断言）、`tests/browser/v25-shots.mjs`（V2.6 截图）。当前数量见 [V2.7.1 发布说明](releases/V2.7.1.md)；实际以 CI/preflight 为准。
 
 ## 5. 常见维护任务
 

@@ -69,22 +69,22 @@ def validate_file(path, seen_ids, seen_stems, meta):
         ans = q.get('answer') or []
 
         if typ == 'single':
-            if len(opts) not in (4, 5):
-                errs.append(f'{tag}: 单选应有 4–5 个选项，实际 {len(opts)}')
+            if not (4 <= len(opts) <= 10):
+                errs.append(f'{tag}: 单选应有 4–10 个选项，实际 {len(opts)}')
             if len(ans) != 1:
                 errs.append(f'{tag}: 单选 answer 必须恰好 1 项')
             for a in ans:
-                if a not in 'ABCDE'[:len(opts)]:
+                if a not in 'ABCDEFGHIJ'[:len(opts)]:
                     errs.append(f'{tag}: 答案 {a} 超出选项范围')
         elif typ == 'multi':
-            if len(opts) not in (4, 5):
-                errs.append(f'{tag}: 多选应有 4–5 个选项，实际 {len(opts)}')
-            if len(ans) < 2:
-                errs.append(f'{tag}: 多选 answer 至少 2 项')
+            if not (4 <= len(opts) <= 10):
+                errs.append(f'{tag}: 多选应有 4–10 个选项，实际 {len(opts)}')
+            if len(ans) < 1:
+                errs.append(f'{tag}: 多选 answer 至少 1 项')
             if len(set(ans)) != len(ans):
                 errs.append(f'{tag}: 多选 answer 有重复')
             for a in ans:
-                if a not in 'ABCDE'[:len(opts)]:
+                if a not in 'ABCDEFGHIJ'[:len(opts)]:
                     errs.append(f'{tag}: 答案 {a} 超出选项范围')
         elif typ == 'judge':
             if ans not in (['T'], ['F']):

@@ -104,8 +104,8 @@ function sameFillValues(a, b){
   return a.every((v, i) => normFillVal(v) === normFillVal(b[i]));
 }
 function fillHistoryMatch(q, vals){
-  if (!q || q.type !== 'fill' || !Array.isArray(vals) || !Array.isArray(S.history)) return false;
-  return S.history.some(e => e && e.id === q.key && e.ok && e.override && e.answer && sameFillValues(e.answer.values, vals));
+  if (!q || q.type !== 'fill' || !Array.isArray(vals)) return false;
+  return allHistory().some(e => e && e.id === q.key && e.ok && e.override && e.answer && sameFillValues(e.answer.values, vals));
 }
 function gradeFill(q, vals){
   const blanks = q.blanks || [];
@@ -154,7 +154,7 @@ function remapLetters(text, o){
   const s = String(text == null ? '' : text);
   if (!o || !S.set.shuffleOpts || !o.order || !o.order.length) return s;
   const n = o.order.length;
-  // 解析里的字母引用（A–E）按原选项含义重映射到展示字母。
+  // 解析里的字母引用（A–J）按原选项含义重映射到展示字母。
   // 支持「A 至 D」「A-D」「从A到D」等区间/范围写法：区间在乱序后不再连续，
   // 必须展开为对应的展示字母（按展示顺序排序，如 A、B、C、E），不能只映射两端。
   // 允许 **加粗** 标记紧贴字母（如 **A 至 D**），故边界不排除 *；
@@ -162,8 +162,8 @@ function remapLetters(text, o){
   const B = 'A-Za-z0-9_–—-';
   const preRe = `(^|[^${B}])`;
   const postRe = `(?![${B}])`;
-  const rangeRe = new RegExp(`${preRe}(?:(?:从\\s*)?([A-E])\\s*(?:至|到|~|～|—|–|-|－)\\s*([A-E]))${postRe}`, 'g');
-  const singleRe = new RegExp(`${preRe}([A-E])${postRe}`, 'g');
+  const rangeRe = new RegExp(`${preRe}(?:(?:从\\s*)?([A-J])\\s*(?:至|到|~|～|—|–|-|－)\\s*([A-J]))${postRe}`, 'g');
+  const singleRe = new RegExp(`${preRe}([A-J])${postRe}`, 'g');
   const mappedSingle = (L) => {
     const i = LET.indexOf(L);
     return (i >= 0 && i < n && o.letterOf[i]) ? o.letterOf[i] : null;

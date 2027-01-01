@@ -22,8 +22,8 @@ function tplMe(){
   const persistentLists = S.lists.filter(l => !l.ephemeral);
   const wrongN = Object.keys(S.progress || {}).filter(k => BY_KEY[k] && S.progress[k].wrongBook).length;
   const favN = Object.keys(S.fav).filter(k => BY_KEY[k]).length;
-  const hCount = (S.history || []).length;
-  const exCount = (S.exam || []).length;
+  const hCount = allHistory().length;
+  const exCount = allExamReports().length;
   const ghosts = ghostCourses();
   const cSeen = c ? overall(c.id).seen : 0;
   return `<div class="me-page me-hub" data-view-root="me" data-testid="me-hub">
@@ -170,7 +170,7 @@ function tplSettings(){
   </div>`;
 }
 function tplTools(){
-  const hCount = (S.history || []).length;
+  const hCount = allHistory().length;
   return `<div class="tools-page subpage" data-view-root="tools">
     <div class="editor-topbar"><button type="button" class="text-link" data-go="me">${icon('chevron-left', 'sm')} 返回我的</button></div>
     <header class="page-head"><div class="page-head-main"><h1 class="page-title">记录与工具</h1></div></header>
@@ -640,10 +640,11 @@ function historyFiltered(){
   const h = state.history || {};
   const query = String(h.query || '').trim().toLowerCase();
   const date = h.date || '', course = h.course || '', result = h.result || '';
-  const all = (S.history || []).slice().reverse();
+  const all = allHistory().slice().reverse();
   const rows = all.filter(e => {
-    const q = BY_KEY[e.id];
-    if (!q) return false;
+    const base = BY_KEY[e.id];
+    if (!base) return false;
+    const q = e.instance ? Object.assign({}, base, e.instance) : base;
     if (date && localDay(e.at) !== date) return false;
     if (course && e.course !== course) return false;
     const o = histOutcome(q, e);
@@ -692,7 +693,9 @@ function tplHistory(){
       <div class="result-summary"><span>${hasFilter ? `共 ${fmtInt(all.length)} 次作答 · 筛选后 <b>${fmtInt(rows.length)}</b> 条` : `共 ${fmtInt(all.length)} 次作答`}</span></div>
     </section>
     ${shown.length ? `<div class="history-list">${shown.map(e => {
-      const q = BY_KEY[e.id];
+      const base = BY_KEY[e.id];
+      const q = e.instance ? Object.assign({}, base, e.instance) : base;
+      if (!q) return '';
       const c = COURSE_MAP[e.course] || {};
       const o = histOutcome(q, e);
       const modeName = histModeLabel(e.mode);
@@ -739,19 +742,20 @@ function historyClear(){
   render();
 }
 function downloadLog(kind){
-  const rows = (S.history || []).slice().reverse();
+  const rows = allHistory().slice().reverse();
   let text, name, type;
   if (kind === 'csv'){
     const qcsv = v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
     const head = ['时间', '课程', '题号', '题干', '结果', '对错', '模式', '用时秒', '你的作答', '覆盖率'];
     text = [head.map(qcsv).join(',')].concat(rows.map(e => {
-      const q = BY_KEY[e.id] || {};
+      const base = BY_KEY[e.id] || {};
+      const q = e.instance ? Object.assign({}, base, e.instance) : base;
       const o = histOutcome(q, e);
       return [new Date(e.at).toLocaleString('zh-CN'), e.course, e.id, q.stem || '', o.label, e.ok ? '对' : '错', histModeLabel(e.mode), e.sec || 0, answerPreview(e.answer, e.disp), e.answer && typeof e.answer.coverage === 'number' ? Math.round(e.answer.coverage * 100) + '%' : ''].map(qcsv).join(',');
     })).join('\r\n');
     name = '答题日志.csv'; type = 'text/csv;charset=utf-8';
   }else{
-    const enriched = rows.map(e => { const q = BY_KEY[e.id] || {}; const o = histOutcome(q, e); return Object.assign({}, e, { status: o.label, statusClass: o.cls }); });
+    const enriched = rows.map(e => { const base = BY_KEY[e.id] || {}; const q = e.instance ? Object.assign({}, base, e.instance) : base; const o = histOutcome(q, e); return Object.assign({}, e, { status: o.label, statusClass: o.cls }); });
     text = JSON.stringify({ exportedAt: new Date().toISOString(), count: enriched.length, records: enriched }, null, 2);
     name = '答题日志.json'; type = 'application/json;charset=utf-8';
   }
@@ -766,12 +770,12 @@ function downloadLog(kind){
 function clearHistoryFlow(){
   confirmDialog({
     title: '清空全部答题日志？',
-    sub: '共 ' + (S.history || []).length + ' 条记录',
+    sub: '共 ' + allHistory().length + ' 条记录',
     body: '清空后无法恢复；统计、错题、收藏、笔记、列表与模考报告保留。',
     okLabel: '清空日志',
     danger: true,
     onOk: () => {
-      S.history = []; save(true); closeModal(true);
+      S.history = []; S.historyDynamic = []; save(true); closeModal(true);
       if (view === 'history') state.history.page = 1;
       render();
       notify('已清空答题日志', 'success', { duration: 1800 });
@@ -797,7 +801,7 @@ function compareVersionStr(a, b){
   return 0;
 }
 const MAX_BANK_BYTES = 3 * 1024 * 1024;
-const OPT_LETTERS = 'ABCDEF';
+const OPT_LETTERS = 'ABCDEFGHIJ';
 
 function validateBankPackage(obj){
   const errors = [], warnings = [];
@@ -900,12 +904,12 @@ function validateBankPackage(obj){
     const opts = Array.isArray(q.options) ? q.options : [];
     const ans = Array.isArray(q.answer) ? q.answer : [];
     if (q.type === 'single'){
-      if (opts.length < 2 || opts.length > 6) add(tag + ': 单选需要 2–6 个选项');
+      if (opts.length < 2 || opts.length > 10) add(tag + ': 单选需要 2–10 个选项');
       if (ans.length !== 1) add(tag + ': 单选 answer 必须恰好 1 项');
       if (ans.some(a => !OPT_LETTERS.slice(0, opts.length).includes(a))) add(tag + ': 答案超出选项范围');
     }else if (q.type === 'multi'){
-      if (opts.length < 2 || opts.length > 6) add(tag + ': 多选需要 2–6 个选项');
-      if (ans.length < 2) add(tag + ': 多选 answer 至少 2 项');
+      if (opts.length < 2 || opts.length > 10) add(tag + ': 多选需要 2–10 个选项');
+      if (ans.length < 1) add(tag + ': 多选 answer 至少 1 项');
       if (new Set(ans).size !== ans.length) add(tag + ': 多选 answer 有重复');
       if (ans.some(a => !OPT_LETTERS.slice(0, opts.length).includes(a))) add(tag + ': 答案超出选项范围');
     }else if (q.type === 'judge'){
@@ -1081,7 +1085,7 @@ function tplWelcome(){
         <div>${icon('bolt', 'sm')} <span><b>极速抢答</b>：只取客观题，每题限时，超时判错，连击计入小结。</span></div>
         <div>${icon('flag', 'sm')} <span><b>错题 / 收藏 / 薄弱</b>：首页动态范围实时更新；答错进错题本，连对 3 次移出。</span></div>
         <div>${icon('book', 'sm')} <span><b>知识卡 / 例题</b>：首页大卡片中的入口；例题会生成「例题集中练」自建列表。</span></div>
-        <div>${icon('target', 'sm')} <span><b>答题卡与导航</b>：顺序 / 乱序 / 极速按未作答题锁前沿；闪记、速览可自由跳题；键盘 1–5 / A–E、← →、Enter、F、S 可用。</span></div>
+        <div>${icon('target', 'sm')} <span><b>答题卡与导航</b>：顺序 / 乱序 / 极速按未作答题锁前沿；闪记、速览可自由跳题；键盘 1–9、0 / A–J、← →、Enter、F、S 可用。</span></div>
         <div>${icon('shield', 'sm')} <span><b>数据与隐私</b>：学习数据与课程包只保存在本机；启动不联网，只有点击安装课程 / 刷新列表 / 检查更新才联网。</span></div>
       </div>
     </div>
@@ -1122,6 +1126,7 @@ function tplBankDoc(){
           <tr><td>exam</td><td>可选：<code class="inl">{"minutes":120,"revealMode":"immediate|after","blueprint":[{"type":"single","n":10,"pts":2,"sectionName":"…"}]}</code>；type 为六种题型，kind 可指定 short 子类（proof/material/essay）；n、pts 为正数</td></tr>
           <tr><td>knowledge</td><td>可选：按方向 key 映射 <code class="inl">{"c1":{"title":"…","subtitle":"…","cards":[{"title":"…","points":["…"],"mistakes":["…"]}]}}</code>；支持 <code class="inl">$...$</code>/<code class="inl">$$...$$</code> 公式、粗体、行内代码；不支持 HTML/图片；字面美元符号写全角 <code class="inl">＄</code>。旧版独立 <code class="inl">knowledge.json</code> 仅内置兼容，课程包请写 <code class="inl">course.knowledge</code>。</td></tr>
           <tr><td>idAliases</td><td>可选：<code class="inl">{"旧题号":"新题号"}</code>；旧号必须不在题库、目标存在、不能自指/链式。旧 idAliases 的迁移语义以官方课程为准</td></tr>
+          <tr><td>propositions</td><td>可选（动态题）：<code class="inl">{"prop-xg-001":{"title":"…","points":[{"text":"…","full":"…","why":"…"}],"explain":"…"}}</code>；题目用 <code class="inl">propositionId</code> 引用。旧版 App 会忽略该字段，建议题目同时保留题目级 <code class="inl">points</code> 作为回退</td></tr>
         </tbody></table>
       </section>
       <section class="card">
@@ -1129,11 +1134,13 @@ function tplBankDoc(){
         <table class="doc-table"><thead><tr><th>字段</th><th>说明</th></tr></thead><tbody>
           <tr><td>id / dir / type / difficulty</td><td>id 形如 <code class="inl">d1-001</code>（导入允许 3–4 位数字；同包唯一）；dir 必须在 course.dirs 中；type 为六种；difficulty 1–5 整数</td></tr>
           <tr><td>topic / stem / explain / source / tags</td><td>topic 知识点；stem 题干；explain 解析必填（建议第一句加粗结论）；source <code class="inl">{"type":"original|exam|web|course","ref":"","url":""}</code>（url 仅 http/https；exam 显示真题徽标）；tags 至少 1 个</td></tr>
-          <tr><td>single / multi</td><td><code class="inl">options</code> 2–6 项（内置课程校验更严，为 4–5 项）；<code class="inl">answer</code> 为字母数组（single 1 个，multi ≥2 个且不重复）；选项会乱序</td></tr>
+          <tr><td>single / multi</td><td><code class="inl">options</code> 2–10 项（内置课程校验更严，为 4–10 项）；<code class="inl">answer</code> 为字母数组（single 1 个，multi ≥1 个且不重复）；选项会乱序</td></tr>
           <tr><td>judge</td><td><code class="inl">answer: ["T"]</code> 或 <code class="inl">["F"]</code>；不需要 options；界面为“正确/错误”按钮</td></tr>
           <tr><td>fill</td><td><code class="inl">blanks:[{"accept":["…"],"kind":"auto|number|text","expr":true}]</code>；题干用 <code class="inl">{{1}}</code>…；只支持精确文本/数值/简单数值表达式，不做符号判分；符号答案请改用 calc/short</td></tr>
           <tr><td>calc / short</td><td><code class="inl">answerText</code> 必填；<code class="inl">points:[{"text":"…","weight":1}]</code> 为自评要点（weight 1–4；覆盖率 ≥60% 记为答对）；short 可加 <code class="inl">kind:"proof"</code>（显示“证明”）、<code class="inl">"material"</code>、<code class="inl">"essay"</code></td></tr>
+          <tr><td>动态挖空（草案）</td><td>fill 可加 <code class="inl">sentence</code>（完整句）与 <code class="inl">blankPool</code>（每项含 <code class="inl">text</code>/<code class="inl">accept</code>/<code class="inl">why</code>）；<code class="inl">draw.blanks</code> 控制普通模式抽取范围。闪记/速览会全部挖空；必须保留 <code class="inl">stem</code>/<code class="inl">blanks</code> 静态回退</td></tr>
           <tr><td>material / subquestions</td><td>材料题：<code class="inl">material</code> 为材料正文；第一问写 stem，其余写 <code class="inl">subquestions</code>；<strong>非材料题不使用 subquestions</strong>，多小问写进 stem 或拆题</td></tr>
+          <tr><td>points / optionPool / draw / propositionId</td><td>动态题（草案）：<code class="inl">points</code> 为完整正确要点；<code class="inl">optionPool</code> 为 wrong/confusing/irrelevant 选项池（每项含 text/why）；<code class="inl">draw</code> 为抽取规则；<code class="inl">propositionId</code> 可引用课程级命题卡。必须同时保留 <code class="inl">options</code>/<code class="inl">answer</code>（fill 为 stem/blanks）静态回退；每项都应有 <code class="inl">why</code></td></tr>
         </tbody></table>
       </section>
       <section class="card">
@@ -1170,7 +1177,7 @@ function tplBankDoc(){
           <li>format / formatVersion（1/2）/ course / questions 是否存在；course id、name、dirs、方向 k 是否合法且不重复；</li>
           <li>新元数据：版本/日期/URL/许可长度、sha 格式、minAppVersion、packFormatVersion（>2 拒绝）；</li>
           <li>题目 id 格式与唯一性、dir 是否在课程中、题干是否重复；</li>
-          <li>题型字段：单选/多选选项与答案（2–6 项）、判断 T/F、填空 blanks 与空位数、计算/综合 answerText；</li>
+          <li>题型字段：单选/多选选项与答案（2–10 项）、判断 T/F、填空 blanks 与空位数、计算/综合 answerText；</li>
           <li>difficulty 1–5；tags 非空；source.url 协议；course.exam / knowledge / idAliases 结构；</li>
           <li>单个课程包 ≤ 3 MB、≤ 3000 题；超限会被拒绝。</li>
           <li>校验通过后确认弹窗说明“本地/未验证”与是否覆盖内置/同 id 包；确认后才写入；校验错误逐条指出题号/字段。</li>

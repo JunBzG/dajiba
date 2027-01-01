@@ -282,7 +282,7 @@ function stripRuntimeQuestionFields(q){
 function courseToPack(c, knowledgeOverride){
   if (!c) return null;
   const meta = {};
-  ['id','name','short','icon','color','desc','credits','author','authorUrl','license','homepage','order','updatedAt','version','minAppVersion','packFormatVersion','changelog','exam','dirs','idAliases'].forEach(k => {
+  ['id','name','short','icon','color','desc','credits','author','authorUrl','license','homepage','order','updatedAt','version','minAppVersion','packFormatVersion','changelog','exam','dirs','idAliases','propositions'].forEach(k => {
     if (c[k] !== undefined) meta[k] = c[k];
   });
   meta.knowledge = (knowledgeOverride && typeof knowledgeOverride === 'object') ? knowledgeOverride : (knowledgeFor(c) || {});
@@ -554,7 +554,7 @@ function uninstallCourse(id){
   }
   if (bundled) addToRemovedBundled(id);
   removeFromCourseOrder(id);
-  if (manifest && (S.progress || S.fav || S.lists || S.exam || S.history)) upsertGhostManifest(manifest);
+  if (manifest && (S.progress || S.fav || S.lists || S.exam || S.examDynamic || S.history || S.historyDynamic)) upsertGhostManifest(manifest);
   buildCatalog();
   applyCourseOrder();
   const wasCurrent = S.course === id;
