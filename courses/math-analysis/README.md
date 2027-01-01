@@ -7,5 +7,5 @@
 - 课程元数据与 `knowledge` 见 `course.json`；题目按题号前缀拆分为 22 个 JSON（`cj*.json`、`e19`–`e26`、`t1e`–`t5x`、`pf1/pf2`）；来源与整理说明见 [CREDITS.md](CREDITS.md)。
 - 默认模考：判断 5×2 + 填空 3×4 + 计算 6×8 + 证明 3×10 = 100 分，120 分钟，交卷前可见解析。
 - 通用接口与能力限制见 [docs/design/题库编写接口与能力限制.md](../../docs/design/题库编写接口与能力限制.md)；旧版 `knowledge.json` 仅作兼容回退，新内容写入 `course.json.knowledge`。
-- 作者包见 Release 资产 **`qimo-dajiba-author-kit-V2.6.1.zip`**（V2.4.2 起统一全课程通用前缀，V2.6.1 沿用；与 App 资产同前缀；源码在 `docs/handoff/题库作者包/`；完整 zip 不入库）。`math-analysis-author-kit-*` 是 V2.2“只服务工数”的历史旧名，只适用当时；V2.4.1 旧名已更正、V2.4.0 历史旧名保留。本课程后续纠错/补充请保持题号稳定；改题义/题号时按 `idAliases` 规则并回归旧存档。
+- 作者包见 Release 资产 **`qimo-dajiba-author-kit-V2.7.0.zip`**（V2.4.2 起统一全课程通用前缀，V2.7.0 沿用；与 App 资产同前缀；源码在 `docs/handoff/题库作者包/`；完整 zip 不入库）。`math-analysis-author-kit-*` 是 V2.2“只服务工数”的历史旧名，只适用当时；V2.4.1 旧名已更正、V2.4.0 历史旧名保留。本课程后续纠错/补充请保持题号稳定；改题义/题号时按 `idAliases` 规则并回归旧存档。
 - 课程包：构建生成 `packs/official/math-analysis.qmb-bank.json`（`formatVersion:2` + `sha256`），可在课程库/完整备份中使用；离线手工导入同 id 包会标本地/未验证并覆盖内置（可恢复预装）。

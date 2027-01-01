@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""校验 V2.6.1 课程包 / Registry / latest.json 的完整性与一致性。
+"""校验 V2.7.0 课程包 / Registry / latest.json 的完整性与一致性。
 
 检查：
   · packs/official 与 packs/community 的包格式、course/questions、作者/许可、sha；
@@ -21,7 +21,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PACKS = os.path.join(ROOT, 'packs')
 REGISTRY = os.path.join(PACKS, 'registry.json')
 LATEST = os.path.join(ROOT, 'latest.json')
-APP_VERSION = '2.6.1'
+APP_VERSION = '2.7.0'
 
 
 def canonical(obj):
@@ -50,14 +50,17 @@ def main():
             print('  ✗ ' + name + (('  -> ' + str(extra)) if extra else ''))
 
     reg = json.load(open(REGISTRY, encoding='utf-8'))
-    chk('Registry schema=1 且 appVersion=2.6.1', reg.get('schema') == 1 and reg.get('appVersion') == APP_VERSION, [reg.get('schema'), reg.get('appVersion')])
+    chk('Registry schema=1 且 appVersion=2.7.0', reg.get('schema') == 1 and reg.get('appVersion') == APP_VERSION, [reg.get('schema'), reg.get('appVersion')])
     chk('Registry 含 4 门官方 + 2 门社区（当前 6 包）', len(reg.get('packs') or []) == 6, [p.get('id') for p in reg.get('packs') or []])
     by_id = {}
     for entry in reg.get('packs') or []:
         pid = entry.get('id')
         by_id[pid] = entry
         rel = entry.get('download') or ''
-        path = os.path.join(ROOT, rel)
+        fb = entry.get('downloadFallback') or ''
+        base_name = os.path.basename(rel)
+        local_rel = 'packs/' + ('official/' if entry.get('status') == 'official' else 'community/') + base_name
+        path = os.path.join(ROOT, local_rel)
         if not os.path.isfile(path):
             chk(f'Registry 包文件存在：{pid}', False, rel)
             continue
@@ -78,7 +81,7 @@ def main():
         )
         chk(f'包/Registry 一致（格式、id、作者/许可、sha、size、version）：{pid}', ok,
             {'sha_file': pack.get('sha256', '')[:12], 'sha_calc': actual[:12], 'sha_reg': str(entry.get('sha256', ''))[:12], 'size': [len(raw), entry.get('size')], 'status': entry.get('status')})
-        chk(f'  {pid} 状态/下载路径合法', entry.get('status') in ('official', 'community') and rel.startswith('packs/official/') == (entry.get('status') == 'official'), [entry.get('status'), rel])
+        chk(f'  {pid} 状态/下载路径合法', entry.get('status') in ('official', 'community') and '/releases/download/v' in rel and fb.startswith('https://junbzg.github.io/dajiba/packs/') and (('/official/' in fb) == (entry.get('status') == 'official')), [entry.get('status'), rel, fb])
     chk('Registry 课程 id 唯一', len(by_id) == len(reg.get('packs') or []), list(by_id))
     for col in reg.get('collections') or []:
         ok = True
@@ -92,15 +95,16 @@ def main():
 
     latest = json.load(open(LATEST, encoding='utf-8'))
     app = latest.get('app') or {}
-    chk('latest.json 版本 2.6.1 / releasedAt / minApp', app.get('version') == APP_VERSION and app.get('versionLabel') == 'V' + APP_VERSION and bool(app.get('releasedAt')) and bool(app.get('minApp')), app)
+    chk('latest.json 版本 2.7.0 / releasedAt / minApp', app.get('version') == APP_VERSION and app.get('versionLabel') == 'V' + APP_VERSION and bool(app.get('releasedAt')) and bool(app.get('minApp')), app)
     dl = app.get('downloads') or {}
-    chk('latest 下载地址为 Pages 直链（full/core）', str(dl.get('full', '')).startswith('https://junbzg.github.io/dajiba/') and str(dl.get('core', '')).startswith('https://junbzg.github.io/dajiba/'), dl)
+    dlf = app.get('downloadsFallback') or {}
+    chk('latest 下载地址为 Gitee 主源（full/core），并带 GitHub 兜底', str(dl.get('full', '')).startswith('https://gitee.com/junbzg/qmdjb/releases/download/') and str(dl.get('core', '')).startswith('https://gitee.com/junbzg/qmdjb/releases/download/') and str(dlf.get('full', '')).startswith('https://junbzg.github.io/dajiba/') and str(dlf.get('core', '')).startswith('https://junbzg.github.io/dajiba/'), [dl, dlf])
     for key in ('full', 'core'):
         name = os.path.basename(str(dl.get(key, '')))
         chk(f'latest {key} 下载文件在 dist 中存在：{name}', os.path.isfile(os.path.join(dist, name)))
         chk(f'latest {key} 下载文件与构建版本一致', APP_VERSION.replace('.', '') in name or APP_VERSION in name, name)
-    chk('latest registry/courses/latest 自指 Pages', all(str(latest.get(k, '')).startswith('https://junbzg.github.io/dajiba/') for k in ('registry', 'courses', 'latest')), [latest.get('registry'), latest.get('courses'), latest.get('latest')])
-    chk('latest authorKit 指向 V2.6.1 Release 资产', 'releases/download/v2.6.1/qimo-dajiba-author-kit-V2.6.1.zip' in str(latest.get('authorKit', '')), latest.get('authorKit'))
+    chk('latest registry/courses/latest 为 Gitee 主源并带 GitHub 兜底', all(str(latest.get(k, '')).startswith('https://gitee.com/junbzg/qmdjb/releases/download/') for k in ('registry', 'courses', 'latest')) and all(str(latest.get(k + 'Fallback', '')).startswith('https://junbzg.github.io/dajiba/') for k in ('registry', 'courses', 'latest')), [latest.get('registry'), latest.get('latestFallback')])
+    chk('latest authorKit 为 Gitee 主源并带 GitHub 兜底', 'gitee.com/junbzg/qmdjb/releases/download/' in str(latest.get('authorKit', '')) and 'github.com/JunBzG/dajiba/releases/download/' in str(latest.get('authorKitFallback', '')), latest.get('authorKit'))
     chk('Pages 产物含 index/full/packs/registry/latest/manifest', all(os.path.exists(os.path.join(dist, p)) for p in ['index.html', 'full.html', 'packs/registry.json', 'registry.json', 'latest.json', 'site.webmanifest', '.nojekyll']))
     chk('Pages 图标齐全（192/512/maskable/apple-touch/favicon）', all(os.path.exists(os.path.join(dist, p)) for p in ['icon-192.png', 'icon-512.png', 'icon-512-maskable.png', 'apple-touch-icon.png', 'favicon-32.png', 'favicon.ico']))
 
