@@ -128,7 +128,7 @@ python3 tools/build.py
 │   ├── template.html      # 页面骨架（侧边栏/底栏、顶栏、运行栏、SVG sprite、占位符）
 │   ├── build.py           # 拼接模块、内联 CSS/数据/KaTeX，生成 full/core + Pages 资产 + packs/latest
 │   ├── check_icons.py     # 图标/manifest/单文件 favicon 检查（防截断/闭合/字节预算）
-│   ├── check_packs.py     # 课程包 / Registry / latest 一致性检查（26 项）
+│   ├── check_packs.py     # 课程包 / Registry / latest 一致性检查（28 项）
 │   ├── gitee_sync.sh      # Gitee 镜像推送 + 发行版附件同步脚本（见 Gitee 清单）
 │   └── katex/             # 内联 KaTeX 0.16.47（MIT，含 LICENSE）
 ├── courses/               # 官方课程源文件（JSON）与命题规范
