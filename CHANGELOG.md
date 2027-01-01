@@ -11,7 +11,7 @@
 - **保留**：V2.5.1/V2.5.2/V2.5.3 全部修复；数据/存档/默认列表迁移不变；`formatVersion 2`、`minAppVersion 2.4.0`、QMB4、`qmb_packs_v1` 保留。
 - **验证**：结构 220（全量）/ 202（核心）；视图 87；课程包/Registry/latest 26；烟测 71；兼容 95；浏览器主 27 用例 / 478 断言；V2.4/V2.5/V2.6 专项 18 用例 / 312 断言；完整 `preflight --browser` **14/14 通过（417.5s）**；构建约 4.9 MB / 4.6 MB（精确字节以实测/Release 为准）。
 - **资产/页面**：`qimo-dajibaV2.6.0.html`、`qimo-dajibaV2.6.0-core.html`、`qimo-dajiba-author-kit-V2.6.0.zip`；Pages 首页=核心、`/full.html`=全量、`/latest.json`、`/registry.json`、`/packs/` 均为 V2.6.0；`docs/images/v25/` 15 张（新增 `v25-search.png`、`v25-mobile-filter.png`；`v25-lists/workspace/picker` 更新）。
-- **Gitee**：已上线（当前 v2.5.3）；**V2.6.0 发布后同步**；Gitee Pages 不可用；腾讯云/EdgeOne 本轮暂缓。
+- **Gitee**：已上线（当前 v2.6.0）；**V2.6.0 已同步（2027-01-01）**；Gitee Pages 不可用；腾讯云/EdgeOne 本轮暂缓。
 - 详见 [V2.6.0 发布说明](docs/releases/V2.6.0.md)。
 
 ## V2.5.3 — 移除“并入” / 全选反选状态 / 关键词触发修复（2026-12-31，补丁版）

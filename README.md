@@ -10,7 +10,7 @@
 - **在线版（GitHub Pages）**：<https://junbzg.github.io/dajiba/> —— 首页 `/` 是**核心版**（预装最近更新的 3 门官方课程）；`/full.html` 是**全量版**（4 门官方课程）；`/qimo-dajibaV2.6.0.html`、`/qimo-dajibaV2.6.0-core.html` 可直链下载；`/latest.json`（更新清单）、`/registry.json`（课程 Registry）、`/packs/official/*.qmb-bank.json` 与 `/packs/community/demo-course.qmb-bank.json` 随 Pages 提供。
 - **离线下载（GitHub Release）**：<https://github.com/JunBzG/dajiba/releases/tag/v2.6.0> —— 资产含 `qimo-dajibaV2.6.0.html`（全量）、`qimo-dajibaV2.6.0-core.html`（核心）、`qimo-dajiba-author-kit-V2.6.0.zip`（作者包，全课程通用）。
 - **本仓库**：源码 + 题库源文件 + 测试 + 文档 + 课程包/Registry 源的单仓库（V1.3.0 起）。
-- **Gitee 镜像 / 发行版**：<https://gitee.com/junbzg/qmdjb> —— **已上线**；当前已镜像 `main` + tags（含 v2.5.3）与 Gitee 发行版 `v2.5.3`（v2.4.2/v2.5.3 保留历史，均可作国内下载备选）；**V2.6.0 发布后同步**。**Gitee Pages 已下线**，Gitee 只做 Git 镜像 + 发行版附件；腾讯云/EdgeOne 国内网页入口**本轮暂缓**，在线版仍以 GitHub Pages 为准。清单见 [docs/Gitee与国内入口同步清单.md](docs/Gitee与国内入口同步清单.md)，同步脚本为 `tools/gitee_sync.sh`。
+- **Gitee 镜像 / 发行版**：<https://gitee.com/junbzg/qmdjb> —— **已上线**；当前已镜像 `main` + tags（含 v2.5.3）与 Gitee 发行版 `v2.5.3`（v2.4.2/v2.5.3 保留历史，均可作国内下载备选）；**V2.6.0 已同步（2027-01-01）**。**Gitee Pages 已下线**，Gitee 只做 Git 镜像 + 发行版附件；腾讯云/EdgeOne 国内网页入口**本轮暂缓**，在线版仍以 GitHub Pages 为准。清单见 [docs/Gitee与国内入口同步清单.md](docs/Gitee与国内入口同步清单.md)，同步脚本为 `tools/gitee_sync.sh`。
 
 > **许可先说清楚**：代码是 MIT 开源；题库与文档内容按 CC BY-NC-SA 4.0 提供；其中来自睿科资料库、lamaper、居白多等第三方的内容**不在本项目再许可范围内**，请先读 [NOTICE.md](NOTICE.md)。本项目不是“全部内容均为 OSI 开源许可”的仓库。**完整备份文件含全部已安装课程包（可能含第三方/作者内容），仅用于个人迁移/备份，请勿公开分享。**
 
@@ -97,7 +97,7 @@ V2.6.0 的 15 张真实构建截图（1280×900；`v25-me-mobile` 为 390×844�
 
 ### 用现成文件（推荐给使用者）
 
-1. 打开在线版 <https://junbzg.github.io/dajiba/>（核心版）或 <https://junbzg.github.io/dajiba/full.html>（全量版）；也可从 [Releases](https://github.com/JunBzG/dajiba/releases/tag/v2.6.0) 下载 `qimo-dajibaV2.6.0.html`（全量）或 `qimo-dajibaV2.6.0-core.html`（核心）；国内可用 Gitee 镜像/发行版（当前 v2.5.3）。
+1. 打开在线版 <https://junbzg.github.io/dajiba/>（核心版）或 <https://junbzg.github.io/dajiba/full.html>（全量版）；也可从 [Releases](https://github.com/JunBzG/dajiba/releases/tag/v2.6.0) 下载 `qimo-dajibaV2.6.0.html`（全量）或 `qimo-dajibaV2.6.0-core.html`（核心）；国内可用 Gitee 镜像/发行版（当前 v2.6.0）。
 2. 用系统浏览器打开；手机可“添加到主屏幕/桌面快捷方式”（以浏览器能力为准，不做 PWA/SW，不承诺原生体验）。
 3. 微信“文件预览”不执行本地 HTML 脚本；请用系统浏览器打开。V2.4.1 起回退页已对齐默认清爽蓝白（fresh）与深色模式（V2.6.0 沿用），见 [微信打开提示](docs/images/wechat-preview.png) 与 [使用说明](docs/使用与原理说明.md)。
 4. 升级 App 前请先「导出完整备份」：单文件换文件后 `file://` 可能不共享浏览器存储；同源 Pages 通常保留。课程包可在「更多课程」单独安装/更新，不需要换 App。

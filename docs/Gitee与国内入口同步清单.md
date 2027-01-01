@@ -1,46 +1,35 @@
 # Gitee 镜像与国内入口同步清单（V2.6.0）
 
-> 状态（2027-01-01）：**Gitee 镜像与发行版附件已上线**；当前 `main`/tags 与发行版为 **v2.5.3**（v2.5.2、v2.5.1、v2.5.0、v2.4.2 保留历史）；**V2.6.0 发布后同步**；**Gitee Pages 已下线（2024-05 起）不可用**，Gitee 只做 Git 镜像 + 发行版附件。腾讯云/EdgeOne 国内网页入口本轮暂缓，待账号/实名/域名/备案就绪后再评估。
+> 状态（2027-01-01）：**Gitee 镜像与发行版附件已上线**；当前 `main`/tags 与发行版为 **v2.6.0**（v2.5.3、v2.5.2、v2.5.1、v2.5.0、v2.4.2 保留历史）；**Gitee Pages 已下线（2024-05 起）不可用**，Gitee 只做 Git 镜像 + 发行版附件。腾讯云/EdgeOne 国内网页入口本轮暂缓，待账号/实名/域名/备案就绪后再评估。
 >
-> 仓库：<https://gitee.com/junbzg/qmdjb> · 当前发行版：<https://gitee.com/junbzg/qmdjb/releases/tag/v2.5.3> · 待同步：`v2.6.0` · 历史发行版：`v2.5.2` / `v2.5.1` / `v2.5.0` / `v2.4.2`
+> 仓库：<https://gitee.com/junbzg/qmdjb> · 当前发行版：<https://gitee.com/junbzg/qmdjb/releases/tag/v2.6.0> · 历史发行版：`v2.5.3` / `v2.5.2` / `v2.5.1` / `v2.5.0` / `v2.4.2`
 >
-> 作者包：当前 **`qimo-dajiba-author-kit-V2.5.3.zip`**；V2.6.0 为 **`qimo-dajiba-author-kit-V2.6.0.zip`**（V2.4.2 起统一前缀，全课程通用；发布后同步）。
+> 作者包：当前 **`qimo-dajiba-author-kit-V2.6.0.zip`**（V2.4.2 起统一前缀，全课程通用）。
 
 ## 1. 当前状态
 
 | 项 | 状态 |
 |---|---|
-| Gitee 仓库 `junbzg/qmdjb` | 公开；默认分支 `main`；`main` 与 tags（含 v2.5.3）已从 GitHub 镜像；**V2.6.0 待发布后同步** |
+| Gitee 仓库 `junbzg/qmdjb` | 公开；默认分支 `main`；`main` 与 tags（含 v2.6.0）已从 GitHub 镜像 |
 | 推送方式 | 维护者账户 SSH 公钥（`git@gitee.com:junbzg/qmdjb.git`）；另在本机 `~/.config/dajiba/gitee.env` 保存 token（不入库、不写进文档） |
-| Gitee 发行版 `v2.5.3` | 当前发行版；5 个附件（全量/核心/作者包/`latest.json`/`registry.json`）已验证 HTTP 200、大小与 GitHub Release 一致 |
-| Gitee 发行版 `v2.6.0` | **待同步**：V2.6.0 发布后创建并上传 5 个附件（full/core/作者包/`latest.json`/`registry.json`） |
-| Gitee 发行版 `v2.5.2` / `v2.5.1` / `v2.5.0` / `v2.4.2` | 保留历史：v2.5.2 修行重叠；v2.5.1 修滚动/宽度；v2.5.0 功能基线；v2.4.2 上一稳定版 |
+| Gitee 发行版 `v2.6.0` | 当前发行版（id `1554960`）；5 个附件已验证 HTTP 200、大小与 GitHub Release 一致 |
+| Gitee 发行版 `v2.5.3` / `v2.5.2` / `v2.5.1` / `v2.5.0` / `v2.4.2` | 保留历史：v2.5.3 移除并入/全选/关键词；v2.5.2 行重叠；v2.5.1 滚动/宽度；v2.5.0 功能基线；v2.4.2 上一稳定版 |
 | Gitee Pages | 不可用；不提供在线网页 |
 | 腾讯云 / EdgeOne | 本轮暂缓；需要账号实名、自定义域名与备案，默认项目域名只适合临时预览 |
 
 **注意**：Gitee 发行版的 `latest.json` 下载地址仍指向 GitHub Pages；Gitee 仅作为**下载备选/镜像**，不改变 App 内更新源。App 内检查更新仍读取 GitHub Pages 的 `latest.json`。
 
-## 2. 当前发行版资产（v2.5.3 已上线；v2.6.0 待同步）
+## 2. 当前发行版资产（v2.6.0）
 
-| 附件 | 下载 |
-|---|---|
-| 全量 App | <https://gitee.com/junbzg/qmdjb/releases/download/v2.5.3/qimo-dajibaV2.5.3.html> |
-| 核心 App | <https://gitee.com/junbzg/qmdjb/releases/download/v2.5.3/qimo-dajibaV2.5.3-core.html> |
-| 作者包 | <https://gitee.com/junbzg/qmdjb/releases/download/v2.5.3/qimo-dajiba-author-kit-V2.5.3.zip> |
-| 更新清单 | <https://gitee.com/junbzg/qmdjb/releases/download/v2.5.3/latest.json> |
-| 课程 Registry | <https://gitee.com/junbzg/qmdjb/releases/download/v2.5.3/registry.json> |
+| 附件 | 大小 | 下载 |
+|---|---|---|
+| 全量 App | 4,998,655 B | <https://gitee.com/junbzg/qmdjb/releases/download/v2.6.0/qimo-dajibaV2.6.0.html> |
+| 核心 App | 4,640,977 B | <https://gitee.com/junbzg/qmdjb/releases/download/v2.6.0/qimo-dajibaV2.6.0-core.html> |
+| 作者包 | 56,125 B | <https://gitee.com/junbzg/qmdjb/releases/download/v2.6.0/qimo-dajiba-author-kit-V2.6.0.zip> |
+| 更新清单 | 961 B | <https://gitee.com/junbzg/qmdjb/releases/download/v2.6.0/latest.json> |
+| 课程 Registry | 5,219 B | <https://gitee.com/junbzg/qmdjb/releases/download/v2.6.0/registry.json> |
 
-GitHub Release 与 Gitee 附件同内容；精确大小/校验见 GitHub Release 或发布记录；课程包本体仍在仓库 `packs/`。
-
-### 待同步：V2.6.0 附件（发布后）
-
-| 附件 | 说明 |
-|---|---|
-| `qimo-dajibaV2.6.0.html` | 全量 App |
-| `qimo-dajibaV2.6.0-core.html` | 核心 App |
-| `qimo-dajiba-author-kit-V2.6.0.zip` | 作者包（全课程通用） |
-| `latest.json` | 更新清单（版本 2.6.0；下载地址仍指向 GitHub Pages） |
-| `registry.json` | 课程 Registry |
+GitHub v2.6.0 资产与 Gitee 附件同内容（2027-01-01 验证 HTTP 200 / 大小一致）；SHA-256 见 GitHub Release 或发布校验记录。课程包本体在仓库 `packs/`。
 
 ## 3. 后续版本同步流程
 
@@ -72,8 +61,6 @@ Gitee 无 Pages，国内在线网页入口只能另选静态托管（原计划 E
 
 - 2026-12-31：Gitee 账户 SSH 公钥验证通过；DeployKey 只读，已改用账户公钥。
 - 2026-12-31：推送 `main` 与 tags（`v1.0.0` … `v2.4.2`）；创建 v2.4.2 发行版并验证 5 附件。
-- 2026-12-31：V2.5.0 发布；Gitee 发行版 `v2.5.0`（id `1551989`）5 附件验证。
-- 2026-12-31：V2.5.1 发布；Gitee 发行版 `v2.5.1`（id `1553735`）5 附件验证（工作区滚动/宽度修复）。
-- 2026-12-31：V2.5.3 发布；Gitee 发行版 `v2.5.3` 5 附件验证（工作区题干/元信息重叠修复）。
-- 待办：V2.6.0 发布后同步 `main`/tags 与发行版 `v2.6.0`（5 个附件）；同步后在本节记录验证结果。
-- 2026-12-31：腾讯云/EdgeOne 本轮暂缓，待账号/域名/备案后另开任务。
+- 2026-12-31：V2.5.0 / V2.5.1 / V2.5.2 / V2.5.3 发布并同步 Gitee 发行版（id 1551989 / 1553735 / 1553929 / 1554646），5 附件验证。
+- 2027-01-01：V2.6.0 发布；Gitee `main`/tags 推送，创建发行版 `v2.6.0`（id `1554960`），上传 5 个附件并验证 HTTP 200 / 大小一致（4,998,655 / 4,640,977 / 56,125 / 961 / 5,219 B）。
+- 2027-01-01：腾讯云/EdgeOne 本轮暂缓，待账号/域名/备案后另开任务。
