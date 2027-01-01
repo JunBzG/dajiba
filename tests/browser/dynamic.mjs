@@ -5,7 +5,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 const ROOT = fileURLToPath(new URL('../../', import.meta.url));
-const URL_FULL = pathToFileURL(join(ROOT, 'dist/期末大绩霸V2.7.0.html')).href;
+const URL_FULL = pathToFileURL(join(ROOT, 'dist/期末大绩霸V2.7.1.html')).href;
 const PACK = readFileSync(join(ROOT, 'packs/community/xigai-obj.qmb-bank.json'), 'utf8');
 let passed = 0, failed = 0;
 const failures = [];

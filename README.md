@@ -200,7 +200,7 @@ node tests/browser/v24.mjs      # 20 个用例 / 346 条断言：V2.4/V2.5/V2.6 
 node tests/browser/dynamic.mjs  # 57 条断言：动态选项池、命题卡闪记/答后自动卡、动态挖空、混合列表、静态回退
 ```
 
-> 本轮验证：主测试 **27 个用例 / 478 条断言**、`compat.mjs` **95 条**、`v24.mjs` **20 个用例 / 346 条断言**、`dynamic.mjs` **57 条**均通过；完整 `preflight --browser` **15/15 通过**（442.8s；含构建/双结构/图标/包校验/烟测/四套浏览器测试）；最终以 CI / `preflight` 日志及 `tests/artifacts/` 为准。
+> 本轮验证：主测试 **27 个用例 / 478 条断言**、`compat.mjs` **95 条**、`v24.mjs` **20 个用例 / 346 条断言**、`dynamic.mjs` **57 条**均通过；完整 `preflight --browser` **15/15 通过**（442.6s；含构建/双结构/图标/包校验/烟测/四套浏览器测试）；最终以 CI / `preflight` 日志及 `tests/artifacts/` 为准。
 
 ### 一键发布前检查
 
