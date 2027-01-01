@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""校验 V2.6.0 课程包 / Registry / latest.json 的完整性与一致性。
+"""校验 V2.6.1 课程包 / Registry / latest.json 的完整性与一致性。
 
 检查：
   · packs/official 与 packs/community 的包格式、course/questions、作者/许可、sha；
@@ -21,7 +21,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PACKS = os.path.join(ROOT, 'packs')
 REGISTRY = os.path.join(PACKS, 'registry.json')
 LATEST = os.path.join(ROOT, 'latest.json')
-APP_VERSION = '2.6.0'
+APP_VERSION = '2.6.1'
 
 
 def canonical(obj):
@@ -50,8 +50,8 @@ def main():
             print('  ✗ ' + name + (('  -> ' + str(extra)) if extra else ''))
 
     reg = json.load(open(REGISTRY, encoding='utf-8'))
-    chk('Registry schema=1 且 appVersion=2.6.0', reg.get('schema') == 1 and reg.get('appVersion') == APP_VERSION, [reg.get('schema'), reg.get('appVersion')])
-    chk('Registry 含 4 门官方 + 社区示例（当前 5 包）', len(reg.get('packs') or []) == 5, [p.get('id') for p in reg.get('packs') or []])
+    chk('Registry schema=1 且 appVersion=2.6.1', reg.get('schema') == 1 and reg.get('appVersion') == APP_VERSION, [reg.get('schema'), reg.get('appVersion')])
+    chk('Registry 含 4 门官方 + 2 门社区（当前 6 包）', len(reg.get('packs') or []) == 6, [p.get('id') for p in reg.get('packs') or []])
     by_id = {}
     for entry in reg.get('packs') or []:
         pid = entry.get('id')
@@ -88,11 +88,11 @@ def main():
                 ok = False
                 bad.append(f'collection {col.get("id")} 引用无法解析：{ref}')
         chk(f'collection {col.get("id")} 的 id@version 均可解析', ok)
-    chk('collections 含 all-official（4 门）与 community（1 门）', any(c.get('id') == 'all-official' and len(c.get('packs') or []) == 4 for c in reg.get('collections') or []) and any(c.get('id') == 'community' and len(c.get('packs') or []) == 1 for c in reg.get('collections') or []))
+    chk('collections 含 all-official（4 门）与 community（2 门）', any(c.get('id') == 'all-official' and len(c.get('packs') or []) == 4 for c in reg.get('collections') or []) and any(c.get('id') == 'community' and len(c.get('packs') or []) == 2 for c in reg.get('collections') or []))
 
     latest = json.load(open(LATEST, encoding='utf-8'))
     app = latest.get('app') or {}
-    chk('latest.json 版本 2.6.0 / releasedAt / minApp', app.get('version') == APP_VERSION and app.get('versionLabel') == 'V' + APP_VERSION and bool(app.get('releasedAt')) and bool(app.get('minApp')), app)
+    chk('latest.json 版本 2.6.1 / releasedAt / minApp', app.get('version') == APP_VERSION and app.get('versionLabel') == 'V' + APP_VERSION and bool(app.get('releasedAt')) and bool(app.get('minApp')), app)
     dl = app.get('downloads') or {}
     chk('latest 下载地址为 Pages 直链（full/core）', str(dl.get('full', '')).startswith('https://junbzg.github.io/dajiba/') and str(dl.get('core', '')).startswith('https://junbzg.github.io/dajiba/'), dl)
     for key in ('full', 'core'):
@@ -100,7 +100,7 @@ def main():
         chk(f'latest {key} 下载文件在 dist 中存在：{name}', os.path.isfile(os.path.join(dist, name)))
         chk(f'latest {key} 下载文件与构建版本一致', APP_VERSION.replace('.', '') in name or APP_VERSION in name, name)
     chk('latest registry/courses/latest 自指 Pages', all(str(latest.get(k, '')).startswith('https://junbzg.github.io/dajiba/') for k in ('registry', 'courses', 'latest')), [latest.get('registry'), latest.get('courses'), latest.get('latest')])
-    chk('latest authorKit 指向 V2.6.0 Release 资产', 'releases/download/v2.6.0/qimo-dajiba-author-kit-V2.6.0.zip' in str(latest.get('authorKit', '')), latest.get('authorKit'))
+    chk('latest authorKit 指向 V2.6.1 Release 资产', 'releases/download/v2.6.1/qimo-dajiba-author-kit-V2.6.1.zip' in str(latest.get('authorKit', '')), latest.get('authorKit'))
     chk('Pages 产物含 index/full/packs/registry/latest/manifest', all(os.path.exists(os.path.join(dist, p)) for p in ['index.html', 'full.html', 'packs/registry.json', 'registry.json', 'latest.json', 'site.webmanifest', '.nojekyll']))
     chk('Pages 图标齐全（192/512/maskable/apple-touch/favicon）', all(os.path.exists(os.path.join(dist, p)) for p in ['icon-192.png', 'icon-512.png', 'icon-512-maskable.png', 'apple-touch-icon.png', 'favicon-32.png', 'favicon.ico']))
 

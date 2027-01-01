@@ -21,7 +21,7 @@
        MARKER_ATTRS，由 JS 写出供 CSS/测试读取的状态属性列在 OUTPUT_ATTRS。
      · 枚举：5 种刷法、4 个主导航、3 套主题（各带深浅）、sprite 图标全部核对。
 
-   用法：node tools/check_view.mjs [dist/期末大绩霸V2.6.0.html]
+   用法：node tools/check_view.mjs [dist/期末大绩霸V2.6.1.html]
    退出码：0 全通过；1 有失败项。 */
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -29,7 +29,7 @@ import path from 'node:path';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const arg = process.argv[2];
-const file = arg ? path.resolve(arg) : path.join(root, 'dist', '期末大绩霸V2.6.0.html');
+const file = arg ? path.resolve(arg) : path.join(root, 'dist', '期末大绩霸V2.6.1.html');
 const html = fs.readFileSync(file, 'utf8');
 
 // 直接检查构建产物：模板壳（head + body，到 DATA 之前）与拼接后的 app 脚本
@@ -316,7 +316,7 @@ const pathChecks = [
   ['极速抢答限时与连击', /function startQuickTimer/.test(app) && /quickSec/.test(app) && /comboBest/.test(app)],
   ['首页范围与列表库：动态/列表切换 + 编辑/批量并交/删除', /data-testid="home-card"/.test(app) && /class="list-card/.test(app) && actsProduced.has('home-pick-scope') && actsProduced.has('home-edit-list') && actsProduced.has('list-open') && actsProduced.has('batch-union') && actsProduced.has('batch-intersect') && actsProduced.has('batch-delete') && actsProduced.has('list-delete')],
   ['构建器 8 种来源（隐藏每日一练；多学科混刷已下架）', (() => { const m = app.match(/function builderSourceDefs\(\)\{([\s\S]*?)\n\}/); const ks = m ? [...m[1].matchAll(/\{ k: '([\w-]+)'/g)].map(x => x[1]) : []; return ks.length === 8 && !ks.includes('daily') && !ks.includes('mix'); })()],
-  ['统一列表工作区：编辑/新建、连续虚拟列表、筛选、新增选择器、显式保存/总览', actsProduced.has('ws-add') && actsProduced.has('ws-save') && actsProduced.has('ws-filter-toggle') && actsProduced.has('ws-select-all') && actsProduced.has('ws-invert') && actsProduced.has('ws-pick-confirm') && /function tplEditor\(\)/.test(app) && /function tplBuilder\(\)/.test(app) && /WS_ROW_H/.test(app) && /function wsSave/.test(app) && /wsFilterActive/.test(app)],
+  ['统一列表工作区：编辑/新建、连续虚拟列表、筛选、新增选择器、显式保存/总览', actsProduced.has('ws-add') && actsProduced.has('ws-save') && actsProduced.has('ws-filter-toggle') && actsProduced.has('ws-select-all') && actsProduced.has('ws-invert') && actsProduced.has('ws-pick-confirm') && /function tplEditor\(\)/.test(app) && /function tplBuilder\(\)/.test(app) && /WS_ROW_EST/.test(app) && /function wsSave/.test(app) && /wsFilterActive/.test(app)],
   ['导入预览四列与 10 行', /项目/.test(app) && /本机/.test(app) && /存档/.test(app) && /导入后/.test(app) && /data-preview-row/.test(app) && /previewRows/.test(app)],
   ['导入需确认才写盘（import-confirm → applyImportResult）', /act === 'import-confirm'/.test(app) && /function applyImportResult/.test(app) && /function importConfirm/.test(app)],
   ['导出弹层（存档码 QMB4 + JSON）', actsProduced.has('open-export') && actsProduced.has('export-copy') && actsProduced.has('export-download') && /QMB4-/.test(app)],

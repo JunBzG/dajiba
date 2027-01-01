@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "appVersion": "2.6.0",
-  "updatedAt": "2026-12-30",
+  "appVersion": "2.6.1",
+  "updatedAt": "2027-01-01",
   "packs": [
     {
       "id": "math-analysis",
@@ -107,6 +107,27 @@
       "status": "community",
       "summary": "六种题型 + 证明 + 知识卡示例，导入后可随时移除",
       "download": "packs/community/demo-course.qmb-bank.json"
+    },
+    {
+      "id": "xigai-obj",
+      "version": "1.0.0",
+      "title": "习近平新时代中国特色社会主义思想概论（客观题）",
+      "short": "习概客观题",
+      "icon": "✅",
+      "color": "#b91c1c",
+      "author": "BzGJun",
+      "authorUrl": "",
+      "license": "CC BY-NC-SA 4.0",
+      "homepage": "https://github.com/JunBzG/dajiba",
+      "credits": "基于《习概-课程包-V1.0.0》（作者 JunBzG，CC BY-NC-SA 4.0）的题干、答案与解析改写为客观题，并参考配套课程复习资料；原题号见各题 source。社区投稿作者：BzGJun。",
+      "size": 232835,
+      "sha256": "5cdaa3f2e97e9a9b3ea5701ab5046475038b0005c85bef61e17ee432a0c31ad1",
+      "updatedAt": "2027-01-01",
+      "minAppVersion": "2.4.0",
+      "packFormatVersion": 2,
+      "status": "community",
+      "summary": "北京理工大学《习近平新时代中国特色社会主义思想概论》客观题专项 · 单选/多选/判断/填空 · 覆盖十三讲",
+      "download": "packs/community/xigai-obj.qmb-bank.json"
     }
   ],
   "collections": [
@@ -132,7 +153,8 @@
       "author": "各课程作者（见课程卡片）",
       "license": "见各课程许可",
       "packs": [
-        "demo-course@1.0.0"
+        "demo-course@1.0.0",
+        "xigai-obj@1.0.0"
       ]
     }
   ]
